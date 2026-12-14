@@ -1,0 +1,805 @@
+{
+  "start": "ACT_01",
+  "clues": [],
+  "items": [
+    {
+      "id": "ITEM_01_01",
+      "name": "【占位】物件 01",
+      "image": "letter",
+      "resourceId": "OBJ_01_01",
+      "description": "【占位】ACT 01　寻常的一天\n物件名称、内容及调查结果 TBD。",
+      "x": 1210,
+      "y": 462,
+      "width": 222,
+      "height": 148,
+      "openSeconds": 0.24,
+      "closeSeconds": 0.16,
+      "next": "ACT_01_SFX"
+    },
+    {
+      "id": "ITEM_02_01",
+      "name": "【占位】物件 02",
+      "image": "book",
+      "resourceId": "OBJ_02_01",
+      "description": "【占位】ACT 02　四百\n物件名称、内容及调查结果 TBD。",
+      "x": 955,
+      "y": 462,
+      "width": 222,
+      "height": 148,
+      "openSeconds": 0.24,
+      "closeSeconds": 0.16,
+      "next": "ACT_02_SFX"
+    },
+    {
+      "id": "ITEM_03_01",
+      "name": "【占位】物件 03",
+      "image": "letter",
+      "resourceId": "OBJ_03_01",
+      "description": "【占位】ACT 03　十三\n物件名称、内容及调查结果 TBD。",
+      "x": 1210,
+      "y": 462,
+      "width": 222,
+      "height": 148,
+      "openSeconds": 0.24,
+      "closeSeconds": 0.16,
+      "next": "ACT_03_SFX"
+    },
+    {
+      "id": "ITEM_04_01",
+      "name": "【占位】物件 04",
+      "image": "book",
+      "resourceId": "OBJ_04_01",
+      "description": "【占位】ACT 04　命令\n物件名称、内容及调查结果 TBD。",
+      "x": 955,
+      "y": 462,
+      "width": 222,
+      "height": 148,
+      "openSeconds": 0.24,
+      "closeSeconds": 0.16,
+      "next": "ACT_04_SFX"
+    },
+    {
+      "id": "ITEM_05_01",
+      "name": "【占位】物件 05",
+      "image": "letter",
+      "resourceId": "OBJ_05_01",
+      "description": "【占位】ACT 05　记录\n物件名称、内容及调查结果 TBD。",
+      "x": 1210,
+      "y": 462,
+      "width": 222,
+      "height": 148,
+      "openSeconds": 0.24,
+      "closeSeconds": 0.16,
+      "next": "ACT_05_SFX"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ACT_01",
+      "type": "background",
+      "asset": "hall",
+      "resourceId": "BG_GATEHOUSE_DUSK",
+      "next": "ACT_01_EXPOSURE"
+    },
+    {
+      "id": "ACT_01_EXPOSURE",
+      "type": "brightness",
+      "amount": 0.86,
+      "seconds": 0.32,
+      "next": "ACT_01_LIGHT"
+    },
+    {
+      "id": "ACT_01_LIGHT",
+      "type": "light",
+      "amount": 0.64,
+      "x": 795,
+      "y": 175,
+      "width": 990,
+      "height": 531,
+      "seconds": 0.28,
+      "next": "ACT_01_MUSIC"
+    },
+    {
+      "id": "ACT_01_MUSIC",
+      "type": "music",
+      "asset": "music",
+      "resourceId": "BGM_GATEHOUSE_01",
+      "seconds": 0.4,
+      "next": "ACT_01_AMBIENCE"
+    },
+    {
+      "id": "ACT_01_AMBIENCE",
+      "type": "ambience",
+      "asset": "wind",
+      "resourceId": "AMB_GATEHOUSE_01",
+      "next": "ACT_01_PORTRAIT"
+    },
+    {
+      "id": "ACT_01_PORTRAIT",
+      "type": "portrait",
+      "asset": "figure",
+      "resourceId": "POR_ROLE_01",
+      "x": 230,
+      "y": 28,
+      "width": 550,
+      "height": 692,
+      "seconds": 0.22,
+      "next": "ACT_01_DIALOGUE"
+    },
+    {
+      "id": "ACT_01_DIALOGUE",
+      "type": "dialogue",
+      "speaker": "【占位】人物 TBD",
+      "text": "【占位】ACT 01　寻常的一天　·　守门室（傍晚）\n人物对白 TBD。点击继续，进入调查预览。",
+      "pauseAuto": true,
+      "next": "ACT_01_CLEAR"
+    },
+    {
+      "id": "ACT_01_CLEAR",
+      "type": "portrait",
+      "asset": "",
+      "seconds": 0.16,
+      "next": "ACT_01_UNLOCK"
+    },
+    {
+      "id": "ACT_01_UNLOCK",
+      "type": "unlock",
+      "asset": "ITEM_01_01",
+      "next": "ACT_01_INVESTIGATE"
+    },
+    {
+      "id": "ACT_01_INVESTIGATE",
+      "type": "investigate",
+      "speaker": "【占位】ACT 01　寻常的一天",
+      "text": "【占位】调查事件 TBD。点击桌上的标记，确认调查。",
+      "items": [
+        "ITEM_01_01"
+      ]
+    },
+    {
+      "id": "ACT_01_SFX",
+      "type": "sound",
+      "asset": "page",
+      "resourceId": "SFX_INSPECT_01",
+      "next": "ACT_01_CHOICE"
+    },
+    {
+      "id": "ACT_01_CHOICE",
+      "type": "choice",
+      "speaker": "【占位】ACT 01　寻常的一天",
+      "text": "【占位】分支内容 TBD。请选择一条测试路径。",
+      "options": [
+        {
+          "text": "【占位】路径 A",
+          "next": "ACT_01_SET_A"
+        },
+        {
+          "text": "【占位】路径 B",
+          "next": "ACT_01_SET_B"
+        }
+      ]
+    },
+    {
+      "id": "ACT_01_SET_A",
+      "type": "set",
+      "key": "act_01_route",
+      "value": "A",
+      "next": "ACT_01_CONDITION"
+    },
+    {
+      "id": "ACT_01_SET_B",
+      "type": "set",
+      "key": "act_01_route",
+      "value": "B",
+      "next": "ACT_01_CONDITION"
+    },
+    {
+      "id": "ACT_01_CONDITION",
+      "type": "condition",
+      "key": "act_01_route",
+      "value": "A",
+      "otherwise": "ACT_01_B",
+      "next": "ACT_01_A"
+    },
+    {
+      "id": "ACT_01_A",
+      "type": "dialogue",
+      "speaker": "【占位】ACT 01　寻常的一天",
+      "text": "【占位】路径 A　·　分支结果 TBD。\n点击继续，进入下一幕。",
+      "next": "ACT_01_EXIT"
+    },
+    {
+      "id": "ACT_01_B",
+      "type": "dialogue",
+      "speaker": "【占位】ACT 01　寻常的一天",
+      "text": "【占位】路径 B　·　分支结果 TBD。\n点击继续，进入下一幕。",
+      "next": "ACT_01_EXIT"
+    },
+    {
+      "id": "ACT_01_EXIT",
+      "type": "jump",
+      "next": "ACT_02"
+    },
+    {
+      "id": "ACT_02",
+      "type": "background",
+      "asset": "hall",
+      "resourceId": "BG_GATEHOUSE_NIGHT",
+      "next": "ACT_02_EXPOSURE"
+    },
+    {
+      "id": "ACT_02_EXPOSURE",
+      "type": "brightness",
+      "amount": 0.59,
+      "seconds": 0.32,
+      "next": "ACT_02_LIGHT"
+    },
+    {
+      "id": "ACT_02_LIGHT",
+      "type": "light",
+      "amount": 0.75,
+      "x": 795,
+      "y": 175,
+      "width": 990,
+      "height": 531,
+      "seconds": 0.28,
+      "next": "ACT_02_MUSIC"
+    },
+    {
+      "id": "ACT_02_MUSIC",
+      "type": "music",
+      "asset": "music",
+      "resourceId": "BGM_GATEHOUSE_01",
+      "seconds": 0.4,
+      "next": "ACT_02_AMBIENCE"
+    },
+    {
+      "id": "ACT_02_AMBIENCE",
+      "type": "ambience",
+      "asset": "wind",
+      "resourceId": "AMB_GATEHOUSE_01",
+      "next": "ACT_02_PORTRAIT"
+    },
+    {
+      "id": "ACT_02_PORTRAIT",
+      "type": "portrait",
+      "asset": "figure",
+      "resourceId": "POR_ROLE_01",
+      "x": 230,
+      "y": 28,
+      "width": 550,
+      "height": 692,
+      "seconds": 0.22,
+      "next": "ACT_02_DIALOGUE"
+    },
+    {
+      "id": "ACT_02_DIALOGUE",
+      "type": "dialogue",
+      "speaker": "【占位】人物 TBD",
+      "text": "【占位】ACT 02　四百　·　守门室（夜晚）\n人物对白 TBD。点击继续，进入调查预览。",
+      "pauseAuto": true,
+      "next": "ACT_02_CLEAR"
+    },
+    {
+      "id": "ACT_02_CLEAR",
+      "type": "portrait",
+      "asset": "",
+      "seconds": 0.16,
+      "next": "ACT_02_UNLOCK"
+    },
+    {
+      "id": "ACT_02_UNLOCK",
+      "type": "unlock",
+      "asset": "ITEM_02_01",
+      "next": "ACT_02_INVESTIGATE"
+    },
+    {
+      "id": "ACT_02_INVESTIGATE",
+      "type": "investigate",
+      "speaker": "【占位】ACT 02　四百",
+      "text": "【占位】调查事件 TBD。点击桌上的标记，确认调查。",
+      "items": [
+        "ITEM_02_01"
+      ]
+    },
+    {
+      "id": "ACT_02_SFX",
+      "type": "sound",
+      "asset": "page",
+      "resourceId": "SFX_INSPECT_01",
+      "next": "ACT_02_CHOICE"
+    },
+    {
+      "id": "ACT_02_CHOICE",
+      "type": "choice",
+      "speaker": "【占位】ACT 02　四百",
+      "text": "【占位】分支内容 TBD。请选择一条测试路径。",
+      "options": [
+        {
+          "text": "【占位】路径 A",
+          "next": "ACT_02_SET_A"
+        },
+        {
+          "text": "【占位】路径 B",
+          "next": "ACT_02_SET_B"
+        }
+      ]
+    },
+    {
+      "id": "ACT_02_SET_A",
+      "type": "set",
+      "key": "act_02_route",
+      "value": "A",
+      "next": "ACT_02_CONDITION"
+    },
+    {
+      "id": "ACT_02_SET_B",
+      "type": "set",
+      "key": "act_02_route",
+      "value": "B",
+      "next": "ACT_02_CONDITION"
+    },
+    {
+      "id": "ACT_02_CONDITION",
+      "type": "condition",
+      "key": "act_02_route",
+      "value": "A",
+      "otherwise": "ACT_02_B",
+      "next": "ACT_02_A"
+    },
+    {
+      "id": "ACT_02_A",
+      "type": "dialogue",
+      "speaker": "【占位】ACT 02　四百",
+      "text": "【占位】路径 A　·　分支结果 TBD。\n点击继续，进入下一幕。",
+      "next": "ACT_02_EXIT"
+    },
+    {
+      "id": "ACT_02_B",
+      "type": "dialogue",
+      "speaker": "【占位】ACT 02　四百",
+      "text": "【占位】路径 B　·　分支结果 TBD。\n点击继续，进入下一幕。",
+      "next": "ACT_02_EXIT"
+    },
+    {
+      "id": "ACT_02_EXIT",
+      "type": "jump",
+      "next": "ACT_03"
+    },
+    {
+      "id": "ACT_03",
+      "type": "background",
+      "asset": "hall",
+      "resourceId": "BG_GATEHOUSE_NIGHT",
+      "next": "ACT_03_EXPOSURE"
+    },
+    {
+      "id": "ACT_03_EXPOSURE",
+      "type": "brightness",
+      "amount": 0.41,
+      "seconds": 0.32,
+      "next": "ACT_03_LIGHT"
+    },
+    {
+      "id": "ACT_03_LIGHT",
+      "type": "light",
+      "amount": 0.92,
+      "x": 795,
+      "y": 175,
+      "width": 990,
+      "height": 531,
+      "seconds": 0.28,
+      "next": "ACT_03_MUSIC"
+    },
+    {
+      "id": "ACT_03_MUSIC",
+      "type": "music",
+      "asset": "music",
+      "resourceId": "BGM_GATEHOUSE_01",
+      "seconds": 0.4,
+      "next": "ACT_03_AMBIENCE"
+    },
+    {
+      "id": "ACT_03_AMBIENCE",
+      "type": "ambience",
+      "asset": "wind",
+      "resourceId": "AMB_GATEHOUSE_01",
+      "next": "ACT_03_PORTRAIT"
+    },
+    {
+      "id": "ACT_03_PORTRAIT",
+      "type": "portrait",
+      "asset": "figure",
+      "resourceId": "POR_ROLE_01",
+      "x": 230,
+      "y": 28,
+      "width": 550,
+      "height": 692,
+      "seconds": 0.22,
+      "next": "ACT_03_DIALOGUE"
+    },
+    {
+      "id": "ACT_03_DIALOGUE",
+      "type": "dialogue",
+      "speaker": "【占位】人物 TBD",
+      "text": "【占位】ACT 03　十三　·　守门室（夜晚）\n人物对白 TBD。点击继续，进入调查预览。",
+      "pauseAuto": true,
+      "next": "ACT_03_CLEAR"
+    },
+    {
+      "id": "ACT_03_CLEAR",
+      "type": "portrait",
+      "asset": "",
+      "seconds": 0.16,
+      "next": "ACT_03_UNLOCK"
+    },
+    {
+      "id": "ACT_03_UNLOCK",
+      "type": "unlock",
+      "asset": "ITEM_03_01",
+      "next": "ACT_03_INVESTIGATE"
+    },
+    {
+      "id": "ACT_03_INVESTIGATE",
+      "type": "investigate",
+      "speaker": "【占位】ACT 03　十三",
+      "text": "【占位】调查事件 TBD。点击桌上的标记，确认调查。",
+      "items": [
+        "ITEM_03_01"
+      ]
+    },
+    {
+      "id": "ACT_03_SFX",
+      "type": "sound",
+      "asset": "page",
+      "resourceId": "SFX_INSPECT_01",
+      "next": "ACT_03_CHOICE"
+    },
+    {
+      "id": "ACT_03_CHOICE",
+      "type": "choice",
+      "speaker": "【占位】ACT 03　十三",
+      "text": "【占位】分支内容 TBD。请选择一条测试路径。",
+      "options": [
+        {
+          "text": "【占位】路径 A",
+          "next": "ACT_03_SET_A"
+        },
+        {
+          "text": "【占位】路径 B",
+          "next": "ACT_03_SET_B"
+        }
+      ]
+    },
+    {
+      "id": "ACT_03_SET_A",
+      "type": "set",
+      "key": "act_03_route",
+      "value": "A",
+      "next": "ACT_03_CONDITION"
+    },
+    {
+      "id": "ACT_03_SET_B",
+      "type": "set",
+      "key": "act_03_route",
+      "value": "B",
+      "next": "ACT_03_CONDITION"
+    },
+    {
+      "id": "ACT_03_CONDITION",
+      "type": "condition",
+      "key": "act_03_route",
+      "value": "A",
+      "otherwise": "ACT_03_B",
+      "next": "ACT_03_A"
+    },
+    {
+      "id": "ACT_03_A",
+      "type": "dialogue",
+      "speaker": "【占位】ACT 03　十三",
+      "text": "【占位】路径 A　·　分支结果 TBD。\n点击继续，进入下一幕。",
+      "next": "ACT_03_EXIT"
+    },
+    {
+      "id": "ACT_03_B",
+      "type": "dialogue",
+      "speaker": "【占位】ACT 03　十三",
+      "text": "【占位】路径 B　·　分支结果 TBD。\n点击继续，进入下一幕。",
+      "next": "ACT_03_EXIT"
+    },
+    {
+      "id": "ACT_03_EXIT",
+      "type": "jump",
+      "next": "ACT_04"
+    },
+    {
+      "id": "ACT_04",
+      "type": "background",
+      "asset": "hall",
+      "resourceId": "BG_GATEHOUSE_DAWN",
+      "next": "ACT_04_EXPOSURE"
+    },
+    {
+      "id": "ACT_04_EXPOSURE",
+      "type": "brightness",
+      "amount": 1,
+      "seconds": 0.32,
+      "next": "ACT_04_LIGHT"
+    },
+    {
+      "id": "ACT_04_LIGHT",
+      "type": "light",
+      "amount": 0.15,
+      "x": 795,
+      "y": 175,
+      "width": 990,
+      "height": 531,
+      "seconds": 0.28,
+      "next": "ACT_04_MUSIC"
+    },
+    {
+      "id": "ACT_04_MUSIC",
+      "type": "music",
+      "asset": "music",
+      "resourceId": "BGM_GATEHOUSE_01",
+      "seconds": 0.4,
+      "next": "ACT_04_AMBIENCE"
+    },
+    {
+      "id": "ACT_04_AMBIENCE",
+      "type": "ambience",
+      "asset": "wind",
+      "resourceId": "AMB_GATEHOUSE_01",
+      "next": "ACT_04_PORTRAIT"
+    },
+    {
+      "id": "ACT_04_PORTRAIT",
+      "type": "portrait",
+      "asset": "figure",
+      "resourceId": "POR_ROLE_01",
+      "x": 230,
+      "y": 28,
+      "width": 550,
+      "height": 692,
+      "seconds": 0.22,
+      "next": "ACT_04_DIALOGUE"
+    },
+    {
+      "id": "ACT_04_DIALOGUE",
+      "type": "dialogue",
+      "speaker": "【占位】人物 TBD",
+      "text": "【占位】ACT 04　命令　·　守门室（黎明）\n人物对白 TBD。点击继续，进入调查预览。",
+      "pauseAuto": true,
+      "next": "ACT_04_CLEAR"
+    },
+    {
+      "id": "ACT_04_CLEAR",
+      "type": "portrait",
+      "asset": "",
+      "seconds": 0.16,
+      "next": "ACT_04_UNLOCK"
+    },
+    {
+      "id": "ACT_04_UNLOCK",
+      "type": "unlock",
+      "asset": "ITEM_04_01",
+      "next": "ACT_04_INVESTIGATE"
+    },
+    {
+      "id": "ACT_04_INVESTIGATE",
+      "type": "investigate",
+      "speaker": "【占位】ACT 04　命令",
+      "text": "【占位】调查事件 TBD。点击桌上的标记，确认调查。",
+      "items": [
+        "ITEM_04_01"
+      ]
+    },
+    {
+      "id": "ACT_04_SFX",
+      "type": "sound",
+      "asset": "page",
+      "resourceId": "SFX_INSPECT_01",
+      "next": "ACT_04_CHOICE"
+    },
+    {
+      "id": "ACT_04_CHOICE",
+      "type": "choice",
+      "speaker": "【占位】ACT 04　命令",
+      "text": "【占位】分支内容 TBD。请选择一条测试路径。",
+      "options": [
+        {
+          "text": "【占位】路径 A",
+          "next": "ACT_04_SET_A"
+        },
+        {
+          "text": "【占位】路径 B",
+          "next": "ACT_04_SET_B"
+        }
+      ]
+    },
+    {
+      "id": "ACT_04_SET_A",
+      "type": "set",
+      "key": "act_04_route",
+      "value": "A",
+      "next": "ACT_04_CONDITION"
+    },
+    {
+      "id": "ACT_04_SET_B",
+      "type": "set",
+      "key": "act_04_route",
+      "value": "B",
+      "next": "ACT_04_CONDITION"
+    },
+    {
+      "id": "ACT_04_CONDITION",
+      "type": "condition",
+      "key": "act_04_route",
+      "value": "A",
+      "otherwise": "ACT_04_B",
+      "next": "ACT_04_A"
+    },
+    {
+      "id": "ACT_04_A",
+      "type": "dialogue",
+      "speaker": "【占位】ACT 04　命令",
+      "text": "【占位】路径 A　·　分支结果 TBD。\n点击继续，进入下一幕。",
+      "next": "ACT_04_EXIT"
+    },
+    {
+      "id": "ACT_04_B",
+      "type": "dialogue",
+      "speaker": "【占位】ACT 04　命令",
+      "text": "【占位】路径 B　·　分支结果 TBD。\n点击继续，进入下一幕。",
+      "next": "ACT_04_EXIT"
+    },
+    {
+      "id": "ACT_04_EXIT",
+      "type": "jump",
+      "next": "ACT_05"
+    },
+    {
+      "id": "ACT_05",
+      "type": "background",
+      "asset": "hall",
+      "resourceId": "BG_GATEHOUSE_EPILOGUE",
+      "next": "ACT_05_EXPOSURE"
+    },
+    {
+      "id": "ACT_05_EXPOSURE",
+      "type": "brightness",
+      "amount": 0.68,
+      "seconds": 0.32,
+      "next": "ACT_05_LIGHT"
+    },
+    {
+      "id": "ACT_05_LIGHT",
+      "type": "light",
+      "amount": 0,
+      "seconds": 0.28,
+      "next": "ACT_05_MUSIC"
+    },
+    {
+      "id": "ACT_05_MUSIC",
+      "type": "music",
+      "asset": "music",
+      "resourceId": "BGM_GATEHOUSE_01",
+      "seconds": 0.4,
+      "next": "ACT_05_AMBIENCE"
+    },
+    {
+      "id": "ACT_05_AMBIENCE",
+      "type": "ambience",
+      "asset": "wind",
+      "resourceId": "AMB_GATEHOUSE_01",
+      "next": "ACT_05_PORTRAIT"
+    },
+    {
+      "id": "ACT_05_PORTRAIT",
+      "type": "portrait",
+      "asset": "figure",
+      "resourceId": "POR_ROLE_01",
+      "x": 230,
+      "y": 28,
+      "width": 550,
+      "height": 692,
+      "seconds": 0.22,
+      "next": "ACT_05_DIALOGUE"
+    },
+    {
+      "id": "ACT_05_DIALOGUE",
+      "type": "dialogue",
+      "speaker": "【占位】人物 TBD",
+      "text": "【占位】ACT 05　记录　·　守门室（尾声）\n人物对白 TBD。点击继续，进入调查预览。",
+      "pauseAuto": true,
+      "next": "ACT_05_CLEAR"
+    },
+    {
+      "id": "ACT_05_CLEAR",
+      "type": "portrait",
+      "asset": "",
+      "seconds": 0.16,
+      "next": "ACT_05_UNLOCK"
+    },
+    {
+      "id": "ACT_05_UNLOCK",
+      "type": "unlock",
+      "asset": "ITEM_05_01",
+      "next": "ACT_05_INVESTIGATE"
+    },
+    {
+      "id": "ACT_05_INVESTIGATE",
+      "type": "investigate",
+      "speaker": "【占位】ACT 05　记录",
+      "text": "【占位】调查事件 TBD。点击桌上的标记，确认调查。",
+      "items": [
+        "ITEM_05_01"
+      ]
+    },
+    {
+      "id": "ACT_05_SFX",
+      "type": "sound",
+      "asset": "page",
+      "resourceId": "SFX_INSPECT_01",
+      "next": "ACT_05_CHOICE"
+    },
+    {
+      "id": "ACT_05_CHOICE",
+      "type": "choice",
+      "speaker": "【占位】ACT 05　记录",
+      "text": "【占位】分支内容 TBD。请选择一条测试路径。",
+      "options": [
+        {
+          "text": "【占位】路径 A",
+          "next": "ACT_05_SET_A"
+        },
+        {
+          "text": "【占位】路径 B",
+          "next": "ACT_05_SET_B"
+        }
+      ]
+    },
+    {
+      "id": "ACT_05_SET_A",
+      "type": "set",
+      "key": "act_05_route",
+      "value": "A",
+      "next": "ACT_05_CONDITION"
+    },
+    {
+      "id": "ACT_05_SET_B",
+      "type": "set",
+      "key": "act_05_route",
+      "value": "B",
+      "next": "ACT_05_CONDITION"
+    },
+    {
+      "id": "ACT_05_CONDITION",
+      "type": "condition",
+      "key": "act_05_route",
+      "value": "A",
+      "otherwise": "ACT_05_B",
+      "next": "ACT_05_A"
+    },
+    {
+      "id": "ACT_05_A",
+      "type": "dialogue",
+      "speaker": "【占位】ACT 05　记录",
+      "text": "【占位】路径 A　·　分支结果 TBD。\n点击继续，结束五幕预览。",
+      "next": "ACT_05_EXIT"
+    },
+    {
+      "id": "ACT_05_B",
+      "type": "dialogue",
+      "speaker": "【占位】ACT 05　记录",
+      "text": "【占位】路径 B　·　分支结果 TBD。\n点击继续，结束五幕预览。",
+      "next": "ACT_05_EXIT"
+    },
+    {
+      "id": "ACT_05_EXIT",
+      "type": "ending",
+      "speaker": "【占位】第五幕出口",
+      "text": "【占位】五幕流程已走通。正式结局 TBD。"
+    }
+  ]
+}

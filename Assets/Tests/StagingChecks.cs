@@ -65,7 +65,7 @@ namespace Gatekeeper.Tests
             {savedCard=true;name="12-caption";}
             if(name==null)yield break;
             yield return new WaitForEndOfFrame();
-            var frame=ScreenCapture.CaptureScreenshotAsTexture();
+            var frame=CaptureFrame();
             File.WriteAllBytes(Path.Combine(folder,name+".png"),frame.EncodeToPNG());
             Destroy(frame);
         }

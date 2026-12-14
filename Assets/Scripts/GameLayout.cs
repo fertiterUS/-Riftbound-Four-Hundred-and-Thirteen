@@ -11,6 +11,7 @@ namespace Gatekeeper
     public sealed class InterfaceText
     {
         public string title, subtitle, english, version, cover, theme, start, resume, preferences, team, quit, credits;
+        public string sampleVersion, toSample, toFormal;
         public string narrator, notes, history, pause, auto, next, inspect, ending, returnMenu;
     }
 
@@ -21,7 +22,7 @@ namespace Gatekeeper
         [SerializeField] SoundDesk audioDesk;
         InterfaceText labels;
         RectTransform menu, play, page, actions, overlay;
-        TextMeshProUGUI speaker, line, hint, mode, toastLabel, noteCount;
+        TextMeshProUGUI speaker, line, hint, mode, toastLabel, noteCount, versionLabel, storySwitchLabel;
         RawImage backdrop, actor;
         Image curtain, toast;
         Filigree embers, indicator;
@@ -160,10 +161,10 @@ namespace Gatekeeper
             var title=Label(menu,"GameTitle",labels.title,75,170,664,182,156,ivory,TextAlignmentOptions.Center,14);
             title.enableVertexGradient=true;
             title.colorGradient=new VertexGradient(Color.white,Color.white,Hex("B7945E"),Hex("B7945E"));
-            Label(menu,"Subtitle",labels.subtitle,177,354,460,65,47,gold,TextAlignmentOptions.Center,38);
-            Sign(menu,"West",Mark.Rule,146,375,152,24,brass);
-            Sign(menu,"East",Mark.Rule,516,375,152,24,brass);
-            Label(menu,"English",labels.english,58,423,698,38,19,dim,TextAlignmentOptions.Center,12);
+            Label(menu,"Subtitle",labels.subtitle,237,354,340,65,47,gold,TextAlignmentOptions.Center,22);
+            Sign(menu,"West",Mark.Rule,112,375,126,24,brass);
+            Sign(menu,"East",Mark.Rule,576,375,126,24,brass);
+            Label(menu,"English",labels.english,58,423,698,38,21,dim,TextAlignmentOptions.Center,4);
             MenuRow("New",labels.start,0,NewRun);
             continueButton=MenuRow("Continue",labels.resume,1,Resume);
             archiveButton=Btn(menu,"Archive","读取存档",650,582,202,59,()=>Slots(false),false,24,Mark.Book);
@@ -171,7 +172,9 @@ namespace Gatekeeper
             MenuRow("Settings",labels.preferences,2,Settings);
             MenuRow("Credits",labels.team,3,Credits);
             MenuRow("Quit",labels.quit,4,AskQuit);
-            Label(menu,"Version",labels.version,55,982,704,43,21,A(dim,.85f),TextAlignmentOptions.Center,7);
+            versionLabel=Label(menu,"Version",labels.version,55,982,704,43,21,A(dim,.85f),TextAlignmentOptions.Center,7);
+            storySwitchLabel=Btn(menu,"SwitchStory",labels.toSample,1510,944,333,66,SwitchStory,false,24,Mark.Book)
+                .transform.Find("Caption").GetComponent<TextMeshProUGUI>();
 
             play=Box(stage,"Narrative");
             BuildSceneLayers();

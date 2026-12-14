@@ -1,0 +1,106 @@
+[
+  {
+    "id": "BG_GATEHOUSE_DUSK",
+    "label": "守门室 · 傍晚",
+    "placeholder": "Art/hall.png",
+    "target": "Art/bg_gatehouse_dusk.png",
+    "status": "占位",
+    "final": "TBD"
+  },
+  {
+    "id": "BG_GATEHOUSE_NIGHT",
+    "label": "守门室 · 夜晚",
+    "placeholder": "Art/hall.png",
+    "target": "Art/bg_gatehouse_night.png",
+    "status": "占位",
+    "final": "TBD"
+  },
+  {
+    "id": "BG_GATEHOUSE_DAWN",
+    "label": "守门室 · 黎明",
+    "placeholder": "Art/hall.png",
+    "target": "Art/bg_gatehouse_dawn.png",
+    "status": "占位",
+    "final": "TBD"
+  },
+  {
+    "id": "BG_GATEHOUSE_EPILOGUE",
+    "label": "守门室 · 尾声",
+    "placeholder": "Art/hall.png",
+    "target": "Art/bg_gatehouse_epilogue.png",
+    "status": "占位",
+    "final": "TBD"
+  },
+  {
+    "id": "POR_ROLE_01",
+    "label": "人物立绘槽 01",
+    "placeholder": "Art/figure.png",
+    "target": "Art/por_role_01.png",
+    "status": "占位",
+    "final": "TBD"
+  },
+  {
+    "id": "OBJ_01_01",
+    "label": "第 01 幕 · 调查图槽 01",
+    "placeholder": "Art/letter.png",
+    "target": "Art/obj_01_01.png",
+    "status": "占位",
+    "final": "TBD"
+  },
+  {
+    "id": "OBJ_02_01",
+    "label": "第 02 幕 · 调查图槽 01",
+    "placeholder": "Art/book.png",
+    "target": "Art/obj_02_01.png",
+    "status": "占位",
+    "final": "TBD"
+  },
+  {
+    "id": "OBJ_03_01",
+    "label": "第 03 幕 · 调查图槽 01",
+    "placeholder": "Art/letter.png",
+    "target": "Art/obj_03_01.png",
+    "status": "占位",
+    "final": "TBD"
+  },
+  {
+    "id": "OBJ_04_01",
+    "label": "第 04 幕 · 调查图槽 01",
+    "placeholder": "Art/book.png",
+    "target": "Art/obj_04_01.png",
+    "status": "占位",
+    "final": "TBD"
+  },
+  {
+    "id": "OBJ_05_01",
+    "label": "第 05 幕 · 调查图槽 01",
+    "placeholder": "Art/letter.png",
+    "target": "Art/obj_05_01.png",
+    "status": "占位",
+    "final": "TBD"
+  },
+  {
+    "id": "BGM_GATEHOUSE_01",
+    "label": "守门室 · 音乐循环",
+    "placeholder": "Audio/music.wav",
+    "target": "Audio/bgm_gatehouse_01.wav",
+    "status": "占位",
+    "final": "TBD"
+  },
+  {
+    "id": "AMB_GATEHOUSE_01",
+    "label": "守门室 · 环境循环",
+    "placeholder": "Audio/wind.wav",
+    "target": "Audio/amb_gatehouse_01.wav",
+    "status": "占位",
+    "final": "TBD"
+  },
+  {
+    "id": "SFX_INSPECT_01",
+    "label": "确认调查 · 单次反馈",
+    "placeholder": "Audio/page.wav",
+    "target": "Audio/sfx_inspect_01.wav",
+    "status": "占位",
+    "final": "TBD"
+  }
+]

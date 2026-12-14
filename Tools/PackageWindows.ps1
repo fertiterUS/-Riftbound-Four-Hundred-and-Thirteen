@@ -17,13 +17,16 @@ if (Select-String -LiteralPath (Join-Path $data 'RuntimeInitializeOnLoads.json')
     throw 'Test runner present in release'
 }
 Write-Output 'PASS Game entry present, editor, acceptance and workshop methods excluded.'
-foreach ($name in 'story.json','ui.json','FONT-LICENSE.txt') {
+foreach ($name in 'story.json','formal.json','ui.json','FONT-LICENSE.txt') {
     $src = Join-Path $project "Assets/StreamingAssets/$name"
     $copy = Join-Path $data "StreamingAssets/$name"
     if ((Get-FileHash -LiteralPath $src).Hash -ne (Get-FileHash -LiteralPath $copy).Hash) {throw "Rebuild required for $name"}
     Write-Output "PASS Matched $name"
 }
 
+if (Test-Path -Path 'C:/Program Files (x86)/Windows Kits/10/bin/*/x64/rc.exe') {
+    & (Join-Path $PSScriptRoot 'SetWindowsVersion.ps1') -Build Windows
+}
 $files = @(Get-ChildItem -LiteralPath $folder.FullName -Recurse -File |
     Where-Object {$_.FullName -notmatch '_BackUpThisFolder_ButDontShipItWithYourGame|_BurstDebugInformation_DoNotShip'})
 $final = Join-Path $builds 'Gatekeeper-Windows.zip'

@@ -26,7 +26,10 @@ namespace Gatekeeper.Editor
         public static void Validate()
         {
             string Read(string file)=>File.ReadAllText(Path.Combine(Application.streamingAssetsPath,file+".json"));
-            var errors=NarrativeManager.Validate(Read("story"));
+            var errors=NarrativeManager.Validate(Read("story")).Select(e=>"story.json  "+e).ToList();
+            var formal=Read("formal");
+            errors.AddRange(NarrativeManager.Validate(formal).Select(e=>"formal.json  "+e));
+            if(errors.Count==0)FormalChecks.CheckBindings(formal);
             var labels=JsonUtility.FromJson<InterfaceText>(Read("ui"));
             if(labels==null) throw new BuildFailedException("ui.json 解析失败");
             foreach(var field in typeof(InterfaceText).GetFields())
@@ -35,7 +38,7 @@ namespace Gatekeeper.Editor
             foreach(var key in new[]{labels.theme,"click","clue"})
                 if(!Resources.Load<AudioClip>("Audio/"+key))errors.Add("Missing audio "+key);
             Font f=AssetDatabase.LoadAssetAtPath<Font>("Assets/Fonts/GateSerif.ttf");
-            var strings=Read("story")+Read("ui")+"简体中文测试确认调查设置线索记录您读档选择退出继续覆盖存档×−";
+            var strings=Read("story")+formal+Read("ui")+"简体中文测试确认调查设置线索记录您读档选择退出继续覆盖存档×−";
             var missing=string.Concat(strings.Where(c=>!char.IsControl(c)&&!f.HasCharacter(c)).Distinct());
             if(missing.Length!=0)errors.Add("字体缺字 "+missing);
             if(errors.Count>0)throw new BuildFailedException(string.Join("\n",errors));
@@ -66,7 +69,7 @@ namespace Gatekeeper.Editor
             var face=CreateTypeface();
             PlayerSettings.companyName="FracturedRealm";
             PlayerSettings.productName="Gatekeeper";
-            PlayerSettings.bundleVersion="0.2.0";
+            PlayerSettings.bundleVersion="0.3.0-A";
             PlayerSettings.defaultScreenWidth=1920; PlayerSettings.defaultScreenHeight=1080;
             PlayerSettings.defaultIsNativeResolution=false;
             PlayerSettings.resizableWindow=true;
@@ -125,6 +128,7 @@ namespace Gatekeeper.Editor
         {
             Setup();
             TestSample();
+            FormalChecks.Run();
             Debug.Log("[Checks] Editor tool checks passed: "+StoryEditorChecks.Run());
             Build(true);
         }

@@ -13,10 +13,11 @@ namespace Gatekeeper.Editor
 {
     public sealed partial class StoryEditorWindow : EditorWindow
     {
-        const string AssetPath="Assets/StreamingAssets/story.json";
-        internal const string PreviewKey="Gatekeeper.PreviewNode";
+        [SerializeField] bool sample;
+        string FileName=>sample?GatekeeperGame.SampleFile:GatekeeperGame.FormalFile;
+        string AssetPath=>"Assets/StreamingAssets/"+FileName;
         const string RestoreKey="Gatekeeper.Editor.ReturnScene";
-        static string Source=>Path.Combine(Application.streamingAssetsPath,"story.json");
+        string Source=>Path.Combine(Application.streamingAssetsPath,FileName);
         static string BackupFolder=>Path.Combine(Directory.GetParent(Application.dataPath).FullName,"Library","StoryBackups");
         static Color Gold=>EditorGUIUtility.isProSkin?new Color(.93f,.8f,.57f):new Color(.40f,.26f,.075f);
         static readonly Color Selected=new Color(.62f,.46f,.23f,.49f);
@@ -37,7 +38,7 @@ namespace Gatekeeper.Editor
         public static void Open()
         {
             var view=GetWindow<StoryEditorWindow>();
-            view.titleContent=new GUIContent("守门人 · 剧情编辑器");
+            view.titleContent=new GUIContent("断界：四百与十三 · 剧情编辑器");
             view.Show();
         }
 
@@ -60,12 +61,23 @@ namespace Gatekeeper.Editor
             draft=hasUnsavedChanges && doc!=null?doc.Json:null;
         }
 
-        void Reload()
+        void SwitchStory()
+        {
+            if(hasUnsavedChanges) { Message("请先保存当前文件，或导出草稿后重新载入，再切换剧情。");return; }
+            Reload(!sample);
+        }
+
+        void Reload()=>Reload(sample);
+
+        void Reload(bool useSample)
         {
             try
             {
-                var text=File.ReadAllText(Source);
+                string file=useSample?GatekeeperGame.SampleFile:GatekeeperGame.FormalFile;
+                var text=File.ReadAllText(Path.Combine(Application.streamingAssetsPath,file));
                 var fresh=new StoryEditorDocument(text);
+                if(sample!=useSample) { kind=Nodes;query="";selection=0; }
+                sample=useSample;
                 doc=fresh; baseline=text;draft=null;hasUnsavedChanges=false;
                 undo.Clear();redo.Clear();lastInput=null;
                 LayoutWindow();
@@ -113,7 +125,8 @@ namespace Gatekeeper.Editor
             root.Clear();
             root.style.paddingTop=5;root.style.paddingBottom=5;root.style.paddingLeft=8;root.style.paddingRight=8;
             var bar=Row(root);
-            var title=Heading(bar,"断界  ·  剧情编辑器");title.style.flexGrow=1;
+            var title=Heading(bar,"断界：四百与十三  ·  "+FileName);title.style.flexGrow=1;
+            ActionButton(bar,sample?"切换至五幕":"切换至 V0.2",SwitchStory);
             previous=ActionButton(bar,"撤销",()=>Restore(undo,redo));
             forward=ActionButton(bar,"重做",()=>Restore(redo,undo));
             ActionButton(bar,"重新载入",()=>
@@ -124,6 +137,16 @@ namespace Gatekeeper.Editor
             ActionButton(bar,"检查连接",()=>Check());
             save=ActionButton(bar,"保存剧情",()=>Persist());
             save.style.color=Gold;
+            if(!sample)
+            {
+                var acts=Row(root);
+                acts.Add(new Label("分幕预览"));
+                for(int i=1;i<=5;i++)
+                {
+                    string id=$"ACT_{i:00}";
+                    ActionButton(acts,id,()=>{Go(Nodes,id);if(kind==Nodes && Id(current)==id)Preview();},true);
+                }
+            }
             var split=Row(root);
             split.style.flexGrow=1;split.style.flexShrink=1;split.style.minHeight=150;split.style.alignItems=Align.Stretch;
             var left=new VisualElement();
@@ -281,7 +304,11 @@ namespace Gatekeeper.Editor
         {
             errors.Clear();
             List<string> messages;
-            try { messages=doc.Validate(); }
+            try
+            {
+                messages=doc.Validate();
+                if(!sample && messages.Count==0)FormalChecks.CheckBindings(doc.Json);
+            }
             catch(Exception ex) { messages=new List<string>{ex.Message}; }
             foreach(string message in messages)
             {
@@ -315,7 +342,7 @@ namespace Gatekeeper.Editor
             try
             {
                 Directory.CreateDirectory(BackupFolder);
-                string file=Path.Combine(BackupFolder,"draft_"+DateTime.Now.ToString("yyyyMMdd_HHmmss_fffffff")+".json");
+                string file=Path.Combine(BackupFolder,"draft_"+Path.GetFileNameWithoutExtension(FileName)+"_"+DateTime.Now.ToString("yyyyMMdd_HHmmss_fffffff")+".json");
                 File.WriteAllText(file,doc.Json);
                 Message("已导出草稿，运行数据未改变。"+file);
                 EditorUtility.RevealInFinder(file);
@@ -347,7 +374,8 @@ namespace Gatekeeper.Editor
             if(!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())return;
             SessionState.SetString(RestoreKey,AssetDatabase.GetAssetPath(EditorSceneManager.playModeStartScene)??"");
             EditorSceneManager.playModeStartScene=scene;
-            SessionState.SetString(PreviewKey,Id(current));
+            SessionState.SetString(GatekeeperGame.PreviewNodeKey,Id(current));
+            SessionState.SetBool(GatekeeperGame.PreviewSampleKey,sample);
             try {EditorApplication.EnterPlaymode();}
             catch {RestorePreview(PlayModeStateChange.EnteredEditMode);throw;}
         }
@@ -366,7 +394,11 @@ namespace Gatekeeper.Editor
             if(previous=="#")return;
             EditorSceneManager.playModeStartScene=previous==""?null:AssetDatabase.LoadAssetAtPath<SceneAsset>(previous);
             SessionState.EraseString(RestoreKey);
-            if(state==PlayModeStateChange.EnteredEditMode)SessionState.EraseString(PreviewKey);
+            if(state==PlayModeStateChange.EnteredEditMode)
+            {
+                SessionState.EraseString(GatekeeperGame.PreviewNodeKey);
+                SessionState.EraseBool(GatekeeperGame.PreviewSampleKey);
+            }
         }
     }
 }

@@ -59,7 +59,7 @@ namespace Gatekeeper
         {
             var r=Modal(labels.team,1020,725,Close);
             Label(r,"Credits",labels.credits,70,160,880,371,29,ivory);
-            Label(r,"Progress","已解锁结局   "+saves.Endings.Count,100,545,820,52,24,gold);
+            Label(r,"Progress",sample?"已解锁测试结局   "+saves.Endings.Count:labels.version,100,545,820,52,24,gold);
             Btn(r,"Return","返回",355,607,310,70,Close);
         }
 
@@ -163,11 +163,12 @@ namespace Gatekeeper
         void Ending()
         {
             var n=story.Current;
-            var r=Modal(labels.ending,990,660,null);
+            if(!sample)page.gameObject.SetActive(false);
+            var r=Modal(sample?labels.ending:"【占位】预览结束",990,660,null);
             Sign(r,"Seal",Mark.Crest,395,165,200,110,gold);
             Label(r,"Name",string.IsNullOrEmpty(n.speaker)?n.id:n.speaker,60,276,870,69,37,gold);
             Label(r,"Summary",n.text,85,350,820,100,30,ivory);
-            Label(r,"Status","已解锁结局   "+saves.Endings.Count,80,441,830,54,24,dim);
+            Label(r,"Status",sample?"已解锁结局   "+saves.Endings.Count:labels.version,80,441,830,54,24,dim);
             Btn(r,"Home",labels.returnMenu,300,515,390,81,Home,true);
         }
 

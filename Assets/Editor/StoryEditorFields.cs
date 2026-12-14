@@ -141,6 +141,7 @@ namespace Gatekeeper.Editor
 
         void Resource(JObject row,string key,bool sound=false)
         {
+            if(!sample)TextInput(row,"resourceId","素材登记 ID");
             string folder=sound?"Assets/Resources/Audio":"Assets/Resources/Art";
             string id=Read(row,key);
             var resources=AssetDatabase.FindAssets(sound?"t:AudioClip":"t:Texture2D",new[]{folder})

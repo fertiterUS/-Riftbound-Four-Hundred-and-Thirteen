@@ -188,7 +188,7 @@ namespace Gatekeeper.Editor
                 throw new IOException("磁盘上的剧情已被外部修改。请先导出草稿，再重新载入。");
             Directory.CreateDirectory(backupFolder);
             string token=DateTime.Now.ToString("yyyyMMdd_HHmmss_fff")+"_"+Guid.NewGuid().ToString("N").Substring(0,6);
-            string tmp=path+"."+token+".tmp", backup=Path.Combine(backupFolder,"story_"+token+".json");
+            string tmp=path+"."+token+".tmp", backup=Path.Combine(backupFolder,Path.GetFileNameWithoutExtension(path)+"_"+token+".json");
             try
             {
                 File.WriteAllText(tmp,Json,new UTF8Encoding(false));

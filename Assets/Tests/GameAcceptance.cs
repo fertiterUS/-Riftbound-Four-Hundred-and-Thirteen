@@ -41,7 +41,7 @@ namespace Gatekeeper.Tests
             stage=game.transform.Find("Stage");
             string root=Application.isEditor?Directory.GetCurrentDirectory():
                 Directory.GetParent(Application.dataPath).Parent.Parent.FullName;
-            folder=Path.Combine(root,"Builds","Verification","V02",Application.isEditor?"EditorRun":"PlayerRun");
+            folder=Path.Combine(root,"Builds","Verification","V03A",Application.isEditor?"EditorRun":"PlayerRun");
             Directory.CreateDirectory(folder);
             Application.logMessageReceived+=OnLog;
             StartCoroutine(Run());
@@ -62,6 +62,9 @@ namespace Gatekeeper.Tests
             string report=Flag("-test-save")?"BeforeExit":Flag("-test-load")?"AfterRestart":Flag("-test-display")?"Display":"Acceptance";
             if(Flag("-test-preview"))report="NodePreview";
             if(Flag("-from-v01"))report="LegacyImport";
+            if(Flag("-from-v02"))report="V02Import";
+            if(Flag("-test-formal"))report="Formal";
+            if(Flag("-test-act"))report="Preview-"+PreviewAct;
             File.WriteAllLines(Path.Combine(folder,report+".txt"),log);
             Debug.Log("[QA] "+summary);
             int code=error==null?0:1;
@@ -105,9 +108,43 @@ namespace Gatekeeper.Tests
                 if(text.isTextTruncated)throw new Exception("Overflow "+text.name+" "+text.text);
             if(Application.isEditor)yield break;
             yield return new WaitForEndOfFrame();
-            var capture=ScreenCapture.CaptureScreenshotAsTexture();
+            var capture=CaptureFrame();
             File.WriteAllBytes(Path.Combine(folder,name+".png"),capture.EncodeToPNG());
             Destroy(capture);
+        }
+
+        // A hidden Windows swap chain can return black. Only the capture pass uses the camera.
+        // Keep every interaction and raycast on the original overlay canvas.
+        Texture2D CaptureFrame()
+        {
+            if(!Flag("-offscreen-shots"))return ScreenCapture.CaptureScreenshotAsTexture();
+            var canvas=game.GetComponent<Canvas>();
+            var camera=Camera.main;
+            var oldMode=canvas.renderMode;
+            var oldCamera=canvas.worldCamera;
+            var oldTarget=RenderTexture.active;
+            var target=RenderTexture.GetTemporary(Screen.width,Screen.height,24);
+            try
+            {
+                canvas.renderMode=RenderMode.ScreenSpaceCamera;
+                canvas.worldCamera=camera;
+                Canvas.ForceUpdateCanvases();
+                var request=new UnityEngine.Rendering.Universal.UniversalRenderPipeline.SingleCameraRequest {destination=target};
+                UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(camera,request);
+                RenderTexture.active=target;
+                var frame=new Texture2D(target.width,target.height,TextureFormat.RGB24,false);
+                frame.ReadPixels(new Rect(0,0,target.width,target.height),0,0);
+                frame.Apply();
+                return frame;
+            }
+            finally
+            {
+                RenderTexture.active=oldTarget;
+                canvas.worldCamera=oldCamera;
+                canvas.renderMode=oldMode;
+                Canvas.ForceUpdateCanvases();
+                RenderTexture.ReleaseTemporary(target);
+            }
         }
         IEnumerator Ready()
         {
@@ -138,9 +175,13 @@ namespace Gatekeeper.Tests
             Check(EventSystem.current.currentInputModule is UnityEngine.InputSystem.UI.InputSystemUIInputModule,"Input module");
             #if UNITY_EDITOR
             if(Flag("-test-preview")){yield return PreviewChecks();End(null);yield break;}
+            if(Flag("-test-act")){yield return ActPreviewChecks();End(null);yield break;}
             #else
             Check(!stage.Find("Development"),"No debug UI in non-development player");
             #endif
+            if(Flag("-test-formal")){yield return FormalPlay();End(null);yield break;}
+            yield return Tap(menu+"SwitchStory");
+            Check(Find(menu+"Version").GetComponent<TMP_Text>().text.Contains("V0.2"),"V0.2 menu selected");
             if(Flag("-test-load"))
             {
                 Check(Find(menu+"Continue").GetComponent<Button>().interactable,"Cold launch found autosave");

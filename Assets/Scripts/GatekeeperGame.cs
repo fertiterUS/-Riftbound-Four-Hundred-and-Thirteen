@@ -17,9 +17,36 @@ namespace Gatekeeper
         int count;
         Action back;
         string storage;
+        bool sample;
+        public const string FormalFile="formal.json", SampleFile="story.json";
+        #if UNITY_EDITOR
+        public const string PreviewNodeKey="Gatekeeper.PreviewNode", PreviewSampleKey="Gatekeeper.PreviewSample";
+        #endif
         public NarrativeManager Narrative => story;
         public bool InTransition => busy || windowMotion!=null;
-        public string StoragePath => storage;
+        string SaveFolder(bool useSample)=>useSample?storage:Path.Combine(storage,"FourHundred");
+        public string StoragePath => SaveFolder(sample);
+
+        #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+        // Only rename this player's window. Unity's product name also determines the old save path.
+        [System.Runtime.InteropServices.DllImport("user32.dll",CharSet=System.Runtime.InteropServices.CharSet.Unicode)]
+        static extern IntPtr FindWindowEx(IntPtr parent,IntPtr after,string className,string caption);
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        static extern uint GetWindowThreadProcessId(IntPtr window,out uint pid);
+        [System.Runtime.InteropServices.DllImport("user32.dll",CharSet=System.Runtime.InteropServices.CharSet.Unicode)]
+        static extern bool SetWindowText(IntPtr window,string text);
+
+        void SetPlayerTitle()
+        {
+            using var process=System.Diagnostics.Process.GetCurrentProcess();
+            IntPtr window=IntPtr.Zero;
+            while((window=FindWindowEx(IntPtr.Zero,window,"UnityWndClass",null))!=IntPtr.Zero)
+            {
+                GetWindowThreadProcessId(window,out uint pid);
+                if(pid==process.Id) { SetWindowText(window,labels.title+"："+labels.subtitle); return; }
+            }
+        }
+        #endif
 
         void Start()
         {
@@ -29,9 +56,10 @@ namespace Gatekeeper
             storage=Path.Combine(Application.persistentDataPath,"Workshop");
             #endif
             #if UNITY_EDITOR
-            const string previewKey="Gatekeeper.PreviewNode";
-            string preview=UnityEditor.SessionState.GetString(previewKey,"");
-            UnityEditor.SessionState.EraseString(previewKey);
+            string preview=UnityEditor.SessionState.GetString(PreviewNodeKey,"");
+            sample=!string.IsNullOrEmpty(preview) && UnityEditor.SessionState.GetBool(PreviewSampleKey,false);
+            UnityEditor.SessionState.EraseString(PreviewNodeKey);
+            UnityEditor.SessionState.EraseBool(PreviewSampleKey);
             if(!string.IsNullOrEmpty(preview))
                 storage=Path.Combine(Application.temporaryCachePath,"GatekeeperPreview",Guid.NewGuid().ToString("N"));
             #endif
@@ -47,9 +75,10 @@ namespace Gatekeeper
             try
             {
                 Configure(stage,typeface,audioDesk);
-                var json=File.ReadAllText(Path.Combine(Application.streamingAssetsPath,"story.json"));
-                story=new NarrativeManager(json);
-                saves=new SaveShelf(storage,json);
+                #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+                SetPlayerTitle();
+                #endif
+                SelectStory(sample);
                 ReadPreferences();
                 Home();
                 #if UNITY_EDITOR || DEBUG
@@ -65,6 +94,28 @@ namespace Gatekeeper
                 if(!overlay) { labels=new InterfaceText{cover="menu",quit="退出游戏"};Layout(); }
                 Fatal(e.Message);
             }
+        }
+
+        void SelectStory(bool useSample)
+        {
+            var json=File.ReadAllText(Path.Combine(Application.streamingAssetsPath,useSample?SampleFile:FormalFile));
+            var nextStory=new NarrativeManager(json);
+            var nextSaves=new SaveShelf(SaveFolder(useSample),json);
+            story=nextStory;
+            saves=nextSaves;
+            sample=useSample;
+            versionLabel.text=sample?labels.sampleVersion:labels.version;
+            storySwitchLabel.text=sample?labels.toFormal:labels.toSample;
+        }
+
+        void SwitchStory()
+        {
+            try { SelectStory(!sample); }
+            catch(Exception error) { Notice("未切换剧情  "+error.Message);return; }
+            #if UNITY_EDITOR || DEBUG
+            if(tools) { nodeSearch.text=variable.text=newValue.text="";nodeOffset=stateOffset=0; }
+            #endif
+            Home();
         }
 
         void Fatal(string msg)
@@ -125,7 +176,8 @@ namespace Gatekeeper
         void NewRun()
         {
             if(saves.Info(0).occupied)
-                Confirm("开始新游戏","新进度将替换自动存档。三个手动存档和已解锁的结局会保留。",Begin,Close);
+                Confirm(labels.start,sample?"新进度将替换测试自动存档。三个手动存档和已解锁的测试结局会保留。":
+                    "将替换五幕预览的自动存档。手动存档和 V0.2 测试进度会保留。",Begin,Close);
             else Begin();
         }
 

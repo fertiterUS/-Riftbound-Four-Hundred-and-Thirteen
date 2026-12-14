@@ -90,7 +90,11 @@ namespace Gatekeeper.Editor
             Test(failed && File.ReadAllText(path)==saved.Json,"external edit conflict");
 
             var view=ScriptableObject.CreateInstance<StoryEditorWindow>();
-            try { view.CheckEditorLayout(new StoryEditorDocument(source),Test); }
+            try
+            {
+                view.CheckEditorLayout(new StoryEditorDocument(source),Test);
+                view.CheckSourceSwitch(Test);
+            }
             finally { view.DiscardChanges();UnityEngine.Object.DestroyImmediate(view); }
             return checks;
         }
@@ -98,6 +102,26 @@ namespace Gatekeeper.Editor
 
     public sealed partial class StoryEditorWindow
     {
+        internal void CheckSourceSwitch(Action<bool,string> test)
+        {
+            Reload(false);
+            test(doc.Start=="ACT_01" && FileName=="formal.json","formal file");
+            for(int i=1;i<=5;i++)
+            {
+                string id=$"ACT_{i:00}";
+                Go(Nodes,id);
+                test(Id(current)==id && rootVisualElement.Query<Button>().ToList().Any(b=>b.text==id),"act button "+id);
+            }
+            AddRow(true,false);
+            SwitchStory();
+            test(!sample && hasUnsavedChanges,"keep dirty draft");
+            Reload();
+            SwitchStory();
+            test(sample && doc.Start=="TEST_HALL" && FileName=="story.json" && undo.Count==0,"sample and undo isolation");
+            SwitchStory();
+            test(!sample && doc.Start=="ACT_01","return to formal");
+        }
+
         // No Show(), Play Mode, real save, or project change. Exercise the same controls and history.
         internal void CheckEditorLayout(StoryEditorDocument data,Action<bool,string> test)
         {
