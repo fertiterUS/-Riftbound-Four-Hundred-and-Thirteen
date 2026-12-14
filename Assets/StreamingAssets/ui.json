@@ -1,0 +1,23 @@
+{
+    "title": "断界",
+    "subtitle": "守门人",
+    "english": "FRACTURED REALM   /   GATEKEEPER",
+    "version": "V 0.1    ·    功能测试版",
+    "cover": "menu",
+    "theme": "music",
+    "start": "开始游戏",
+    "resume": "继续游戏",
+    "preferences": "设置",
+    "team": "制作人员",
+    "quit": "退出游戏",
+    "credits": "《断界：守门人》  V0.1\n\n框架与交互开发    Codex\n占位插画    OpenAI 图像生成\n音乐与音效    程序合成\n中文字体    Noto Serif SC\n\n本版本仅供功能测试，正式制作名单待定。",
+    "narrator": "旁白",
+    "notes": "线索记录",
+    "history": "对话历史",
+    "pause": "暂停菜单",
+    "auto": "自动播放",
+    "next": "点击继续",
+    "inspect": "确认调查",
+    "ending": "测试结局",
+    "returnMenu": "返回主菜单"
+}

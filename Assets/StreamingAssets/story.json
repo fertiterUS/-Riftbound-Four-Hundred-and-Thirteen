@@ -1,0 +1,383 @@
+{
+  "start": "TEST_HALL",
+  "clues": [
+    {
+      "id": "TEST_CLUE",
+      "name": "TEST_CLUE",
+      "image": "letter",
+      "description": "从测试信件取得的线索。即使再次调查到相同的线索，记录中也只会保留这一份。"
+    }
+  ],
+  "items": [
+    {
+      "id": "TEST_LETTER",
+      "name": "测试信件",
+      "image": "letter",
+      "description": "TEST_LETTER　确认调查后，将把 TEST_CLUE 写入线索记录，并解锁第二个选项。",
+      "x": 1210,
+      "y": 462,
+      "width": 220,
+      "height": 145,
+      "next": "TEST_SOUND_LETTER"
+    },
+    {
+      "id": "TEST_BOOK",
+      "name": "测试书籍",
+      "image": "book",
+      "description": "TEST_BOOK　这本书引用了先前取得的 TEST_CLUE。确认调查后，请再次查看线索记录。",
+      "x": 955,
+      "y": 475,
+      "width": 216,
+      "height": 154,
+      "next": "TEST_SOUND_BOOK"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "TEST_HALL",
+      "type": "background",
+      "asset": "hall",
+      "next": "TEST_MUSIC"
+    },
+    {
+      "id": "TEST_MUSIC",
+      "type": "music",
+      "asset": "music",
+      "seconds": 1.6,
+      "next": "TEST_WIND"
+    },
+    {
+      "id": "TEST_WIND",
+      "type": "ambience",
+      "asset": "wind",
+      "next": "TEST_SHOW"
+    },
+    {
+      "id": "TEST_SHOW",
+      "type": "portrait",
+      "asset": "figure",
+      "x": 230,
+      "y": 28,
+      "width": 550,
+      "height": 692,
+      "seconds": 0.65,
+      "next": "TEST_EVENT_01"
+    },
+    {
+      "id": "TEST_EVENT_01",
+      "type": "dialogue",
+      "speaker": "TEST_NPC",
+      "text": "欢迎进入功能测试。你会完成两次调查、一次选择，以及一次存档与读取练习。",
+      "next": "TEST_EVENT_02"
+    },
+    {
+      "id": "TEST_EVENT_02",
+      "type": "dialogue",
+      "speaker": "",
+      "text": "这段演示使用临时角色与道具。你在这里看到的内容仅用于测试，不会决定正式剧情。",
+      "next": "TEST_EVENT_03"
+    },
+    {
+      "id": "TEST_EVENT_03",
+      "type": "dialogue",
+      "speaker": "TEST_NPC",
+      "text": "试着在文字出现时点击对话区。第一次点击会立即显示整句，再点一次就能继续。",
+      "next": "TEST_EVENT_04"
+    },
+    {
+      "id": "TEST_EVENT_04",
+      "type": "dialogue",
+      "speaker": "TEST_NPC",
+      "text": "你也可以开启自动播放。遇到需要调查的物品或需要你亲自选择的分支，播放会停下来等你。",
+      "next": "TEST_EVENT_05"
+    },
+    {
+      "id": "TEST_EVENT_05",
+      "type": "dialogue",
+      "speaker": "",
+      "text": "如果错过了刚才的说明，可以打开对话历史。关闭记录后，你会回到这一页。",
+      "next": "TEST_UNLOCK_LETTER"
+    },
+    {
+      "id": "TEST_UNLOCK_LETTER",
+      "type": "unlock",
+      "asset": "TEST_LETTER",
+      "next": "TEST_INVESTIGATE_01"
+    },
+    {
+      "id": "TEST_INVESTIGATE_01",
+      "type": "investigate",
+      "speaker": "TEST_NPC",
+      "text": "第一次调查。请点击右侧的信件，查看图片和说明，再确认调查。",
+      "items": [
+        "TEST_LETTER"
+      ]
+    },
+    {
+      "id": "TEST_SOUND_LETTER",
+      "type": "sound",
+      "asset": "page",
+      "once": true,
+      "next": "TEST_MARK"
+    },
+    {
+      "id": "TEST_MARK",
+      "type": "set",
+      "key": "inspected",
+      "value": "1",
+      "once": true,
+      "next": "TEST_COLLECT"
+    },
+    {
+      "id": "TEST_COLLECT",
+      "type": "clue",
+      "asset": "TEST_CLUE",
+      "next": "TEST_EVENT_06"
+    },
+    {
+      "id": "TEST_EVENT_06",
+      "type": "dialogue",
+      "speaker": "",
+      "text": "已获得 TEST_CLUE。打开右上角的线索记录，可以再次查看这封信的图片和说明。",
+      "next": "TEST_EVENT_07"
+    },
+    {
+      "id": "TEST_EVENT_07",
+      "type": "dialogue",
+      "speaker": "TEST_NPC",
+      "text": "调查也改变了这一轮的剧情变量。接下来，除了原有的选项，你还会看到一个刚刚解锁的选项。",
+      "next": "TEST_CHOICE"
+    },
+    {
+      "id": "TEST_CHOICE",
+      "type": "choice",
+      "speaker": "TEST_NPC",
+      "text": "请选择一项显示测试。两条分支都能继续。",
+      "options": [
+        {
+          "text": "A　切换背景，保留原立绘",
+          "next": "TEST_ROUTE_A"
+        },
+        {
+          "text": "B　替换立绘，保留原背景",
+          "key": "inspected",
+          "value": "1",
+          "next": "TEST_ROUTE_B"
+        }
+      ]
+    },
+    {
+      "id": "TEST_ROUTE_A",
+      "type": "set",
+      "key": "route",
+      "value": "A",
+      "next": "TEST_DARK"
+    },
+    {
+      "id": "TEST_DARK",
+      "type": "fade",
+      "value": "out",
+      "seconds": 0.55,
+      "next": "TEST_MIST"
+    },
+    {
+      "id": "TEST_MIST",
+      "type": "background",
+      "asset": "mist",
+      "next": "TEST_LIGHT"
+    },
+    {
+      "id": "TEST_LIGHT",
+      "type": "fade",
+      "value": "in",
+      "seconds": 0.8,
+      "next": "TEST_BRANCH_A"
+    },
+    {
+      "id": "TEST_BRANCH_A",
+      "type": "dialogue",
+      "speaker": "TEST_NPC",
+      "text": "已进入分支 A。画面淡出时切换了背景，重新亮起后，你看到的仍是刚才的立绘。",
+      "next": "TEST_MERGE_A"
+    },
+    {
+      "id": "TEST_MERGE_A",
+      "type": "jump",
+      "next": "TEST_MUSIC_02"
+    },
+    {
+      "id": "TEST_ROUTE_B",
+      "type": "set",
+      "key": "route",
+      "value": "B",
+      "next": "TEST_HIDE"
+    },
+    {
+      "id": "TEST_HIDE",
+      "type": "portrait",
+      "asset": "",
+      "seconds": 0.5,
+      "next": "TEST_SHADE"
+    },
+    {
+      "id": "TEST_SHADE",
+      "type": "portrait",
+      "asset": "shade",
+      "x": 230,
+      "y": 28,
+      "width": 550,
+      "height": 692,
+      "seconds": 0.8,
+      "next": "TEST_BRANCH_B"
+    },
+    {
+      "id": "TEST_BRANCH_B",
+      "type": "dialogue",
+      "speaker": "TEST_NPC",
+      "text": "已进入分支 B。刚才的立绘已经淡出，替换后的立绘出现在相同位置。背景保持不变。",
+      "next": "TEST_MUSIC_02"
+    },
+    {
+      "id": "TEST_MUSIC_02",
+      "type": "music",
+      "asset": "echo",
+      "seconds": 1.8,
+      "next": "TEST_EVENT_08"
+    },
+    {
+      "id": "TEST_EVENT_08",
+      "type": "dialogue",
+      "speaker": "",
+      "text": "背景音乐正在切换，环境声继续循环。你可以从暂停菜单进入设置，分别调节音量和文字速度。",
+      "next": "TEST_EVENT_09"
+    },
+    {
+      "id": "TEST_EVENT_09",
+      "type": "dialogue",
+      "speaker": "TEST_NPC",
+      "text": "现在来测试存档。下一页会暂停自动播放，方便你保存当前的分支进度。",
+      "next": "TEST_CHECK_SAVE"
+    },
+    {
+      "id": "TEST_CHECK_SAVE",
+      "type": "condition",
+      "key": "route",
+      "value": "A",
+      "next": "TEST_SAVE_A",
+      "otherwise": "TEST_SAVE_B"
+    },
+    {
+      "id": "TEST_SAVE_A",
+      "type": "dialogue",
+      "pauseAuto": true,
+      "speaker": "TEST_EVENT",
+      "text": "分支 A。打开暂停菜单，手动存档后返回主菜单，点击「继续游戏」。若已读档，请点击对话区继续。",
+      "next": "TEST_EVENT_10"
+    },
+    {
+      "id": "TEST_SAVE_B",
+      "type": "dialogue",
+      "pauseAuto": true,
+      "speaker": "TEST_EVENT",
+      "text": "分支 B。打开暂停菜单，手动存档后返回主菜单，点击「继续游戏」。若已读档，请点击对话区继续。",
+      "next": "TEST_EVENT_10"
+    },
+    {
+      "id": "TEST_EVENT_10",
+      "type": "dialogue",
+      "speaker": "TEST_NPC",
+      "text": "读档后请核对背景、立绘和之前的选择。线索记录中应当只有一条 TEST_CLUE。",
+      "next": "TEST_EVENT_11"
+    },
+    {
+      "id": "TEST_EVENT_11",
+      "type": "dialogue",
+      "speaker": "",
+      "text": "你还可以直接读取刚才的手动存档，确认这段对话能再次出现，而信件调查不会重新触发。",
+      "next": "TEST_UNLOCK_BOOK"
+    },
+    {
+      "id": "TEST_UNLOCK_BOOK",
+      "type": "unlock",
+      "asset": "TEST_BOOK",
+      "next": "TEST_INVESTIGATE_02"
+    },
+    {
+      "id": "TEST_INVESTIGATE_02",
+      "type": "investigate",
+      "speaker": "TEST_NPC",
+      "text": "第二次调查。点击右侧的书籍，检查同一条线索能否被重复领取。",
+      "items": [
+        "TEST_BOOK"
+      ]
+    },
+    {
+      "id": "TEST_SOUND_BOOK",
+      "type": "sound",
+      "asset": "page",
+      "once": true,
+      "next": "TEST_RECHECK"
+    },
+    {
+      "id": "TEST_RECHECK",
+      "type": "clue",
+      "asset": "TEST_CLUE",
+      "next": "TEST_EVENT_12"
+    },
+    {
+      "id": "TEST_EVENT_12",
+      "type": "dialogue",
+      "speaker": "",
+      "text": "书籍也引用了 TEST_CLUE。现在再次打开线索记录，检查列表中是否仍然只有最初的那一条。",
+      "next": "TEST_CHECK_END"
+    },
+    {
+      "id": "TEST_CHECK_END",
+      "type": "condition",
+      "key": "route",
+      "value": "A",
+      "next": "TEST_RESULT_A",
+      "otherwise": "TEST_RESULT_B"
+    },
+    {
+      "id": "TEST_RESULT_A",
+      "type": "dialogue",
+      "speaker": "TEST_NPC",
+      "text": "本轮记录的选择是 A。下一页会显示对应的测试结局。返回主菜单后，可以开始新一轮体验另一条分支。",
+      "next": "TEST_EXIT_A"
+    },
+    {
+      "id": "TEST_EXIT_A",
+      "type": "portrait",
+      "asset": "",
+      "seconds": 0.55,
+      "next": "TEST_END_A"
+    },
+    {
+      "id": "TEST_END_A",
+      "type": "ending",
+      "speaker": "TEST_END_A",
+      "text": "分支 A 测试完成。调查、选择和结局已记录。"
+    },
+    {
+      "id": "TEST_RESULT_B",
+      "type": "dialogue",
+      "speaker": "TEST_NPC",
+      "text": "本轮记录的选择是 B。下一页会显示对应的测试结局。返回主菜单后，可以开始新一轮体验另一条分支。",
+      "next": "TEST_EXIT_B"
+    },
+    {
+      "id": "TEST_EXIT_B",
+      "type": "portrait",
+      "asset": "",
+      "seconds": 0.55,
+      "next": "TEST_END_B"
+    },
+    {
+      "id": "TEST_END_B",
+      "type": "ending",
+      "speaker": "TEST_END_B",
+      "text": "分支 B 测试完成。调查、选择和结局已记录。"
+    }
+  ]
+}
