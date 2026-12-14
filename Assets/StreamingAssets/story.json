@@ -18,6 +18,8 @@
       "y": 462,
       "width": 220,
       "height": 145,
+      "openSeconds": 0.26,
+      "closeSeconds": 0.18,
       "next": "TEST_SOUND_LETTER"
     },
     {
@@ -29,6 +31,8 @@
       "y": 475,
       "width": 216,
       "height": 154,
+      "openSeconds": 0.32,
+      "closeSeconds": 0.22,
       "next": "TEST_SOUND_BOOK"
     }
   ],
@@ -67,14 +71,42 @@
       "id": "TEST_EVENT_01",
       "type": "dialogue",
       "speaker": "TEST_NPC",
-      "text": "欢迎进入功能测试。你会完成两次调查、一次选择，以及一次存档与读取练习。",
+      "text": "欢迎进入演出测试。你会体验两次调查、一次选择，并练习存档和读档。",
       "next": "TEST_EVENT_02"
     },
     {
       "id": "TEST_EVENT_02",
       "type": "dialogue",
       "speaker": "",
-      "text": "这段演示使用临时角色与道具。你在这里看到的内容仅用于测试，不会决定正式剧情。",
+      "text": "下一步将收起对话框，切换背景并单独显示一行文字。所有内容仅供测试。",
+      "next": "TEST_PANEL_HIDE"
+    },
+    {
+      "id": "TEST_PANEL_HIDE",
+      "type": "panel",
+      "value": "hide",
+      "seconds": 0.22,
+      "next": "TEST_CROSS_IN"
+    },
+    {
+      "id": "TEST_CROSS_IN",
+      "type": "crossfade",
+      "asset": "mist",
+      "seconds": 0.85,
+      "next": "TEST_CAPTION"
+    },
+    {
+      "id": "TEST_CAPTION",
+      "type": "caption",
+      "text": "TEST_EVENT　关键文字演示",
+      "seconds": 1.45,
+      "next": "TEST_PANEL_SHOW"
+    },
+    {
+      "id": "TEST_PANEL_SHOW",
+      "type": "panel",
+      "value": "show",
+      "seconds": 0.24,
       "next": "TEST_EVENT_03"
     },
     {
@@ -82,6 +114,13 @@
       "type": "dialogue",
       "speaker": "TEST_NPC",
       "text": "试着在文字出现时点击对话区。第一次点击会立即显示整句，再点一次就能继续。",
+      "next": "TEST_CROSS_OUT"
+    },
+    {
+      "id": "TEST_CROSS_OUT",
+      "type": "crossfade",
+      "asset": "hall",
+      "seconds": 0.75,
       "next": "TEST_EVENT_04"
     },
     {
@@ -102,13 +141,31 @@
       "id": "TEST_UNLOCK_LETTER",
       "type": "unlock",
       "asset": "TEST_LETTER",
+      "next": "TEST_DIM"
+    },
+    {
+      "id": "TEST_DIM",
+      "type": "brightness",
+      "amount": 0.68,
+      "seconds": 0.46,
+      "next": "TEST_SPOT"
+    },
+    {
+      "id": "TEST_SPOT",
+      "type": "light",
+      "amount": 0.62,
+      "x": 1080,
+      "y": 335,
+      "width": 480,
+      "height": 340,
+      "seconds": 0.36,
       "next": "TEST_INVESTIGATE_01"
     },
     {
       "id": "TEST_INVESTIGATE_01",
       "type": "investigate",
       "speaker": "TEST_NPC",
-      "text": "第一次调查。请点击右侧的信件，查看图片和说明，再确认调查。",
+      "text": "第一次调查。点击光照下的信件，查看图片和说明。确认调查后，画面会轻微震动。",
       "items": [
         "TEST_LETTER"
       ]
@@ -118,6 +175,13 @@
       "type": "sound",
       "asset": "page",
       "once": true,
+      "next": "TEST_SHAKE"
+    },
+    {
+      "id": "TEST_SHAKE",
+      "type": "shake",
+      "amount": 6,
+      "seconds": 0.23,
       "next": "TEST_MARK"
     },
     {
@@ -146,6 +210,20 @@
       "type": "dialogue",
       "speaker": "TEST_NPC",
       "text": "调查也改变了这一轮的剧情变量。接下来，除了原有的选项，你还会看到一个刚刚解锁的选项。",
+      "next": "TEST_UNLIGHT"
+    },
+    {
+      "id": "TEST_UNLIGHT",
+      "type": "light",
+      "amount": 0,
+      "seconds": 0.25,
+      "next": "TEST_BRIGHT"
+    },
+    {
+      "id": "TEST_BRIGHT",
+      "type": "brightness",
+      "amount": 1,
+      "seconds": 0.35,
       "next": "TEST_CHOICE"
     },
     {
@@ -242,6 +320,24 @@
       "type": "music",
       "asset": "echo",
       "seconds": 1.8,
+      "next": "TEST_DIM_02"
+    },
+    {
+      "id": "TEST_DIM_02",
+      "type": "brightness",
+      "amount": 0.8,
+      "seconds": 0.45,
+      "next": "TEST_SPOT_02"
+    },
+    {
+      "id": "TEST_SPOT_02",
+      "type": "light",
+      "amount": 0.45,
+      "x": 795,
+      "y": 296,
+      "width": 530,
+      "height": 400,
+      "seconds": 0.36,
       "next": "TEST_EVENT_08"
     },
     {
@@ -286,7 +382,7 @@
       "id": "TEST_EVENT_10",
       "type": "dialogue",
       "speaker": "TEST_NPC",
-      "text": "读档后请核对背景、立绘和之前的选择。线索记录中应当只有一条 TEST_CLUE。",
+      "text": "读档后请核对背景、立绘、桌面光照和之前的选择。线索记录中应当只有一条 TEST_CLUE。",
       "next": "TEST_EVENT_11"
     },
     {
@@ -322,6 +418,20 @@
       "id": "TEST_RECHECK",
       "type": "clue",
       "asset": "TEST_CLUE",
+      "next": "TEST_UNLIGHT_02"
+    },
+    {
+      "id": "TEST_UNLIGHT_02",
+      "type": "light",
+      "amount": 0,
+      "seconds": 0.27,
+      "next": "TEST_BRIGHT_02"
+    },
+    {
+      "id": "TEST_BRIGHT_02",
+      "type": "brightness",
+      "amount": 1,
+      "seconds": 0.4,
       "next": "TEST_EVENT_12"
     },
     {

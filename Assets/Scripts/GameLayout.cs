@@ -27,7 +27,7 @@ namespace Gatekeeper
         Filigree embers, indicator;
         Button continueButton,archiveButton;
         static readonly Color gold=Hex("E4C38B"), ivory=Hex("F6EBD2"), brass=Hex("BB9862"), dim=Hex("BDB5A3"),
-            ink=Hex("0A1014"), panel=Hex("10191C");
+            ink=Hex("100F10"), panel=Hex("1A1919");
         static Color Hex(string s) { ColorUtility.TryParseHtmlString("#"+s,out var c); return c; }
         static Color A(Color c,float alpha) { c.a=alpha;return c; }
 
@@ -101,8 +101,18 @@ namespace Gatekeeper
             c.disabledColor=new Color(.5f,.5f,.5f,.5f);
             b.colors=c;
             b.transition=visible?Selectable.Transition.ColorTint:Selectable.Transition.None;
+            if(visible) CourtButton.Bind(b);
             if(Application.isPlaying)
-                b.onClick.AddListener(()=>{ if(busy)return; audioDesk.Play("click"); handler(); });
+                b.onClick.AddListener(()=>
+                {
+                    #if UNITY_EDITOR || DEBUG
+                    if(InTransition && (!tools || !b.transform.IsChildOf(tools)))return;
+                    #else
+                    if(InTransition)return;
+                    #endif
+                    audioDesk.Play("click");
+                    handler();
+                });
             return b;
         }
 
@@ -164,16 +174,16 @@ namespace Gatekeeper
             Label(menu,"Version",labels.version,55,982,704,43,21,A(dim,.85f),TextAlignmentOptions.Center,7);
 
             play=Box(stage,"Narrative");
-            backdrop=ArtBox(play,"Background",0,0,1920,720,"hall");
-            actor=ArtBox(play,"Portrait",230,28,550,692,"figure");
-            Sign(play,"Vignette",Mark.Mist,0,588,1920,132,A(ink,.78f));
+            BuildSceneLayers();
             page=Box(play,"Page");
+            page.SetAsLastSibling();
+            pageGroup=Part<CanvasGroup>(page);
             var band=Fill(page,"Dialogue",0,720,1920,360,ink);
-            Sign(band.transform,"Wash",Mark.Mist,0,0,1920,360,A(Hex("182627"),.47f));
+            Sign(band.transform,"Wash",Mark.Mist,0,0,1920,360,A(Hex("24221F"),.47f));
             Fill(band.transform,"GoldRule",0,0,1920,2,A(brass,.87f));
             Sign(band.transform,"Inset",Mark.Frame,30,17,1860,318,A(brass,.52f));
-            var next=Fill(page,"Advance",0,0,1920,1080,Color.clear);
-            Click(next,Advance,false);
+            advanceTarget=Fill(page,"Advance",0,0,1920,1080,Color.clear);
+            Click(advanceTarget,Advance,false);
             Sign(page,"SpeakerGem",Mark.Compass,109,778,18,23,gold);
             speaker=Label(page,"Speaker","TEST_NPC",148,753,875,69,35,gold,TextAlignmentOptions.Left,6);
             line=Label(page,"Body","",147,825,1626,142,36,ivory,TextAlignmentOptions.TopLeft);
@@ -190,13 +200,15 @@ namespace Gatekeeper
             play.gameObject.SetActive(false);
 
             overlay=Box(stage,"Overlay");
-            var blocker=Part<Image>(overlay);blocker.color=A(Hex("03080C"),.79f);blocker.raycastTarget=true;
+            var blocker=Part<Image>(overlay);blocker.color=A(Hex("090707"),.81f);blocker.raycastTarget=true;
+            veil=Part<CanvasGroup>(overlay);
             overlay.gameObject.SetActive(false);
             toast=Fill(stage,"Notice",610,118,700,80,A(ink,.97f));
             Sign(toast.transform,"Frame",Mark.Frame,0,0,700,80,gold);
             toastLabel=Label(toast.transform,"Message","",15,0,670,80,27,gold);
             toast.gameObject.SetActive(false);
             curtain=Fill(stage,"Fade",0,0,1920,1080,Color.clear,false);
+            BuildIntertitle();
         }
     }
 }

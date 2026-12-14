@@ -12,7 +12,15 @@ namespace Gatekeeper
         public bool highlight;
         VertexHelper mesh;
         float w,h;
+        float focus,press;
         public void Refresh() => SetVerticesDirty();
+
+        public void Emphasize(float hover,float down)
+        {
+            if(focus==hover && press==down)return;
+            focus=hover;press=down;
+            Refresh();
+        }
 
         void Quad(Vector2 a,Vector2 b,Vector2 c,Vector2 d,Color l,Color r)
         {
@@ -22,7 +30,12 @@ namespace Gatekeeper
             mesh.AddTriangle(i,i+1,i+2); mesh.AddTriangle(i,i+2,i+3);
         }
 
-        Color Ink(float a) => new Color(color.r,color.g,color.b,color.a*a);
+        Color Ink(float a)
+        {
+            var tone=Color.Lerp(color,new Color(1f,.855f,.58f,1),focus*.83f);
+            tone.a*=a;
+            return tone;
+        }
         void Line(float x,float y,float x1,float y1,float t=1.45f,float a=1,float b=-1)
         {
             Vector2 p=new Vector2(x,y), q=new Vector2(x1,y1);
@@ -47,6 +60,51 @@ namespace Gatekeeper
         }
 
         static readonly int[] sides={-1,1};
+
+        // A beveled, burnished plate. The drawing moves within the fixed click rectangle.
+        void Plate()
+        {
+            float x=w-press*2, y=h-press*2, corner=Mathf.Min(9,Mathf.Min(x,y)*.4f);
+            float gleam=.026f+.13f*focus-.017f*press;
+            Quad(new Vector2(-x+corner,y),new Vector2(x-corner,y),
+                new Vector2(x-corner,-y),new Vector2(-x+corner,-y),Ink(gleam),Ink(0));
+            float reach=Mathf.Min(x*.55f,27+33*focus);
+            foreach(int i in sides)
+            {
+                Line(-x+corner,i*y,x-corner,i*y,1.8f,(i>0?.85f:.61f)+.14f*focus);
+                Line(i*x,-y+corner,i*x,y-corner,1.8f,.55f,.92f);
+                foreach(int j in sides)
+                {
+                    Line(i*(x-corner),j*y,i*x,j*(y-corner),1.85f);
+                    if(x<60 || y<22)continue;
+                    Gem(i*(x-10),j*(y-8),2.2f,2.2f,true,.8f);
+                    Line(i*(x-15),j*(y-5),i*(x-reach),j*(y-5),1.3f,.42f+.5f*focus,0);
+                }
+            }
+        }
+
+        void Ribbon()
+        {
+            float lit=highlight?1:focus;
+            float shine=.023f+.109f*lit+.082f*focus;
+            float y=h-press*2;
+            foreach(int i in sides)
+            {
+                float end=w*i;
+                Quad(new Vector2(0,-y),new Vector2(0,y),new Vector2(end,y),new Vector2(end,-y),Ink(shine),Ink(0));
+                foreach(int j in sides)
+                {
+                    Line(0,y*j,end,y*j,1.6f,.44f+.56f*lit,0);
+                    Line(i*(w-35),j*(y-5),i*(w-105),j*(y-5),1.4f,.55f*lit,0);
+                }
+                float anchor=i*(w-26-7*focus+3*press);
+                Line(i*(w-5),0,anchor,0,1.5f,0,.9f);
+                Line(anchor,0,i*(w-84),0,1.5f,.9f,0);
+                Gem(anchor,0,8,8,false,lit);
+                Gem(anchor,0,3.6f,3.6f,true,.84f+.16f*focus);
+            }
+        }
+
         protected override void OnPopulateMesh(VertexHelper vh)
         {
             mesh=vh; mesh.Clear();
@@ -70,13 +128,7 @@ namespace Gatekeeper
                 case Mark.Frame:
                     if(h<60)
                     {
-                        foreach(int i in sides)
-                        {
-                            Line(-w+9,i*h,w-9,i*h,1.8f,.75f);
-                            Line(i*w,-h+9,i*w,h-9,1.8f,.75f);
-                            foreach(int j in sides)
-                                Line(i*(w-9),j*h,i*w,j*(h-9),1.7f);
-                        }
+                        Plate();
                         break;
                     }
                     foreach(int i in sides)
@@ -122,26 +174,16 @@ namespace Gatekeeper
                     Gem(0,0,23,34); Gem(0,0,4,16,true);
                     break;
                 case Mark.Tab:
-                    foreach(int i in sides)
-                    {
-                        float a=highlight?.135f:.032f;
-                        Quad(new Vector2(0,-h),new Vector2(0,h),new Vector2(w*i,h),new Vector2(w*i,-h),Ink(a),Ink(0));
-                        foreach(int j in sides)
-                        {
-                            Line(0,h*j,w*i,h*j,1.4f,highlight?1:.43f,0);
-                            Line(i*(w-19),0,i*(w-60),0,1.4f,.72f,0);
-                        }
-                        if(highlight) Gem(i*(w-26),0,7,7);
-                        Gem(i*(w-26),0,3.7f,3.7f,true,.9f);
-                    }
-                    break;
+                    Ribbon();break;
                 case Mark.Compass:
                     Gem(0,0,w,h); Gem(0,0,w*.6f,h*.6f,true);
                     break;
                 case Mark.Arrow:
                     foreach(int i in sides) {Line(i*w,h,0,0,2.4f); Line(i*w*.55f,-2,0,-h,2,.65f);}
                     break;
-                case Mark.Back: Line(-w,h,w,-h,2.1f);Line(-w,-h,w,h,2.1f);break;
+                case Mark.Back:
+                    Gem(0,0,w+10,h+10,false,.82f*focus);
+                    Line(-w,h,w,-h,2.1f);Line(-w,-h,w,h,2.1f);break;
                 case Mark.Book:
                     foreach(int i in sides)
                     {

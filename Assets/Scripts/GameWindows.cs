@@ -11,18 +11,20 @@ namespace Gatekeeper
     {
         void Close()
         {
+            if(windowMotion!=null){StopCoroutine(windowMotion);windowMotion=null;}
+            veil.alpha=1;
             overlay.gameObject.SetActive(false);
             ClearRows(overlay); back=null;
         }
 
-        RectTransform Modal(string caption,float w,float h,Action onClose)
+        RectTransform Modal(string caption,float w,float h,Action onClose,bool inspect=false)
         {
             Close();
             toast.gameObject.SetActive(false);
             back=onClose;
             overlay.gameObject.SetActive(true);
             var window=Fill(overlay,"Window",(1920-w)/2,(1080-h)/2,w,h,ink,true).rectTransform;
-            Sign(window,"Tint",Mark.Mist,0,0,w,h,A(Hex("1A2525"),.65f));
+            Sign(window,"Tint",Mark.Mist,0,0,w,h,A(Hex("28231D"),.72f));
             Sign(window,"Frame",Mark.Frame,0,0,w,h,brass);
             Sign(window,"Lining",Mark.Frame,10,10,w-20,h-20,A(brass,.38f));
             Label(window,"Title",caption,90,42,w-180,67,42,gold,TextAlignmentOptions.Center,12);
@@ -33,6 +35,7 @@ namespace Gatekeeper
                 Sign(x.transform,"Cross",Mark.Back,24,24,22,22,gold);
                 Click(x,onClose);
             }
+            if(!inspect)OpenWindow(window,.16f,false);
             return window;
         }
 
@@ -111,10 +114,13 @@ namespace Gatekeeper
 
         void Inspect(StoryItem item)
         {
-            var r=Modal(item.name,1010,792,Close);
+            float duration=item.closeSeconds>0?item.closeSeconds:.18f;
+            var r=Modal(item.name,1010,792,()=>CloseItem(duration,Close),true);
             ArtBox(r,"Item",266,152,478,318,item.image);
             Label(r,"Detail",item.description,93,478,824,139,29,ivory);
-            Btn(r,"Collect",labels.inspect,310,652,390,76,()=>Run(()=>story.Inspect(item.id)),true);
+            Btn(r,"Collect",labels.inspect,310,652,390,76,
+                ()=>CloseItem(duration,()=>Run(()=>story.Inspect(item.id))),true);
+            OpenWindow(r,item.openSeconds>0?item.openSeconds:.26f,true);
         }
 
         void Pager(RectTransform r,int i,int pages,float y,Action<int> set)
@@ -159,7 +165,7 @@ namespace Gatekeeper
             var n=story.Current;
             var r=Modal(labels.ending,990,660,null);
             Sign(r,"Seal",Mark.Crest,395,165,200,110,gold);
-            Label(r,"Name",n.speaker??n.id,60,276,870,69,37,gold);
+            Label(r,"Name",string.IsNullOrEmpty(n.speaker)?n.id:n.speaker,60,276,870,69,37,gold);
             Label(r,"Summary",n.text,85,350,820,100,30,ivory);
             Label(r,"Status","已解锁结局   "+saves.Endings.Count,80,441,830,54,24,dim);
             Btn(r,"Home",labels.returnMenu,300,515,390,81,Home,true);

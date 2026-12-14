@@ -9,7 +9,7 @@ namespace Gatekeeper
     public sealed class StoryNode
     {
         public string id, type, speaker, text, asset, key, value, next, otherwise;
-        public float x, y, width, height, seconds;
+        public float x, y, width, height, seconds, amount;
         public bool once, pauseAuto;
         public StoryOption[] options;
         public string[] items;
@@ -25,7 +25,7 @@ namespace Gatekeeper
     public sealed class StoryItem
     {
         public string id, name, image, description, next;
-        public float x, y, width, height;
+        public float x, y, width, height, openSeconds, closeSeconds;
         public bool repeatable;
     }
 
@@ -53,6 +53,8 @@ namespace Gatekeeper
         public int schema;
         public string node, background = "", portrait = "", music = "", ambience = "";
         public float x, y, width, height;
+        // Zeroes also represent V0.1 saves before light controls existed.
+        public float darkness, glow, lightX, lightY, lightW, lightH;
         public List<string> clues = new List<string>();
         public List<string> endings = new List<string>();
         public List<string> unlocked = new List<string>();
@@ -105,6 +107,8 @@ namespace Gatekeeper
             : Resources.Load<Texture2D>(path) != null;
 
         private static bool Blank(string s) => string.IsNullOrWhiteSpace(s);
+        private static bool Duration(float seconds) => seconds >= 0 && !float.IsInfinity(seconds);
+        private static bool Within(float value, float min, float max) => value >= min && value <= max;
         private static bool RectValid(float x, float y, float w, float h)
             => x >= 0 && y >= 0 && w > 0 && h > 0 && x + w <= 1920 && y + h <= 720;
 
@@ -150,6 +154,7 @@ namespace Gatekeeper
                 Asset(item.id, "Art", item.image);
                 Check(!Blank(item.name) && !Blank(item.description), item.id + " 调查名称或描述为空。");
                 Check(RectValid(item.x, item.y, item.width, item.height), item.id + " 调查区域超出范围或尺寸无效。");
+                Check(Duration(item.openSeconds) && Duration(item.closeSeconds), item.id + " 调查窗口动画时长无效。");
             }
             foreach (var clue in data.clues ?? Array.Empty<StoryClue>())
             {
@@ -164,10 +169,10 @@ namespace Gatekeeper
             var unlocks = new HashSet<string>(nodes.Values.Where(n => n.type == "unlock").Select(n => n.asset));
             foreach (var n in nodes.Values)
             {
-                if (Page(n.type)) Check(!Blank(n.text), n.id + " 缺少正文 text。");
+                if (Page(n.type) || n.type == "caption") Check(!Blank(n.text), n.id + " 缺少正文 text。");
                 if (!Page(n.type) || n.type == "dialogue") Target(n.id, n.next);
                 else Check(Blank(n.next), n.id + " 不应设置 next。");
-                Check(n.seconds >= 0 && !float.IsInfinity(n.seconds), n.id + " seconds 无效。");
+                Check(Duration(n.seconds), n.id + " seconds 无效。");
                 Check(!n.once || n.type == "set" || n.type == "sound" || n.type == "clue" || n.type == "unlock",
                       n.id + " 不支持 once。");
                 switch (n.type)
@@ -199,7 +204,15 @@ namespace Gatekeeper
                     case "unlock": Check(items.ContainsKey(n.asset ?? ""), n.id + " 无效调查对象：" + n.asset); break;
                     case "clue": Check(clues.ContainsKey(n.asset ?? ""), n.id + " 无效线索：" + n.asset); break;
                     case "fade": Check(n.value == "in" || n.value == "out", n.id + " 淡变方向须为 in 或 out。"); break;
-                    case "background": Asset(n.id, "Art", n.asset); break;
+                    case "background": case "crossfade": Asset(n.id, "Art", n.asset); break;
+                    case "panel": Check(n.value == "show" || n.value == "hide", n.id + " 对话框须为 show 或 hide。"); break;
+                    case "brightness": Check(Within(n.amount, .2f, 1), n.id + " 环境亮度须在 0.2 至 1 之间。"); break;
+                    case "light":
+                        Check(Within(n.amount, 0, 1), n.id + " 局部光照强度须在 0 至 1 之间。");
+                        Check(n.amount == 0 || RectValid(n.x, n.y, n.width, n.height), n.id + " 光照区域超出范围或尺寸无效。");
+                        break;
+                    case "shake": Check(Within(n.amount, 0, 18), n.id + " 震动幅度须在 0 至 18 之间。"); break;
+                    case "caption": break;
                     case "portrait":
                         if (!string.IsNullOrEmpty(n.asset))
                         {
@@ -234,6 +247,13 @@ namespace Gatekeeper
         public StoryClue GetClue(string id) => clues[id];
         public string GetVar(string key) => State?.variables.Find(v => v.key == key)?.value ?? "";
 
+        private void SetVar(string key, string value)
+        {
+            var v = State.variables.Find(entry => entry.key == key);
+            if (v == null) State.variables.Add(v = new StoryVar { key = key });
+            v.value = value ?? "";
+        }
+
         public void Start()
         {
             State = new StoryState { schema = 1 };
@@ -261,11 +281,99 @@ namespace Gatekeeper
             Run(item.next);
         }
 
+#if UNITY_EDITOR || DEBUG
+        public string[] DebugIds => nodes.Keys.ToArray();
+        public StoryState DebugBefore { get; private set; }
+        private string stopBefore;
+        private bool previewJump;
+
+        private static StoryState Copy(StoryState state)
+            => JsonUtility.FromJson<StoryState>(JsonUtility.ToJson(state));
+
+        // Only the read-only node, item and clue dictionaries are shared. Failures
+        // never replace the live state, choice list, hotspots or queued transitions.
+        public void DebugSet(string key, string value)
+        {
+            if (State == null) throw new InvalidOperationException("请先开始测试。");
+            if (Blank(key) || key.Trim() != key) throw new ArgumentException("变量名不能为空或含有首尾空白。");
+            var trial = (NarrativeManager)MemberwiseClone();
+            trial.State = Copy(State);
+            trial.SetVar(key, value);
+            Restore(trial.State);
+        }
+
+        public void DebugJump(string id)
+        {
+            if (Blank(id) || !nodes.ContainsKey(id)) throw new ArgumentException("找不到剧情节点：" + id);
+            var trial = (NarrativeManager)MemberwiseClone();
+            trial.State = State == null ? PreviewStart(id) : Copy(State);
+            var before = Copy(trial.State);
+            trial.previewJump = true;
+            trial.Run(id);
+            DebugBefore = before;
+            State = trial.State;
+            Options = trial.Options;
+            Hotspots = trial.Hotspots;
+            Effects = trial.Effects;
+        }
+
+        // Editor preview from a cold start. Traverse stable pages in breadth-first
+        // order, running automatic events only in memory. Unconnected draft nodes
+        // can still be tested with a clean state. Never load or write player files.
+        private StoryState PreviewStart(string target)
+        {
+            var probe = (NarrativeManager)MemberwiseClone();
+            probe.stopBefore = target;
+            var queue = new Queue<(string next, StoryState state)>();
+            queue.Enqueue((start, new StoryState { schema = 1 }));
+            var visited = new HashSet<string>();
+            const int maxPages = 1024;
+            for (int step = 0; step < maxPages && queue.Count > 0; step++)
+            {
+                var entry = queue.Dequeue();
+                probe.State = entry.state;
+                probe.DebugBefore = null;
+                try { probe.Run(entry.next); }
+                catch (FormatException) { continue; }
+                catch (InvalidOperationException) { continue; }
+                if (probe.DebugBefore != null) return probe.DebugBefore;
+
+                var page = probe.Current;
+                var state = probe.State;
+                // Loops can add to the history without changing any branch conditions.
+                var lines = state.history;
+                state.history = null;
+                bool firstVisit = visited.Add(JsonUtility.ToJson(state));
+                state.history = lines;
+                if (!firstVisit) continue;
+                if (page.type == "dialogue") queue.Enqueue((page.next, state));
+                foreach (var option in probe.Options)
+                {
+                    if (queue.Count + step >= maxPages) break;
+                    var child = Copy(state);
+                    child.history.Add(new StoryLine { speaker = "选择", text = option.text });
+                    queue.Enqueue((option.next, child));
+                }
+                foreach (var item in probe.Hotspots)
+                {
+                    if (queue.Count + step >= maxPages) break;
+                    var child = Copy(state);
+                    if (!item.repeatable) child.consumed.Add(item.id);
+                    queue.Enqueue((item.next, child));
+                }
+            }
+            return new StoryState { schema = 1 };
+        }
+#endif
+
         private void Run(string id)
         {
             Effects = new List<StoryNode>();
             for (int steps = 0; steps < 4096; steps++)
             {
+#if UNITY_EDITOR || DEBUG
+                if (id == stopBefore) { DebugBefore = State; return; }
+#endif
                 var n = nodes[id];
                 id = n.next;
                 if (n.once && State.once.Contains(n.id)) continue;
@@ -276,11 +384,7 @@ namespace Gatekeeper
                     case "condition":
                         if (GetVar(n.key) != (n.value ?? "")) id = n.otherwise;
                         continue;
-                    case "set":
-                        var v = State.variables.Find(entry => entry.key == n.key);
-                        if (v == null) State.variables.Add(v = new StoryVar { key = n.key });
-                        v.value = n.value ?? "";
-                        continue;
+                    case "set": SetVar(n.key, n.value); continue;
                     case "unlock":
                         if (!State.unlocked.Contains(n.asset)) State.unlocked.Add(n.asset);
                         continue;
@@ -288,14 +392,22 @@ namespace Gatekeeper
                         if (State.clues.Contains(n.asset)) continue;
                         State.clues.Add(n.asset);
                         break;
-                    case "background": State.background = n.asset; break;
+                    case "background": case "crossfade": State.background = n.asset; break;
+                    case "brightness": State.darkness = 1f - n.amount; break;
+                    case "light":
+                        State.glow = n.amount;
+                        State.lightX = n.amount > 0 ? n.x : 0;
+                        State.lightY = n.amount > 0 ? n.y : 0;
+                        State.lightW = n.amount > 0 ? n.width : 0;
+                        State.lightH = n.amount > 0 ? n.height : 0;
+                        break;
                     case "portrait":
                         State.portrait = n.asset ?? "";
                         State.x = n.x; State.y = n.y; State.width = n.width; State.height = n.height;
                         break;
                     case "music": State.music = n.asset ?? ""; break;
                     case "ambience": State.ambience = n.asset ?? ""; break;
-                    case "sound": case "fade": break;
+                    case "sound": case "fade": case "shake": case "caption": case "panel": break;
                     default:
                         State.node = n.id;
                         if (n.type == "ending" && !State.endings.Contains(n.id)) State.endings.Add(n.id);
@@ -321,6 +433,16 @@ namespace Gatekeeper
             }
             if (n.type == "investigate")
             {
+#if UNITY_EDITOR || DEBUG
+                if (previewJump && !n.items.Any(id => state.unlocked.Contains(id) && !state.consumed.Contains(id)))
+                {
+                    foreach (var id in n.items)
+                    {
+                        if (!state.unlocked.Contains(id)) state.unlocked.Add(id);
+                        state.consumed.Remove(id);
+                    }
+                }
+#endif
                 foreach (var id in n.items)
                     if (state.unlocked.Contains(id) && !state.consumed.Contains(id)) hotspots.Add(items[id]);
                 if (hotspots.Count == 0) throw new FormatException(n.id + " 没有已解锁且可用的调查对象。");
@@ -334,7 +456,8 @@ namespace Gatekeeper
         {
             // Validate into temporary collections before touching the live page or its effect queue.
             bool HasAsset(string type, string id)
-                => string.IsNullOrEmpty(id) || nodes.Values.Any(n => n.type == type && n.asset == id);
+                => string.IsNullOrEmpty(id) || nodes.Values.Any(n => n.asset == id &&
+                    (n.type == type || type == "background" && n.type == "crossfade"));
             bool ValidIds(List<string> list, Func<string, bool> test)
                 => list != null && list.All(id => !Blank(id) && test(id)) && list.Distinct().Count() == list.Count;
 
@@ -349,6 +472,8 @@ namespace Gatekeeper
                 state.history == null || state.history.Count == 0 || state.history.Any(line => Blank(line?.text)) ||
                 !HasAsset("background", state.background) || !HasAsset("portrait", state.portrait) ||
                 !HasAsset("music", state.music) || !HasAsset("ambience", state.ambience) ||
+                !Within(state.darkness, 0, .8f) || !Within(state.glow, 0, 1) ||
+                state.glow > 0 && !RectValid(state.lightX, state.lightY, state.lightW, state.lightH) ||
                 !Blank(state.portrait) && !RectValid(state.x, state.y, state.width, state.height))
                 throw new FormatException("存档内容损坏，或与当前剧情版本不兼容。");
 

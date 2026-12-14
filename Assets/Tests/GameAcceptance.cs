@@ -12,7 +12,7 @@ using UnityEngine.UI;
 namespace Gatekeeper.Tests
 {
     // Compiled out of the shipping build. Operates through the actual Canvas raycaster.
-    public sealed class GameAcceptance : MonoBehaviour
+    public sealed partial class GameAcceptance : MonoBehaviour
     {
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Begin()
@@ -32,15 +32,16 @@ namespace Gatekeeper.Tests
         NarrativeManager Story=>game.Narrative;
         string Node=>Story.Current.id;
         const string menu="TitleScreen/", ui="Narrative/Page/", win="Overlay/Window/";
+        const string world="Narrative/Viewport/Scenery/";
         void Start()
         {
             Application.runInBackground=true;
-            deadline=Time.realtimeSinceStartup+120;
+            deadline=Time.realtimeSinceStartup+180;
             game=FindAnyObjectByType<GatekeeperGame>();
             stage=game.transform.Find("Stage");
             string root=Application.isEditor?Directory.GetCurrentDirectory():
                 Directory.GetParent(Application.dataPath).Parent.Parent.FullName;
-            folder=Path.Combine(root,"Builds","Verification",Application.isEditor?"EditorRun":"PlayerRun");
+            folder=Path.Combine(root,"Builds","Verification","V02",Application.isEditor?"EditorRun":"PlayerRun");
             Directory.CreateDirectory(folder);
             Application.logMessageReceived+=OnLog;
             StartCoroutine(Run());
@@ -59,6 +60,8 @@ namespace Gatekeeper.Tests
             string summary=(error==null?"PASS ":"FAIL ")+checks+" checks "+error;
             log.Add(summary);
             string report=Flag("-test-save")?"BeforeExit":Flag("-test-load")?"AfterRestart":Flag("-test-display")?"Display":"Acceptance";
+            if(Flag("-test-preview"))report="NodePreview";
+            if(Flag("-from-v01"))report="LegacyImport";
             File.WriteAllLines(Path.Combine(folder,report+".txt"),log);
             Debug.Log("[QA] "+summary);
             int code=error==null?0:1;
@@ -80,8 +83,9 @@ namespace Gatekeeper.Tests
             Check(t && t.gameObject.activeInHierarchy,"Visible "+path);
             return t;
         }
-        IEnumerator Tap(string name)
+        IEnumerator Tap(string name,bool duringCue=false)
         {
+            if(!duringCue)while(game.InTransition)yield return null;
             yield return null; Canvas.ForceUpdateCanvases();
             var r=(RectTransform)Find(name);
             var pos=RectTransformUtility.WorldToScreenPoint(null,r.TransformPoint(r.rect.center));
@@ -94,6 +98,7 @@ namespace Gatekeeper.Tests
         }
         IEnumerator Shot(string name)
         {
+            while(game.InTransition)yield return null;
             yield return null;
             yield return null; Canvas.ForceUpdateCanvases();
             foreach(var text in game.GetComponentsInChildren<TextMeshProUGUI>())
@@ -106,8 +111,12 @@ namespace Gatekeeper.Tests
         }
         IEnumerator Ready()
         {
-            yield return null;
-            while(game.InTransition)yield return null;
+            while(game.InTransition)
+            {
+                yield return null;
+                if(!Application.isEditor && !Flag("-test-save") && !Flag("-test-load"))
+                    yield return CaptureCue();
+            }
             yield return null;
         }
         IEnumerator Until(string id)
@@ -127,17 +136,25 @@ namespace Gatekeeper.Tests
         {
             yield return new WaitForSecondsRealtime(.8f);
             Check(EventSystem.current.currentInputModule is UnityEngine.InputSystem.UI.InputSystemUIInputModule,"Input module");
+            #if UNITY_EDITOR
+            if(Flag("-test-preview")){yield return PreviewChecks();End(null);yield break;}
+            #else
+            Check(!stage.Find("Development"),"No debug UI in non-development player");
+            #endif
             if(Flag("-test-load"))
             {
                 Check(Find(menu+"Continue").GetComponent<Button>().interactable,"Cold launch found autosave");
                 yield return Tap(menu+"Continue");yield return Ready();
                 Check(Node=="TEST_SAVE_A" && Story.State.clues.Count==1 && Story.GetVar("route")=="A","Cold resume");
+                if(Flag("-from-v01"))
+                    Check(Story.State.darkness==0 && Story.State.glow==0,"V0.1 defaults preserved");
+                else CheckLight();
                 Check(Story.Effects.Count==0 && Story.State.portrait=="figure" && Story.State.background=="mist","No repeated events");
                 yield return Tap(ui+"Pause"); yield return Tap(win+"Home");
                 yield return Tap(menu+"Archive"); yield return Tap(win+"Slot3");yield return Ready();
                 Check(Node=="TEST_SAVE_A" && Story.State.clues.Count==1 && Story.GetVar("route")=="A","Cold manual save");
                 yield return Until("TEST_INVESTIGATE_02");
-                yield return Tap(ui+"ChoicesAndItems/TEST_BOOK");
+                yield return Tap(world+"Hotspots/TEST_BOOK");
                 yield return Tap(win+"Collect");yield return Ready();
                 Check(Story.State.clues.Count==1 && Story.State.consumed.Count==2,"Cold no duplicate");
                 yield return Until("TEST_END_A");
@@ -150,7 +167,7 @@ namespace Gatekeeper.Tests
             {
                 yield return Tap(menu+"New");yield return Ready();
                 yield return Until("TEST_INVESTIGATE_01");
-                yield return Tap(ui+"ChoicesAndItems/TEST_LETTER"); yield return Tap(win+"Collect");yield return Ready();
+                yield return Tap(world+"Hotspots/TEST_LETTER"); yield return Tap(win+"Collect");yield return Ready();
                 yield return Until("TEST_CHOICE");yield return Tap(ui+"ChoicesAndItems/Choice0"); yield return Ready();
                 yield return Until("TEST_SAVE_A");yield return Tap(ui+"Pause");
                 yield return Tap(win+"Save"); yield return Tap(win+"Slot3");
@@ -170,6 +187,7 @@ namespace Gatekeeper.Tests
                 End(null);yield break;
             }
             yield return Shot("01-menu");
+            yield return Feedback();
             yield return Tap(menu+"Settings");
             yield return Shot("02-settings");
             var master=Find(win+"Master").GetComponent<Slider>();
@@ -202,10 +220,19 @@ namespace Gatekeeper.Tests
                     yield return Tap(ui+"Auto");
                 }
                 yield return Until("TEST_INVESTIGATE_01");
+                CheckLight();
+                Check(Find(world+"Foreground/TEST_LETTER/Object").GetComponent<RawImage>().texture.name=="letter","Art & hotspot are distinct");
+                if(route==0)
+                {
+                    yield return Tap(world+"Hotspots/TEST_LETTER");
+                    yield return Tap(win+"Close");yield return Ready();
+                    Check(!stage.Find("Overlay").gameObject.activeSelf && Story.State.clues.Count==0,"Inspection close grants nothing");
+                }
                 if(route==0) yield return Shot("04-investigate");
-                yield return Tap(ui+"ChoicesAndItems/TEST_LETTER");
+                yield return Tap(world+"Hotspots/TEST_LETTER");
                 if(route==0)yield return Shot("05-letter");
                 yield return Tap(win+"Collect");yield return Ready();
+                Check(stage.Find("Narrative/Viewport/Scenery").localScale==Vector3.one,"Shake settled");
                 Check(Story.State.clues.Count==1,"First clue");
                 if(route==0)yield return Shot("06-reward");
                 yield return Tap(ui+"Notes");
@@ -215,6 +242,7 @@ namespace Gatekeeper.Tests
                 yield return Tap(win+"Prev");yield return Tap(win+"Next"); yield return Tap(win+"Close");
                 yield return Until("TEST_CHOICE");
                 Check(Story.Options.Count==2,"Two options");
+                CheckLight();
                 if(route==0)yield return Shot("07-choices");
                 yield return Tap(ui+"ChoicesAndItems/Choice"+route); yield return Ready();
                 Check(Story.GetVar("route")==branch,"Route "+branch);
@@ -222,19 +250,23 @@ namespace Gatekeeper.Tests
                 yield return Tap(ui+"Advance");
                 yield return Shot("08-branch-"+branch);
                 string before=JsonUtility.ToJson(Story.State);
+                CheckLight();
                 yield return Tap(ui+"Pause"); yield return Tap(win+"Save"); yield return Tap(win+"Slot"+(route+1));
                 Check(File.Exists(Path.Combine(game.StoragePath,"slot"+(route+1)+".json")),"Manual save");
                 yield return Tap(win+"Home");
+                string backup=File.ReadAllText(Path.Combine(game.StoragePath,"auto.json.bak"));
                 yield return Tap(menu+"Continue");yield return Ready();
+                Check(backup==File.ReadAllText(Path.Combine(game.StoragePath,"auto.json.bak")),"Resume kept previous autosave backup");
                 Check(JsonUtility.ToJson(Story.State)==before&&Story.Effects.Count==0,"Resume exact state");
                 yield return Tap(ui+"Pause");yield return Tap(win+"Load");
                 if(route==0)yield return Shot("09-saves");
                 yield return Tap(win+"Slot"+(route+1));yield return Ready();
                 Check(JsonUtility.ToJson(Story.State)==before&&Story.Effects.Count==0,"Manual load exact state");
-                Check(Find("Narrative/Portrait").GetComponent<RawImage>().texture.name==Story.State.portrait,"Portrait restored");
-                Check(Find("Narrative/Background").GetComponent<RawImage>().texture.name==Story.State.background,"Backdrop restored");
+                CheckLight();
+                Check(Find(world+"Portraits/Portrait").GetComponent<RawImage>().texture.name==Story.State.portrait,"Portrait restored");
+                Check(Find(world+"Backdrops/Background").GetComponent<RawImage>().texture.name==Story.State.background,"Backdrop restored");
                 yield return Until("TEST_INVESTIGATE_02");
-                yield return Tap(ui+"ChoicesAndItems/TEST_BOOK/Inspect");yield return Tap(win+"Collect");yield return Ready();
+                yield return Tap(world+"Hotspots/TEST_BOOK/Inspect");yield return Tap(win+"Collect");yield return Ready();
                 Check(Story.State.clues.Count==1&&Story.Effects.All(e=>e.type!="clue"),"De-duplicated");
                 yield return Until("TEST_END_"+branch);
                 Check(Story.State.endings.Count==route+1,"Ending union");
@@ -242,6 +274,8 @@ namespace Gatekeeper.Tests
                 yield return Tap(win+"Home");yield return Ready();
                 Check(Find(menu+"Continue").GetComponent<Button>().interactable,"Back at menu");
             }
+            Check(crossed && captioned && tremor && dimmed && sawPanel && faded && portraitFade && expanded && contracted,
+                $"Intermediate frames cross={crossed} caption={captioned} shake={tremor} exposure={dimmed} dialogue={sawPanel} fade={faded} portrait={portraitFade} open={expanded} close={contracted}");
             End(null);
         }
     }

@@ -62,10 +62,11 @@ namespace Gatekeeper.Editor
         public static void Setup()
         {
             Validate();
+            AppCrest.Install();
             var face=CreateTypeface();
             PlayerSettings.companyName="FracturedRealm";
             PlayerSettings.productName="Gatekeeper";
-            PlayerSettings.bundleVersion="0.1.0";
+            PlayerSettings.bundleVersion="0.2.0";
             PlayerSettings.defaultScreenWidth=1920; PlayerSettings.defaultScreenHeight=1080;
             PlayerSettings.defaultIsNativeResolution=false;
             PlayerSettings.resizableWindow=true;
@@ -116,22 +117,26 @@ namespace Gatekeeper.Editor
 
         [MenuItem("Gatekeeper/Build Windows")]
         public static void Windows()=>Build(false);
+        [MenuItem("Gatekeeper/Build Development Windows")]
+        public static void Development()=>Build(false,true);
         [MenuItem("Gatekeeper/Run sample checks")]
         public static void TestSample()=>Debug.Log("[Checks] Sample checks passed: "+StoryChecks.Run());
         public static void Acceptance()
         {
             Setup();
             TestSample();
+            Debug.Log("[Checks] Editor tool checks passed: "+StoryEditorChecks.Run());
             Build(true);
         }
-        static void Build(bool acceptance)
+        static void Build(bool acceptance,bool development=false)
         {
             Validate();
-            string folder=acceptance?"Builds/Checks":"Builds/Windows";
+            string folder=development?"Builds/Development":acceptance?"Builds/Checks":"Builds/Windows";
             Directory.CreateDirectory(folder);
             var options=new BuildPlayerOptions {
                 scenes=new[]{Scene}, target=BuildTarget.StandaloneWindows64,
-                locationPathName=folder+"/Gatekeeper.exe",options=BuildOptions.StrictMode,
+                locationPathName=folder+"/Gatekeeper.exe",
+                options=BuildOptions.StrictMode|(development?BuildOptions.Development:BuildOptions.None),
                 extraScriptingDefines=acceptance?new[]{"GK_ACCEPTANCE"}:Array.Empty<string>()
             };
             var report=BuildPipeline.BuildPlayer(options);

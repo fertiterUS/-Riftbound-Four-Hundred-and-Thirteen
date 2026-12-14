@@ -1,20 +1,15 @@
 using UnityEngine;
-using UnityEngine.EventSystems;
-using UnityEngine.UI;
 namespace Gatekeeper
 {
-    public sealed class MenuFocus:MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+    // Preserve the menu's original serialized default action independently of the cursor.
+    public sealed class MenuFocus:MonoBehaviour
     {
         public bool pinned;
-        void Focus(bool hovered)
+        void Start()
         {
-            var g=GetComponent<Filigree>();
-            g.highlight=pinned||hovered;
+            if(!TryGetComponent<Filigree>(out var g))return;
+            g.highlight=pinned;
             g.Refresh();
-            transform.localScale=Vector3.one*(hovered?1.045f:1);
         }
-        public void OnPointerEnter(PointerEventData e) => Focus(GetComponent<Button>().interactable);
-        public void OnPointerExit(PointerEventData e) => Focus(false);
-        void OnDisable() => Focus(false);
     }
 }

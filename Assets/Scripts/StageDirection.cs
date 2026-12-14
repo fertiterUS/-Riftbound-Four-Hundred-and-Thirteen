@@ -1,0 +1,276 @@
+using System;
+using System.Collections;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+using Mark = Gatekeeper.Filigree.Mark;
+
+namespace Gatekeeper
+{
+    public sealed partial class GatekeeperGame
+    {
+        RectTransform scenery, foreground, regions, card;
+        CanvasGroup pageGroup, titleGroup, veil;
+        RawImage incoming;
+        Image advanceTarget, night;
+        Filigree glow, motes;
+        TextMeshProUGUI cardText;
+        float intensity;
+        bool showingPanel;
+        Coroutine windowMotion;
+        Vector2 restPoint;
+        #if UNITY_EDITOR || DEBUG
+        bool skipRequested;
+        bool FastForward => skipRequested;
+        #else
+        bool FastForward => false;
+        #endif
+
+        void BuildSceneLayers()
+        {
+            var clip=Box(play,"Viewport",0,0,1920,720);
+            Part<RectMask2D>(clip);
+            scenery=Box(clip,"Scenery",0,0,1920,720);
+            restPoint=scenery.anchoredPosition;
+            RectTransform Layer(string name)=>Box(scenery,name,0,0,1920,720);
+            var backgrounds=Layer("Backdrops");
+            var weather=Layer("Atmosphere");
+            var portraits=Layer("Portraits");
+            foreground=Layer("Foreground");
+            regions=Layer("Hotspots");
+
+            // Keep the V0.1 scene bindings and move the three old graphics to their new parents once.
+            void Migrate(string name,Transform parent)
+            {
+                var old=play.Find(name);
+                if(old && !parent.Find(name))old.SetParent(parent,false);
+            }
+            Migrate("Background",backgrounds);
+            Migrate("Portrait",portraits);
+            Migrate("Vignette",weather);
+            backdrop=ArtBox(backgrounds,"Background",0,0,1920,720,"hall");
+            incoming=ArtBox(backgrounds,"Crossfade",0,0,1920,720,null);
+            night=Fill(weather,"Exposure",0,0,1920,720,A(Hex("090910"),0));
+            glow=Sign(weather,"Lantern",Mark.Glow,0,0,1920,720,A(Hex("FFBE61"),0));
+            motes=Sign(weather,"Dust",Mark.Embers,16,0,1888,704,A(Hex("FFD290"),.58f));
+            Sign(weather,"Vignette",Mark.Mist,0,588,1920,132,A(ink,.76f)).transform.SetAsLastSibling();
+            actor=ArtBox(portraits,"Portrait",230,28,550,692,"figure");
+        }
+
+        void BuildIntertitle()
+        {
+            card=Box(stage,"Intertitle");
+            titleGroup=Part<CanvasGroup>(card);
+            titleGroup.blocksRaycasts=false;
+            Fill(card,"Velvet",0,0,1920,1080,A(Hex("09080A"),.87f));
+            Sign(card,"Firelight",Mark.Glow,180,130,1560,820,A(Hex("AC773B"),.13f));
+            Sign(card,"Emblem",Mark.Crest,860,288,200,112,gold);
+            Sign(card,"UpperRule",Mark.Rule,497,407,926,30,A(brass,.8f));
+            cardText=Label(card,"Words","",220,450,1480,184,55,ivory,TextAlignmentOptions.Center,12);
+            Sign(card,"LowerRule",Mark.Rule,497,665,926,30,brass);
+            titleGroup.alpha=0;
+            card.gameObject.SetActive(false);
+        }
+
+        void TickAtmosphere()
+        {
+            if(!play.gameObject.activeSelf)return;
+            if((Time.frameCount&1)==0)motes.Refresh();
+            if(intensity<=0)return;
+            float pulse=.92f+.08f*Mathf.PerlinNoise(0,Time.unscaledTime*2.8f);
+            glow.color=A(glow.color,intensity*pulse*.36f);
+        }
+
+        void SetLight(float level,float x,float y,float w,float h)
+        {
+            if(w>0 && h>0)Place(glow.rectTransform,x,y,w,h);
+            intensity=level;
+            glow.color=A(glow.color,level*.36f);
+        }
+
+        // A loaded page or a skipped cue must land on the same persistent visual and sonic state.
+        void ApplyState(StoryState s,float mixTime)
+        {
+            SetArt(backdrop,s?.background);
+            SetArt(incoming,null);
+            SetActor(s?.portrait,s?.x??0,s?.y??0,s?.width??0,s?.height??0);
+            night.color=A(night.color,s?.darkness??0);
+            SetLight(s?.glow??0,s?.lightX??0,s?.lightY??0,s?.lightW??0,s?.lightH??0);
+            audioDesk.Music(s?.music,mixTime);
+            audioDesk.Ambience(s?.ambience);
+            scenery.localScale=Vector3.one;
+            scenery.anchoredPosition=restPoint;
+            curtain.color=Color.clear;
+            card.gameObject.SetActive(false);
+        }
+
+        IEnumerator Animate(float seconds,Action<float> sample)
+        {
+            for(float t=0;t<seconds && !FastForward;t+=Time.unscaledDeltaTime)
+            {
+                sample(t/seconds);
+                yield return null;
+            }
+            sample(1);
+        }
+
+        IEnumerator Dissolve(string asset,float seconds)
+        {
+            SetArt(incoming,asset);
+            yield return Animate(seconds,t=>incoming.color=A(Color.white,Mathf.SmoothStep(0,1,t)));
+            SetArt(backdrop,asset);
+            SetArt(incoming,null);
+        }
+
+        IEnumerator CueLight(StoryNode e)
+        {
+            var r=glow.rectTransform;
+            float first=intensity;
+            if(first==0 && e.amount>0)SetLight(0,e.x,e.y,e.width,e.height);
+            Vector2 p=r.anchoredPosition, size=r.sizeDelta;
+            Vector2 target=e.amount>0?new Vector2(e.x+e.width/2,-e.y-e.height/2):p;
+            var area=e.amount>0?new Vector2(e.width,e.height):size;
+            yield return Animate(e.seconds,t=>
+            {
+                float a=Mathf.SmoothStep(0,1,t);
+                r.anchoredPosition=Vector2.Lerp(p,target,a);
+                r.sizeDelta=Vector2.Lerp(size,area,a);
+                intensity=Mathf.Lerp(first,e.amount,a);
+                glow.color=A(glow.color,intensity*.36f);
+            });
+        }
+
+        IEnumerator Shake(float displacement,float seconds)
+        {
+            // A short damped impulse. The clipped overscan never exposes the scene edges.
+            yield return Animate(seconds,t=>
+            {
+                float amount=displacement*(1-t)*(1-t);
+                float phase=t*seconds*66;
+                scenery.localScale=Vector3.one*(1+amount/345);
+                scenery.anchoredPosition=restPoint+amount*new Vector2(Mathf.Sin(phase),.73f*Mathf.Sin(phase*1.51f));
+            });
+        }
+
+        IEnumerator KeyText(StoryNode e)
+        {
+            cardText.text=e.text;
+            card.gameObject.SetActive(true);
+            yield return Animate(e.seconds>0?e.seconds:2,t=>
+            {
+                titleGroup.alpha=Mathf.SmoothStep(0,1,Mathf.Min(t,1-t)*5);
+                cardText.rectTransform.anchoredPosition=new Vector2(960,-542-14*(1-t)*(1-t));
+            });
+            card.gameObject.SetActive(false);
+        }
+
+        void PanelPose(float weight)
+        {
+            pageGroup.alpha=weight;
+            page.anchoredPosition=new Vector2(960,-540-(1-weight)*32);
+        }
+
+        IEnumerator Panel(bool show,float seconds)
+        {
+            float current=pageGroup.alpha;
+            showingPanel=show;
+            if(show)page.gameObject.SetActive(true);
+            yield return Animate(seconds,t=>PanelPose(Mathf.SmoothStep(current,show?1:0,t)));
+            if(!show)page.gameObject.SetActive(false);
+        }
+
+        static bool NeedsClearStage(StoryNode n) =>
+            n.type=="fade"||n.type=="caption"||n.type=="portrait"||n.type=="crossfade";
+
+        IEnumerator ShowPage(bool restored)
+        {
+            bool prepared=false;
+            void Prepare()
+            {
+                if(prepared)return;
+                PaintPage(restored);
+                prepared=true;
+            }
+            if(!story.Effects.Exists(n=>n.type=="panel") && showingPanel && story.Effects.Exists(NeedsClearStage))
+                yield return Panel(false,.15f);
+            foreach(var e in story.Effects)
+            {
+                if(FastForward)break;
+                switch(e.type)
+                {
+                    case "background":SetArt(backdrop,e.asset);break;
+                    case "crossfade":yield return Dissolve(e.asset,e.seconds);break;
+                    case "portrait":
+                        bool show=!string.IsNullOrEmpty(e.asset);
+                        float length=actor.enabled&&show?e.seconds*.5f:e.seconds;
+                        if(actor.enabled)yield return Fade(actor,actor.color.a,0,length);
+                        SetActor(e.asset,e.x,e.y,e.width,e.height);
+                        if(show)yield return Fade(actor,0,1,length);
+                        break;
+                    case "panel":
+                        if(e.value=="show")Prepare();
+                        yield return Panel(e.value=="show",e.seconds);
+                        break;
+                    case "caption":yield return KeyText(e);break;
+                    case "brightness":yield return Fade(night,night.color.a,1-e.amount,e.seconds);break;
+                    case "light":yield return CueLight(e);break;
+                    case "shake":yield return Shake(e.amount,e.seconds);break;
+                    case "sound":audioDesk.Play(e.asset);break;
+                    case "music":audioDesk.Music(e.asset,e.seconds);break;
+                    case "ambience":audioDesk.Ambience(e.asset);break;
+                    case "clue":audioDesk.Play("clue");Notice("已获得线索    "+story.GetClue(e.asset).name);break;
+                    case "fade":
+                        curtain.color=A(Color.black,e.value=="in"?1:0);
+                        yield return Fade(curtain,curtain.color.a,e.value=="in"?0:1,e.seconds);
+                        break;
+                }
+            }
+            if(curtain.color.a>.01f)yield return Fade(curtain,curtain.color.a,0,.25f);
+            Prepare();
+            if(!showingPanel)yield return Panel(true,restored?.12f:.23f);
+            #if UNITY_EDITOR || DEBUG
+            if(skipRequested){ApplyState(story.State,0);skipRequested=false;}
+            #endif
+            pageGroup.blocksRaycasts=true;
+            busy=false;
+            if(story.Current.type=="ending")Ending();
+        }
+
+        IEnumerator Fade(Graphic g,float from,float to,float seconds) =>
+            Animate(seconds,t=>g.color=A(g.color,Mathf.SmoothStep(from,to,t)));
+
+        void OpenWindow(RectTransform window,float duration,bool inspection)
+        {
+            windowMotion=StartCoroutine(WindowTween(window,duration,inspection,null));
+        }
+
+        void CloseItem(float seconds,Action after)
+        {
+            if(windowMotion!=null)return;
+            windowMotion=StartCoroutine(WindowTween((RectTransform)overlay.Find("Window"),seconds,true,after));
+        }
+
+        IEnumerator WindowTween(RectTransform window,float duration,bool inspection,Action after)
+        {
+            var origin=window.anchoredPosition;
+            var item=inspection?window.Find("Item") as RectTransform:null;
+            yield return Animate(duration,t=>
+            {
+                float v=after==null?1-Mathf.Pow(1-t,3):1-t*t;
+                veil.alpha=v;
+                window.anchoredPosition=origin+Vector2.down*((inspection?42:16)*(1-v));
+                window.localScale=Vector3.one*Mathf.Lerp(inspection?.84f:.97f,1,v);
+                if(item)
+                {
+                    item.localScale=Vector3.one*Mathf.Lerp(.68f,1,v);
+                    item.localRotation=Quaternion.Euler(0,0,(1-v)*-7);
+                }
+            });
+            windowMotion=null;
+            #if UNITY_EDITOR || DEBUG
+            if(!busy)skipRequested=false;
+            #endif
+            after?.Invoke();
+        }
+    }
+}

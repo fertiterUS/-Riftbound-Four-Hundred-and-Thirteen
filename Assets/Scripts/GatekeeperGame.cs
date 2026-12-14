@@ -18,13 +18,23 @@ namespace Gatekeeper
         Action back;
         string storage;
         public NarrativeManager Narrative => story;
-        public bool InTransition => busy;
+        public bool InTransition => busy || windowMotion!=null;
         public string StoragePath => storage;
 
         void Start()
         {
             Application.targetFrameRate=60;
             storage=Path.Combine(Application.persistentDataPath,"V01");
+            #if UNITY_EDITOR || DEBUG
+            storage=Path.Combine(Application.persistentDataPath,"Workshop");
+            #endif
+            #if UNITY_EDITOR
+            const string previewKey="Gatekeeper.PreviewNode";
+            string preview=UnityEditor.SessionState.GetString(previewKey,"");
+            UnityEditor.SessionState.EraseString(previewKey);
+            if(!string.IsNullOrEmpty(preview))
+                storage=Path.Combine(Application.temporaryCachePath,"GatekeeperPreview",Guid.NewGuid().ToString("N"));
+            #endif
             #if GK_ACCEPTANCE || UNITY_EDITOR
             string[] args=Environment.GetCommandLineArgs();
             int test=Array.IndexOf(args,"-gatekeeper-test");
@@ -42,6 +52,12 @@ namespace Gatekeeper
                 saves=new SaveShelf(storage,json);
                 ReadPreferences();
                 Home();
+                #if UNITY_EDITOR || DEBUG
+                if(Debug.isDebugBuild || Application.isEditor)BuildWorkshop();
+                #endif
+                #if UNITY_EDITOR
+                if(!string.IsNullOrEmpty(preview))JumpForPreview(preview);
+                #endif
             }
             catch(Exception e)
             {
@@ -76,14 +92,23 @@ namespace Gatekeeper
             Close();
             busy=false;
             autoplay=false;
+            showingPanel=false;
+            PanelPose(0);
+            page.gameObject.SetActive(false);
             play.gameObject.SetActive(false);
             menu.gameObject.SetActive(true);
             toast.gameObject.SetActive(false);
             curtain.color=Color.clear;
-            bool manual=false;
-            for(int i=1;i<=3;i++)manual|=saves.Info(i).occupied;
+            var auto=saves.Info(0);
+            bool manual=auto.occupied&&!auto.valid;
+            bool canLoad=auto.valid;
+            for(int i=1;i<=3;i++)
+            {
+                var slot=saves.Info(i);
+                manual|=slot.occupied;
+                canLoad|=slot.valid;
+            }
             archiveButton.gameObject.SetActive(manual);
-            bool canLoad=manual||saves.Info(0).occupied;
             continueButton.interactable=canLoad;
             continueButton.GetComponentInChildren<TextMeshProUGUI>().color=canLoad?ivory:A(dim,.45f);
             audioDesk.Music(labels.theme,1);
@@ -107,9 +132,7 @@ namespace Gatekeeper
         void Begin()
         {
             autoplay=false;
-            actor.enabled=false;
-            backdrop.enabled=false;
-            audioDesk.Music("",.5f);audioDesk.Ambience("");
+            ApplyState(null,.5f);
             Run(()=>
             {
                 story.Start();
@@ -126,18 +149,17 @@ namespace Gatekeeper
 
         void Load(int slot)
         {
+            var info=saves.Info(slot);
             try { story.Restore(saves.Load(slot)); }
             catch(Exception e) { Notice(e.Message);return; }
             autoplay=false;
-            var s=story.State;
-            SetArt(backdrop,s.background);
-            SetActor(s.portrait,s.x,s.y,s.width,s.height);
-            audioDesk.Music(s.music,.7f);
-            audioDesk.Ambience(s.ambience);
-            Run(null,true);
+            ApplyState(story.State,.7f);
+            // Reopening an intact autosave must not overwrite its distinct previous-page backup.
+            Run(null,true,slot!=0 || info.error.Length>0);
+            if(info.error.Length>0)Notice(info.error);
         }
 
-        void Run(Action change,bool restored=false)
+        void Run(Action change,bool restored=false,bool autosave=true)
         {
             if(busy)return;
             Close();
@@ -147,9 +169,11 @@ namespace Gatekeeper
             busy=true;
             menu.gameObject.SetActive(false);
             play.gameObject.SetActive(true);
-            page.gameObject.SetActive(false);
+            pageGroup.blocksRaycasts=false;
             ClearRows(actions);
-            try { saves.Save(0,story.State); }
+            ClearRows(foreground);
+            ClearRows(regions);
+            try { if(autosave)saves.Save(0,story.State); }
             catch(Exception e) { Notice(e.Message); }
             StartCoroutine(ShowPage(restored));
         }
@@ -167,61 +191,26 @@ namespace Gatekeeper
             if(actor.enabled) Place(actor.rectTransform,x,y,w,h);
         }
 
-        static IEnumerator Fade(Graphic g,float from,float to,float seconds)
+        void PaintPage(bool restored)
         {
-            for(float t=0;t<seconds;t+=Time.unscaledDeltaTime)
-            {
-                g.color=A(g.color,Mathf.SmoothStep(from,to,t/seconds));
-                yield return null;
-            }
-            g.color=A(g.color,to);
-        }
-
-        IEnumerator ShowPage(bool restored)
-        {
-            foreach(var e in story.Effects)
-            {
-                switch(e.type)
-                {
-                    case "background": SetArt(backdrop,e.asset); break;
-                    case "portrait":
-                        bool show=!string.IsNullOrEmpty(e.asset);
-                        float length=actor.enabled&&show?e.seconds*.5f:e.seconds;
-                        if(actor.enabled)yield return Fade(actor,actor.color.a,0,length);
-                        SetActor(e.asset,e.x,e.y,e.width,e.height);
-                        if(show) yield return Fade(actor,0,1,length);
-                        break;
-                    case "sound":audioDesk.Play(e.asset);break;
-                    case "music":audioDesk.Music(e.asset,e.seconds);break;
-                    case "ambience":audioDesk.Ambience(e.asset);break;
-                    case "clue":audioDesk.Play("clue");Notice("已获得线索    "+story.GetClue(e.asset).name);break;
-                    case "fade":
-                        curtain.color=A(Color.black,e.value=="in"?1:0);
-                        yield return Fade(curtain,curtain.color.a,e.value=="in"?0:1,e.seconds);
-                        break;
-                }
-            }
-            // A standalone fade-out should never leave the next interactive page inaccessible.
-            if(curtain.color.a>.01f) yield return Fade(curtain,curtain.color.a,0,.25f);
             var n=story.Current;
             if(n.pauseAuto || n.type=="ending")autoplay=false;
             page.gameObject.SetActive(true);
+            advanceTarget.raycastTarget=n.type=="dialogue";
             speaker.text=string.IsNullOrEmpty(n.speaker)?labels.narrator:n.speaker;
             noteCount.text=labels.notes+"  "+story.State.clues.Count;
             line.text=n.text;
+            line.gameObject.SetActive(n.type!="choice");
             line.maxVisibleCharacters=int.MaxValue;
-            line.ForceMeshUpdate();
-            count=line.textInfo.characterCount;
+            if(n.type!="choice")line.ForceMeshUpdate();
+            count=n.type=="choice"?0:line.textInfo.characterCount;
             letters=restored||n.type!="dialogue"?count:0;
             line.maxVisibleCharacters=(int)letters;
             dwell=0;
-            line.gameObject.SetActive(n.type!="choice");
             if(n.type=="choice") Options(0);
             if(n.type=="investigate")
                 foreach(var item in story.Hotspots)Hotspot(item);
-            busy=false;
             UpdateHint();
-            if(n.type=="ending") Ending();
         }
 
         void UpdateHint()
@@ -248,9 +237,14 @@ namespace Gatekeeper
 
         void Update()
         {
+            if(!overlay)return;
+            TickAtmosphere();
+            #if UNITY_EDITOR || DEBUG
+            if(TickWorkshop())return;
+            #endif
             if(toast && toast.gameObject.activeSelf && (noticeTime-=Time.unscaledDeltaTime)<=0)
                 toast.gameObject.SetActive(false);
-            if(busy || !overlay)return;
+            if(InTransition)return;
             if(UnityEngine.InputSystem.Keyboard.current?.escapeKey.wasPressedThisFrame==true)
             {
                 if(overlay.gameObject.activeSelf)back?.Invoke();
@@ -289,12 +283,14 @@ namespace Gatekeeper
 
         void Hotspot(StoryItem item)
         {
-            var r=Box(actions,item.id,item.x,item.y,item.width,item.height);
-            Sign(r,"Shadow",Mark.Glow,-8,item.height*.45f,item.width+16,item.height*.64f,A(Color.black,.86f));
-            ArtBox(r,"Object",0,0,item.width,item.height,item.image);
+            var prop=Box(foreground,item.id,item.x,item.y,item.width,item.height);
+            Sign(prop,"Shadow",Mark.Glow,-8,item.height*.45f,item.width+16,item.height*.64f,A(Color.black,.86f));
+            ArtBox(prop,"Object",0,0,item.width,item.height,item.image);
+            var r=Box(regions,item.id,item.x,item.y,item.width,item.height);
             float width=Mathf.Max(200,item.width);
+            width=Mathf.Min(1860,width);
             float left=Mathf.Clamp(item.x+(item.width-width)/2,20,1900-width)-item.x;
-            float top=item.y+item.height>645?-65:item.height+8;
+            float top=item.y+item.height>645?Mathf.Max(0,item.y-65)-item.y:item.height+8;
             var tab=Btn(r,"Inspect",item.name,left,top,width,57,()=>Inspect(item),true,25,Mark.Compass);
             var hit=Part<Image>(r);hit.color=Color.clear;
             Click(hit,()=>Inspect(item)).targetGraphic=tab.targetGraphic;
