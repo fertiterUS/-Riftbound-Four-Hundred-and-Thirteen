@@ -17,6 +17,9 @@ namespace Gatekeeper
         TextMeshProUGUI cardText;
         float intensity;
         bool showingPanel;
+        #if UNITY_EDITOR || GK_ACCEPTANCE
+        readonly bool accelerated=Array.IndexOf(Environment.GetCommandLineArgs(),"-v04-test")>=0;
+        #endif
         Coroutine windowMotion;
         Vector2 restPoint;
         #if UNITY_EDITOR || DEBUG
@@ -106,6 +109,9 @@ namespace Gatekeeper
 
         IEnumerator Animate(float seconds,Action<float> sample)
         {
+            #if UNITY_EDITOR || GK_ACCEPTANCE
+            if(accelerated && seconds>0)seconds=.003f;
+            #endif
             for(float t=0;t<seconds && !FastForward;t+=Time.unscaledDeltaTime)
             {
                 sample(t/seconds);
@@ -233,7 +239,8 @@ namespace Gatekeeper
             #endif
             pageGroup.blocksRaycasts=true;
             busy=false;
-            if(story.Current.type=="ending")Ending();
+            if(Official && story.Reading)Reader();
+            else if(story.Current.type=="ending")Ending();
         }
 
         IEnumerator Fade(Graphic g,float from,float to,float seconds) =>

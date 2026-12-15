@@ -148,7 +148,8 @@ namespace Gatekeeper
             {
                 story.DebugSet(variable.text.Trim(),newValue.text);
                 saves.Save(0,story.State);
-                if(story.Current.type=="choice")Options(0);
+                if(Official)RefreshDesk();
+                else if(story.Current.type=="choice")Options(0);
                 RefreshState();
                 toolStatus.text="已更新变量    "+variable.text;
             }

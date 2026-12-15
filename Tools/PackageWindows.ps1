@@ -17,7 +17,7 @@ if (Select-String -LiteralPath (Join-Path $data 'RuntimeInitializeOnLoads.json')
     throw 'Test runner present in release'
 }
 Write-Output 'PASS Game entry present, editor, acceptance and workshop methods excluded.'
-foreach ($name in 'story.json','formal.json','ui.json','FONT-LICENSE.txt') {
+foreach ($name in 'campaign.json','ui.json','FONT-LICENSE.txt') {
     $src = Join-Path $project "Assets/StreamingAssets/$name"
     $copy = Join-Path $data "StreamingAssets/$name"
     if ((Get-FileHash -LiteralPath $src).Hash -ne (Get-FileHash -LiteralPath $copy).Hash) {throw "Rebuild required for $name"}

@@ -1,0 +1,4100 @@
+{
+  "stage": 4,
+  "sources": {
+    "P00": {
+      "nodes": [
+        "P00_menu",
+        "P00"
+      ],
+      "lines": {},
+      "options": {
+        "start": {
+          "page": "P00_menu",
+          "next": "A1_01",
+          "target": "A1_01",
+          "feedback": []
+        }
+      },
+      "stage": [
+        "BG_TITLE",
+        "L_DIM",
+        null
+      ]
+    },
+    "A1_01": {
+      "nodes": [
+        "A1_01_open_shift_F001",
+        "A1_01_menu",
+        "A1_01_e8",
+        "A1_01_L007",
+        "A1_01_L006",
+        "A1_01_e9",
+        "A1_01_L005",
+        "A1_01_L004",
+        "A1_01_e10",
+        "A1_01_L003",
+        "A1_01_L002",
+        "A1_01_e11",
+        "A1_01_L001",
+        "A1_01",
+        "A1_01_e1",
+        "A1_01_e2",
+        "A1_01_e3",
+        "A1_01_e4",
+        "A1_01_e5",
+        "A1_01_e6",
+        "A1_01_e7"
+      ],
+      "lines": {
+        "A1_01_open_shift_F001": "A1_01_open_shift_F001",
+        "A1_01_L007": "A1_01_L007",
+        "A1_01_L006": "A1_01_L006",
+        "A1_01_L005": "A1_01_L005",
+        "A1_01_L004": "A1_01_L004",
+        "A1_01_L003": "A1_01_L003",
+        "A1_01_L002": "A1_01_L002",
+        "A1_01_L001": "A1_01_L001"
+      },
+      "options": {
+        "open_shift": {
+          "page": "A1_01_menu",
+          "next": "A1_01_open_shift_F001",
+          "target": "A1_02",
+          "feedback": [
+            "A1_01_open_shift_F001"
+          ]
+        }
+      },
+      "stage": [
+        "BG_ROOM",
+        "L_DAY",
+        "POR_CELINE"
+      ]
+    },
+    "A1_02": {
+      "nodes": [
+        "A1_02_names_F003",
+        "A1_02_names_F002",
+        "A1_02_names_F001",
+        "A1_02_e1",
+        "A1_02_tokens_F003",
+        "A1_02_tokens_F002",
+        "A1_02_tokens_F001",
+        "A1_02_e2",
+        "A1_02_menu",
+        "A1_02_L009",
+        "A1_02_e10",
+        "A1_02_L008",
+        "A1_02_L007",
+        "A1_02_e11",
+        "A1_02_L006",
+        "A1_02_L005",
+        "A1_02_e12",
+        "A1_02_L004",
+        "A1_02_e13",
+        "A1_02_L003",
+        "A1_02_e14",
+        "A1_02_L002",
+        "A1_02_L001",
+        "A1_02",
+        "A1_02_e3",
+        "A1_02_e4",
+        "A1_02_e5",
+        "A1_02_e6",
+        "A1_02_e7",
+        "A1_02_e8",
+        "A1_02_e9"
+      ],
+      "lines": {
+        "A1_02_names_F003": "A1_02_names_F003",
+        "A1_02_names_F002": "A1_02_names_F002",
+        "A1_02_names_F001": "A1_02_names_F001",
+        "A1_02_tokens_F003": "A1_02_tokens_F003",
+        "A1_02_tokens_F002": "A1_02_tokens_F002",
+        "A1_02_tokens_F001": "A1_02_tokens_F001",
+        "A1_02_L009": "A1_02_L009",
+        "A1_02_L008": "A1_02_L008",
+        "A1_02_L007": "A1_02_L007",
+        "A1_02_L006": "A1_02_L006",
+        "A1_02_L005": "A1_02_L005",
+        "A1_02_L004": "A1_02_L004",
+        "A1_02_L003": "A1_02_L003",
+        "A1_02_L002": "A1_02_L002",
+        "A1_02_L001": "A1_02_L001"
+      },
+      "options": {
+        "names": {
+          "page": "A1_02_menu",
+          "next": "A1_02_e1",
+          "target": "A1_03",
+          "feedback": [
+            "A1_02_names_F001",
+            "A1_02_names_F002",
+            "A1_02_names_F003"
+          ]
+        },
+        "tokens": {
+          "page": "A1_02_menu",
+          "next": "A1_02_e2",
+          "target": "A1_03",
+          "feedback": [
+            "A1_02_tokens_F001",
+            "A1_02_tokens_F002",
+            "A1_02_tokens_F003"
+          ]
+        }
+      },
+      "stage": [
+        "BG_ROOM",
+        "L_DAY",
+        "POR_MARE"
+      ]
+    },
+    "A1_03": {
+      "nodes": [
+        "A1_03_store_F002",
+        "A1_03_store_F001",
+        "A1_03_e1",
+        "A1_03_menu",
+        "A1_03_e8",
+        "A1_03_L010",
+        "A1_03_L009",
+        "A1_03_e9",
+        "A1_03_L008",
+        "A1_03_L007",
+        "A1_03_L006",
+        "A1_03_L005",
+        "A1_03_e10",
+        "A1_03_L004",
+        "A1_03_L003",
+        "A1_03_L002",
+        "A1_03_L001",
+        "A1_03",
+        "A1_03_e2",
+        "A1_03_e3",
+        "A1_03_e4",
+        "A1_03_e5",
+        "A1_03_e6",
+        "A1_03_e7"
+      ],
+      "lines": {
+        "A1_03_store_F002": "A1_03_store_F002",
+        "A1_03_store_F001": "A1_03_store_F001",
+        "A1_03_L010": "A1_03_L010",
+        "A1_03_L009": "A1_03_L009",
+        "A1_03_L008": "A1_03_L008",
+        "A1_03_L007": "A1_03_L007",
+        "A1_03_L006": "A1_03_L006",
+        "A1_03_L005": "A1_03_L005",
+        "A1_03_L004": "A1_03_L004",
+        "A1_03_L003": "A1_03_L003",
+        "A1_03_L002": "A1_03_L002",
+        "A1_03_L001": "A1_03_L001"
+      },
+      "options": {
+        "store": {
+          "page": "A1_03_menu",
+          "next": "A1_03_e1",
+          "target": "A1_04",
+          "feedback": [
+            "A1_03_store_F001",
+            "A1_03_store_F002"
+          ]
+        }
+      },
+      "stage": [
+        "BG_ROOM",
+        "L_DAY",
+        "POR_MARE"
+      ]
+    },
+    "A1_04": {
+      "nodes": [
+        "A1_04_take_post_F001",
+        "A1_04_menu",
+        "A1_04_e8",
+        "A1_04_L007",
+        "A1_04_L006",
+        "A1_04_e9",
+        "A1_04_L005",
+        "A1_04_L004",
+        "A1_04_e10",
+        "A1_04_L003",
+        "A1_04_e11",
+        "A1_04_L002",
+        "A1_04_e12",
+        "A1_04_L001",
+        "A1_04",
+        "A1_04_e1",
+        "A1_04_e2",
+        "A1_04_e3",
+        "A1_04_e4",
+        "A1_04_e5",
+        "A1_04_e6",
+        "A1_04_e7"
+      ],
+      "lines": {
+        "A1_04_take_post_F001": "A1_04_take_post_F001",
+        "A1_04_L007": "A1_04_L007",
+        "A1_04_L006": "A1_04_L006",
+        "A1_04_L005": "A1_04_L005",
+        "A1_04_L004": "A1_04_L004",
+        "A1_04_L003": "A1_04_L003",
+        "A1_04_L002": "A1_04_L002",
+        "A1_04_L001": "A1_04_L001"
+      },
+      "options": {
+        "take_post": {
+          "page": "A1_04_menu",
+          "next": "A1_04_take_post_F001",
+          "target": "A2_01",
+          "feedback": [
+            "A1_04_take_post_F001"
+          ]
+        }
+      },
+      "stage": [
+        "BG_ROOM",
+        "L_DAY",
+        "POR_NOEL"
+      ]
+    },
+    "A2_01": {
+      "nodes": [
+        "A2_01_e1",
+        "A2_01_temporary_pass_F002",
+        "A2_01_temporary_pass_F001",
+        "A2_01_menu",
+        "A2_01_L007",
+        "A2_01_e10",
+        "A2_01_L006",
+        "A2_01_e11",
+        "A2_01_L005",
+        "A2_01_e12",
+        "A2_01_L004",
+        "A2_01_L003",
+        "A2_01_e13",
+        "A2_01_L002",
+        "A2_01_e14",
+        "A2_01_L001",
+        "A2_01",
+        "A2_01_e2",
+        "A2_01_e3",
+        "A2_01_e4",
+        "A2_01_e5",
+        "A2_01_e6",
+        "A2_01_e7",
+        "A2_01_e8",
+        "A2_01_e9"
+      ],
+      "lines": {
+        "A2_01_temporary_pass_F002": "A2_01_temporary_pass_F002",
+        "A2_01_temporary_pass_F001": "A2_01_temporary_pass_F001",
+        "A2_01_L007": "A2_01_L007",
+        "A2_01_L006": "A2_01_L006",
+        "A2_01_L005": "A2_01_L005",
+        "A2_01_L004": "A2_01_L004",
+        "A2_01_L003": "A2_01_L003",
+        "A2_01_L002": "A2_01_L002",
+        "A2_01_L001": "A2_01_L001"
+      },
+      "options": {
+        "temporary_pass": {
+          "page": "A2_01_menu",
+          "next": "A2_01_temporary_pass_F001",
+          "target": "A2_02",
+          "feedback": [
+            "A2_01_temporary_pass_F001",
+            "A2_01_temporary_pass_F002"
+          ]
+        }
+      },
+      "stage": [
+        "BG_ROOM",
+        "L_DAY",
+        "POR_RISA"
+      ]
+    },
+    "A2_02": {
+      "nodes": [
+        "A2_02_copy_order_F002",
+        "A2_02_copy_order_F001",
+        "A2_02_e1",
+        "A2_02_log_order_F002",
+        "A2_02_log_order_F001",
+        "A2_02_e2",
+        "A2_02_menu",
+        "A2_02_L008",
+        "A2_02_e10",
+        "A2_02_L007",
+        "A2_02_L006",
+        "A2_02_L005",
+        "A2_02_L004",
+        "A2_02_L003",
+        "A2_02_L002",
+        "A2_02_L001",
+        "A2_02",
+        "A2_02_e3",
+        "A2_02_e4",
+        "A2_02_e5",
+        "A2_02_e6",
+        "A2_02_e7",
+        "A2_02_e8",
+        "A2_02_e9"
+      ],
+      "lines": {
+        "A2_02_copy_order_F002": "A2_02_copy_order_F002",
+        "A2_02_copy_order_F001": "A2_02_copy_order_F001",
+        "A2_02_log_order_F002": "A2_02_log_order_F002",
+        "A2_02_log_order_F001": "A2_02_log_order_F001",
+        "A2_02_L008": "A2_02_L008",
+        "A2_02_L007": "A2_02_L007",
+        "A2_02_L006": "A2_02_L006",
+        "A2_02_L005": "A2_02_L005",
+        "A2_02_L004": "A2_02_L004",
+        "A2_02_L003": "A2_02_L003",
+        "A2_02_L002": "A2_02_L002",
+        "A2_02_L001": "A2_02_L001"
+      },
+      "options": {
+        "copy_order": {
+          "page": "A2_02_menu",
+          "next": "A2_02_e1",
+          "target": "A2_03",
+          "feedback": [
+            "A2_02_copy_order_F001",
+            "A2_02_copy_order_F002"
+          ]
+        },
+        "log_order": {
+          "page": "A2_02_menu",
+          "next": "A2_02_e2",
+          "target": "A2_03",
+          "feedback": [
+            "A2_02_log_order_F001",
+            "A2_02_log_order_F002"
+          ]
+        }
+      },
+      "stage": [
+        "BG_ROOM",
+        "L_DAY",
+        null
+      ]
+    },
+    "A2_03": {
+      "nodes": [
+        "A2_03_count_400_F003",
+        "A2_03_e1",
+        "A2_03_count_400_F002",
+        "A2_03_count_400_F001",
+        "A2_03_count_399_F002",
+        "A2_03_e2",
+        "A2_03_count_399_F001",
+        "A2_03_menu",
+        "A2_03_L004",
+        "A2_03_e10",
+        "A2_03_L003",
+        "A2_03_e11",
+        "A2_03_L002",
+        "A2_03_e12",
+        "A2_03_L001",
+        "A2_03",
+        "A2_03_e3",
+        "A2_03_e4",
+        "A2_03_e5",
+        "A2_03_e6",
+        "A2_03_e7",
+        "A2_03_e8",
+        "A2_03_e9"
+      ],
+      "lines": {
+        "A2_03_count_400_F003": "A2_03_count_400_F003",
+        "A2_03_count_400_F002": "A2_03_count_400_F002",
+        "A2_03_count_400_F001": "A2_03_count_400_F001",
+        "A2_03_count_399_F002": "A2_03_count_399_F002",
+        "A2_03_count_399_F001": "A2_03_count_399_F001",
+        "A2_03_L004": "A2_03_L004",
+        "A2_03_L003": "A2_03_L003",
+        "A2_03_L002": "A2_03_L002",
+        "A2_03_L001": "A2_03_L001"
+      },
+      "options": {
+        "count_400": {
+          "page": "A2_03_menu",
+          "next": "A2_03_count_400_F001",
+          "target": "A2_04",
+          "feedback": [
+            "A2_03_count_400_F001",
+            "A2_03_count_400_F002",
+            "A2_03_count_400_F003"
+          ]
+        },
+        "count_399": {
+          "page": "A2_03_menu",
+          "next": "A2_03_e2",
+          "target": "A2_03",
+          "feedback": [
+            "A2_03_count_399_F001",
+            "A2_03_count_399_F002"
+          ]
+        }
+      },
+      "stage": [
+        "BG_ROOM",
+        "L_DAY",
+        "POR_NOEL"
+      ]
+    },
+    "A2_04": {
+      "nodes": [
+        "A2_04_named_contact_F003",
+        "A2_04_e1",
+        "A2_04_named_contact_F002",
+        "A2_04_named_contact_F001",
+        "A2_04_e2",
+        "A2_04_e3",
+        "A2_04_group_contact_F002",
+        "A2_04_group_contact_F001",
+        "A2_04_e4",
+        "A2_04_menu",
+        "A2_04_L007",
+        "A2_04_L006",
+        "A2_04_e12",
+        "A2_04_L005",
+        "A2_04_e13",
+        "A2_04_L004",
+        "A2_04_e14",
+        "A2_04_L003",
+        "A2_04_L002",
+        "A2_04_e15",
+        "A2_04_L001",
+        "A2_04",
+        "A2_04_e5",
+        "A2_04_e6",
+        "A2_04_e7",
+        "A2_04_e8",
+        "A2_04_e9",
+        "A2_04_e10",
+        "A2_04_e11"
+      ],
+      "lines": {
+        "A2_04_named_contact_F003": "A2_04_named_contact_F003",
+        "A2_04_named_contact_F002": "A2_04_named_contact_F002",
+        "A2_04_named_contact_F001": "A2_04_named_contact_F001",
+        "A2_04_group_contact_F002": "A2_04_group_contact_F002",
+        "A2_04_group_contact_F001": "A2_04_group_contact_F001",
+        "A2_04_L007": "A2_04_L007",
+        "A2_04_L006": "A2_04_L006",
+        "A2_04_L005": "A2_04_L005",
+        "A2_04_L004": "A2_04_L004",
+        "A2_04_L003": "A2_04_L003",
+        "A2_04_L002": "A2_04_L002",
+        "A2_04_L001": "A2_04_L001"
+      },
+      "options": {
+        "named_contact": {
+          "page": "A2_04_menu",
+          "next": "A2_04_e2",
+          "target": "A2_05",
+          "feedback": [
+            "A2_04_named_contact_F001",
+            "A2_04_named_contact_F002",
+            "A2_04_named_contact_F003"
+          ]
+        },
+        "group_contact": {
+          "page": "A2_04_menu",
+          "next": "A2_04_e4",
+          "target": "A2_05",
+          "feedback": [
+            "A2_04_group_contact_F001",
+            "A2_04_group_contact_F002"
+          ]
+        }
+      },
+      "stage": [
+        "BG_ROOM",
+        "L_DAY",
+        "POR_RISA"
+      ]
+    },
+    "A2_05": {
+      "nodes": [
+        "A2_05_finish_rescue_F001",
+        "A2_05_e1",
+        "A2_05_menu",
+        "A2_05_L007",
+        "A2_05_e8",
+        "A2_05_L006",
+        "A2_05_L005",
+        "A2_05_L004",
+        "A2_05_L003",
+        "A2_05_L002",
+        "A2_05_e9",
+        "A2_05_L001",
+        "A2_05",
+        "A2_05_e2",
+        "A2_05_e3",
+        "A2_05_e4",
+        "A2_05_e5",
+        "A2_05_e6",
+        "A2_05_e7"
+      ],
+      "lines": {
+        "A2_05_finish_rescue_F001": "A2_05_finish_rescue_F001",
+        "A2_05_L007": "A2_05_L007",
+        "A2_05_L006": "A2_05_L006",
+        "A2_05_L005": "A2_05_L005",
+        "A2_05_L004": "A2_05_L004",
+        "A2_05_L003": "A2_05_L003",
+        "A2_05_L002": "A2_05_L002",
+        "A2_05_L001": "A2_05_L001"
+      },
+      "options": {
+        "finish_rescue": {
+          "page": "A2_05_menu",
+          "next": "A2_05_e1",
+          "target": "A3_01",
+          "feedback": [
+            "A2_05_finish_rescue_F001"
+          ]
+        }
+      },
+      "stage": [
+        "BG_ROOM",
+        "L_DAY",
+        "POR_CELINE"
+      ]
+    },
+    "A3_01": {
+      "nodes": [
+        "A3_01_separate_failure_F003",
+        "A3_01_e1",
+        "A3_01_separate_failure_F002",
+        "A3_01_separate_failure_F001",
+        "A3_01_e2",
+        "A3_01_e3",
+        "A3_01_general_delay_F002",
+        "A3_01_general_delay_F001",
+        "A3_01_e4",
+        "A3_01_menu",
+        "A3_01_e14",
+        "A3_01_L008",
+        "A3_01_L007",
+        "A3_01_e15",
+        "A3_01_L006",
+        "A3_01_L005",
+        "A3_01_L004",
+        "A3_01_L003",
+        "A3_01_L002",
+        "A3_01_e16",
+        "A3_01_L001",
+        "A3_01",
+        "A3_01_e5",
+        "A3_01_e6",
+        "A3_01_e7",
+        "A3_01_e8",
+        "A3_01_e9",
+        "A3_01_e10",
+        "A3_01_e11",
+        "A3_01_e12",
+        "A3_01_e13"
+      ],
+      "lines": {
+        "A3_01_separate_failure_F003": "A3_01_separate_failure_F003",
+        "A3_01_separate_failure_F002": "A3_01_separate_failure_F002",
+        "A3_01_separate_failure_F001": "A3_01_separate_failure_F001",
+        "A3_01_general_delay_F002": "A3_01_general_delay_F002",
+        "A3_01_general_delay_F001": "A3_01_general_delay_F001",
+        "A3_01_L008": "A3_01_L008",
+        "A3_01_L007": "A3_01_L007",
+        "A3_01_L006": "A3_01_L006",
+        "A3_01_L005": "A3_01_L005",
+        "A3_01_L004": "A3_01_L004",
+        "A3_01_L003": "A3_01_L003",
+        "A3_01_L002": "A3_01_L002",
+        "A3_01_L001": "A3_01_L001"
+      },
+      "options": {
+        "separate_failure": {
+          "page": "A3_01_menu",
+          "next": "A3_01_e2",
+          "target": "A3_02",
+          "feedback": [
+            "A3_01_separate_failure_F001",
+            "A3_01_separate_failure_F002",
+            "A3_01_separate_failure_F003"
+          ]
+        },
+        "general_delay": {
+          "page": "A3_01_menu",
+          "next": "A3_01_e4",
+          "target": "A3_02",
+          "feedback": [
+            "A3_01_general_delay_F001",
+            "A3_01_general_delay_F002"
+          ]
+        }
+      },
+      "stage": [
+        "BG_ROOM",
+        "L_OVERCAST",
+        "POR_NOEL"
+      ]
+    },
+    "A3_02": {
+      "nodes": [
+        "A3_02_e1",
+        "A3_02_tell_facts_F003",
+        "A3_02_e2",
+        "A3_02_tell_facts_F002",
+        "A3_02_tell_facts_F001",
+        "A3_02_e3",
+        "A3_02_e4",
+        "A3_02_promise_notice_F004",
+        "A3_02_promise_notice_F003",
+        "A3_02_e5",
+        "A3_02_promise_notice_F002",
+        "A3_02_promise_notice_F001",
+        "A3_02_e6",
+        "A3_02_e7",
+        "A3_02_e8",
+        "A3_02_refer_written_F004",
+        "A3_02_refer_written_F003",
+        "A3_02_e9",
+        "A3_02_refer_written_F002",
+        "A3_02_refer_written_F001",
+        "A3_02_e10",
+        "A3_02_menu",
+        "A3_02_e18",
+        "A3_02_L005",
+        "A3_02_L004",
+        "A3_02_e19",
+        "A3_02_L003",
+        "A3_02_L002",
+        "A3_02_e20",
+        "A3_02_L001",
+        "A3_02",
+        "A3_02_e11",
+        "A3_02_e12",
+        "A3_02_e13",
+        "A3_02_e14",
+        "A3_02_e15",
+        "A3_02_e16",
+        "A3_02_e17"
+      ],
+      "lines": {
+        "A3_02_tell_facts_F003": "A3_02_tell_facts_F003",
+        "A3_02_tell_facts_F002": "A3_02_tell_facts_F002",
+        "A3_02_tell_facts_F001": "A3_02_tell_facts_F001",
+        "A3_02_promise_notice_F004": "A3_02_promise_notice_F004",
+        "A3_02_promise_notice_F003": "A3_02_promise_notice_F003",
+        "A3_02_promise_notice_F002": "A3_02_promise_notice_F002",
+        "A3_02_promise_notice_F001": "A3_02_promise_notice_F001",
+        "A3_02_refer_written_F004": "A3_02_refer_written_F004",
+        "A3_02_refer_written_F003": "A3_02_refer_written_F003",
+        "A3_02_refer_written_F002": "A3_02_refer_written_F002",
+        "A3_02_refer_written_F001": "A3_02_refer_written_F001",
+        "A3_02_L005": "A3_02_L005",
+        "A3_02_L004": "A3_02_L004",
+        "A3_02_L003": "A3_02_L003",
+        "A3_02_L002": "A3_02_L002",
+        "A3_02_L001": "A3_02_L001"
+      },
+      "options": {
+        "tell_facts": {
+          "page": "A3_02_menu",
+          "next": "A3_02_e3",
+          "target": "A3_03",
+          "feedback": [
+            "A3_02_tell_facts_F001",
+            "A3_02_tell_facts_F002",
+            "A3_02_tell_facts_F003"
+          ]
+        },
+        "promise_notice": {
+          "page": "A3_02_menu",
+          "next": "A3_02_e6",
+          "target": "A3_03",
+          "feedback": [
+            "A3_02_promise_notice_F001",
+            "A3_02_promise_notice_F002",
+            "A3_02_promise_notice_F003",
+            "A3_02_promise_notice_F004"
+          ]
+        },
+        "refer_written": {
+          "page": "A3_02_menu",
+          "next": "A3_02_e10",
+          "target": "A3_03",
+          "feedback": [
+            "A3_02_refer_written_F001",
+            "A3_02_refer_written_F002",
+            "A3_02_refer_written_F003",
+            "A3_02_refer_written_F004"
+          ]
+        }
+      },
+      "stage": [
+        "BG_ROOM",
+        "L_OVERCAST",
+        "POR_DONA"
+      ]
+    },
+    "A3_03": {
+      "nodes": [
+        "A3_03_e1",
+        "A3_03_advance_pay_F004",
+        "A3_03_advance_pay_F003",
+        "A3_03_e2",
+        "A3_03_advance_pay_F002",
+        "A3_03_advance_pay_F001",
+        "A3_03_e3",
+        "A3_03_e4",
+        "A3_03_e5",
+        "A3_03_regular_pay_F003",
+        "A3_03_regular_pay_F002",
+        "A3_03_regular_pay_F001",
+        "A3_03_e6",
+        "A3_03_menu",
+        "A3_03_L005",
+        "A3_03_e14",
+        "A3_03_L004",
+        "A3_03_L003",
+        "A3_03_e15",
+        "A3_03_L002",
+        "A3_03_L001",
+        "A3_03",
+        "A3_03_e7",
+        "A3_03_e8",
+        "A3_03_e9",
+        "A3_03_e10",
+        "A3_03_e11",
+        "A3_03_e12",
+        "A3_03_e13"
+      ],
+      "lines": {
+        "A3_03_advance_pay_F004": "A3_03_advance_pay_F004",
+        "A3_03_advance_pay_F003": "A3_03_advance_pay_F003",
+        "A3_03_advance_pay_F002": "A3_03_advance_pay_F002",
+        "A3_03_advance_pay_F001": "A3_03_advance_pay_F001",
+        "A3_03_regular_pay_F003": "A3_03_regular_pay_F003",
+        "A3_03_regular_pay_F002": "A3_03_regular_pay_F002",
+        "A3_03_regular_pay_F001": "A3_03_regular_pay_F001",
+        "A3_03_L005": "A3_03_L005",
+        "A3_03_L004": "A3_03_L004",
+        "A3_03_L003": "A3_03_L003",
+        "A3_03_L002": "A3_03_L002",
+        "A3_03_L001": "A3_03_L001"
+      },
+      "options": {
+        "advance_pay": {
+          "page": "A3_03_menu",
+          "next": "A3_03_e3",
+          "target": "A3_04",
+          "feedback": [
+            "A3_03_advance_pay_F001",
+            "A3_03_advance_pay_F002",
+            "A3_03_advance_pay_F003",
+            "A3_03_advance_pay_F004"
+          ]
+        },
+        "regular_pay": {
+          "page": "A3_03_menu",
+          "next": "A3_03_e6",
+          "target": "A3_04",
+          "feedback": [
+            "A3_03_regular_pay_F001",
+            "A3_03_regular_pay_F002",
+            "A3_03_regular_pay_F003"
+          ]
+        }
+      },
+      "stage": [
+        "BG_ROOM",
+        "L_OVERCAST",
+        "POR_CELINE"
+      ]
+    },
+    "A3_04": {
+      "nodes": [
+        "A3_04_e1",
+        "A3_04_e2",
+        "A3_04_signed_petition_F003",
+        "A3_04_e3",
+        "A3_04_signed_petition_F002",
+        "A3_04_signed_petition_F001",
+        "A3_04_e4",
+        "A3_04_e5",
+        "A3_04_e6",
+        "A3_04_routine_petition_F003",
+        "A3_04_e7",
+        "A3_04_routine_petition_F002",
+        "A3_04_routine_petition_F001",
+        "A3_04_e8",
+        "A3_04_menu",
+        "A3_04_e16",
+        "A3_04_L009",
+        "A3_04_L008",
+        "A3_04_e17",
+        "A3_04_L007",
+        "A3_04_e18",
+        "A3_04_L006",
+        "A3_04_L005",
+        "A3_04_e19",
+        "A3_04_L004",
+        "A3_04_e20",
+        "A3_04_L003",
+        "A3_04_L002",
+        "A3_04_e21",
+        "A3_04_L001",
+        "A3_04",
+        "A3_04_e9",
+        "A3_04_e10",
+        "A3_04_e11",
+        "A3_04_e12",
+        "A3_04_e13",
+        "A3_04_e14",
+        "A3_04_e15"
+      ],
+      "lines": {
+        "A3_04_signed_petition_F003": "A3_04_signed_petition_F003",
+        "A3_04_signed_petition_F002": "A3_04_signed_petition_F002",
+        "A3_04_signed_petition_F001": "A3_04_signed_petition_F001",
+        "A3_04_routine_petition_F003": "A3_04_routine_petition_F003",
+        "A3_04_routine_petition_F002": "A3_04_routine_petition_F002",
+        "A3_04_routine_petition_F001": "A3_04_routine_petition_F001",
+        "A3_04_L009": "A3_04_L009",
+        "A3_04_L008": "A3_04_L008",
+        "A3_04_L007": "A3_04_L007",
+        "A3_04_L006": "A3_04_L006",
+        "A3_04_L005": "A3_04_L005",
+        "A3_04_L004": "A3_04_L004",
+        "A3_04_L003": "A3_04_L003",
+        "A3_04_L002": "A3_04_L002",
+        "A3_04_L001": "A3_04_L001"
+      },
+      "options": {
+        "signed_petition": {
+          "page": "A3_04_menu",
+          "next": "A3_04_e4",
+          "target": "A3_05",
+          "feedback": [
+            "A3_04_signed_petition_F001",
+            "A3_04_signed_petition_F002",
+            "A3_04_signed_petition_F003"
+          ]
+        },
+        "routine_petition": {
+          "page": "A3_04_menu",
+          "next": "A3_04_e8",
+          "target": "A3_05",
+          "feedback": [
+            "A3_04_routine_petition_F001",
+            "A3_04_routine_petition_F002",
+            "A3_04_routine_petition_F003"
+          ]
+        }
+      },
+      "stage": [
+        "BG_ROOM",
+        "L_OVERCAST",
+        "POR_CELINE"
+      ]
+    },
+    "A3_05": {
+      "nodes": [
+        "A3_05_register_deadline_F001",
+        "A3_05_menu",
+        "A3_05_e8",
+        "A3_05_e9",
+        "A3_05_L009",
+        "A3_05_L008",
+        "A3_05_L007",
+        "A3_05_L006",
+        "A3_05_L005",
+        "A3_05_e10",
+        "A3_05_L004",
+        "A3_05_L003",
+        "A3_05_e12",
+        "A3_05_e11",
+        "A3_05_L002",
+        "A3_05_e14",
+        "A3_05_e13",
+        "A3_05_L001",
+        "A3_05",
+        "A3_05_e1",
+        "A3_05_e2",
+        "A3_05_e3",
+        "A3_05_e4",
+        "A3_05_e5",
+        "A3_05_e6",
+        "A3_05_e7"
+      ],
+      "lines": {
+        "A3_05_register_deadline_F001": "A3_05_register_deadline_F001",
+        "A3_05_L009": "A3_05_L009",
+        "A3_05_L008": "A3_05_L008",
+        "A3_05_L007": "A3_05_L007",
+        "A3_05_L006": "A3_05_L006",
+        "A3_05_L005": "A3_05_L005",
+        "A3_05_L004": "A3_05_L004",
+        "A3_05_L003": "A3_05_L003",
+        "A3_05_L002": "A3_05_L002",
+        "A3_05_L001": "A3_05_L001"
+      },
+      "options": {
+        "register_deadline": {
+          "page": "A3_05_menu",
+          "next": "A3_05_register_deadline_F001",
+          "target": "A3_06",
+          "feedback": [
+            "A3_05_register_deadline_F001"
+          ]
+        }
+      },
+      "stage": [
+        "BG_ROOM",
+        "L_NIGHT",
+        "POR_NOEL"
+      ]
+    },
+    "A3_06": {
+      "nodes": [
+        "A3_06_handover_night_F002",
+        "A3_06_handover_night_F001",
+        "A3_06_menu",
+        "A3_06_e8",
+        "A3_06_L010",
+        "A3_06_L009",
+        "A3_06_e9",
+        "A3_06_L008",
+        "A3_06_e10",
+        "A3_06_L007",
+        "A3_06_e11",
+        "A3_06_L006",
+        "A3_06_e12",
+        "A3_06_L005",
+        "A3_06_e13",
+        "A3_06_L004",
+        "A3_06_e14",
+        "A3_06_L003",
+        "A3_06_L002",
+        "A3_06_e15",
+        "A3_06_L001",
+        "A3_06",
+        "A3_06_e1",
+        "A3_06_e2",
+        "A3_06_e3",
+        "A3_06_e4",
+        "A3_06_e5",
+        "A3_06_e6",
+        "A3_06_e7"
+      ],
+      "lines": {
+        "A3_06_handover_night_F002": "A3_06_handover_night_F002",
+        "A3_06_handover_night_F001": "A3_06_handover_night_F001",
+        "A3_06_L010": "A3_06_L010",
+        "A3_06_L009": "A3_06_L009",
+        "A3_06_L008": "A3_06_L008",
+        "A3_06_L007": "A3_06_L007",
+        "A3_06_L006": "A3_06_L006",
+        "A3_06_L005": "A3_06_L005",
+        "A3_06_L004": "A3_06_L004",
+        "A3_06_L003": "A3_06_L003",
+        "A3_06_L002": "A3_06_L002",
+        "A3_06_L001": "A3_06_L001"
+      },
+      "options": {
+        "handover_night": {
+          "page": "A3_06_menu",
+          "next": "A3_06_handover_night_F001",
+          "target": "A4_01",
+          "feedback": [
+            "A3_06_handover_night_F001",
+            "A3_06_handover_night_F002"
+          ]
+        }
+      },
+      "stage": [
+        "BG_ROOM",
+        "L_NIGHT",
+        "POR_CELINE"
+      ]
+    },
+    "A4_01": {
+      "nodes": [
+        "A4_01_compare_orders_F001",
+        "A4_01_menu",
+        "A4_01_e7",
+        "A4_01_L008",
+        "A4_01_L007",
+        "A4_01_e8",
+        "A4_01_L006",
+        "A4_01_L005",
+        "A4_01_L004",
+        "A4_01_e9",
+        "A4_01_e10",
+        "A4_01_e11",
+        "A4_01_L003",
+        "A4_01_L002",
+        "A4_01_e12",
+        "A4_01_L001",
+        "A4_01",
+        "A4_01_e1",
+        "A4_01_e2",
+        "A4_01_e3",
+        "A4_01_e4",
+        "A4_01_e5",
+        "A4_01_e6"
+      ],
+      "lines": {
+        "A4_01_compare_orders_F001": "A4_01_compare_orders_F001",
+        "A4_01_L008": "A4_01_L008",
+        "A4_01_L007": "A4_01_L007",
+        "A4_01_L006": "A4_01_L006",
+        "A4_01_L005": "A4_01_L005",
+        "A4_01_L004": "A4_01_L004",
+        "A4_01_L003": "A4_01_L003",
+        "A4_01_L002": "A4_01_L002",
+        "A4_01_L001": "A4_01_L001"
+      },
+      "options": {
+        "compare_orders": {
+          "page": "A4_01_menu",
+          "next": "A4_01_compare_orders_F001",
+          "target": "A4_02",
+          "feedback": [
+            "A4_01_compare_orders_F001"
+          ]
+        }
+      },
+      "stage": [
+        "BG_ROOM",
+        "L_OVERCAST",
+        "POR_OLEN"
+      ]
+    },
+    "A4_02": {
+      "nodes": [
+        "A4_02_e1",
+        "A4_02_ask_record_F002",
+        "A4_02_ask_record_F001",
+        "A4_02_e2",
+        "A4_02_ask_duty_F004",
+        "A4_02_ask_duty_F003",
+        "A4_02_e3",
+        "A4_02_ask_duty_F002",
+        "A4_02_ask_duty_F001",
+        "A4_02_menu",
+        "A4_02_e11",
+        "A4_02_L010",
+        "A4_02_L009",
+        "A4_02_e12",
+        "A4_02_L008",
+        "A4_02_e13",
+        "A4_02_L007",
+        "A4_02_e14",
+        "A4_02_L006",
+        "A4_02_L005",
+        "A4_02_e15",
+        "A4_02_L004",
+        "A4_02_L003",
+        "A4_02_e16",
+        "A4_02_L002",
+        "A4_02_L001",
+        "A4_02",
+        "A4_02_e4",
+        "A4_02_e5",
+        "A4_02_e6",
+        "A4_02_e7",
+        "A4_02_e8",
+        "A4_02_e9",
+        "A4_02_e10"
+      ],
+      "lines": {
+        "A4_02_ask_record_F002": "A4_02_ask_record_F002",
+        "A4_02_ask_record_F001": "A4_02_ask_record_F001",
+        "A4_02_ask_duty_F004": "A4_02_ask_duty_F004",
+        "A4_02_ask_duty_F003": "A4_02_ask_duty_F003",
+        "A4_02_ask_duty_F002": "A4_02_ask_duty_F002",
+        "A4_02_ask_duty_F001": "A4_02_ask_duty_F001",
+        "A4_02_L010": "A4_02_L010",
+        "A4_02_L009": "A4_02_L009",
+        "A4_02_L008": "A4_02_L008",
+        "A4_02_L007": "A4_02_L007",
+        "A4_02_L006": "A4_02_L006",
+        "A4_02_L005": "A4_02_L005",
+        "A4_02_L004": "A4_02_L004",
+        "A4_02_L003": "A4_02_L003",
+        "A4_02_L002": "A4_02_L002",
+        "A4_02_L001": "A4_02_L001"
+      },
+      "options": {
+        "ask_record": {
+          "page": "A4_02_menu",
+          "next": "A4_02_ask_record_F001",
+          "target": "A4_03",
+          "feedback": [
+            "A4_02_ask_record_F001",
+            "A4_02_ask_record_F002"
+          ]
+        },
+        "ask_duty": {
+          "page": "A4_02_menu",
+          "next": "A4_02_ask_duty_F001",
+          "target": "A4_03",
+          "feedback": [
+            "A4_02_ask_duty_F001",
+            "A4_02_ask_duty_F002",
+            "A4_02_ask_duty_F003",
+            "A4_02_ask_duty_F004"
+          ]
+        }
+      },
+      "stage": [
+        "BG_ROOM",
+        "L_OVERCAST",
+        "POR_OLEN"
+      ]
+    },
+    "A4_03": {
+      "nodes": [
+        "A4_03_copy_execution_F002",
+        "A4_03_copy_execution_F001",
+        "A4_03_e1",
+        "A4_03_archive_execution_F002",
+        "A4_03_archive_execution_F001",
+        "A4_03_e2",
+        "A4_03_menu",
+        "A4_03_L010",
+        "A4_03_L009",
+        "A4_03_L008",
+        "A4_03_e10",
+        "A4_03_e11",
+        "A4_03_L007",
+        "A4_03_e12",
+        "A4_03_L006",
+        "A4_03_e13",
+        "A4_03_L005",
+        "A4_03_L004",
+        "A4_03_L003",
+        "A4_03_e14",
+        "A4_03_L002",
+        "A4_03_L001",
+        "A4_03",
+        "A4_03_e3",
+        "A4_03_e4",
+        "A4_03_e5",
+        "A4_03_e6",
+        "A4_03_e7",
+        "A4_03_e8",
+        "A4_03_e9"
+      ],
+      "lines": {
+        "A4_03_copy_execution_F002": "A4_03_copy_execution_F002",
+        "A4_03_copy_execution_F001": "A4_03_copy_execution_F001",
+        "A4_03_archive_execution_F002": "A4_03_archive_execution_F002",
+        "A4_03_archive_execution_F001": "A4_03_archive_execution_F001",
+        "A4_03_L010": "A4_03_L010",
+        "A4_03_L009": "A4_03_L009",
+        "A4_03_L008": "A4_03_L008",
+        "A4_03_L007": "A4_03_L007",
+        "A4_03_L006": "A4_03_L006",
+        "A4_03_L005": "A4_03_L005",
+        "A4_03_L004": "A4_03_L004",
+        "A4_03_L003": "A4_03_L003",
+        "A4_03_L002": "A4_03_L002",
+        "A4_03_L001": "A4_03_L001"
+      },
+      "options": {
+        "copy_execution": {
+          "page": "A4_03_menu",
+          "next": "A4_03_e1",
+          "target": "A4_04",
+          "feedback": [
+            "A4_03_copy_execution_F001",
+            "A4_03_copy_execution_F002"
+          ]
+        },
+        "archive_execution": {
+          "page": "A4_03_menu",
+          "next": "A4_03_e2",
+          "target": "A4_04",
+          "feedback": [
+            "A4_03_archive_execution_F001",
+            "A4_03_archive_execution_F002"
+          ]
+        }
+      },
+      "stage": [
+        "BG_ROOM",
+        "L_OVERCAST",
+        "POR_OLEN"
+      ]
+    },
+    "A4_04": {
+      "nodes": [
+        "A4_04_e1",
+        "A4_04_invite_signature_F004",
+        "A4_04_invite_signature_F003",
+        "A4_04_e2",
+        "A4_04_invite_signature_F002",
+        "A4_04_invite_signature_F001",
+        "A4_04_e3",
+        "A4_04_protect_anonymity_F003",
+        "A4_04_e4",
+        "A4_04_protect_anonymity_F002",
+        "A4_04_protect_anonymity_F001",
+        "A4_04_e5",
+        "A4_04_menu",
+        "A4_04_e14",
+        "A4_04_e13",
+        "A4_04_L009",
+        "A4_04_e16",
+        "A4_04_e15",
+        "A4_04_L008",
+        "A4_04_e17",
+        "A4_04_L007",
+        "A4_04_e18",
+        "A4_04_L006",
+        "A4_04_L005",
+        "A4_04_e20",
+        "A4_04_e19",
+        "A4_04_L004",
+        "A4_04_e22",
+        "A4_04_e21",
+        "A4_04_L003",
+        "A4_04_L002",
+        "A4_04_e23",
+        "A4_04_L001",
+        "A4_04",
+        "A4_04_e6",
+        "A4_04_e7",
+        "A4_04_e8",
+        "A4_04_e9",
+        "A4_04_e10",
+        "A4_04_e11",
+        "A4_04_e12"
+      ],
+      "lines": {
+        "A4_04_invite_signature_F004": "A4_04_invite_signature_F004",
+        "A4_04_invite_signature_F003": "A4_04_invite_signature_F003",
+        "A4_04_invite_signature_F002": "A4_04_invite_signature_F002",
+        "A4_04_invite_signature_F001": "A4_04_invite_signature_F001",
+        "A4_04_protect_anonymity_F003": "A4_04_protect_anonymity_F003",
+        "A4_04_protect_anonymity_F002": "A4_04_protect_anonymity_F002",
+        "A4_04_protect_anonymity_F001": "A4_04_protect_anonymity_F001",
+        "A4_04_L009": "A4_04_L009",
+        "A4_04_L008": "A4_04_L008",
+        "A4_04_L007": "A4_04_L007",
+        "A4_04_L006": "A4_04_L006",
+        "A4_04_L005": "A4_04_L005",
+        "A4_04_L004": "A4_04_L004",
+        "A4_04_L003": "A4_04_L003",
+        "A4_04_L002": "A4_04_L002",
+        "A4_04_L001": "A4_04_L001"
+      },
+      "options": {
+        "invite_signature": {
+          "page": "A4_04_menu",
+          "next": "A4_04_e3",
+          "target": "A4_05",
+          "feedback": [
+            "A4_04_invite_signature_F001",
+            "A4_04_invite_signature_F002",
+            "A4_04_invite_signature_F003",
+            "A4_04_invite_signature_F004"
+          ]
+        },
+        "protect_anonymity": {
+          "page": "A4_04_menu",
+          "next": "A4_04_e5",
+          "target": "A4_05",
+          "feedback": [
+            "A4_04_protect_anonymity_F001",
+            "A4_04_protect_anonymity_F002",
+            "A4_04_protect_anonymity_F003"
+          ]
+        }
+      },
+      "stage": [
+        "BG_ROOM",
+        "L_OVERCAST",
+        "POR_NOEL"
+      ]
+    },
+    "A4_05": {
+      "nodes": [
+        "A4_05_share_risk_F004",
+        "A4_05_share_risk_F003",
+        "A4_05_share_risk_F002",
+        "A4_05_share_risk_F001",
+        "A4_05_e1",
+        "A4_05_keep_home_clear_F004",
+        "A4_05_keep_home_clear_F003",
+        "A4_05_keep_home_clear_F002",
+        "A4_05_keep_home_clear_F001",
+        "A4_05_e2",
+        "A4_05_menu",
+        "A4_05_L010",
+        "A4_05_L009",
+        "A4_05_L008",
+        "A4_05_L007",
+        "A4_05_e10",
+        "A4_05_L006",
+        "A4_05_e11",
+        "A4_05_L005",
+        "A4_05_e12",
+        "A4_05_L004",
+        "A4_05_L003",
+        "A4_05_L002",
+        "A4_05_L001",
+        "A4_05",
+        "A4_05_e3",
+        "A4_05_e4",
+        "A4_05_e5",
+        "A4_05_e6",
+        "A4_05_e7",
+        "A4_05_e8",
+        "A4_05_e9"
+      ],
+      "lines": {
+        "A4_05_share_risk_F004": "A4_05_share_risk_F004",
+        "A4_05_share_risk_F003": "A4_05_share_risk_F003",
+        "A4_05_share_risk_F002": "A4_05_share_risk_F002",
+        "A4_05_share_risk_F001": "A4_05_share_risk_F001",
+        "A4_05_keep_home_clear_F004": "A4_05_keep_home_clear_F004",
+        "A4_05_keep_home_clear_F003": "A4_05_keep_home_clear_F003",
+        "A4_05_keep_home_clear_F002": "A4_05_keep_home_clear_F002",
+        "A4_05_keep_home_clear_F001": "A4_05_keep_home_clear_F001",
+        "A4_05_L010": "A4_05_L010",
+        "A4_05_L009": "A4_05_L009",
+        "A4_05_L008": "A4_05_L008",
+        "A4_05_L007": "A4_05_L007",
+        "A4_05_L006": "A4_05_L006",
+        "A4_05_L005": "A4_05_L005",
+        "A4_05_L004": "A4_05_L004",
+        "A4_05_L003": "A4_05_L003",
+        "A4_05_L002": "A4_05_L002",
+        "A4_05_L001": "A4_05_L001"
+      },
+      "options": {
+        "share_risk": {
+          "page": "A4_05_menu",
+          "next": "A4_05_e1",
+          "target": "A4_06",
+          "feedback": [
+            "A4_05_share_risk_F001",
+            "A4_05_share_risk_F002",
+            "A4_05_share_risk_F003",
+            "A4_05_share_risk_F004"
+          ]
+        },
+        "keep_home_clear": {
+          "page": "A4_05_menu",
+          "next": "A4_05_e2",
+          "target": "A4_06",
+          "feedback": [
+            "A4_05_keep_home_clear_F001",
+            "A4_05_keep_home_clear_F002",
+            "A4_05_keep_home_clear_F003",
+            "A4_05_keep_home_clear_F004"
+          ]
+        }
+      },
+      "stage": [
+        "BG_ROOM",
+        "L_OVERCAST",
+        null
+      ]
+    },
+    "A4_06": {
+      "nodes": [
+        "A4_06_e1",
+        "A4_06_e2",
+        "A4_06_return_letter_F002",
+        "A4_06_return_letter_F001",
+        "A4_06_e3",
+        "A4_06_e4",
+        "A4_06_e5",
+        "A4_06_store_letter_F004",
+        "A4_06_store_letter_F003",
+        "A4_06_e6",
+        "A4_06_store_letter_F002",
+        "A4_06_store_letter_F001",
+        "A4_06_e7",
+        "A4_06_menu",
+        "A4_06_L013",
+        "A4_06_e14",
+        "A4_06_L012",
+        "A4_06_L011",
+        "A4_06_e15",
+        "A4_06_L010",
+        "A4_06_L009",
+        "A4_06_L008",
+        "A4_06_e16",
+        "A4_06_L007",
+        "A4_06_L006",
+        "A4_06_L005",
+        "A4_06_e17",
+        "A4_06_L004",
+        "A4_06_L003",
+        "A4_06_e19",
+        "A4_06_e18",
+        "A4_06_L002",
+        "A4_06_e21",
+        "A4_06_e20",
+        "A4_06_L001",
+        "A4_06",
+        "A4_06_e8",
+        "A4_06_e9",
+        "A4_06_e10",
+        "A4_06_e11",
+        "A4_06_e12",
+        "A4_06_e13"
+      ],
+      "lines": {
+        "A4_06_return_letter_F002": "A4_06_return_letter_F002",
+        "A4_06_return_letter_F001": "A4_06_return_letter_F001",
+        "A4_06_store_letter_F004": "A4_06_store_letter_F004",
+        "A4_06_store_letter_F003": "A4_06_store_letter_F003",
+        "A4_06_store_letter_F002": "A4_06_store_letter_F002",
+        "A4_06_store_letter_F001": "A4_06_store_letter_F001",
+        "A4_06_L013": "A4_06_L013",
+        "A4_06_L012": "A4_06_L012",
+        "A4_06_L011": "A4_06_L011",
+        "A4_06_L010": "A4_06_L010",
+        "A4_06_L009": "A4_06_L009",
+        "A4_06_L008": "A4_06_L008",
+        "A4_06_L007": "A4_06_L007",
+        "A4_06_L006": "A4_06_L006",
+        "A4_06_L005": "A4_06_L005",
+        "A4_06_L004": "A4_06_L004",
+        "A4_06_L003": "A4_06_L003",
+        "A4_06_L002": "A4_06_L002",
+        "A4_06_L001": "A4_06_L001"
+      },
+      "options": {
+        "return_letter": {
+          "page": "A4_06_menu",
+          "next": "A4_06_e3",
+          "target": "A5_01",
+          "feedback": [
+            "A4_06_return_letter_F001",
+            "A4_06_return_letter_F002"
+          ]
+        },
+        "store_letter": {
+          "page": "A4_06_menu",
+          "next": "A4_06_e7",
+          "target": "A5_01",
+          "feedback": [
+            "A4_06_store_letter_F001",
+            "A4_06_store_letter_F002",
+            "A4_06_store_letter_F003",
+            "A4_06_store_letter_F004"
+          ]
+        }
+      },
+      "stage": [
+        "BG_ROOM",
+        "L_OVERCAST",
+        "POR_DONA"
+      ]
+    },
+    "A5_01": {
+      "nodes": [
+        "A5_01_official_report_F003",
+        "A5_01_e1",
+        "A5_01_official_report_F002",
+        "A5_01_official_report_F001",
+        "A5_01_e2",
+        "A5_01_testimony_report_F004",
+        "A5_01_testimony_report_F003",
+        "A5_01_e3",
+        "A5_01_testimony_report_F002",
+        "A5_01_testimony_report_F001",
+        "A5_01_e4",
+        "A5_01_menu",
+        "A5_01_L008",
+        "A5_01_e12",
+        "A5_01_L007",
+        "A5_01_L006",
+        "A5_01_e13",
+        "A5_01_L005",
+        "A5_01_L004",
+        "A5_01_e14",
+        "A5_01_L003",
+        "A5_01_L002",
+        "A5_01_e15",
+        "A5_01_L001",
+        "A5_01",
+        "A5_01_e5",
+        "A5_01_e6",
+        "A5_01_e7",
+        "A5_01_e8",
+        "A5_01_e9",
+        "A5_01_e10",
+        "A5_01_e11"
+      ],
+      "lines": {
+        "A5_01_official_report_F003": "A5_01_official_report_F003",
+        "A5_01_official_report_F002": "A5_01_official_report_F002",
+        "A5_01_official_report_F001": "A5_01_official_report_F001",
+        "A5_01_testimony_report_F004": "A5_01_testimony_report_F004",
+        "A5_01_testimony_report_F003": "A5_01_testimony_report_F003",
+        "A5_01_testimony_report_F002": "A5_01_testimony_report_F002",
+        "A5_01_testimony_report_F001": "A5_01_testimony_report_F001",
+        "A5_01_L008": "A5_01_L008",
+        "A5_01_L007": "A5_01_L007",
+        "A5_01_L006": "A5_01_L006",
+        "A5_01_L005": "A5_01_L005",
+        "A5_01_L004": "A5_01_L004",
+        "A5_01_L003": "A5_01_L003",
+        "A5_01_L002": "A5_01_L002",
+        "A5_01_L001": "A5_01_L001"
+      },
+      "options": {
+        "official_report": {
+          "page": "A5_01_menu",
+          "next": "A5_01_e2",
+          "target": "A5_02",
+          "feedback": [
+            "A5_01_official_report_F001",
+            "A5_01_official_report_F002",
+            "A5_01_official_report_F003"
+          ]
+        },
+        "testimony_report": {
+          "page": "A5_01_menu",
+          "next": "A5_01_e4",
+          "target": "A5_02",
+          "feedback": [
+            "A5_01_testimony_report_F001",
+            "A5_01_testimony_report_F002",
+            "A5_01_testimony_report_F003",
+            "A5_01_testimony_report_F004"
+          ]
+        }
+      },
+      "stage": [
+        "BG_ROOM",
+        "L_DAY",
+        "POR_CELINE"
+      ]
+    },
+    "A5_02": {
+      "nodes": [
+        "A5_02_assemble_F002",
+        "A5_02_assemble_F001",
+        "A5_02_menu",
+        "A5_02_e7",
+        "A5_02_L015",
+        "A5_02_e8",
+        "A5_02_L014",
+        "A5_02_e9",
+        "A5_02_L013",
+        "A5_02_e10",
+        "A5_02_L012",
+        "A5_02_e11",
+        "A5_02_L011",
+        "A5_02_e12",
+        "A5_02_L010",
+        "A5_02_L009",
+        "A5_02_e13",
+        "A5_02_L008",
+        "A5_02_e14",
+        "A5_02_L007",
+        "A5_02_e15",
+        "A5_02_L006",
+        "A5_02_e16",
+        "A5_02_L005",
+        "A5_02_e17",
+        "A5_02_L004",
+        "A5_02_e18",
+        "A5_02_L003",
+        "A5_02_e19",
+        "A5_02_L002",
+        "A5_02_e20",
+        "A5_02_L001",
+        "A5_02_e21",
+        "A5_02_e22",
+        "A5_02_e23",
+        "A5_02",
+        "A5_02_e1",
+        "A5_02_e2",
+        "A5_02_e3",
+        "A5_02_e4",
+        "A5_02_e5",
+        "A5_02_e6"
+      ],
+      "lines": {
+        "A5_02_assemble_F002": "A5_02_assemble_F002",
+        "A5_02_assemble_F001": "A5_02_assemble_F001",
+        "A5_02_L015": "A5_02_L015",
+        "A5_02_L014": "A5_02_L014",
+        "A5_02_L013": "A5_02_L013",
+        "A5_02_L012": "A5_02_L012",
+        "A5_02_L011": "A5_02_L011",
+        "A5_02_L010": "A5_02_L010",
+        "A5_02_L009": "A5_02_L009",
+        "A5_02_L008": "A5_02_L008",
+        "A5_02_L007": "A5_02_L007",
+        "A5_02_L006": "A5_02_L006",
+        "A5_02_L005": "A5_02_L005",
+        "A5_02_L004": "A5_02_L004",
+        "A5_02_L003": "A5_02_L003",
+        "A5_02_L002": "A5_02_L002",
+        "A5_02_L001": "A5_02_L001"
+      },
+      "options": {
+        "assemble": {
+          "page": "A5_02_menu",
+          "next": "A5_02_assemble_F001",
+          "target": "A5_03",
+          "feedback": [
+            "A5_02_assemble_F001",
+            "A5_02_assemble_F002"
+          ]
+        }
+      },
+      "stage": [
+        "BG_ROOM",
+        "L_DAY",
+        "POR_CELINE"
+      ]
+    },
+    "A5_03": {
+      "nodes": [
+        "A5_03_archive_official_F002",
+        "A5_03_archive_official_F001",
+        "A5_03_e1",
+        "A5_03_e2",
+        "A5_03_archive_testimony_F002",
+        "A5_03_archive_testimony_F001",
+        "A5_03_e3",
+        "A5_03_e4",
+        "A5_03_home_official_F003",
+        "A5_03_home_official_F002",
+        "A5_03_home_official_F001",
+        "A5_03_e5",
+        "A5_03_e6",
+        "A5_03_home_testimony_F002",
+        "A5_03_home_testimony_F001",
+        "A5_03_e7",
+        "A5_03_e8",
+        "A5_03_family_official_F003",
+        "A5_03_e9",
+        "A5_03_family_official_F002",
+        "A5_03_family_official_F001",
+        "A5_03_e10",
+        "A5_03_e11",
+        "A5_03_e12",
+        "A5_03_family_testimony_F002",
+        "A5_03_family_testimony_F001",
+        "A5_03_e13",
+        "A5_03_e14",
+        "A5_03_menu",
+        "A5_03_L007",
+        "A5_03_L006",
+        "A5_03_e23",
+        "A5_03_e22",
+        "A5_03_L005",
+        "A5_03_e25",
+        "A5_03_e24",
+        "A5_03_L004",
+        "A5_03_e27",
+        "A5_03_e26",
+        "A5_03_L003",
+        "A5_03_L002",
+        "A5_03_e28",
+        "A5_03_L001",
+        "A5_03",
+        "A5_03_e15",
+        "A5_03_e16",
+        "A5_03_e17",
+        "A5_03_e18",
+        "A5_03_e19",
+        "A5_03_e20",
+        "A5_03_e21"
+      ],
+      "lines": {
+        "A5_03_archive_official_F002": "A5_03_archive_official_F002",
+        "A5_03_archive_official_F001": "A5_03_archive_official_F001",
+        "A5_03_archive_testimony_F002": "A5_03_archive_testimony_F002",
+        "A5_03_archive_testimony_F001": "A5_03_archive_testimony_F001",
+        "A5_03_home_official_F003": "A5_03_home_official_F003",
+        "A5_03_home_official_F002": "A5_03_home_official_F002",
+        "A5_03_home_official_F001": "A5_03_home_official_F001",
+        "A5_03_home_testimony_F002": "A5_03_home_testimony_F002",
+        "A5_03_home_testimony_F001": "A5_03_home_testimony_F001",
+        "A5_03_family_official_F003": "A5_03_family_official_F003",
+        "A5_03_family_official_F002": "A5_03_family_official_F002",
+        "A5_03_family_official_F001": "A5_03_family_official_F001",
+        "A5_03_family_testimony_F002": "A5_03_family_testimony_F002",
+        "A5_03_family_testimony_F001": "A5_03_family_testimony_F001",
+        "A5_03_L007": "A5_03_L007",
+        "A5_03_L006": "A5_03_L006",
+        "A5_03_L005": "A5_03_L005",
+        "A5_03_L004": "A5_03_L004",
+        "A5_03_L003": "A5_03_L003",
+        "A5_03_L002": "A5_03_L002",
+        "A5_03_L001": "A5_03_L001"
+      },
+      "options": {
+        "archive_official": {
+          "page": "A5_03_menu",
+          "next": "A5_03_e1",
+          "target": "A5_04",
+          "feedback": [
+            "A5_03_archive_official_F001",
+            "A5_03_archive_official_F002"
+          ]
+        },
+        "archive_testimony": {
+          "page": "A5_03_menu",
+          "next": "A5_03_e3",
+          "target": "A5_04",
+          "feedback": [
+            "A5_03_archive_testimony_F001",
+            "A5_03_archive_testimony_F002"
+          ]
+        },
+        "home_official": {
+          "page": "A5_03_menu",
+          "next": "A5_03_e5",
+          "target": "A5_04",
+          "feedback": [
+            "A5_03_home_official_F001",
+            "A5_03_home_official_F002",
+            "A5_03_home_official_F003"
+          ]
+        },
+        "home_testimony": {
+          "page": "A5_03_menu",
+          "next": "A5_03_e7",
+          "target": "A5_04",
+          "feedback": [
+            "A5_03_home_testimony_F001",
+            "A5_03_home_testimony_F002"
+          ]
+        },
+        "family_official": {
+          "page": "A5_03_menu",
+          "next": "A5_03_e10",
+          "target": "A5_04",
+          "feedback": [
+            "A5_03_family_official_F001",
+            "A5_03_family_official_F002",
+            "A5_03_family_official_F003"
+          ]
+        },
+        "family_testimony": {
+          "page": "A5_03_menu",
+          "next": "A5_03_e13",
+          "target": "A5_04",
+          "feedback": [
+            "A5_03_family_testimony_F001",
+            "A5_03_family_testimony_F002"
+          ]
+        }
+      },
+      "stage": [
+        "BG_ROOM",
+        "L_DAY",
+        "POR_DONA"
+      ]
+    },
+    "A5_04": {
+      "nodes": [
+        "A5_04_e1",
+        "A5_04_e2",
+        "A5_04_e3",
+        "A5_04_menu",
+        "A5_04_L005",
+        "A5_04_L004",
+        "A5_04_e10",
+        "A5_04_L003",
+        "A5_04_L002",
+        "A5_04_e11",
+        "A5_04_L001",
+        "A5_04",
+        "A5_04_e4",
+        "A5_04_e5",
+        "A5_04_e6",
+        "A5_04_e7",
+        "A5_04_e8",
+        "A5_04_e9"
+      ],
+      "lines": {
+        "A5_04_L005": "A5_04_L005",
+        "A5_04_L004": "A5_04_L004",
+        "A5_04_L003": "A5_04_L003",
+        "A5_04_L002": "A5_04_L002",
+        "A5_04_L001": "A5_04_L001"
+      },
+      "options": {
+        "seal_merit": {
+          "page": "A5_04_menu",
+          "next": "A5_04_e1",
+          "target": "E_M01",
+          "feedback": []
+        },
+        "seal_testimony": {
+          "page": "A5_04_menu",
+          "next": "A5_04_e2",
+          "target": "E_T01",
+          "feedback": []
+        },
+        "seal_copy": {
+          "page": "A5_04_menu",
+          "next": "A5_04_e3",
+          "target": "E_C01",
+          "feedback": []
+        }
+      },
+      "stage": [
+        "BG_ROOM",
+        "L_DAY",
+        "POR_CELINE"
+      ]
+    },
+    "E_M01": {
+      "nodes": [
+        "E_M01_menu",
+        "E_M01_L007",
+        "E_M01_L006",
+        "E_M01_e9",
+        "E_M01_L005",
+        "E_M01_e10",
+        "E_M01_L004",
+        "E_M01_e11",
+        "E_M01_L003",
+        "E_M01_L002",
+        "E_M01_e12",
+        "E_M01_L001",
+        "E_M01",
+        "E_M01_e1",
+        "E_M01_e2",
+        "E_M01_e3",
+        "E_M01_e4",
+        "E_M01_e5",
+        "E_M01_e6",
+        "E_M01_e7",
+        "E_M01_e8"
+      ],
+      "lines": {
+        "E_M01_L007": "E_M01_L007",
+        "E_M01_L006": "E_M01_L006",
+        "E_M01_L005": "E_M01_L005",
+        "E_M01_L004": "E_M01_L004",
+        "E_M01_L003": "E_M01_L003",
+        "E_M01_L002": "E_M01_L002",
+        "E_M01_L001": "E_M01_L001"
+      },
+      "options": {
+        "month_later": {
+          "page": "E_M01_menu",
+          "next": "E_M02",
+          "target": "E_M02",
+          "feedback": []
+        }
+      },
+      "stage": [
+        "BG_ROOM",
+        "L_DAY",
+        "POR_OLEN"
+      ]
+    },
+    "E_M02": {
+      "nodes": [
+        "E_M02_menu",
+        "E_M02_L014",
+        "E_M02_L013",
+        "E_M02_e8",
+        "E_M02_L012",
+        "E_M02_L011",
+        "E_M02_e9",
+        "E_M02_L010",
+        "E_M02_e10",
+        "E_M02_L009",
+        "E_M02_e11",
+        "E_M02_L008",
+        "E_M02_e12",
+        "E_M02_L007",
+        "E_M02_e14",
+        "E_M02_e13",
+        "E_M02_L006",
+        "E_M02_e16",
+        "E_M02_e15",
+        "E_M02_L005",
+        "E_M02_e17",
+        "E_M02_L004",
+        "E_M02_e18",
+        "E_M02_L003",
+        "E_M02_L002",
+        "E_M02_L001",
+        "E_M02",
+        "E_M02_e1",
+        "E_M02_e2",
+        "E_M02_e3",
+        "E_M02_e4",
+        "E_M02_e5",
+        "E_M02_e6",
+        "E_M02_e7"
+      ],
+      "lines": {
+        "E_M02_L014": "E_M02_L014",
+        "E_M02_L013": "E_M02_L013",
+        "E_M02_L012": "E_M02_L012",
+        "E_M02_L011": "E_M02_L011",
+        "E_M02_L010": "E_M02_L010",
+        "E_M02_L009": "E_M02_L009",
+        "E_M02_L008": "E_M02_L008",
+        "E_M02_L007": "E_M02_L007",
+        "E_M02_L006": "E_M02_L006",
+        "E_M02_L005": "E_M02_L005",
+        "E_M02_L004": "E_M02_L004",
+        "E_M02_L003": "E_M02_L003",
+        "E_M02_L002": "E_M02_L002",
+        "E_M02_L001": "E_M02_L001"
+      },
+      "options": {
+        "close_ledger": {
+          "page": "E_M02_menu",
+          "next": "END_FRAME",
+          "target": "END_FRAME",
+          "feedback": []
+        }
+      },
+      "stage": [
+        "BG_ROOM",
+        "L_DAY",
+        "POR_DONA"
+      ]
+    },
+    "E_T01": {
+      "nodes": [
+        "E_T01_menu",
+        "E_T01_e9",
+        "E_T01_L010",
+        "E_T01_e11",
+        "E_T01_e10",
+        "E_T01_L009",
+        "E_T01_L008",
+        "E_T01_e12",
+        "E_T01_L007",
+        "E_T01_L006",
+        "E_T01_e13",
+        "E_T01_L005",
+        "E_T01_e14",
+        "E_T01_L004",
+        "E_T01_L003",
+        "E_T01_e16",
+        "E_T01_e15",
+        "E_T01_L002",
+        "E_T01_e18",
+        "E_T01_e17",
+        "E_T01_L001",
+        "E_T01",
+        "E_T01_e1",
+        "E_T01_e2",
+        "E_T01_e3",
+        "E_T01_e4",
+        "E_T01_e5",
+        "E_T01_e6",
+        "E_T01_e7",
+        "E_T01_e8"
+      ],
+      "lines": {
+        "E_T01_L010": "E_T01_L010",
+        "E_T01_L009": "E_T01_L009",
+        "E_T01_L008": "E_T01_L008",
+        "E_T01_L007": "E_T01_L007",
+        "E_T01_L006": "E_T01_L006",
+        "E_T01_L005": "E_T01_L005",
+        "E_T01_L004": "E_T01_L004",
+        "E_T01_L003": "E_T01_L003",
+        "E_T01_L002": "E_T01_L002",
+        "E_T01_L001": "E_T01_L001"
+      },
+      "options": {
+        "take_receipt": {
+          "page": "E_T01_menu",
+          "next": "E_T02",
+          "target": "E_T02",
+          "feedback": []
+        }
+      },
+      "stage": [
+        "BG_ROOM",
+        "L_DAY",
+        "POR_CELINE"
+      ]
+    },
+    "E_T02": {
+      "nodes": [
+        "E_T02_menu",
+        "E_T02_e9",
+        "E_T02_L017",
+        "E_T02_L016",
+        "E_T02_e11",
+        "E_T02_e10",
+        "E_T02_L015",
+        "E_T02_e12",
+        "E_T02_L014",
+        "E_T02_e14",
+        "E_T02_e13",
+        "E_T02_L013",
+        "E_T02_L012",
+        "E_T02_L011",
+        "E_T02_e15",
+        "E_T02_L010",
+        "E_T02_e17",
+        "E_T02_e16",
+        "E_T02_L009",
+        "E_T02_e19",
+        "E_T02_e18",
+        "E_T02_L008",
+        "E_T02_e20",
+        "E_T02_L007",
+        "E_T02_e21",
+        "E_T02_L006",
+        "E_T02_e22",
+        "E_T02_L005",
+        "E_T02_e23",
+        "E_T02_L004",
+        "E_T02_L003",
+        "E_T02_e25",
+        "E_T02_e24",
+        "E_T02_L002",
+        "E_T02_e27",
+        "E_T02_e26",
+        "E_T02_L001",
+        "E_T02",
+        "E_T02_e1",
+        "E_T02_e2",
+        "E_T02_e3",
+        "E_T02_e4",
+        "E_T02_e5",
+        "E_T02_e6",
+        "E_T02_e7",
+        "E_T02_e8"
+      ],
+      "lines": {
+        "E_T02_L017": "E_T02_L017",
+        "E_T02_L016": "E_T02_L016",
+        "E_T02_L015": "E_T02_L015",
+        "E_T02_L014": "E_T02_L014",
+        "E_T02_L013": "E_T02_L013",
+        "E_T02_L012": "E_T02_L012",
+        "E_T02_L011": "E_T02_L011",
+        "E_T02_L010": "E_T02_L010",
+        "E_T02_L009": "E_T02_L009",
+        "E_T02_L008": "E_T02_L008",
+        "E_T02_L007": "E_T02_L007",
+        "E_T02_L006": "E_T02_L006",
+        "E_T02_L005": "E_T02_L005",
+        "E_T02_L004": "E_T02_L004",
+        "E_T02_L003": "E_T02_L003",
+        "E_T02_L002": "E_T02_L002",
+        "E_T02_L001": "E_T02_L001"
+      },
+      "options": {
+        "leave_old_post": {
+          "page": "E_T02_menu",
+          "next": "END_FRAME",
+          "target": "END_FRAME",
+          "feedback": []
+        }
+      },
+      "stage": [
+        "BG_ROOM",
+        "L_DAY",
+        "POR_CELINE"
+      ]
+    },
+    "E_C01": {
+      "nodes": [
+        "E_C01_menu",
+        "E_C01_e10",
+        "E_C01_L009",
+        "E_C01_e11",
+        "E_C01_L008",
+        "E_C01_e12",
+        "E_C01_L007",
+        "E_C01_e13",
+        "E_C01_L006",
+        "E_C01_e15",
+        "E_C01_e14",
+        "E_C01_L005",
+        "E_C01_e16",
+        "E_C01_L004",
+        "E_C01_e17",
+        "E_C01_L003",
+        "E_C01_L002",
+        "E_C01_e18",
+        "E_C01_L001",
+        "E_C01",
+        "E_C01_e1",
+        "E_C01_e2",
+        "E_C01_e3",
+        "E_C01_e4",
+        "E_C01_e5",
+        "E_C01_e6",
+        "E_C01_e7",
+        "E_C01_e8",
+        "E_C01_e9"
+      ],
+      "lines": {
+        "E_C01_L009": "E_C01_L009",
+        "E_C01_L008": "E_C01_L008",
+        "E_C01_L007": "E_C01_L007",
+        "E_C01_L006": "E_C01_L006",
+        "E_C01_L005": "E_C01_L005",
+        "E_C01_L004": "E_C01_L004",
+        "E_C01_L003": "E_C01_L003",
+        "E_C01_L002": "E_C01_L002",
+        "E_C01_L001": "E_C01_L001"
+      },
+      "options": {
+        "carry_copy": {
+          "page": "E_C01_menu",
+          "next": "E_C02",
+          "target": "E_C02",
+          "feedback": []
+        }
+      },
+      "stage": [
+        "BG_ROOM",
+        "L_DAY",
+        "POR_CELINE"
+      ]
+    },
+    "E_C02": {
+      "nodes": [
+        "E_C02_make_another_extract_F001",
+        "E_C02_menu",
+        "E_C02_L012",
+        "E_C02_e9",
+        "E_C02_L011",
+        "E_C02_e11",
+        "E_C02_e10",
+        "E_C02_L010",
+        "E_C02_e13",
+        "E_C02_e12",
+        "E_C02_L009",
+        "E_C02_e14",
+        "E_C02_L008",
+        "E_C02_e15",
+        "E_C02_L007",
+        "E_C02_e16",
+        "E_C02_L006",
+        "E_C02_L005",
+        "E_C02_e17",
+        "E_C02_L004",
+        "E_C02_e18",
+        "E_C02_L003",
+        "E_C02_e19",
+        "E_C02_L002",
+        "E_C02_L001",
+        "E_C02",
+        "E_C02_e1",
+        "E_C02_e2",
+        "E_C02_e3",
+        "E_C02_e4",
+        "E_C02_e5",
+        "E_C02_e6",
+        "E_C02_e7",
+        "E_C02_e8"
+      ],
+      "lines": {
+        "E_C02_make_another_extract_F001": "E_C02_make_another_extract_F001",
+        "E_C02_L012": "E_C02_L012",
+        "E_C02_L011": "E_C02_L011",
+        "E_C02_L010": "E_C02_L010",
+        "E_C02_L009": "E_C02_L009",
+        "E_C02_L008": "E_C02_L008",
+        "E_C02_L007": "E_C02_L007",
+        "E_C02_L006": "E_C02_L006",
+        "E_C02_L005": "E_C02_L005",
+        "E_C02_L004": "E_C02_L004",
+        "E_C02_L003": "E_C02_L003",
+        "E_C02_L002": "E_C02_L002",
+        "E_C02_L001": "E_C02_L001"
+      },
+      "options": {
+        "make_another_extract": {
+          "page": "E_C02_menu",
+          "next": "E_C02_make_another_extract_F001",
+          "target": "END_FRAME",
+          "feedback": [
+            "E_C02_make_another_extract_F001"
+          ]
+        }
+      },
+      "stage": [
+        "BG_ROOM",
+        "L_DAY",
+        "POR_DONA"
+      ]
+    },
+    "END_FRAME": {
+      "nodes": [
+        "END_FRAME_menu",
+        "END_FRAME_e7",
+        "END_FRAME_L003",
+        "END_FRAME_e8",
+        "END_FRAME_L002",
+        "END_FRAME_e9",
+        "END_FRAME_L001",
+        "END_FRAME",
+        "END_FRAME_e1",
+        "END_FRAME_e2",
+        "END_FRAME_e3",
+        "END_FRAME_e4",
+        "END_FRAME_e5",
+        "END_FRAME_e6"
+      ],
+      "lines": {
+        "END_FRAME_L003": "END_FRAME_L003",
+        "END_FRAME_L002": "END_FRAME_L002",
+        "END_FRAME_L001": "END_FRAME_L001"
+      },
+      "options": {
+        "credits": {
+          "page": "END_FRAME_menu",
+          "next": "CREDITS",
+          "target": "CREDITS",
+          "feedback": []
+        }
+      },
+      "stage": [
+        "BG_ROOM",
+        "L_DIM",
+        null
+      ]
+    },
+    "CREDITS": {
+      "nodes": [
+        "CREDITS_menu",
+        "CREDITS",
+        "CREDITS_e1",
+        "CREDITS_e2",
+        "CREDITS_e3",
+        "CREDITS_e4",
+        "CREDITS_e5",
+        "CREDITS_e6"
+      ],
+      "lines": {},
+      "options": {
+        "finish_credits": {
+          "page": "CREDITS_menu",
+          "next": "END_SCREEN",
+          "target": "END_SCREEN",
+          "feedback": []
+        }
+      },
+      "stage": [
+        "BG_BLACK",
+        "L_NONE",
+        null
+      ]
+    },
+    "END_SCREEN": {
+      "nodes": [
+        "END_SCREEN_L001_merit",
+        "END_SCREEN_L001_testimony",
+        "END_SCREEN_e1",
+        "END_SCREEN_L001_copy",
+        "END_SCREEN_e2",
+        "END_SCREEN",
+        "END_SCREEN_e3",
+        "END_SCREEN_e4",
+        "END_SCREEN_e5",
+        "END_SCREEN_e6"
+      ],
+      "lines": {
+        "END_SCREEN_L001": [
+          "END_SCREEN_L001_merit",
+          "END_SCREEN_L001_testimony",
+          "END_SCREEN_L001_copy"
+        ]
+      },
+      "options": {},
+      "stage": [
+        "BG_ROOM",
+        "L_DIM",
+        null
+      ]
+    }
+  },
+  "native": {
+    "P00_menu": "P00",
+    "P00": "P00",
+    "A1_01_open_shift_F001": "A1_01",
+    "A1_01_menu": "A1_01",
+    "A1_01_e8": "A1_01",
+    "A1_01_L007": "A1_01",
+    "A1_01_L006": "A1_01",
+    "A1_01_e9": "A1_01",
+    "A1_01_L005": "A1_01",
+    "A1_01_L004": "A1_01",
+    "A1_01_e10": "A1_01",
+    "A1_01_L003": "A1_01",
+    "A1_01_L002": "A1_01",
+    "A1_01_e11": "A1_01",
+    "A1_01_L001": "A1_01",
+    "A1_01": "A1_01",
+    "A1_01_e1": "A1_01",
+    "A1_01_e2": "A1_01",
+    "A1_01_e3": "A1_01",
+    "A1_01_e4": "A1_01",
+    "A1_01_e5": "A1_01",
+    "A1_01_e6": "A1_01",
+    "A1_01_e7": "A1_01",
+    "A1_02_names_F003": "A1_02",
+    "A1_02_names_F002": "A1_02",
+    "A1_02_names_F001": "A1_02",
+    "A1_02_e1": "A1_02",
+    "A1_02_tokens_F003": "A1_02",
+    "A1_02_tokens_F002": "A1_02",
+    "A1_02_tokens_F001": "A1_02",
+    "A1_02_e2": "A1_02",
+    "A1_02_menu": "A1_02",
+    "A1_02_L009": "A1_02",
+    "A1_02_e10": "A1_02",
+    "A1_02_L008": "A1_02",
+    "A1_02_L007": "A1_02",
+    "A1_02_e11": "A1_02",
+    "A1_02_L006": "A1_02",
+    "A1_02_L005": "A1_02",
+    "A1_02_e12": "A1_02",
+    "A1_02_L004": "A1_02",
+    "A1_02_e13": "A1_02",
+    "A1_02_L003": "A1_02",
+    "A1_02_e14": "A1_02",
+    "A1_02_L002": "A1_02",
+    "A1_02_L001": "A1_02",
+    "A1_02": "A1_02",
+    "A1_02_e3": "A1_02",
+    "A1_02_e4": "A1_02",
+    "A1_02_e5": "A1_02",
+    "A1_02_e6": "A1_02",
+    "A1_02_e7": "A1_02",
+    "A1_02_e8": "A1_02",
+    "A1_02_e9": "A1_02",
+    "A1_03_store_F002": "A1_03",
+    "A1_03_store_F001": "A1_03",
+    "A1_03_e1": "A1_03",
+    "A1_03_menu": "A1_03",
+    "A1_03_e8": "A1_03",
+    "A1_03_L010": "A1_03",
+    "A1_03_L009": "A1_03",
+    "A1_03_e9": "A1_03",
+    "A1_03_L008": "A1_03",
+    "A1_03_L007": "A1_03",
+    "A1_03_L006": "A1_03",
+    "A1_03_L005": "A1_03",
+    "A1_03_e10": "A1_03",
+    "A1_03_L004": "A1_03",
+    "A1_03_L003": "A1_03",
+    "A1_03_L002": "A1_03",
+    "A1_03_L001": "A1_03",
+    "A1_03": "A1_03",
+    "A1_03_e2": "A1_03",
+    "A1_03_e3": "A1_03",
+    "A1_03_e4": "A1_03",
+    "A1_03_e5": "A1_03",
+    "A1_03_e6": "A1_03",
+    "A1_03_e7": "A1_03",
+    "A1_04_take_post_F001": "A1_04",
+    "A1_04_menu": "A1_04",
+    "A1_04_e8": "A1_04",
+    "A1_04_L007": "A1_04",
+    "A1_04_L006": "A1_04",
+    "A1_04_e9": "A1_04",
+    "A1_04_L005": "A1_04",
+    "A1_04_L004": "A1_04",
+    "A1_04_e10": "A1_04",
+    "A1_04_L003": "A1_04",
+    "A1_04_e11": "A1_04",
+    "A1_04_L002": "A1_04",
+    "A1_04_e12": "A1_04",
+    "A1_04_L001": "A1_04",
+    "A1_04": "A1_04",
+    "A1_04_e1": "A1_04",
+    "A1_04_e2": "A1_04",
+    "A1_04_e3": "A1_04",
+    "A1_04_e4": "A1_04",
+    "A1_04_e5": "A1_04",
+    "A1_04_e6": "A1_04",
+    "A1_04_e7": "A1_04",
+    "A2_01_e1": "A2_01",
+    "A2_01_temporary_pass_F002": "A2_01",
+    "A2_01_temporary_pass_F001": "A2_01",
+    "A2_01_menu": "A2_01",
+    "A2_01_L007": "A2_01",
+    "A2_01_e10": "A2_01",
+    "A2_01_L006": "A2_01",
+    "A2_01_e11": "A2_01",
+    "A2_01_L005": "A2_01",
+    "A2_01_e12": "A2_01",
+    "A2_01_L004": "A2_01",
+    "A2_01_L003": "A2_01",
+    "A2_01_e13": "A2_01",
+    "A2_01_L002": "A2_01",
+    "A2_01_e14": "A2_01",
+    "A2_01_L001": "A2_01",
+    "A2_01": "A2_01",
+    "A2_01_e2": "A2_01",
+    "A2_01_e3": "A2_01",
+    "A2_01_e4": "A2_01",
+    "A2_01_e5": "A2_01",
+    "A2_01_e6": "A2_01",
+    "A2_01_e7": "A2_01",
+    "A2_01_e8": "A2_01",
+    "A2_01_e9": "A2_01",
+    "A2_02_copy_order_F002": "A2_02",
+    "A2_02_copy_order_F001": "A2_02",
+    "A2_02_e1": "A2_02",
+    "A2_02_log_order_F002": "A2_02",
+    "A2_02_log_order_F001": "A2_02",
+    "A2_02_e2": "A2_02",
+    "A2_02_menu": "A2_02",
+    "A2_02_L008": "A2_02",
+    "A2_02_e10": "A2_02",
+    "A2_02_L007": "A2_02",
+    "A2_02_L006": "A2_02",
+    "A2_02_L005": "A2_02",
+    "A2_02_L004": "A2_02",
+    "A2_02_L003": "A2_02",
+    "A2_02_L002": "A2_02",
+    "A2_02_L001": "A2_02",
+    "A2_02": "A2_02",
+    "A2_02_e3": "A2_02",
+    "A2_02_e4": "A2_02",
+    "A2_02_e5": "A2_02",
+    "A2_02_e6": "A2_02",
+    "A2_02_e7": "A2_02",
+    "A2_02_e8": "A2_02",
+    "A2_02_e9": "A2_02",
+    "A2_03_count_400_F003": "A2_03",
+    "A2_03_e1": "A2_03",
+    "A2_03_count_400_F002": "A2_03",
+    "A2_03_count_400_F001": "A2_03",
+    "A2_03_count_399_F002": "A2_03",
+    "A2_03_e2": "A2_03",
+    "A2_03_count_399_F001": "A2_03",
+    "A2_03_menu": "A2_03",
+    "A2_03_L004": "A2_03",
+    "A2_03_e10": "A2_03",
+    "A2_03_L003": "A2_03",
+    "A2_03_e11": "A2_03",
+    "A2_03_L002": "A2_03",
+    "A2_03_e12": "A2_03",
+    "A2_03_L001": "A2_03",
+    "A2_03": "A2_03",
+    "A2_03_e3": "A2_03",
+    "A2_03_e4": "A2_03",
+    "A2_03_e5": "A2_03",
+    "A2_03_e6": "A2_03",
+    "A2_03_e7": "A2_03",
+    "A2_03_e8": "A2_03",
+    "A2_03_e9": "A2_03",
+    "A2_04_named_contact_F003": "A2_04",
+    "A2_04_e1": "A2_04",
+    "A2_04_named_contact_F002": "A2_04",
+    "A2_04_named_contact_F001": "A2_04",
+    "A2_04_e2": "A2_04",
+    "A2_04_e3": "A2_04",
+    "A2_04_group_contact_F002": "A2_04",
+    "A2_04_group_contact_F001": "A2_04",
+    "A2_04_e4": "A2_04",
+    "A2_04_menu": "A2_04",
+    "A2_04_L007": "A2_04",
+    "A2_04_L006": "A2_04",
+    "A2_04_e12": "A2_04",
+    "A2_04_L005": "A2_04",
+    "A2_04_e13": "A2_04",
+    "A2_04_L004": "A2_04",
+    "A2_04_e14": "A2_04",
+    "A2_04_L003": "A2_04",
+    "A2_04_L002": "A2_04",
+    "A2_04_e15": "A2_04",
+    "A2_04_L001": "A2_04",
+    "A2_04": "A2_04",
+    "A2_04_e5": "A2_04",
+    "A2_04_e6": "A2_04",
+    "A2_04_e7": "A2_04",
+    "A2_04_e8": "A2_04",
+    "A2_04_e9": "A2_04",
+    "A2_04_e10": "A2_04",
+    "A2_04_e11": "A2_04",
+    "A2_05_finish_rescue_F001": "A2_05",
+    "A2_05_e1": "A2_05",
+    "A2_05_menu": "A2_05",
+    "A2_05_L007": "A2_05",
+    "A2_05_e8": "A2_05",
+    "A2_05_L006": "A2_05",
+    "A2_05_L005": "A2_05",
+    "A2_05_L004": "A2_05",
+    "A2_05_L003": "A2_05",
+    "A2_05_L002": "A2_05",
+    "A2_05_e9": "A2_05",
+    "A2_05_L001": "A2_05",
+    "A2_05": "A2_05",
+    "A2_05_e2": "A2_05",
+    "A2_05_e3": "A2_05",
+    "A2_05_e4": "A2_05",
+    "A2_05_e5": "A2_05",
+    "A2_05_e6": "A2_05",
+    "A2_05_e7": "A2_05",
+    "A3_01_separate_failure_F003": "A3_01",
+    "A3_01_e1": "A3_01",
+    "A3_01_separate_failure_F002": "A3_01",
+    "A3_01_separate_failure_F001": "A3_01",
+    "A3_01_e2": "A3_01",
+    "A3_01_e3": "A3_01",
+    "A3_01_general_delay_F002": "A3_01",
+    "A3_01_general_delay_F001": "A3_01",
+    "A3_01_e4": "A3_01",
+    "A3_01_menu": "A3_01",
+    "A3_01_e14": "A3_01",
+    "A3_01_L008": "A3_01",
+    "A3_01_L007": "A3_01",
+    "A3_01_e15": "A3_01",
+    "A3_01_L006": "A3_01",
+    "A3_01_L005": "A3_01",
+    "A3_01_L004": "A3_01",
+    "A3_01_L003": "A3_01",
+    "A3_01_L002": "A3_01",
+    "A3_01_e16": "A3_01",
+    "A3_01_L001": "A3_01",
+    "A3_01": "A3_01",
+    "A3_01_e5": "A3_01",
+    "A3_01_e6": "A3_01",
+    "A3_01_e7": "A3_01",
+    "A3_01_e8": "A3_01",
+    "A3_01_e9": "A3_01",
+    "A3_01_e10": "A3_01",
+    "A3_01_e11": "A3_01",
+    "A3_01_e12": "A3_01",
+    "A3_01_e13": "A3_01",
+    "A3_02_e1": "A3_02",
+    "A3_02_tell_facts_F003": "A3_02",
+    "A3_02_e2": "A3_02",
+    "A3_02_tell_facts_F002": "A3_02",
+    "A3_02_tell_facts_F001": "A3_02",
+    "A3_02_e3": "A3_02",
+    "A3_02_e4": "A3_02",
+    "A3_02_promise_notice_F004": "A3_02",
+    "A3_02_promise_notice_F003": "A3_02",
+    "A3_02_e5": "A3_02",
+    "A3_02_promise_notice_F002": "A3_02",
+    "A3_02_promise_notice_F001": "A3_02",
+    "A3_02_e6": "A3_02",
+    "A3_02_e7": "A3_02",
+    "A3_02_e8": "A3_02",
+    "A3_02_refer_written_F004": "A3_02",
+    "A3_02_refer_written_F003": "A3_02",
+    "A3_02_e9": "A3_02",
+    "A3_02_refer_written_F002": "A3_02",
+    "A3_02_refer_written_F001": "A3_02",
+    "A3_02_e10": "A3_02",
+    "A3_02_menu": "A3_02",
+    "A3_02_e18": "A3_02",
+    "A3_02_L005": "A3_02",
+    "A3_02_L004": "A3_02",
+    "A3_02_e19": "A3_02",
+    "A3_02_L003": "A3_02",
+    "A3_02_L002": "A3_02",
+    "A3_02_e20": "A3_02",
+    "A3_02_L001": "A3_02",
+    "A3_02": "A3_02",
+    "A3_02_e11": "A3_02",
+    "A3_02_e12": "A3_02",
+    "A3_02_e13": "A3_02",
+    "A3_02_e14": "A3_02",
+    "A3_02_e15": "A3_02",
+    "A3_02_e16": "A3_02",
+    "A3_02_e17": "A3_02",
+    "A3_03_e1": "A3_03",
+    "A3_03_advance_pay_F004": "A3_03",
+    "A3_03_advance_pay_F003": "A3_03",
+    "A3_03_e2": "A3_03",
+    "A3_03_advance_pay_F002": "A3_03",
+    "A3_03_advance_pay_F001": "A3_03",
+    "A3_03_e3": "A3_03",
+    "A3_03_e4": "A3_03",
+    "A3_03_e5": "A3_03",
+    "A3_03_regular_pay_F003": "A3_03",
+    "A3_03_regular_pay_F002": "A3_03",
+    "A3_03_regular_pay_F001": "A3_03",
+    "A3_03_e6": "A3_03",
+    "A3_03_menu": "A3_03",
+    "A3_03_L005": "A3_03",
+    "A3_03_e14": "A3_03",
+    "A3_03_L004": "A3_03",
+    "A3_03_L003": "A3_03",
+    "A3_03_e15": "A3_03",
+    "A3_03_L002": "A3_03",
+    "A3_03_L001": "A3_03",
+    "A3_03": "A3_03",
+    "A3_03_e7": "A3_03",
+    "A3_03_e8": "A3_03",
+    "A3_03_e9": "A3_03",
+    "A3_03_e10": "A3_03",
+    "A3_03_e11": "A3_03",
+    "A3_03_e12": "A3_03",
+    "A3_03_e13": "A3_03",
+    "A3_04_e1": "A3_04",
+    "A3_04_e2": "A3_04",
+    "A3_04_signed_petition_F003": "A3_04",
+    "A3_04_e3": "A3_04",
+    "A3_04_signed_petition_F002": "A3_04",
+    "A3_04_signed_petition_F001": "A3_04",
+    "A3_04_e4": "A3_04",
+    "A3_04_e5": "A3_04",
+    "A3_04_e6": "A3_04",
+    "A3_04_routine_petition_F003": "A3_04",
+    "A3_04_e7": "A3_04",
+    "A3_04_routine_petition_F002": "A3_04",
+    "A3_04_routine_petition_F001": "A3_04",
+    "A3_04_e8": "A3_04",
+    "A3_04_menu": "A3_04",
+    "A3_04_e16": "A3_04",
+    "A3_04_L009": "A3_04",
+    "A3_04_L008": "A3_04",
+    "A3_04_e17": "A3_04",
+    "A3_04_L007": "A3_04",
+    "A3_04_e18": "A3_04",
+    "A3_04_L006": "A3_04",
+    "A3_04_L005": "A3_04",
+    "A3_04_e19": "A3_04",
+    "A3_04_L004": "A3_04",
+    "A3_04_e20": "A3_04",
+    "A3_04_L003": "A3_04",
+    "A3_04_L002": "A3_04",
+    "A3_04_e21": "A3_04",
+    "A3_04_L001": "A3_04",
+    "A3_04": "A3_04",
+    "A3_04_e9": "A3_04",
+    "A3_04_e10": "A3_04",
+    "A3_04_e11": "A3_04",
+    "A3_04_e12": "A3_04",
+    "A3_04_e13": "A3_04",
+    "A3_04_e14": "A3_04",
+    "A3_04_e15": "A3_04",
+    "A3_05_register_deadline_F001": "A3_05",
+    "A3_05_menu": "A3_05",
+    "A3_05_e8": "A3_05",
+    "A3_05_e9": "A3_05",
+    "A3_05_L009": "A3_05",
+    "A3_05_L008": "A3_05",
+    "A3_05_L007": "A3_05",
+    "A3_05_L006": "A3_05",
+    "A3_05_L005": "A3_05",
+    "A3_05_e10": "A3_05",
+    "A3_05_L004": "A3_05",
+    "A3_05_L003": "A3_05",
+    "A3_05_e12": "A3_05",
+    "A3_05_e11": "A3_05",
+    "A3_05_L002": "A3_05",
+    "A3_05_e14": "A3_05",
+    "A3_05_e13": "A3_05",
+    "A3_05_L001": "A3_05",
+    "A3_05": "A3_05",
+    "A3_05_e1": "A3_05",
+    "A3_05_e2": "A3_05",
+    "A3_05_e3": "A3_05",
+    "A3_05_e4": "A3_05",
+    "A3_05_e5": "A3_05",
+    "A3_05_e6": "A3_05",
+    "A3_05_e7": "A3_05",
+    "A3_06_handover_night_F002": "A3_06",
+    "A3_06_handover_night_F001": "A3_06",
+    "A3_06_menu": "A3_06",
+    "A3_06_e8": "A3_06",
+    "A3_06_L010": "A3_06",
+    "A3_06_L009": "A3_06",
+    "A3_06_e9": "A3_06",
+    "A3_06_L008": "A3_06",
+    "A3_06_e10": "A3_06",
+    "A3_06_L007": "A3_06",
+    "A3_06_e11": "A3_06",
+    "A3_06_L006": "A3_06",
+    "A3_06_e12": "A3_06",
+    "A3_06_L005": "A3_06",
+    "A3_06_e13": "A3_06",
+    "A3_06_L004": "A3_06",
+    "A3_06_e14": "A3_06",
+    "A3_06_L003": "A3_06",
+    "A3_06_L002": "A3_06",
+    "A3_06_e15": "A3_06",
+    "A3_06_L001": "A3_06",
+    "A3_06": "A3_06",
+    "A3_06_e1": "A3_06",
+    "A3_06_e2": "A3_06",
+    "A3_06_e3": "A3_06",
+    "A3_06_e4": "A3_06",
+    "A3_06_e5": "A3_06",
+    "A3_06_e6": "A3_06",
+    "A3_06_e7": "A3_06",
+    "A4_01_compare_orders_F001": "A4_01",
+    "A4_01_menu": "A4_01",
+    "A4_01_e7": "A4_01",
+    "A4_01_L008": "A4_01",
+    "A4_01_L007": "A4_01",
+    "A4_01_e8": "A4_01",
+    "A4_01_L006": "A4_01",
+    "A4_01_L005": "A4_01",
+    "A4_01_L004": "A4_01",
+    "A4_01_e9": "A4_01",
+    "A4_01_e10": "A4_01",
+    "A4_01_e11": "A4_01",
+    "A4_01_L003": "A4_01",
+    "A4_01_L002": "A4_01",
+    "A4_01_e12": "A4_01",
+    "A4_01_L001": "A4_01",
+    "A4_01": "A4_01",
+    "A4_01_e1": "A4_01",
+    "A4_01_e2": "A4_01",
+    "A4_01_e3": "A4_01",
+    "A4_01_e4": "A4_01",
+    "A4_01_e5": "A4_01",
+    "A4_01_e6": "A4_01",
+    "A4_02_e1": "A4_02",
+    "A4_02_ask_record_F002": "A4_02",
+    "A4_02_ask_record_F001": "A4_02",
+    "A4_02_e2": "A4_02",
+    "A4_02_ask_duty_F004": "A4_02",
+    "A4_02_ask_duty_F003": "A4_02",
+    "A4_02_e3": "A4_02",
+    "A4_02_ask_duty_F002": "A4_02",
+    "A4_02_ask_duty_F001": "A4_02",
+    "A4_02_menu": "A4_02",
+    "A4_02_e11": "A4_02",
+    "A4_02_L010": "A4_02",
+    "A4_02_L009": "A4_02",
+    "A4_02_e12": "A4_02",
+    "A4_02_L008": "A4_02",
+    "A4_02_e13": "A4_02",
+    "A4_02_L007": "A4_02",
+    "A4_02_e14": "A4_02",
+    "A4_02_L006": "A4_02",
+    "A4_02_L005": "A4_02",
+    "A4_02_e15": "A4_02",
+    "A4_02_L004": "A4_02",
+    "A4_02_L003": "A4_02",
+    "A4_02_e16": "A4_02",
+    "A4_02_L002": "A4_02",
+    "A4_02_L001": "A4_02",
+    "A4_02": "A4_02",
+    "A4_02_e4": "A4_02",
+    "A4_02_e5": "A4_02",
+    "A4_02_e6": "A4_02",
+    "A4_02_e7": "A4_02",
+    "A4_02_e8": "A4_02",
+    "A4_02_e9": "A4_02",
+    "A4_02_e10": "A4_02",
+    "A4_03_copy_execution_F002": "A4_03",
+    "A4_03_copy_execution_F001": "A4_03",
+    "A4_03_e1": "A4_03",
+    "A4_03_archive_execution_F002": "A4_03",
+    "A4_03_archive_execution_F001": "A4_03",
+    "A4_03_e2": "A4_03",
+    "A4_03_menu": "A4_03",
+    "A4_03_L010": "A4_03",
+    "A4_03_L009": "A4_03",
+    "A4_03_L008": "A4_03",
+    "A4_03_e10": "A4_03",
+    "A4_03_e11": "A4_03",
+    "A4_03_L007": "A4_03",
+    "A4_03_e12": "A4_03",
+    "A4_03_L006": "A4_03",
+    "A4_03_e13": "A4_03",
+    "A4_03_L005": "A4_03",
+    "A4_03_L004": "A4_03",
+    "A4_03_L003": "A4_03",
+    "A4_03_e14": "A4_03",
+    "A4_03_L002": "A4_03",
+    "A4_03_L001": "A4_03",
+    "A4_03": "A4_03",
+    "A4_03_e3": "A4_03",
+    "A4_03_e4": "A4_03",
+    "A4_03_e5": "A4_03",
+    "A4_03_e6": "A4_03",
+    "A4_03_e7": "A4_03",
+    "A4_03_e8": "A4_03",
+    "A4_03_e9": "A4_03",
+    "A4_04_e1": "A4_04",
+    "A4_04_invite_signature_F004": "A4_04",
+    "A4_04_invite_signature_F003": "A4_04",
+    "A4_04_e2": "A4_04",
+    "A4_04_invite_signature_F002": "A4_04",
+    "A4_04_invite_signature_F001": "A4_04",
+    "A4_04_e3": "A4_04",
+    "A4_04_protect_anonymity_F003": "A4_04",
+    "A4_04_e4": "A4_04",
+    "A4_04_protect_anonymity_F002": "A4_04",
+    "A4_04_protect_anonymity_F001": "A4_04",
+    "A4_04_e5": "A4_04",
+    "A4_04_menu": "A4_04",
+    "A4_04_e14": "A4_04",
+    "A4_04_e13": "A4_04",
+    "A4_04_L009": "A4_04",
+    "A4_04_e16": "A4_04",
+    "A4_04_e15": "A4_04",
+    "A4_04_L008": "A4_04",
+    "A4_04_e17": "A4_04",
+    "A4_04_L007": "A4_04",
+    "A4_04_e18": "A4_04",
+    "A4_04_L006": "A4_04",
+    "A4_04_L005": "A4_04",
+    "A4_04_e20": "A4_04",
+    "A4_04_e19": "A4_04",
+    "A4_04_L004": "A4_04",
+    "A4_04_e22": "A4_04",
+    "A4_04_e21": "A4_04",
+    "A4_04_L003": "A4_04",
+    "A4_04_L002": "A4_04",
+    "A4_04_e23": "A4_04",
+    "A4_04_L001": "A4_04",
+    "A4_04": "A4_04",
+    "A4_04_e6": "A4_04",
+    "A4_04_e7": "A4_04",
+    "A4_04_e8": "A4_04",
+    "A4_04_e9": "A4_04",
+    "A4_04_e10": "A4_04",
+    "A4_04_e11": "A4_04",
+    "A4_04_e12": "A4_04",
+    "A4_05_share_risk_F004": "A4_05",
+    "A4_05_share_risk_F003": "A4_05",
+    "A4_05_share_risk_F002": "A4_05",
+    "A4_05_share_risk_F001": "A4_05",
+    "A4_05_e1": "A4_05",
+    "A4_05_keep_home_clear_F004": "A4_05",
+    "A4_05_keep_home_clear_F003": "A4_05",
+    "A4_05_keep_home_clear_F002": "A4_05",
+    "A4_05_keep_home_clear_F001": "A4_05",
+    "A4_05_e2": "A4_05",
+    "A4_05_menu": "A4_05",
+    "A4_05_L010": "A4_05",
+    "A4_05_L009": "A4_05",
+    "A4_05_L008": "A4_05",
+    "A4_05_L007": "A4_05",
+    "A4_05_e10": "A4_05",
+    "A4_05_L006": "A4_05",
+    "A4_05_e11": "A4_05",
+    "A4_05_L005": "A4_05",
+    "A4_05_e12": "A4_05",
+    "A4_05_L004": "A4_05",
+    "A4_05_L003": "A4_05",
+    "A4_05_L002": "A4_05",
+    "A4_05_L001": "A4_05",
+    "A4_05": "A4_05",
+    "A4_05_e3": "A4_05",
+    "A4_05_e4": "A4_05",
+    "A4_05_e5": "A4_05",
+    "A4_05_e6": "A4_05",
+    "A4_05_e7": "A4_05",
+    "A4_05_e8": "A4_05",
+    "A4_05_e9": "A4_05",
+    "A4_06_e1": "A4_06",
+    "A4_06_e2": "A4_06",
+    "A4_06_return_letter_F002": "A4_06",
+    "A4_06_return_letter_F001": "A4_06",
+    "A4_06_e3": "A4_06",
+    "A4_06_e4": "A4_06",
+    "A4_06_e5": "A4_06",
+    "A4_06_store_letter_F004": "A4_06",
+    "A4_06_store_letter_F003": "A4_06",
+    "A4_06_e6": "A4_06",
+    "A4_06_store_letter_F002": "A4_06",
+    "A4_06_store_letter_F001": "A4_06",
+    "A4_06_e7": "A4_06",
+    "A4_06_menu": "A4_06",
+    "A4_06_L013": "A4_06",
+    "A4_06_e14": "A4_06",
+    "A4_06_L012": "A4_06",
+    "A4_06_L011": "A4_06",
+    "A4_06_e15": "A4_06",
+    "A4_06_L010": "A4_06",
+    "A4_06_L009": "A4_06",
+    "A4_06_L008": "A4_06",
+    "A4_06_e16": "A4_06",
+    "A4_06_L007": "A4_06",
+    "A4_06_L006": "A4_06",
+    "A4_06_L005": "A4_06",
+    "A4_06_e17": "A4_06",
+    "A4_06_L004": "A4_06",
+    "A4_06_L003": "A4_06",
+    "A4_06_e19": "A4_06",
+    "A4_06_e18": "A4_06",
+    "A4_06_L002": "A4_06",
+    "A4_06_e21": "A4_06",
+    "A4_06_e20": "A4_06",
+    "A4_06_L001": "A4_06",
+    "A4_06": "A4_06",
+    "A4_06_e8": "A4_06",
+    "A4_06_e9": "A4_06",
+    "A4_06_e10": "A4_06",
+    "A4_06_e11": "A4_06",
+    "A4_06_e12": "A4_06",
+    "A4_06_e13": "A4_06",
+    "A5_01_official_report_F003": "A5_01",
+    "A5_01_e1": "A5_01",
+    "A5_01_official_report_F002": "A5_01",
+    "A5_01_official_report_F001": "A5_01",
+    "A5_01_e2": "A5_01",
+    "A5_01_testimony_report_F004": "A5_01",
+    "A5_01_testimony_report_F003": "A5_01",
+    "A5_01_e3": "A5_01",
+    "A5_01_testimony_report_F002": "A5_01",
+    "A5_01_testimony_report_F001": "A5_01",
+    "A5_01_e4": "A5_01",
+    "A5_01_menu": "A5_01",
+    "A5_01_L008": "A5_01",
+    "A5_01_e12": "A5_01",
+    "A5_01_L007": "A5_01",
+    "A5_01_L006": "A5_01",
+    "A5_01_e13": "A5_01",
+    "A5_01_L005": "A5_01",
+    "A5_01_L004": "A5_01",
+    "A5_01_e14": "A5_01",
+    "A5_01_L003": "A5_01",
+    "A5_01_L002": "A5_01",
+    "A5_01_e15": "A5_01",
+    "A5_01_L001": "A5_01",
+    "A5_01": "A5_01",
+    "A5_01_e5": "A5_01",
+    "A5_01_e6": "A5_01",
+    "A5_01_e7": "A5_01",
+    "A5_01_e8": "A5_01",
+    "A5_01_e9": "A5_01",
+    "A5_01_e10": "A5_01",
+    "A5_01_e11": "A5_01",
+    "A5_02_assemble_F002": "A5_02",
+    "A5_02_assemble_F001": "A5_02",
+    "A5_02_menu": "A5_02",
+    "A5_02_e7": "A5_02",
+    "A5_02_L015": "A5_02",
+    "A5_02_e8": "A5_02",
+    "A5_02_L014": "A5_02",
+    "A5_02_e9": "A5_02",
+    "A5_02_L013": "A5_02",
+    "A5_02_e10": "A5_02",
+    "A5_02_L012": "A5_02",
+    "A5_02_e11": "A5_02",
+    "A5_02_L011": "A5_02",
+    "A5_02_e12": "A5_02",
+    "A5_02_L010": "A5_02",
+    "A5_02_L009": "A5_02",
+    "A5_02_e13": "A5_02",
+    "A5_02_L008": "A5_02",
+    "A5_02_e14": "A5_02",
+    "A5_02_L007": "A5_02",
+    "A5_02_e15": "A5_02",
+    "A5_02_L006": "A5_02",
+    "A5_02_e16": "A5_02",
+    "A5_02_L005": "A5_02",
+    "A5_02_e17": "A5_02",
+    "A5_02_L004": "A5_02",
+    "A5_02_e18": "A5_02",
+    "A5_02_L003": "A5_02",
+    "A5_02_e19": "A5_02",
+    "A5_02_L002": "A5_02",
+    "A5_02_e20": "A5_02",
+    "A5_02_L001": "A5_02",
+    "A5_02_e21": "A5_02",
+    "A5_02_e22": "A5_02",
+    "A5_02_e23": "A5_02",
+    "A5_02": "A5_02",
+    "A5_02_e1": "A5_02",
+    "A5_02_e2": "A5_02",
+    "A5_02_e3": "A5_02",
+    "A5_02_e4": "A5_02",
+    "A5_02_e5": "A5_02",
+    "A5_02_e6": "A5_02",
+    "A5_03_archive_official_F002": "A5_03",
+    "A5_03_archive_official_F001": "A5_03",
+    "A5_03_e1": "A5_03",
+    "A5_03_e2": "A5_03",
+    "A5_03_archive_testimony_F002": "A5_03",
+    "A5_03_archive_testimony_F001": "A5_03",
+    "A5_03_e3": "A5_03",
+    "A5_03_e4": "A5_03",
+    "A5_03_home_official_F003": "A5_03",
+    "A5_03_home_official_F002": "A5_03",
+    "A5_03_home_official_F001": "A5_03",
+    "A5_03_e5": "A5_03",
+    "A5_03_e6": "A5_03",
+    "A5_03_home_testimony_F002": "A5_03",
+    "A5_03_home_testimony_F001": "A5_03",
+    "A5_03_e7": "A5_03",
+    "A5_03_e8": "A5_03",
+    "A5_03_family_official_F003": "A5_03",
+    "A5_03_e9": "A5_03",
+    "A5_03_family_official_F002": "A5_03",
+    "A5_03_family_official_F001": "A5_03",
+    "A5_03_e10": "A5_03",
+    "A5_03_e11": "A5_03",
+    "A5_03_e12": "A5_03",
+    "A5_03_family_testimony_F002": "A5_03",
+    "A5_03_family_testimony_F001": "A5_03",
+    "A5_03_e13": "A5_03",
+    "A5_03_e14": "A5_03",
+    "A5_03_menu": "A5_03",
+    "A5_03_L007": "A5_03",
+    "A5_03_L006": "A5_03",
+    "A5_03_e23": "A5_03",
+    "A5_03_e22": "A5_03",
+    "A5_03_L005": "A5_03",
+    "A5_03_e25": "A5_03",
+    "A5_03_e24": "A5_03",
+    "A5_03_L004": "A5_03",
+    "A5_03_e27": "A5_03",
+    "A5_03_e26": "A5_03",
+    "A5_03_L003": "A5_03",
+    "A5_03_L002": "A5_03",
+    "A5_03_e28": "A5_03",
+    "A5_03_L001": "A5_03",
+    "A5_03": "A5_03",
+    "A5_03_e15": "A5_03",
+    "A5_03_e16": "A5_03",
+    "A5_03_e17": "A5_03",
+    "A5_03_e18": "A5_03",
+    "A5_03_e19": "A5_03",
+    "A5_03_e20": "A5_03",
+    "A5_03_e21": "A5_03",
+    "A5_04_e1": "A5_04",
+    "A5_04_e2": "A5_04",
+    "A5_04_e3": "A5_04",
+    "A5_04_menu": "A5_04",
+    "A5_04_L005": "A5_04",
+    "A5_04_L004": "A5_04",
+    "A5_04_e10": "A5_04",
+    "A5_04_L003": "A5_04",
+    "A5_04_L002": "A5_04",
+    "A5_04_e11": "A5_04",
+    "A5_04_L001": "A5_04",
+    "A5_04": "A5_04",
+    "A5_04_e4": "A5_04",
+    "A5_04_e5": "A5_04",
+    "A5_04_e6": "A5_04",
+    "A5_04_e7": "A5_04",
+    "A5_04_e8": "A5_04",
+    "A5_04_e9": "A5_04",
+    "E_M01_menu": "E_M01",
+    "E_M01_L007": "E_M01",
+    "E_M01_L006": "E_M01",
+    "E_M01_e9": "E_M01",
+    "E_M01_L005": "E_M01",
+    "E_M01_e10": "E_M01",
+    "E_M01_L004": "E_M01",
+    "E_M01_e11": "E_M01",
+    "E_M01_L003": "E_M01",
+    "E_M01_L002": "E_M01",
+    "E_M01_e12": "E_M01",
+    "E_M01_L001": "E_M01",
+    "E_M01": "E_M01",
+    "E_M01_e1": "E_M01",
+    "E_M01_e2": "E_M01",
+    "E_M01_e3": "E_M01",
+    "E_M01_e4": "E_M01",
+    "E_M01_e5": "E_M01",
+    "E_M01_e6": "E_M01",
+    "E_M01_e7": "E_M01",
+    "E_M01_e8": "E_M01",
+    "E_M02_menu": "E_M02",
+    "E_M02_L014": "E_M02",
+    "E_M02_L013": "E_M02",
+    "E_M02_e8": "E_M02",
+    "E_M02_L012": "E_M02",
+    "E_M02_L011": "E_M02",
+    "E_M02_e9": "E_M02",
+    "E_M02_L010": "E_M02",
+    "E_M02_e10": "E_M02",
+    "E_M02_L009": "E_M02",
+    "E_M02_e11": "E_M02",
+    "E_M02_L008": "E_M02",
+    "E_M02_e12": "E_M02",
+    "E_M02_L007": "E_M02",
+    "E_M02_e14": "E_M02",
+    "E_M02_e13": "E_M02",
+    "E_M02_L006": "E_M02",
+    "E_M02_e16": "E_M02",
+    "E_M02_e15": "E_M02",
+    "E_M02_L005": "E_M02",
+    "E_M02_e17": "E_M02",
+    "E_M02_L004": "E_M02",
+    "E_M02_e18": "E_M02",
+    "E_M02_L003": "E_M02",
+    "E_M02_L002": "E_M02",
+    "E_M02_L001": "E_M02",
+    "E_M02": "E_M02",
+    "E_M02_e1": "E_M02",
+    "E_M02_e2": "E_M02",
+    "E_M02_e3": "E_M02",
+    "E_M02_e4": "E_M02",
+    "E_M02_e5": "E_M02",
+    "E_M02_e6": "E_M02",
+    "E_M02_e7": "E_M02",
+    "E_T01_menu": "E_T01",
+    "E_T01_e9": "E_T01",
+    "E_T01_L010": "E_T01",
+    "E_T01_e11": "E_T01",
+    "E_T01_e10": "E_T01",
+    "E_T01_L009": "E_T01",
+    "E_T01_L008": "E_T01",
+    "E_T01_e12": "E_T01",
+    "E_T01_L007": "E_T01",
+    "E_T01_L006": "E_T01",
+    "E_T01_e13": "E_T01",
+    "E_T01_L005": "E_T01",
+    "E_T01_e14": "E_T01",
+    "E_T01_L004": "E_T01",
+    "E_T01_L003": "E_T01",
+    "E_T01_e16": "E_T01",
+    "E_T01_e15": "E_T01",
+    "E_T01_L002": "E_T01",
+    "E_T01_e18": "E_T01",
+    "E_T01_e17": "E_T01",
+    "E_T01_L001": "E_T01",
+    "E_T01": "E_T01",
+    "E_T01_e1": "E_T01",
+    "E_T01_e2": "E_T01",
+    "E_T01_e3": "E_T01",
+    "E_T01_e4": "E_T01",
+    "E_T01_e5": "E_T01",
+    "E_T01_e6": "E_T01",
+    "E_T01_e7": "E_T01",
+    "E_T01_e8": "E_T01",
+    "E_T02_menu": "E_T02",
+    "E_T02_e9": "E_T02",
+    "E_T02_L017": "E_T02",
+    "E_T02_L016": "E_T02",
+    "E_T02_e11": "E_T02",
+    "E_T02_e10": "E_T02",
+    "E_T02_L015": "E_T02",
+    "E_T02_e12": "E_T02",
+    "E_T02_L014": "E_T02",
+    "E_T02_e14": "E_T02",
+    "E_T02_e13": "E_T02",
+    "E_T02_L013": "E_T02",
+    "E_T02_L012": "E_T02",
+    "E_T02_L011": "E_T02",
+    "E_T02_e15": "E_T02",
+    "E_T02_L010": "E_T02",
+    "E_T02_e17": "E_T02",
+    "E_T02_e16": "E_T02",
+    "E_T02_L009": "E_T02",
+    "E_T02_e19": "E_T02",
+    "E_T02_e18": "E_T02",
+    "E_T02_L008": "E_T02",
+    "E_T02_e20": "E_T02",
+    "E_T02_L007": "E_T02",
+    "E_T02_e21": "E_T02",
+    "E_T02_L006": "E_T02",
+    "E_T02_e22": "E_T02",
+    "E_T02_L005": "E_T02",
+    "E_T02_e23": "E_T02",
+    "E_T02_L004": "E_T02",
+    "E_T02_L003": "E_T02",
+    "E_T02_e25": "E_T02",
+    "E_T02_e24": "E_T02",
+    "E_T02_L002": "E_T02",
+    "E_T02_e27": "E_T02",
+    "E_T02_e26": "E_T02",
+    "E_T02_L001": "E_T02",
+    "E_T02": "E_T02",
+    "E_T02_e1": "E_T02",
+    "E_T02_e2": "E_T02",
+    "E_T02_e3": "E_T02",
+    "E_T02_e4": "E_T02",
+    "E_T02_e5": "E_T02",
+    "E_T02_e6": "E_T02",
+    "E_T02_e7": "E_T02",
+    "E_T02_e8": "E_T02",
+    "E_C01_menu": "E_C01",
+    "E_C01_e10": "E_C01",
+    "E_C01_L009": "E_C01",
+    "E_C01_e11": "E_C01",
+    "E_C01_L008": "E_C01",
+    "E_C01_e12": "E_C01",
+    "E_C01_L007": "E_C01",
+    "E_C01_e13": "E_C01",
+    "E_C01_L006": "E_C01",
+    "E_C01_e15": "E_C01",
+    "E_C01_e14": "E_C01",
+    "E_C01_L005": "E_C01",
+    "E_C01_e16": "E_C01",
+    "E_C01_L004": "E_C01",
+    "E_C01_e17": "E_C01",
+    "E_C01_L003": "E_C01",
+    "E_C01_L002": "E_C01",
+    "E_C01_e18": "E_C01",
+    "E_C01_L001": "E_C01",
+    "E_C01": "E_C01",
+    "E_C01_e1": "E_C01",
+    "E_C01_e2": "E_C01",
+    "E_C01_e3": "E_C01",
+    "E_C01_e4": "E_C01",
+    "E_C01_e5": "E_C01",
+    "E_C01_e6": "E_C01",
+    "E_C01_e7": "E_C01",
+    "E_C01_e8": "E_C01",
+    "E_C01_e9": "E_C01",
+    "E_C02_make_another_extract_F001": "E_C02",
+    "E_C02_menu": "E_C02",
+    "E_C02_L012": "E_C02",
+    "E_C02_e9": "E_C02",
+    "E_C02_L011": "E_C02",
+    "E_C02_e11": "E_C02",
+    "E_C02_e10": "E_C02",
+    "E_C02_L010": "E_C02",
+    "E_C02_e13": "E_C02",
+    "E_C02_e12": "E_C02",
+    "E_C02_L009": "E_C02",
+    "E_C02_e14": "E_C02",
+    "E_C02_L008": "E_C02",
+    "E_C02_e15": "E_C02",
+    "E_C02_L007": "E_C02",
+    "E_C02_e16": "E_C02",
+    "E_C02_L006": "E_C02",
+    "E_C02_L005": "E_C02",
+    "E_C02_e17": "E_C02",
+    "E_C02_L004": "E_C02",
+    "E_C02_e18": "E_C02",
+    "E_C02_L003": "E_C02",
+    "E_C02_e19": "E_C02",
+    "E_C02_L002": "E_C02",
+    "E_C02_L001": "E_C02",
+    "E_C02": "E_C02",
+    "E_C02_e1": "E_C02",
+    "E_C02_e2": "E_C02",
+    "E_C02_e3": "E_C02",
+    "E_C02_e4": "E_C02",
+    "E_C02_e5": "E_C02",
+    "E_C02_e6": "E_C02",
+    "E_C02_e7": "E_C02",
+    "E_C02_e8": "E_C02",
+    "END_FRAME_menu": "END_FRAME",
+    "END_FRAME_e7": "END_FRAME",
+    "END_FRAME_L003": "END_FRAME",
+    "END_FRAME_e8": "END_FRAME",
+    "END_FRAME_L002": "END_FRAME",
+    "END_FRAME_e9": "END_FRAME",
+    "END_FRAME_L001": "END_FRAME",
+    "END_FRAME": "END_FRAME",
+    "END_FRAME_e1": "END_FRAME",
+    "END_FRAME_e2": "END_FRAME",
+    "END_FRAME_e3": "END_FRAME",
+    "END_FRAME_e4": "END_FRAME",
+    "END_FRAME_e5": "END_FRAME",
+    "END_FRAME_e6": "END_FRAME",
+    "CREDITS_menu": "CREDITS",
+    "CREDITS": "CREDITS",
+    "CREDITS_e1": "CREDITS",
+    "CREDITS_e2": "CREDITS",
+    "CREDITS_e3": "CREDITS",
+    "CREDITS_e4": "CREDITS",
+    "CREDITS_e5": "CREDITS",
+    "CREDITS_e6": "CREDITS",
+    "END_SCREEN_L001_merit": "END_SCREEN",
+    "END_SCREEN_L001_testimony": "END_SCREEN",
+    "END_SCREEN_e1": "END_SCREEN",
+    "END_SCREEN_L001_copy": "END_SCREEN",
+    "END_SCREEN_e2": "END_SCREEN",
+    "END_SCREEN": "END_SCREEN",
+    "END_SCREEN_e3": "END_SCREEN",
+    "END_SCREEN_e4": "END_SCREEN",
+    "END_SCREEN_e5": "END_SCREEN",
+    "END_SCREEN_e6": "END_SCREEN"
+  },
+  "predicates": [
+    {
+      "path": "nodes.14.dialogue.0.when",
+      "code": "petition=signed"
+    },
+    {
+      "path": "nodes.14.dialogue.1.when",
+      "code": "petition=routine"
+    },
+    {
+      "path": "nodes.15.dialogue.3.when",
+      "code": "family_reply=assure"
+    },
+    {
+      "path": "nodes.15.dialogue.4.when",
+      "code": "family_reply=assure"
+    },
+    {
+      "path": "nodes.15.dialogue.5.when",
+      "code": "family_reply=facts"
+    },
+    {
+      "path": "nodes.15.dialogue.6.when",
+      "code": "family_reply=office"
+    },
+    {
+      "path": "nodes.15.dialogue.7.when",
+      "code": "aid_receipt=1"
+    },
+    {
+      "path": "nodes.19.dialogue.2.when",
+      "code": "petition=signed"
+    },
+    {
+      "path": "nodes.19.dialogue.3.when",
+      "code": "petition=routine"
+    },
+    {
+      "path": "nodes.19.dialogue.7.when",
+      "code": "exception_logged=1"
+    },
+    {
+      "path": "nodes.19.dialogue.8.when",
+      "code": "exception_logged=0"
+    },
+    {
+      "path": "nodes.20.dialogue.3.when",
+      "code": "exception_logged=1"
+    },
+    {
+      "path": "nodes.20.dialogue.4.when",
+      "code": "exception_logged=1"
+    },
+    {
+      "path": "nodes.20.dialogue.5.when",
+      "code": "exception_logged=0"
+    },
+    {
+      "path": "nodes.21.dialogue.0.when",
+      "code": "aid_receipt=1"
+    },
+    {
+      "path": "nodes.21.dialogue.1.when",
+      "code": "aid_receipt=0"
+    },
+    {
+      "path": "nodes.23.dialogue.0.when",
+      "code": "refugee_contact=1"
+    },
+    {
+      "path": "nodes.23.dialogue.1.when",
+      "code": "refugee_contact=1"
+    },
+    {
+      "path": "nodes.23.dialogue.2.when",
+      "code": "refugee_contact=1"
+    },
+    {
+      "path": "nodes.23.dialogue.3.when",
+      "code": "refugee_contact=1"
+    },
+    {
+      "path": "nodes.23.dialogue.4.when",
+      "code": "refugee_contact=1"
+    },
+    {
+      "path": "nodes.23.dialogue.5.when",
+      "code": "refugee_contact=1"
+    },
+    {
+      "path": "nodes.23.dialogue.6.when",
+      "code": "refugee_contact=1"
+    },
+    {
+      "path": "nodes.23.dialogue.7.when",
+      "code": "refugee_contact=0"
+    },
+    {
+      "path": "nodes.23.dialogue.9.when",
+      "code": "roster_verified=1"
+    },
+    {
+      "path": "nodes.23.dialogue.10.when",
+      "code": "roster_verified=0"
+    },
+    {
+      "path": "nodes.23.dialogue.11.when",
+      "code": "copy_temp=1"
+    },
+    {
+      "path": "nodes.23.dialogue.12.when",
+      "code": "copy_chain=1"
+    },
+    {
+      "path": "nodes.23.dialogue.13.when",
+      "code": "petition=signed"
+    },
+    {
+      "path": "nodes.23.dialogue.14.when",
+      "code": "noel_consent=1"
+    },
+    {
+      "path": "nodes.23.stage.conditional_portrait.0.when",
+      "code": "refugee_contact=1"
+    },
+    {
+      "path": "nodes.24.dialogue.2.when",
+      "code": "family_reply=facts aid_receipt=1 |"
+    },
+    {
+      "path": "nodes.24.dialogue.3.when",
+      "code": "family_reply=facts aid_receipt=1 |"
+    },
+    {
+      "path": "nodes.24.dialogue.4.when",
+      "code": "family_reply=facts aid_receipt=1 | !"
+    },
+    {
+      "path": "nodes.24.choices.0.when",
+      "code": "report_mode=official"
+    },
+    {
+      "path": "nodes.24.choices.1.when",
+      "code": "report_mode=testimony"
+    },
+    {
+      "path": "nodes.24.choices.2.when",
+      "code": "report_mode=official home_consent=1 &"
+    },
+    {
+      "path": "nodes.24.choices.3.when",
+      "code": "report_mode=testimony home_consent=1 &"
+    },
+    {
+      "path": "nodes.24.choices.4.when",
+      "code": "report_mode=official family_reply=facts aid_receipt=1 | &"
+    },
+    {
+      "path": "nodes.24.choices.5.when",
+      "code": "report_mode=testimony family_reply=facts aid_receipt=1 | &"
+    },
+    {
+      "path": "nodes.25.choices.0.when",
+      "code": "ending_id=merit"
+    },
+    {
+      "path": "nodes.25.choices.1.when",
+      "code": "ending_id=testimony"
+    },
+    {
+      "path": "nodes.25.choices.2.when",
+      "code": "ending_id=copy"
+    },
+    {
+      "path": "nodes.27.dialogue.2.when",
+      "code": "aid_receipt=1"
+    },
+    {
+      "path": "nodes.27.dialogue.3.when",
+      "code": "aid_receipt=0"
+    },
+    {
+      "path": "nodes.27.dialogue.4.when",
+      "code": "letter_custody=return"
+    },
+    {
+      "path": "nodes.27.dialogue.5.when",
+      "code": "letter_custody=archive"
+    },
+    {
+      "path": "nodes.27.dialogue.6.when",
+      "code": "letter_custody=archive"
+    },
+    {
+      "path": "nodes.27.dialogue.7.when",
+      "code": "letter_custody=archive"
+    },
+    {
+      "path": "nodes.27.dialogue.8.when",
+      "code": "refugee_contact=1"
+    },
+    {
+      "path": "nodes.28.dialogue.0.when",
+      "code": "copy_temp=1 copy_chain=1 & petition=signed noel_consent=1 | &"
+    },
+    {
+      "path": "nodes.28.dialogue.1.when",
+      "code": "copy_temp=1 copy_chain=1 & petition=signed noel_consent=1 | & !"
+    },
+    {
+      "path": "nodes.28.dialogue.8.when",
+      "code": "noel_consent=1"
+    },
+    {
+      "path": "nodes.28.dialogue.9.when",
+      "code": "noel_consent=1"
+    },
+    {
+      "path": "nodes.29.dialogue.0.when",
+      "code": "copy_temp=1 copy_chain=1 & petition=signed noel_consent=1 | &"
+    },
+    {
+      "path": "nodes.29.dialogue.1.when",
+      "code": "copy_temp=1 copy_chain=1 & petition=signed noel_consent=1 | & !"
+    },
+    {
+      "path": "nodes.29.dialogue.5.when",
+      "code": "aid_receipt=1"
+    },
+    {
+      "path": "nodes.29.dialogue.6.when",
+      "code": "aid_receipt=0"
+    },
+    {
+      "path": "nodes.29.dialogue.7.when",
+      "code": "letter_custody=return"
+    },
+    {
+      "path": "nodes.29.dialogue.8.when",
+      "code": "letter_custody=archive"
+    },
+    {
+      "path": "nodes.29.dialogue.9.when",
+      "code": "letter_custody=archive"
+    },
+    {
+      "path": "nodes.29.dialogue.12.when",
+      "code": "custody=home"
+    },
+    {
+      "path": "nodes.29.dialogue.13.when",
+      "code": "custody=home"
+    },
+    {
+      "path": "nodes.29.dialogue.14.when",
+      "code": "custody=family"
+    },
+    {
+      "path": "nodes.30.dialogue.3.when",
+      "code": "custody=home"
+    },
+    {
+      "path": "nodes.30.dialogue.4.when",
+      "code": "custody=family"
+    },
+    {
+      "path": "nodes.30.dialogue.5.when",
+      "code": "custody=family"
+    },
+    {
+      "path": "nodes.30.dialogue.6.when",
+      "code": "custody=family"
+    },
+    {
+      "path": "nodes.30.dialogue.7.when",
+      "code": "copy_temp=1 copy_chain=1 &"
+    },
+    {
+      "path": "nodes.30.dialogue.8.when",
+      "code": "copy_temp=1 copy_chain=1 & !"
+    },
+    {
+      "path": "nodes.31.dialogue.1.when",
+      "code": "custody=home"
+    },
+    {
+      "path": "nodes.31.dialogue.2.when",
+      "code": "custody=family"
+    },
+    {
+      "path": "nodes.31.dialogue.6.when",
+      "code": "aid_receipt=1"
+    },
+    {
+      "path": "nodes.31.dialogue.7.when",
+      "code": "aid_receipt=0"
+    },
+    {
+      "path": "nodes.31.dialogue.8.when",
+      "code": "letter_custody=return"
+    },
+    {
+      "path": "nodes.31.dialogue.9.when",
+      "code": "letter_custody=archive"
+    },
+    {
+      "path": "nodes.31.dialogue.10.when",
+      "code": "refugee_contact=1"
+    },
+    {
+      "path": "nodes.32.dialogue.0.when",
+      "code": "ending_id=merit"
+    },
+    {
+      "path": "nodes.32.dialogue.1.when",
+      "code": "ending_id=testimony"
+    },
+    {
+      "path": "nodes.32.dialogue.2.when",
+      "code": "ending_id=copy"
+    },
+    {
+      "path": "documents.10.blocks.1.when",
+      "code": "family_reply=facts"
+    },
+    {
+      "path": "documents.10.blocks.2.when",
+      "code": "family_reply=assure"
+    },
+    {
+      "path": "documents.10.blocks.3.when",
+      "code": "family_reply=office"
+    },
+    {
+      "path": "documents.10.blocks.4.when",
+      "code": "family_reply=unset"
+    },
+    {
+      "path": "documents.12.blocks.0.when",
+      "code": "aid_receipt=0"
+    },
+    {
+      "path": "documents.12.blocks.1.when",
+      "code": "aid_receipt=1"
+    },
+    {
+      "path": "documents.13.blocks.1.when",
+      "code": "petition=signed"
+    },
+    {
+      "path": "documents.13.blocks.2.when",
+      "code": "petition=routine"
+    },
+    {
+      "path": "documents.13.blocks.3.when",
+      "code": "petition=unset"
+    },
+    {
+      "path": "documents.15.blocks.0.when",
+      "code": "petition=signed"
+    },
+    {
+      "path": "documents.15.blocks.1.when",
+      "code": "petition=routine"
+    },
+    {
+      "path": "documents.17.blocks.1.when",
+      "code": "exception_logged=1"
+    },
+    {
+      "path": "documents.17.blocks.2.when",
+      "code": "exception_logged=0"
+    },
+    {
+      "path": "documents.17.blocks.3.when",
+      "code": "petition=signed"
+    },
+    {
+      "path": "documents.17.blocks.4.when",
+      "code": "petition=routine"
+    },
+    {
+      "path": "documents.21.blocks.1.when",
+      "code": "petition=signed"
+    },
+    {
+      "path": "documents.21.blocks.2.when",
+      "code": "petition=routine"
+    },
+    {
+      "path": "documents.21.blocks.3.when",
+      "code": "noel_consent=1"
+    },
+    {
+      "path": "documents.21.blocks.4.when",
+      "code": "noel_consent=0"
+    },
+    {
+      "path": "documents.24.blocks.1.when",
+      "code": "letter_custody=pending"
+    },
+    {
+      "path": "documents.24.blocks.2.when",
+      "code": "letter_custody=return"
+    },
+    {
+      "path": "documents.24.blocks.3.when",
+      "code": "letter_custody=archive"
+    },
+    {
+      "path": "documents.27.blocks.1.when",
+      "code": "roster_verified=1"
+    },
+    {
+      "path": "documents.27.blocks.2.when",
+      "code": "roster_verified=0"
+    },
+    {
+      "path": "documents.27.blocks.3.when",
+      "code": "copy_temp=1"
+    },
+    {
+      "path": "documents.27.blocks.4.when",
+      "code": "copy_temp=0"
+    },
+    {
+      "path": "documents.27.blocks.5.when",
+      "code": "copy_chain=1"
+    },
+    {
+      "path": "documents.27.blocks.6.when",
+      "code": "copy_chain=0"
+    },
+    {
+      "path": "documents.27.blocks.7.when",
+      "code": "petition=signed"
+    },
+    {
+      "path": "documents.27.blocks.8.when",
+      "code": "petition=routine"
+    },
+    {
+      "path": "documents.27.blocks.9.when",
+      "code": "noel_consent=1"
+    },
+    {
+      "path": "documents.27.blocks.10.when",
+      "code": "noel_consent=0"
+    },
+    {
+      "path": "documents.27.blocks.11.when",
+      "code": "aid_receipt=1"
+    },
+    {
+      "path": "documents.30.blocks.1.when",
+      "code": "custody=unset"
+    },
+    {
+      "path": "documents.30.blocks.2.when",
+      "code": "custody=archive"
+    },
+    {
+      "path": "documents.30.blocks.3.when",
+      "code": "custody=home"
+    },
+    {
+      "path": "documents.30.blocks.4.when",
+      "code": "custody=family"
+    },
+    {
+      "path": "documents.32.blocks.1.when",
+      "code": "copy_temp=1 copy_chain=1 & petition=signed noel_consent=1 | &"
+    },
+    {
+      "path": "documents.32.blocks.2.when",
+      "code": "copy_temp=1 copy_chain=1 & petition=signed noel_consent=1 | & !"
+    },
+    {
+      "path": "documents.35.blocks.1.when",
+      "code": "copy_temp=1 copy_chain=1 & petition=signed noel_consent=1 | &"
+    },
+    {
+      "path": "documents.35.blocks.2.when",
+      "code": "copy_temp=1 copy_chain=1 & petition=signed noel_consent=1 | & !"
+    },
+    {
+      "path": "documents.36.blocks.1.when",
+      "code": "custody=home"
+    },
+    {
+      "path": "documents.36.blocks.2.when",
+      "code": "custody=family"
+    },
+    {
+      "path": "items.42.document_routes.0.when",
+      "code": "report_mode=official"
+    },
+    {
+      "path": "items.42.document_routes.1.when",
+      "code": "report_mode=testimony"
+    },
+    {
+      "path": "endings.0.condition",
+      "code": "report_mode=official custody=archive &"
+    },
+    {
+      "path": "endings.1.condition",
+      "code": "report_mode=testimony"
+    },
+    {
+      "path": "endings.2.condition",
+      "code": "report_mode=official custody=home custody=family | &"
+    },
+    {
+      "path": "derived_conditions.strong_case",
+      "code": "copy_temp=1 copy_chain=1 & petition=signed noel_consent=1 | &"
+    },
+    {
+      "path": "derived_conditions.family_can_hold",
+      "code": "family_reply=facts aid_receipt=1 |"
+    }
+  ],
+  "events": [
+    {
+      "id": "A1_01",
+      "at": "in",
+      "sound": "SFX_CUP",
+      "native": "A1_01_e6"
+    },
+    {
+      "id": "A1_02",
+      "at": "in",
+      "sound": "SFX_WOOD_TAGS",
+      "native": "A1_02_e8"
+    },
+    {
+      "id": "A1_03",
+      "at": "store",
+      "sound": "SFX_DRAWER",
+      "native": "A1_03_e1"
+    },
+    {
+      "id": "A1_04",
+      "at": "in",
+      "sound": "SFX_PAPER",
+      "native": "A1_04_e6"
+    },
+    {
+      "id": "A2_01",
+      "at": "in",
+      "sound": "SFX_RUN",
+      "native": "A2_01_e7"
+    },
+    {
+      "id": "A2_01",
+      "at": "in",
+      "sound": "SFX_BELL_SHORT",
+      "native": "A2_01_e8"
+    },
+    {
+      "id": "A2_02",
+      "at": "in",
+      "sound": "SFX_PAPER",
+      "native": "A2_02_e8"
+    },
+    {
+      "id": "A2_02",
+      "at": "A2_02_L007",
+      "sound": "SFX_GATE_TEMP",
+      "native": "A2_02_e10"
+    },
+    {
+      "id": "A2_03",
+      "at": "in",
+      "sound": "SFX_PAPER",
+      "native": "A2_03_e8"
+    },
+    {
+      "id": "A2_04",
+      "at": "in",
+      "sound": "SFX_CUP",
+      "native": "A2_04_e10"
+    },
+    {
+      "id": "A2_05",
+      "at": "finish_rescue",
+      "sound": "SFX_STAMP",
+      "native": "A2_05_e1"
+    },
+    {
+      "id": "A3_01",
+      "at": "in",
+      "sound": "SFX_DISTANT_IMPACT",
+      "native": "A3_01_e11"
+    },
+    {
+      "id": "A3_01",
+      "at": "in",
+      "sound": "SFX_PAPER",
+      "native": "A3_01_e12"
+    },
+    {
+      "id": "A3_02",
+      "at": "in",
+      "sound": "SFX_CHAIR",
+      "native": "A3_02_e16"
+    },
+    {
+      "id": "A3_03",
+      "at": "in",
+      "sound": "SFX_LEDGER",
+      "native": "A3_03_e12"
+    },
+    {
+      "id": "A3_04",
+      "at": "in",
+      "sound": "SFX_PAPER",
+      "native": "A3_04_e14"
+    },
+    {
+      "id": "A3_05",
+      "at": "in",
+      "sound": "SFX_WET_BOOT",
+      "native": "A3_05_e6"
+    },
+    {
+      "id": "A3_05",
+      "at": "A3_05_L009",
+      "sound": "SFX_LAMP_LIGHT",
+      "native": "A3_05_e9"
+    },
+    {
+      "id": "A3_06",
+      "at": "in",
+      "sound": "SFX_KEY",
+      "native": "A3_06_e6"
+    },
+    {
+      "id": "A4_01",
+      "at": "A4_01_L003",
+      "sound": "SFX_WAX",
+      "native": "A4_01_e10"
+    },
+    {
+      "id": "A4_01",
+      "at": "A4_01_L003",
+      "sound": "SFX_PAPER",
+      "native": "A4_01_e11"
+    },
+    {
+      "id": "A4_02",
+      "at": "in",
+      "sound": "SFX_GLOVE",
+      "native": "A4_02_e9"
+    },
+    {
+      "id": "A4_03",
+      "at": "in",
+      "sound": "SFX_PAPER",
+      "native": "A4_03_e8"
+    },
+    {
+      "id": "A4_03",
+      "at": "A4_03_L007",
+      "sound": "SFX_LOCK_IRON",
+      "native": "A4_03_e11"
+    },
+    {
+      "id": "A4_04",
+      "at": "in",
+      "sound": "SFX_HELMET",
+      "native": "A4_04_e11"
+    },
+    {
+      "id": "A4_05",
+      "at": "in",
+      "sound": "SFX_CLOTH",
+      "native": "A4_05_e8"
+    },
+    {
+      "id": "A4_06",
+      "at": "A4_06_store_letter_F004",
+      "sound": "SFX_DRAWER",
+      "native": "A4_06_e5"
+    },
+    {
+      "id": "A5_01",
+      "at": "in",
+      "sound": "SFX_PAPER",
+      "native": "A5_01_e10"
+    },
+    {
+      "id": "A5_02",
+      "at": "in",
+      "sound": "SFX_LEDGER",
+      "native": "A5_02_e6"
+    },
+    {
+      "id": "A5_03",
+      "at": "in",
+      "sound": "SFX_PAPER",
+      "native": "A5_03_e20"
+    },
+    {
+      "id": "A5_04",
+      "at": "seal",
+      "sound": "SFX_STRING",
+      "native": "A5_04_e1"
+    },
+    {
+      "id": "A5_04",
+      "at": "seal",
+      "sound": "SFX_STRING",
+      "native": "A5_04_e2"
+    },
+    {
+      "id": "A5_04",
+      "at": "seal",
+      "sound": "SFX_STRING",
+      "native": "A5_04_e3"
+    },
+    {
+      "id": "E_M01",
+      "at": "in",
+      "sound": "SFX_ENVELOPE",
+      "native": "E_M01_e7"
+    },
+    {
+      "id": "E_M01",
+      "at": "E_M01_L004",
+      "sound": "SFX_STAMP",
+      "native": "E_M01_e10"
+    },
+    {
+      "id": "E_M02",
+      "at": "in",
+      "sound": "SFX_CHAIR_STEADY",
+      "native": "E_M02_e6"
+    },
+    {
+      "id": "E_T01",
+      "at": "in",
+      "sound": "SFX_STAMP",
+      "native": "E_T01_e7"
+    },
+    {
+      "id": "E_T02",
+      "at": "in",
+      "sound": "SFX_PAPER",
+      "native": "E_T02_e6"
+    },
+    {
+      "id": "E_T02",
+      "at": "in",
+      "sound": "SFX_KEY_FAR",
+      "native": "E_T02_e7"
+    },
+    {
+      "id": "E_C01",
+      "at": "in",
+      "sound": "SFX_STRING",
+      "native": "E_C01_e7"
+    },
+    {
+      "id": "E_C01",
+      "at": "in",
+      "sound": "SFX_PAPER",
+      "native": "E_C01_e8"
+    },
+    {
+      "id": "E_C02",
+      "at": "in",
+      "sound": "SFX_CLOTH",
+      "native": "E_C02_e6"
+    },
+    {
+      "id": "E_C02",
+      "at": "in",
+      "sound": "SFX_PAPER",
+      "native": "E_C02_e7"
+    }
+  ]
+}

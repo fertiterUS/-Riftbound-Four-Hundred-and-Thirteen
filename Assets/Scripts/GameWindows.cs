@@ -57,6 +57,16 @@ namespace Gatekeeper
 
         void Credits()
         {
+            if(Official)
+            {
+                var w=Modal(labels.team,1250,995,Close);
+                Label(w,"Credits",story.Campaign.credits,75,141,1100,600,31,ivory);
+                string completed=string.Join("　",saves.Endings.ConvertAll(id=>
+                    "《"+Array.Find(story.Campaign.endings,e=>id.EndsWith("_"+e.id,StringComparison.Ordinal)).title+"》"));
+                Label(w,"Progress","已完成   "+saves.Endings.Count+" / 3     "+completed,72,748,1106,76,29,gold);
+                Btn(w,"Return","返回",465,858,320,74,Close);
+                return;
+            }
             var r=Modal(labels.team,1020,725,Close);
             Label(r,"Credits",labels.credits,70,160,880,371,29,ivory);
             Label(r,"Progress",sample?"已解锁测试结局   "+saves.Endings.Count:labels.version,100,545,820,52,24,gold);
@@ -65,6 +75,7 @@ namespace Gatekeeper
 
         void Pause()
         {
+            if(Official){CampaignPause();return;}
             var r=Modal(labels.pause,685,802,Close);
             Btn(r,"Resume","继续游戏",123,168,439,77,Close,true);
             Btn(r,"Save","手动存档",123,265,439,77,()=>Slots(true));
@@ -76,7 +87,8 @@ namespace Gatekeeper
 
         void BackToParent()
         {
-            if(play.gameObject.activeSelf)Pause();
+            if(Official && play.gameObject.activeSelf && story.Reading)Reader();
+            else if(play.gameObject.activeSelf)Pause();
             else Close();
         }
 
@@ -91,11 +103,15 @@ namespace Gatekeeper
                 float y=166+129*i-(writing?67:0);
                 var b=Btn(r,"Slot"+i,"",84,y,1022,109,()=>
                 {
-                    if(!writing){ Load(slot);return; }
+                    if(!writing){
+                        if(Official)CampaignConfirm(UI.pause[2],UI.load_confirmation,UI.load_buttons,()=>Load(slot),()=>Slots(false));
+                        else Load(slot);
+                        return;
+                    }
                     void Store()
                     {
-                        try { saves.Save(slot,story.State); Pause(); Notice("已保存至    "+title); }
-                        catch(Exception e) { Slots(true); Notice(e.Message); }
+                        try { saves.Save(slot,story.State); if(Official && story.Reading)Reader();else Pause(); Notice(Official?UI.save_success:"已保存至    "+title); }
+                        catch(Exception e) { Slots(true); Notice(Official?UI.save_failure:e.Message); }
                     }
                     if(info.occupied) Confirm("覆盖存档","确定将当前进度保存到「"+title+"」吗？",Store,()=>Slots(true));
                     else Store();
@@ -131,7 +147,7 @@ namespace Gatekeeper
             Label(r,"Index",(i+1)+"   /   "+pages,mid-125,y,250,64,26,gold);
         }
 
-        void Clues()=>CluePage(0);
+        void Clues(){if(Official)Catalogue(0);else CluePage(0);}
         void CluePage(int i)
         {
             var r=Modal(labels.notes,1050,812,Close);
@@ -163,6 +179,7 @@ namespace Gatekeeper
         void Ending()
         {
             var n=story.Current;
+            if(Official){CampaignEnding();return;}
             if(!sample)page.gameObject.SetActive(false);
             var r=Modal(sample?labels.ending:"【占位】预览结束",990,660,null);
             Sign(r,"Seal",Mark.Crest,395,165,200,110,gold);
@@ -177,11 +194,12 @@ namespace Gatekeeper
         {
             public float master=.8f,music=.56f,effects=.8f;
             public int speed=10,resolution=2;
-            public bool fullscreen;
+            public bool fullscreen,large;
+            public float ambience=.65f;
         }
         Preferences preferences=new Preferences();
         static readonly int[] widths={1280,1600,1920,2560,3840};
-        string PrefPath => Path.Combine(storage,"settings.json");
+        string PrefPath => Path.Combine(Official?StoryFolder:storage,"settings.json");
 
         void ReadPreferences()
         {
@@ -199,7 +217,7 @@ namespace Gatekeeper
             Mix(preferences);
         }
 
-        void Mix(Preferences p)=>audioDesk.Mix(p.master,p.music,p.effects);
+        void Mix(Preferences p)=>audioDesk.Mix(p.master,p.music,p.effects,Official?p.ambience:p.effects);
 
         static void Display(Preferences p)
         {
@@ -236,11 +254,11 @@ namespace Gatekeeper
         {
             var draft=JsonUtility.FromJson<Preferences>(JsonUtility.ToJson(preferences));
             void Cancel(){ Mix(preferences);BackToParent(); }
-            var r=Modal(labels.preferences,1110,865,Cancel);
+            var r=Modal(labels.preferences,1110,Official?1045:865,Cancel);
             SliderRow(r,"Master","主音量",161,draft.master*100,0,100,v=>{draft.master=v/100;Mix(draft);});
-            SliderRow(r,"Music","背景音乐音量",239,draft.music*100,0,100,v=>{draft.music=v/100;Mix(draft);});
-            SliderRow(r,"Sfx","音效音量",317,draft.effects*100,0,100,v=>{draft.effects=v/100;Mix(draft);});
-            SliderRow(r,"Speed","文字播放速度",395,draft.speed,4,45,v=>draft.speed=(int)v);
+            SliderRow(r,"Music",Official?UI.settings[1]:"背景音乐音量",239,draft.music*100,0,100,v=>{draft.music=v/100;Mix(draft);});
+            SliderRow(r,"Sfx",Official?UI.settings[3]:"音效音量",317,draft.effects*100,0,100,v=>{draft.effects=v/100;Mix(draft);});
+            SliderRow(r,"Speed",Official?UI.settings[0]:"文字播放速度",395,draft.speed,4,45,v=>draft.speed=(int)v);
             Fill(r,"Divider",105,483,886,1,A(brass,.45f));
             Label(r,"Mode","显示模式",105,508,280,70,28,ivory,TextAlignmentOptions.Left);
             string Mode()=>draft.fullscreen?"全屏":"窗口";
@@ -259,15 +277,25 @@ namespace Gatekeeper
             }
             Btn(r,"Smaller","−",378,602,95,70,()=>Step(-1));
             Btn(r,"Larger","+",896,602,95,70,()=>Step(1));
-            Btn(r,"Cancel","取消",192,725,330,78,Cancel);
-            Btn(r,"Apply","应用设置",588,725,330,78,()=>
+            if(Official)
+            {
+                SliderRow(r,"Room",UI.settings[2],691,draft.ambience*100,0,100,v=>{draft.ambience=v/100;Mix(draft);});
+                Label(r,"ScaleTitle",UI.settings[4],105,775,280,70,28,ivory,TextAlignmentOptions.Left);
+                Button scaleBtn=null;
+                scaleBtn=Btn(r,"Scale",draft.large?"大":"标准",378,775,613,70,()=>{
+                    draft.large=!draft.large; scaleBtn.transform.Find("Caption").GetComponent<TextMeshProUGUI>().text=draft.large?"大":"标准";
+                },false,26);
+            }
+            Btn(r,"Cancel",Official?UI.settings[5]:"取消",192,Official?897:725,330,78,Cancel);
+            Btn(r,"Apply","应用设置",588,Official?897:725,330,78,()=>
             {
                 try
                 {
-                    Directory.CreateDirectory(storage);
+                    Directory.CreateDirectory(Path.GetDirectoryName(PrefPath));
                     File.WriteAllText(PrefPath,JsonUtility.ToJson(draft,true));
                     bool change=draft.fullscreen!=preferences.fullscreen||draft.resolution!=preferences.resolution;
                     preferences=draft;Mix(draft);
+                    if(Official)line.fontSizeMax=preferences.large?43:36;
                     if(change)Display(draft);
                     BackToParent();Notice("已应用设置");
                 }

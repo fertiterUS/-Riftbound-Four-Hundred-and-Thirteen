@@ -1,0 +1,33 @@
+{
+  "sourceNodes": 35,
+  "nativeNodes": 982,
+  "visitedNative": 982,
+  "choices": 56,
+  "dialogueAndFeedback": 395,
+  "papers": 37,
+  "objects": 43,
+  "states": 99075,
+  "transitions": 99270,
+  "selfStates": 4,
+  "finals": 13312,
+  "paths": 26624,
+  "endings": {
+    "merit": 3072,
+    "testimony": 6656,
+    "copy": 3584
+  },
+  "strong": 1248,
+  "limited": 5408,
+  "blocks": 57,
+  "onlyAfterCommit": [
+    "D11_2",
+    "D11_3",
+    "D11_4",
+    "D13_2",
+    "D14_2",
+    "D14_3",
+    "D25_3",
+    "D25_4"
+  ],
+  "D28": 64
+}

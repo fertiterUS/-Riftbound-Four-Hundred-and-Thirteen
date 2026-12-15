@@ -17,7 +17,10 @@ namespace Gatekeeper
         int count;
         Action back;
         string storage;
-        bool sample;
+        bool sample, legacy, legacyTest;
+        bool Official => story?.Campaign != null;
+        CampaignUI UI => story.Campaign.ui;
+        string StoryFolder => legacy ? SaveFolder(sample) : Path.Combine(storage,"FourHundred","StoryV1");
         public const string FormalFile="formal.json", SampleFile="story.json";
         #if UNITY_EDITOR
         public const string PreviewNodeKey="Gatekeeper.PreviewNode", PreviewSampleKey="Gatekeeper.PreviewSample";
@@ -25,7 +28,7 @@ namespace Gatekeeper
         public NarrativeManager Narrative => story;
         public bool InTransition => busy || windowMotion!=null;
         string SaveFolder(bool useSample)=>useSample?storage:Path.Combine(storage,"FourHundred");
-        public string StoragePath => SaveFolder(sample);
+        public string StoragePath => StoryFolder;
 
         #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
         // Only rename this player's window. Unity's product name also determines the old save path.
@@ -60,12 +63,16 @@ namespace Gatekeeper
             sample=!string.IsNullOrEmpty(preview) && UnityEditor.SessionState.GetBool(PreviewSampleKey,false);
             UnityEditor.SessionState.EraseString(PreviewNodeKey);
             UnityEditor.SessionState.EraseBool(PreviewSampleKey);
+            legacy = !string.IsNullOrEmpty(preview);
             if(!string.IsNullOrEmpty(preview))
                 storage=Path.Combine(Application.temporaryCachePath,"GatekeeperPreview",Guid.NewGuid().ToString("N"));
             #endif
             #if GK_ACCEPTANCE || UNITY_EDITOR
             string[] args=Environment.GetCommandLineArgs();
             int test=Array.IndexOf(args,"-gatekeeper-test");
+            legacyTest = test>=0;
+            legacy |= legacyTest;
+            if (test<0) test=Array.IndexOf(args,"-v04-test");
             if(test>=0)
             {
                 Guid id=test+1<args.Length&&Guid.TryParse(args[test+1],out Guid supplied)?supplied:Guid.NewGuid();
@@ -98,20 +105,43 @@ namespace Gatekeeper
 
         void SelectStory(bool useSample)
         {
-            var json=File.ReadAllText(Path.Combine(Application.streamingAssetsPath,useSample?SampleFile:FormalFile));
+            var json=File.ReadAllText(Path.Combine(Application.streamingAssetsPath,legacy?(useSample?SampleFile:FormalFile):"campaign.json"));
             var nextStory=new NarrativeManager(json);
-            var nextSaves=new SaveShelf(SaveFolder(useSample),json);
+            var nextSaves=new SaveShelf(legacy ? SaveFolder(useSample) : Path.Combine(storage,"FourHundred","StoryV1"),json);
             story=nextStory;
             saves=nextSaves;
             sample=useSample;
             versionLabel.text=sample?labels.sampleVersion:labels.version;
             storySwitchLabel.text=sample?labels.toFormal:labels.toSample;
+            #if UNITY_EDITOR || DEBUG || GK_ACCEPTANCE
+            storySwitchLabel.transform.parent.gameObject.SetActive(legacyTest || Application.isEditor || Debug.isDebugBuild);
+            if(legacy)
+            {
+                labels.credits=labels.title+"："+labels.subtitle+"\n"+labels.english+"\n\n《断界》项目组";
+                labels.notes="线索记录";labels.theme="music";labels.ending="测试结局";labels.returnMenu="返回主菜单";
+            }
+            if(legacyTest)versionLabel.text=sample?"V0.2    ·    演出测试":"V0.3-A    ·    五幕预览";
+            if(!legacyTest)
+            {
+                storySwitchLabel.text=Official?"切换至五幕预览":sample?"切换至正式剧情":"切换至 V0.2 演出测试";
+                versionLabel.text=Official?"V0.4    ·    "+UI.title:sample?"V0.2    ·    演出测试":"V0.3-A    ·    五幕预览";
+            }
+            #else
+            storySwitchLabel.transform.parent.gameObject.SetActive(false);
+            #endif
+            menu.Find("New/Text").GetComponent<TextMeshProUGUI>().text=Official?UI.main_menu[0]:labels.start;
+            menu.Find("Continue/Text").GetComponent<TextMeshProUGUI>().text=Official?UI.main_menu[1]:labels.resume;
+            menu.Find("Archive/Caption").GetComponent<TextMeshProUGUI>().text=Official?UI.pause[2]:"读取存档";
         }
 
         void SwitchStory()
         {
-            try { SelectStory(!sample); }
-            catch(Exception error) { Notice("未切换剧情  "+error.Message);return; }
+            bool wasLegacy=legacy;
+            try {
+                if(legacyTest) SelectStory(!sample);
+                else { legacy=!sample; SelectStory(wasLegacy && !sample); ReadPreferences(); }
+            }
+            catch(Exception error) { legacy=wasLegacy; Notice("未切换剧情  "+error.Message);return; }
             #if UNITY_EDITOR || DEBUG
             if(tools) { nodeSearch.text=variable.text=newValue.text="";nodeOffset=stateOffset=0; }
             #endif
@@ -161,9 +191,11 @@ namespace Gatekeeper
             }
             archiveButton.gameObject.SetActive(manual);
             continueButton.interactable=canLoad;
+            var empty=Label(menu,"Empty",Official?UI.no_continue:"",650,584,414,56,23,dim,TextAlignmentOptions.Left);
+            empty.gameObject.SetActive(Official && !manual && !canLoad);
             continueButton.GetComponentInChildren<TextMeshProUGUI>().color=canLoad?ivory:A(dim,.45f);
-            audioDesk.Music(labels.theme,1);
-            audioDesk.Ambience("");
+            audioDesk.Music(Official?"mus_routine":labels.theme,1);
+            audioDesk.Ambience(Official?"amb_room":"");
         }
 
         void Notice(string text)
@@ -175,6 +207,10 @@ namespace Gatekeeper
 
         void NewRun()
         {
+            if(Official && saves.Info(0).occupied)
+            {
+                CampaignConfirm(UI.main_menu[0],UI.new_game_confirmation,UI.new_game_buttons,Begin,Close);return;
+            }
             if(saves.Info(0).occupied)
                 Confirm(labels.start,sample?"新进度将替换测试自动存档。三个手动存档和已解锁的测试结局会保留。":
                     "将替换五幕预览的自动存档。手动存档和 V0.2 测试进度会保留。",Begin,Close);
@@ -184,7 +220,7 @@ namespace Gatekeeper
         void Begin()
         {
             autoplay=false;
-            ApplyState(null,.5f);
+            if(!Official)ApplyState(null,.5f);
             Run(()=>
             {
                 story.Start();
@@ -202,6 +238,16 @@ namespace Gatekeeper
         void Load(int slot)
         {
             var info=saves.Info(slot);
+            if(Official)
+            {
+                StoryState saved;
+                try { saved=saves.Load(slot); }
+                catch(Exception){Notice(UI.load_failure);return;}
+                autoplay=false;
+                Run(()=>story.Restore(saved),true,slot!=0 || info.error.Length>0);
+                if(info.error.Length>0)Notice(info.error);
+                return;
+            }
             try { story.Restore(saves.Load(slot)); }
             catch(Exception e) { Notice(e.Message);return; }
             autoplay=false;
@@ -214,6 +260,28 @@ namespace Gatekeeper
         void Run(Action change,bool restored=false,bool autosave=true)
         {
             if(busy)return;
+            if(Official)
+            {
+                var prior=story;
+                story=story.Fork();
+                try
+                {
+                    if(change==null && !restored) story=prior;
+                    change?.Invoke();
+                    if(autosave)saves.Save(0,story.State);
+                }
+                catch(Exception e)
+                {
+                    story=prior; autoplay=false;
+                    if(e is IOException || e is UnauthorizedAccessException)
+                    { Notice(UI.save_failure); return; }
+                    if(e is InvalidOperationException){Notice(e.Message);return;}
+                    Debug.LogException(e);Fatal(e.Message);return;
+                }
+                if(restored) ApplyState(story.State,.4f);
+                else if(menu.gameObject.activeSelf)ApplyState(null,.4f);
+                autosave=false; change=null;
+            }
             Close();
             toast.gameObject.SetActive(false);
             try { change?.Invoke(); }
@@ -259,7 +327,8 @@ namespace Gatekeeper
             letters=restored||n.type!="dialogue"?count:0;
             line.maxVisibleCharacters=(int)letters;
             dwell=0;
-            if(n.type=="choice") Options(0);
+            if(Official) {line.fontSizeMax=preferences.large?43:36;CampaignPage();}
+            else if(n.type=="choice") Options(0);
             if(n.type=="investigate")
                 foreach(var item in story.Hotspots)Hotspot(item);
             UpdateHint();
@@ -268,11 +337,14 @@ namespace Gatekeeper
         void UpdateHint()
         {
             bool speech=story.Current.type=="dialogue";
+            if(Official && !story.GateMet) autoplay=false;
             mode.text=autoplay?"自动播放中":labels.auto;
             mode.color=autoplay?gold:ivory;
             indicator.enabled=speech&&letters>=count;
             hint.text=speech?(letters>=count?(autoplay?"自动继续":labels.next):"点击显示全文"):
                 story.Current.type=="choice"?"请选择一项":"点击场景中的标记调查";
+            if(Official && !story.GateMet)hint.text="请先核对必读文书";
+            else if(Official && story.Current.type=="choice") hint.text=story.Options.Count==1?"确认后继续":"请选择一项";
         }
 
         void Advance()
@@ -282,7 +354,8 @@ namespace Gatekeeper
             {
                 letters=count; line.maxVisibleCharacters=count;dwell=0; UpdateHint();
             }
-            else Run(story.Advance);
+            else if(Official && !story.GateMet){autoplay=false;Notice(UI.read_gate_prompt);}
+            else Run(()=>story.Advance());
         }
 
         void ToggleAuto() { autoplay=!autoplay;dwell=0;UpdateHint(); }

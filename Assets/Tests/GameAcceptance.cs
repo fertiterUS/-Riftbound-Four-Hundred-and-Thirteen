@@ -17,7 +17,7 @@ namespace Gatekeeper.Tests
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Begin()
         {
-            if(Array.IndexOf(Environment.GetCommandLineArgs(),"-gatekeeper-test")>=0)
+            if(Flag("-gatekeeper-test")||Flag("-v04-test"))
                 new GameObject("Acceptance").AddComponent<GameAcceptance>();
         }
 
@@ -36,12 +36,13 @@ namespace Gatekeeper.Tests
         void Start()
         {
             Application.runInBackground=true;
-            deadline=Time.realtimeSinceStartup+180;
+            deadline=Time.realtimeSinceStartup+(Flag("-v04-test")?900:240);
             game=FindAnyObjectByType<GatekeeperGame>();
             stage=game.transform.Find("Stage");
             string root=Application.isEditor?Directory.GetCurrentDirectory():
                 Directory.GetParent(Application.dataPath).Parent.Parent.FullName;
             folder=Path.Combine(root,"Builds","Verification","V03A",Application.isEditor?"EditorRun":"PlayerRun");
+            if(Flag("-v04-test"))folder=Path.Combine(root,"Builds","Verification","V04",Application.isEditor?"Play":"Windows-"+PathName);
             Directory.CreateDirectory(folder);
             Application.logMessageReceived+=OnLog;
             StartCoroutine(Run());
@@ -60,6 +61,7 @@ namespace Gatekeeper.Tests
             string summary=(error==null?"PASS ":"FAIL ")+checks+" checks "+error;
             log.Add(summary);
             string report=Flag("-test-save")?"BeforeExit":Flag("-test-load")?"AfterRestart":Flag("-test-display")?"Display":"Acceptance";
+            if(Flag("-v04-test"))report=PathName;
             if(Flag("-test-preview"))report="NodePreview";
             if(Flag("-from-v01"))report="LegacyImport";
             if(Flag("-from-v02"))report="V02Import";
@@ -179,6 +181,7 @@ namespace Gatekeeper.Tests
             #else
             Check(!stage.Find("Development"),"No debug UI in non-development player");
             #endif
+            if(Flag("-v04-test")){yield return CampaignWalk();End(null);yield break;}
             if(Flag("-test-formal")){yield return FormalPlay();End(null);yield break;}
             yield return Tap(menu+"SwitchStory");
             Check(Find(menu+"Version").GetComponent<TMP_Text>().text.Contains("V0.2"),"V0.2 menu selected");

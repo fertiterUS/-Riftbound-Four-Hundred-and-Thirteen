@@ -12,13 +12,14 @@ namespace Gatekeeper
         public float x, y, width, height, seconds, amount;
         public bool once, pauseAuto;
         public StoryOption[] options;
-        public string[] items;
+        public string[] items, required;
+        public string origin, stamp, feedback, guard, publish;
     }
 
     [Serializable]
     public sealed class StoryOption
     {
-        public string text, next, key, value;
+        public string id, text, next, key, value, guard;
     }
 
     [Serializable]
@@ -48,7 +49,7 @@ namespace Gatekeeper
     }
 
     [Serializable]
-    public sealed class StoryState
+    public sealed partial class StoryState
     {
         public int schema;
         public string node, background = "", portrait = "", music = "", ambience = "";
@@ -68,12 +69,13 @@ namespace Gatekeeper
     /// Each user action runs to the next stable page. The UI consumes Effects in order.
     /// Only stable pages are saved. Restore rebuilds the page without executing its events.
     /// </summary>
-    public sealed class NarrativeManager
+    public sealed partial class NarrativeManager
     {
         [Serializable]
         private sealed class StoryData
         {
             public string start = "";
+            public CampaignData campaign = null;
             public StoryNode[] nodes = null;
             public StoryItem[] items = null;
             public StoryClue[] clues = null;
@@ -164,6 +166,13 @@ namespace Gatekeeper
                 Check(!Blank(clue.name) && !Blank(clue.description), clue.id + " 线索名称或描述为空。");
             }
 
+            Campaign = data.campaign != null && !Blank(data.campaign.version) ? data.campaign : null;
+            if (Campaign == null && data.nodes.Any(n => !Blank(n?.origin))) errors.Add("缺少正式剧情版本。");
+            if (Campaign != null && errors.Count == 0)
+            {
+                try { CheckCampaign(exists); }
+                catch (Exception ex) { errors.Add("正式剧情校验异常 " + ex.Message); }
+            }
             start = data.start;
             Target("start", start);
             var unlocks = new HashSet<string>(nodes.Values.Where(n => n.type == "unlock").Select(n => n.asset));
@@ -179,7 +188,7 @@ namespace Gatekeeper
                 {
                     case "dialogue": case "jump": case "ending": break;
                     case "set": case "condition":
-                        Check(!Blank(n.key), n.id + " 缺少变量名 key。");
+                        Check(!Blank(n.key) || (Campaign != null && n.type == "condition" && !Blank(n.guard)), n.id + " 缺少变量名 key。");
                         if (n.type == "condition") Target(n.id + ".otherwise", n.otherwise);
                         break;
                     case "choice":
@@ -256,18 +265,26 @@ namespace Gatekeeper
 
         public void Start()
         {
-            State = new StoryState { schema = 1 };
+            State = new StoryState { schema = Campaign == null ? 1 : 4 };
+            if (Campaign != null)
+            {
+                State.edition = Campaign.version;
+                foreach (var d in Campaign.definitions) SetVar(d.key, d.initial);
+            }
             Run(start);
+            if (Campaign != null) ChooseId("start", Epoch);
         }
 
         public void Advance()
         {
             if (Current?.type != "dialogue") throw new InvalidOperationException("当前页面不能直接推进。");
+            if (Campaign != null && (!GateMet || Reading)) throw new InvalidOperationException("请先完成阅读。");
             Run(Current.next);
         }
 
         public void Choose(int zeroBasedVisibleIndex)
         {
+            if (Campaign != null) throw new InvalidOperationException("正式剧情须按选项标识提交。");
             var option = Options[zeroBasedVisibleIndex];
             State.history.Add(new StoryLine { speaker = "选择", text = option.text });
             Run(option.next);
@@ -376,13 +393,16 @@ namespace Gatekeeper
 #endif
                 var n = nodes[id];
                 id = n.next;
+                if (Campaign != null && n.type=="portrait" && (n.asset ?? "")==State.portrait)continue;
                 if (n.once && State.once.Contains(n.id)) continue;
                 if (n.once) State.once.Add(n.id);
                 switch (n.type)
                 {
-                    case "jump": continue;
+                    case "jump":
+                        if (!Blank(n.publish)) RegisterPage(n.publish, n, true);
+                        continue;
                     case "condition":
-                        if (GetVar(n.key) != (n.value ?? "")) id = n.otherwise;
+                        if (!Blank(n.guard) ? !Matches(n.guard, State) : GetVar(n.key) != (n.value ?? "")) id = n.otherwise;
                         continue;
                     case "set": SetVar(n.key, n.value); continue;
                     case "unlock":
@@ -411,7 +431,10 @@ namespace Gatekeeper
                     default:
                         State.node = n.id;
                         if (n.type == "ending" && !State.endings.Contains(n.id)) State.endings.Add(n.id);
-                        State.history.Add(new StoryLine { speaker = n.speaker ?? "", text = n.text });
+                        if (Campaign != null && n.items != null)
+                            foreach (var obj in n.items) RegisterPage(obj, n, false);
+                        if (Campaign == null || n.type != "choice" || n.origin == "P00")
+                            State.history.Add(new StoryLine { speaker = n.speaker ?? "", text = n.text });
                         Show(State, n);
                         return;
                 }
@@ -427,7 +450,7 @@ namespace Gatekeeper
             if (n.type == "choice")
             {
                 foreach (var o in n.options)
-                    if (Blank(o.key) || (state.variables.Find(v => v.key == o.key)?.value ?? "") == (o.value ?? ""))
+                    if (Matches(o.guard, state) && (Blank(o.key) || (state.variables.Find(v => v.key == o.key)?.value ?? "") == (o.value ?? "")))
                         options.Add(o);
                 if (options.Count == 0) throw new FormatException(n.id + " 没有满足条件的选项。");
             }
@@ -447,6 +470,7 @@ namespace Gatekeeper
                     if (state.unlocked.Contains(id) && !state.consumed.Contains(id)) hotspots.Add(items[id]);
                 if (hotspots.Count == 0) throw new FormatException(n.id + " 没有已解锁且可用的调查对象。");
             }
+            Epoch++;
             Options = options;
             Hotspots = hotspots;
             State = state;
@@ -461,7 +485,7 @@ namespace Gatekeeper
             bool ValidIds(List<string> list, Func<string, bool> test)
                 => list != null && list.All(id => !Blank(id) && test(id)) && list.Distinct().Count() == list.Count;
 
-            if (state == null || state.schema != 1 || Blank(state.node) ||
+            if (state == null || state.schema != (Campaign == null ? 1 : 4) || Blank(state.node) ||
                 !nodes.TryGetValue(state.node, out var n) || !Page(n.type) ||
                 !ValidIds(state.clues, clues.ContainsKey) || !ValidIds(state.unlocked, items.ContainsKey) ||
                 !ValidIds(state.consumed, id => state.unlocked.Contains(id) && !items[id].repeatable) ||
@@ -477,6 +501,7 @@ namespace Gatekeeper
                 !Blank(state.portrait) && !RectValid(state.x, state.y, state.width, state.height))
                 throw new FormatException("存档内容损坏，或与当前剧情版本不兼容。");
 
+            if (Campaign != null) CheckResume(state, n);
             Show(state, n);
             Effects = new List<StoryNode>();
         }

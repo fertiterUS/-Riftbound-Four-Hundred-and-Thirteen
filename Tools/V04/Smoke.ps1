@@ -1,0 +1,42 @@
+param([ValidateSet("Windows","Development")][string]$Build="Windows")
+$ErrorActionPreference='Stop'
+$root=(Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
+$exe=Join-Path $root "Builds/$Build/Gatekeeper.exe"
+$log=Join-Path $root "Builds/Verification/V04/Launch-$Build.log"
+$report=Join-Path $root "Builds/Verification/V04/Launch-$Build.txt"
+if(-not ('CampaignLaunch' -as [type])){
+ Add-Type @'
+using System;
+using System.Text;
+using System.Runtime.InteropServices;
+public static class CampaignLaunch {
+ [DllImport("user32.dll", CharSet=CharSet.Unicode)] static extern IntPtr FindWindowEx(IntPtr p,IntPtr last,string cls,string title);
+ [DllImport("user32.dll", CharSet=CharSet.Unicode)] static extern int GetWindowText(IntPtr h,StringBuilder dst,int size);
+ [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h,out uint pid);
+ [DllImport("user32.dll")] static extern bool PostMessage(IntPtr h,uint msg,IntPtr w,IntPtr l);
+ public static string CheckAndClose(int processId,bool close) {
+   IntPtr h=IntPtr.Zero;
+   while((h=FindWindowEx(IntPtr.Zero,h,"UnityWndClass",null))!=IntPtr.Zero){
+      uint id;GetWindowThreadProcessId(h,out id);
+      if(id!=processId)continue;
+      var title=new StringBuilder(512);GetWindowText(h,title,title.Capacity);
+      if(close)PostMessage(h,0x10,IntPtr.Zero,IntPtr.Zero);
+      return title.ToString();
+   }
+   return "";
+ }
+}
+'@
+}
+$proc=Start-Process -FilePath $exe -WorkingDirectory (Split-Path -Parent $exe) -ArgumentList "-screen-fullscreen 0 -screen-width 1280 -screen-height 720 -logFile `"$log`"" -WindowStyle Hidden -PassThru
+$game=(Get-Content -LiteralPath (Join-Path $root "Assets/StreamingAssets/campaign.json") -Raw -Encoding utf8 | ConvertFrom-Json).campaign.ui.title
+for($i=0;$i -lt 100 -and !$proc.HasExited;$i++){
+    Start-Sleep -Milliseconds 350
+    if([CampaignLaunch]::CheckAndClose($proc.Id,$false) -eq $game){ break }
+}
+Start-Sleep -Seconds 5
+$caption=[CampaignLaunch]::CheckAndClose($proc.Id,$true)
+if(!$proc.WaitForExit(30000)){throw "No close acknowledgement from $Build, process $($proc.Id)"}
+if($caption -ne $game -or $proc.ExitCode -ne 0){throw "Window failed: $caption ($($proc.ExitCode))"}
+if(Select-String -LiteralPath $log -Pattern 'Exception:|NullReference|Failed to load|was not found in the|Error loading|DllNotFound' -Quiet){throw "Error in $log"}
+"PASS $Build startup $caption Exit=$($proc.ExitCode) SHA256=$((Get-FileHash -LiteralPath $exe).Hash)" | Tee-Object -FilePath $report

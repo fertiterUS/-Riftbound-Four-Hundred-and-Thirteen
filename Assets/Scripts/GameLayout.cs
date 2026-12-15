@@ -111,6 +111,7 @@ namespace Gatekeeper
                     #else
                     if(InTransition)return;
                     #endif
+                    if(!b || !b.isActiveAndEnabled || !b.interactable)return;
                     audioDesk.Play("click");
                     handler();
                 });
@@ -188,7 +189,7 @@ namespace Gatekeeper
             advanceTarget=Fill(page,"Advance",0,0,1920,1080,Color.clear);
             Click(advanceTarget,Advance,false);
             Sign(page,"SpeakerGem",Mark.Compass,109,778,18,23,gold);
-            speaker=Label(page,"Speaker","TEST_NPC",148,753,875,69,35,gold,TextAlignmentOptions.Left,6);
+            speaker=Label(page,"Speaker","旁白",148,753,875,69,35,gold,TextAlignmentOptions.Left,6);
             line=Label(page,"Body","",147,825,1626,142,36,ivory,TextAlignmentOptions.TopLeft);
             line.lineSpacing=12;
             hint=Label(page,"Prompt","",1278,978,460,50,25,dim,TextAlignmentOptions.Right,4);

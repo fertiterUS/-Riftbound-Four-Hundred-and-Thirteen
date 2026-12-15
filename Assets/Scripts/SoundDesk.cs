@@ -32,12 +32,13 @@ namespace Gatekeeper
             return source;
         }
 
-        public void Mix(float master, float music, float sfx)
+        public void Mix(float master, float music, float sfx, float ambience=-1f)
         {
             EnsureSources();
             master = Mathf.Clamp01(master);
             musicGain = master * Mathf.Clamp01(music);
-            effects.volume = room.volume = master * Mathf.Clamp01(sfx);
+            effects.volume = master * Mathf.Clamp01(sfx);
+            room.volume = master * Mathf.Clamp01(ambience<0?sfx:ambience);
             ApplyMusicGain();
         }
 

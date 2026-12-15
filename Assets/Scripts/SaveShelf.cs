@@ -63,6 +63,13 @@ namespace Gatekeeper
             catch (Exception) { return false; }
         }
 
+        static string Digest(StoryState snapshot)
+        {
+            snapshot.checksum="";
+            using var sha=System.Security.Cryptography.SHA256.Create();
+            return Convert.ToBase64String(sha.ComputeHash(System.Text.Encoding.UTF8.GetBytes(JsonUtility.ToJson(snapshot))));
+        }
+
         bool ReadSlot(string path, out StoryState state)
         {
             state = null;
@@ -70,6 +77,11 @@ namespace Gatekeeper
             try
             {
                 var data = JsonUtility.FromJson<StoryState>(File.ReadAllText(path));
+                if(verifier.Campaign!=null)
+                {
+                    string saved=data.checksum;
+                    if(string.IsNullOrEmpty(saved)||saved!=Digest(data))return false;
+                }
                 verifier.Restore(data);
                 state = data;
                 return true;
@@ -82,10 +94,11 @@ namespace Gatekeeper
             string tmp = path + ".tmp", backup = path + ".bak";
             File.WriteAllText(tmp, text);
             // A broken original must never replace the last good backup.
-            if (!validOriginal && !(path == profile ? ReadRecord(backup, out _) : ReadSlot(backup, out _)))
-                File.Copy(tmp, backup, true);
+            bool seedBackup = !validOriginal && !(path == profile ? ReadRecord(backup, out _) : ReadSlot(backup, out _));
             if (File.Exists(path)) File.Replace(tmp, path, validOriginal ? backup : null);
             else File.Move(tmp, path);
+            // Only a committed primary may seed a recovery copy.
+            if (seedBackup) try { File.Copy(path, backup, true); } catch (IOException) { } catch (UnauthorizedAccessException) { }
         }
 
         public void Save(int slot, StoryState state)
@@ -96,13 +109,16 @@ namespace Gatekeeper
                 verifier.Restore(state);
                 var snapshot = JsonUtility.FromJson<StoryState>(JsonUtility.ToJson(state));
                 snapshot.endings = Endings.Union(state.endings).ToList();
+                if(verifier.Campaign!=null)snapshot.checksum=Digest(snapshot);
                 Directory.CreateDirectory(folder);
                 Write(path, JsonUtility.ToJson(snapshot, true), ReadSlot(path, out _));
                 Merge(snapshot.endings);
                 if (Endings.Count == 0) return;
                 bool valid = ReadRecord(profile, out var old);
                 if (!valid || !old.SequenceEqual(Endings))
-                    Write(profile, JsonUtility.ToJson(new Record { endings = Endings }, true), valid);
+                    try { Write(profile, JsonUtility.ToJson(new Record { endings = Endings }, true), valid); }
+                    catch (IOException) { /* Reconstructed from the committed slot on launch. */ }
+                    catch (UnauthorizedAccessException) { }
             }
             catch (FormatException) { throw new InvalidDataException("当前剧情状态无效，未保存。"); }
             catch (Exception ex) { throw new IOException("存档写入失败，请检查磁盘空间和权限。", ex); }
@@ -121,10 +137,13 @@ namespace Gatekeeper
                 info.error = "使用备份存档";
             }
             state.endings = Endings.Union(state.endings).ToList();
-            info.node = state.node;
+            info.node = verifier.Campaign == null ? state.node : verifier.Current.stamp;
             info.stamp = File.GetLastWriteTime(path).ToString("yyyy.MM.dd  HH:mm", CultureInfo.InvariantCulture);
             var text = new StringInfo(verifier.Current.text.Replace('\n', ' ').Replace('\r', ' '));
-            info.summary = text.SubstringByTextElements(0, Math.Min(22, text.LengthInTextElements));
+            info.summary = verifier.Campaign == null ? text.SubstringByTextElements(0, Math.Min(22, text.LengthInTextElements))
+                : verifier.Reading ? verifier.DocumentName(verifier.OpenEntry)+"    "+(state.leaf+1)+" / "+verifier.Leaves(verifier.OpenEntry).Length
+                : verifier.Current.type=="ending" ? verifier.Campaign.ui.end_title
+                : !string.IsNullOrEmpty(verifier.Current.feedback) ? "选择后的对话" : verifier.Current.type=="choice" ? "值守桌" : "值守记录";
             info.valid = true;
             return state;
         }

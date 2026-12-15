@@ -28,6 +28,8 @@ namespace Gatekeeper.Editor
             string Read(string file)=>File.ReadAllText(Path.Combine(Application.streamingAssetsPath,file+".json"));
             var errors=NarrativeManager.Validate(Read("story")).Select(e=>"story.json  "+e).ToList();
             var formal=Read("formal");
+            var campaign=Read("campaign");
+            errors.AddRange(NarrativeManager.Validate(campaign).Select(e=>"campaign.json  "+e));
             errors.AddRange(NarrativeManager.Validate(formal).Select(e=>"formal.json  "+e));
             if(errors.Count==0)FormalChecks.CheckBindings(formal);
             var labels=JsonUtility.FromJson<InterfaceText>(Read("ui"));
@@ -38,7 +40,7 @@ namespace Gatekeeper.Editor
             foreach(var key in new[]{labels.theme,"click","clue"})
                 if(!Resources.Load<AudioClip>("Audio/"+key))errors.Add("Missing audio "+key);
             Font f=AssetDatabase.LoadAssetAtPath<Font>("Assets/Fonts/GateSerif.ttf");
-            var strings=Read("story")+formal+Read("ui")+"简体中文测试确认调查设置线索记录您读档选择退出继续覆盖存档×−";
+            var strings=Read("story")+formal+campaign+Read("ui")+"简体中文测试确认调查设置线索记录您读档选择退出继续覆盖存档×−";
             var missing=string.Concat(strings.Where(c=>!char.IsControl(c)&&!f.HasCharacter(c)).Distinct());
             if(missing.Length!=0)errors.Add("字体缺字 "+missing);
             if(errors.Count>0)throw new BuildFailedException(string.Join("\n",errors));
@@ -69,7 +71,7 @@ namespace Gatekeeper.Editor
             var face=CreateTypeface();
             PlayerSettings.companyName="FracturedRealm";
             PlayerSettings.productName="Gatekeeper";
-            PlayerSettings.bundleVersion="0.3.0-A";
+            PlayerSettings.bundleVersion="0.4.0";
             PlayerSettings.defaultScreenWidth=1920; PlayerSettings.defaultScreenHeight=1080;
             PlayerSettings.defaultIsNativeResolution=false;
             PlayerSettings.resizableWindow=true;
@@ -126,6 +128,7 @@ namespace Gatekeeper.Editor
         public static void TestSample()=>Debug.Log("[Checks] Sample checks passed: "+StoryChecks.Run());
         public static void Acceptance()
         {
+            CampaignChecks.Run();
             Setup();
             TestSample();
             FormalChecks.Run();
@@ -143,10 +146,32 @@ namespace Gatekeeper.Editor
                 options=BuildOptions.StrictMode|(development?BuildOptions.Development:BuildOptions.None),
                 extraScriptingDefines=acceptance?new[]{"GK_ACCEPTANCE"}:Array.Empty<string>()
             };
+            var data=new NarrativeManager(File.ReadAllText(Path.Combine(Application.streamingAssetsPath,"campaign.json")));
+            if(data.Campaign?.stage!=4)throw new BuildFailedException("阶段数据不允许打包。");
             var report=BuildPipeline.BuildPlayer(options);
             var s=report.summary;
             Debug.Log($"[Gatekeeper] {s.result} size={s.totalSize} errors={s.totalErrors} warnings={s.totalWarnings} time={s.totalTime}");
             if(s.result!=BuildResult.Succeeded||s.totalErrors!=0)throw new BuildFailedException(s.result.ToString());
+            if(!acceptance && !development)
+            {
+                string stream=Path.Combine(folder,"Gatekeeper_Data","StreamingAssets");
+                string excluded=Path.Combine("Builds","Verification","V04","Legacy",Guid.NewGuid().ToString("N"));
+                Directory.CreateDirectory(excluded);
+                // Move only this build's compiler side directory, never an earlier release.
+                var debugPath=Path.GetFullPath(Path.Combine(folder,"Gatekeeper_BackUpThisFolder_ButDontShipItWithYourGame"));
+                var verifyPath=Path.GetFullPath(Path.Combine(excluded,"Compilation"));
+                string basePath=Path.GetFullPath("Builds")+Path.DirectorySeparatorChar;
+                if(!debugPath.StartsWith(basePath) || !verifyPath.StartsWith(basePath))throw new BuildFailedException("Build path");
+                if(Directory.Exists(debugPath))Directory.Move(debugPath,verifyPath);
+                foreach(string file in new[]{"story.json","formal.json"})
+                {
+                    string copy=Path.Combine(stream,file);
+                    if(File.Exists(copy))File.Move(copy,Path.Combine(excluded,file));
+                }
+                foreach(string file in Directory.GetFiles(stream,"*",SearchOption.AllDirectories))
+                    if(!new[]{"campaign.json","ui.json","FONT-LICENSE.txt"}.Contains(Path.GetFileName(file)))
+                        throw new BuildFailedException("Unapproved streaming file "+file);
+            }
         }
     }
 }
