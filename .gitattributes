@@ -1,5 +1,11 @@
 # Stable byte encoding for source checks and compiled runtime data.
 Assets/StreamingAssets/*.json text eol=lf
 Design/V04/*.json text eol=lf
+Design/V04/Archived/*.json -text
+Design/V041/*.json text eol=lf
+Narrative/* -text
+Assets/StreamingAssets/FONT-LICENSE.txt -text
+*.zip binary
 *.wav binary
 *.png binary
+Design/V041/Evidence/** -text

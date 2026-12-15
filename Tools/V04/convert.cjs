@@ -1,13 +1,11 @@
 // Run from the candidate root. No source or old release file is ever a write target.
 'use strict'
 const fs=require('node:fs'), path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict')
-const root=path.resolve(__dirname,'../..'), out=path.join(root,'Design/V04'),include=path.join(root,'Assets/StreamingAssets')
+const root=path.resolve(__dirname,'../..'), out=path.join(root,'Design/V041'),include=path.join(root,'Assets/StreamingAssets')
 const SHA=b=>crypto.createHash('sha256').update(b).digest('hex')
-const locks={
- '断界_四百与十三_完整叙事设计与游戏剧本_v1.0.md':'9b45d3471805c569d9a263a49e9d0808f3a019f0f3498f67c435543397d46402',
- '断界_四百与十三_叙事中间数据_v1.0.json':'467c208dbba6fea39b82e2fbd4e555f869ea843fde55bc900477e8b190c9eae8'
-}
-const stage=Number(process.argv[2]||4),source=process.argv[3]||path.dirname(root)
+const {sources:locks,validate}=require('./source-check.cjs')
+const stage=Number(process.argv[2]||4),source=process.argv[3]||path.join(root,'Narrative')
+validate(source)
 assert([1,2,3,4].includes(stage))
 const [book,raw]=Object.entries(locks).map(([file,hash])=>{
  const data=fs.readFileSync(path.join(source,file))
@@ -19,7 +17,7 @@ const by=a=>{const m=Object.fromEntries(a.map(x=>[x.id,x]));assert.equal(Object.
 const N=by(ir.nodes),I=by(ir.items),D=by(ir.documents),lines=ir.nodes.flatMap(n=>n.dialogue.concat(...n.choices.map(c=>c.feedback)))
 const choices=ir.nodes.flatMap(n=>n.choices)
 by(lines);by(choices)
-assert.deepEqual([N,choices,lines,D,I,V,U,ir.audio_ids,ir.endings].map(a=>Object.keys(a).length),[35,56,395,37,43,14,26,34,3])
+assert.deepEqual([N,choices,lines,D,I,V,U,ir.audio_ids,ir.endings].map(a=>Object.keys(a).length),[35,56,436,37,43,14,26,34,3])
 const definitions=Object.entries(V).map(([key,d])=>{
  assert(['bool','enum'].includes(d.type)&&/^[a-z_]+$/.test(key))
  return {key,kind:d.type,initial:value(key,d.default),domain:d.type==='bool'?['0','1']:d.values.map(v=>value(key,v))}
@@ -46,7 +44,7 @@ function inspect(x,key=''){
   else inspect(v,key?key+'.'+k:k)
  }
 }
-inspect(ir);assert.equal(predicates.length,130)
+inspect(ir);assert.equal(predicates.length,133)
 for(const bad of [{eq:['copy_temp',1]},{eq:['report_mode','none']},{eq:['foo',false]},{all:[]},{xor:[]},{not:null}])assert.throws(()=>expr(bad))
 for(const n of ir.nodes){
  assert(n.required_reads.every(d=>n.inspectables.some(i=>I[i].document_id===d)))
@@ -64,18 +62,25 @@ for(const k of ir.audio_ids)bindings[k]={resourceId:k.replace('MUS_','BGM_'),fil
 const lights={L_DAY:[.96,.16],L_OVERCAST:[.73,.12],L_NIGHT:[.48,.48],L_DIM:[.38,.17],L_NONE:[1,0]}
 const credits=N.CREDITS.presentation[1].split('完整默认文字：\n')[1],frame=N.END_FRAME.presentation[1].slice(5).split('／')
 assert(credits.startsWith(U.title)&&credits.endsWith('本作人物与事件属于虚构世界。'))
-assert.deepEqual(frame,['四百人抵达了桥的这一边。','本次记录结束时，十三人的返回尚未得到确认。'])
+assert.deepEqual(frame,['四百人已经抵达。','十三人仍无返回确认。'])
 const papers=ir.documents.map(d=>({id:d.id,title:d.title,blocks:(d.blocks||[{text:d.body}]).map((b,i)=>({text:b.text,guard:guard(b.when),id:d.id+'_'+(i+1)}))}))
 const objects=ir.items.map(it=>({id:it.id,name:it.title,description:it.description,image:!it.document_id||['D02','D23','D24','D25'].includes(it.document_id)?'letter':'book',
  routes:(it.document_routes||(it.document_id?[it]:[])).map(r=>({paper:r.document_id,guard:guard(r.when)}))}))
 const nodes=[],mapping={},reverse={},events=[],results={A3_02:'IT_FAMILY_INQUIRY',A3_03:'IT_PAY_RECEIPT',A3_04:'IT_PETITION',A4_06:'IT_PRIVATE_RECEIPT'}
-const campaign={version:'v04.2-'+stage+'-'+SHA(raw).slice(0,12),stage,definitions,papers,objects,
+const campaign={version:'StoryV1_1.v041-'+stage+'-'+SHA(raw),stage,definitions,papers,objects,
  endings:ir.endings.map(e=>({id:e.id,title:e.title,guard:expr(e.condition)})),ui:U,credits,frame:frame.join('\n')}
 const data={start:'P00',nodes,items:[],clues:[],campaign}
 const audio=k=>k?k.toLowerCase():''
-const scheduled={A1_03:{SFX_DRAWER:'store'},A2_05:{SFX_STAMP:'finish_rescue'},A4_01:{SFX_WAX:'A4_01_L003',SFX_PAPER:'A4_01_L003'},A4_06:{SFX_DRAWER:'A4_06_store_letter_F004'},A5_04:{SFX_STRING:'seal'},E_M01:{SFX_STAMP:'E_M01_L004'}}
+// Source order is authoritative. Build linked lists from the tail without sorting IDs.
+function clock(n,line){
+ const id=n.id
+ if(id==='A4_03')return n.dialogue.slice(0,n.dialogue.findIndex(l=>l.id==='A4_03_L007')).some(l=>l.id===line)?'D2 09:00':'D2 09:10'
+ if(id==='A3_05')return n.dialogue.slice(0,n.dialogue.findIndex(l=>l.id==='A3_05_L007')).some(l=>l.id===line)?'D1 17:25':'D1 17:40'
+ if(id==='A4_01')return ['A4_01_L001','A4_01_L002'].includes(line)?'D2 08:35':'D2 08:45'
+ return n.time
+}
 for(const n of chapters){
- const id=n.id, st=n.stage, choiceId=id+'_menu',m=mapping[id]={nodes:[],lines:{},options:{},stage:[st.background_id,st.light_id,st.portrait_id]}
+ const id=n.id, st=n.stage, choiceId=id+'_menu',m=mapping[id]={act:n.act,clock:n.time,order:n.dialogue.map(l=>l.id),cast:n.characters,nodes:[],lines:{},options:{},stage:[st.background_id,st.light_id,st.portrait_id]}
  function add(row){
   assert(!reverse[row.id],row.id)
   reverse[row.id]=id;m.nodes.push(row.id)
@@ -85,9 +90,9 @@ for(const n of chapters){
  const first=[{id,type:'jump'}]
  let seq=0
  const event=(type,extra={})=>({id:id+'_e'+(++seq),type,...extra})
- const cues=at=>n.audio.cues.filter(c=>(scheduled[id]?.[c.sfx_id]||c.line_id||'in')===at).map(c=>{
+ const cues=at=>n.audio.cues.filter(c=>(c.event==='on_enter'?'in':c.line_id)===at).map(c=>{
   const node=event('sound',{asset:audio(c.sfx_id),once:true})
-  events.push({id,at,sound:c.sfx_id,native:node.id});return node
+  events.push({id,at,sound:c.sfx_id,native:node.id,index:n.audio.cues.indexOf(c),choice:n.choices.find(o=>o.feedback.some(l=>l.id===at))?.id||''});return node
  })
  const portrait=p=>event('portrait',{asset:p?art[p]:'',x:710,y:0,width:540,height:720,seconds:.14})
  function rows(ls,end,feedback=''){
@@ -101,7 +106,7 @@ for(const n of chapters){
    batch.push(...cues(l.id))
    const gate=l.id==='A4_01_L002'
    batch.push({id:l.id,type:'dialogue',speaker:l.speaker,text:l.text,feedback,
-      stamp:id==='A4_01'?(gate||l.id==='A4_01_L001'?'D2 08:35':'D2 08:45'):n.time,...(gate?{items:['IT_NIGHT_LOG'],required:['D19'],pauseAuto:true}:{}),
+      stamp:clock(n,l.id),pauseAuto:l.id==='A3_05_L007'||id==='END_FRAME',...(gate?{items:['IT_NIGHT_LOG'],required:['D19'],pauseAuto:true}:{}),
       ...(l.id==='A4_06_L013'?{items:['IT_LETTER_OPEN'],pauseAuto:true}:{})})
    if(l.when)batch.unshift(event('condition',{guard:expr(l.when),otherwise:target}))
    m.lines[l.id]=l.id;target=chain(batch,target)
@@ -126,23 +131,23 @@ for(const n of chapters){
   if(results[id])target=chain([event('jump',{publish:results[id],stamp:n.time})],target)
   target=rows(c.feedback,target,c.id)
   const changes=Object.entries(c.effects).map(([key,v])=>event('set',{key,value:value(key,v)}))
-  if(id==='A5_04')changes.push(...cues('seal'))
-  changes.push(...cues(c.id))
+  // Feedback owns its own before_line cues, including all three alternative ties.
   target=chain(changes,target)
   options.push({id:c.id,text:c.label,guard:guard(c.when),next:target})
   m.options[c.id]={page:choiceId,next:target,target:c.target,feedback:c.feedback.map(f=>f.id)}
  }
- add({id:choiceId,type:'choice',text:id==='CREDITS'?credits:id==='P00'?U.title:id==='END_FRAME'?campaign.frame:n.inspectables.length?U.inspect_prompt:'继续',stamp:n.time,options,items:n.inspectables,required:n.required_reads,pauseAuto:true})
+ add({id:choiceId,type:'choice',text:id==='CREDITS'?credits:id==='P00'?U.title:id==='END_FRAME'?campaign.frame:n.inspectables.length?U.inspect_prompt:'继续',stamp:clock(n),options,items:n.inspectables,required:n.required_reads,pauseAuto:true})
  if(id!=='P00'){
+  if(id==='END_FRAME')first.push(event('music',{asset:'',seconds:0}),portrait(null))
   const [brightness,amount]=lights[st.light_id]
   first.push(event('crossfade',{asset:art[st.background_id],seconds:st.fade_seconds}),
     event('brightness',{amount:id==='A2_01'?.82:brightness,seconds:.18}),
     event('light',{x:320,y:110,width:1280,height:610,amount:id==='A3_05'?.07:amount,seconds:.18}),
-    event('music',{asset:audio(n.audio.music),seconds:.65}),event('ambience',{asset:audio(n.audio.ambience),seconds:.45}))
+    ...(id==='END_FRAME'?[]:[event('music',{asset:audio(n.audio.music),seconds:n.audio.music ? .65 : 0})]),event('ambience',{asset:audio(n.audio.ambience),seconds:.45}))
   if(id==='A3_01')first.push(event('caption',{text:'14:50 支护架受损',seconds:1.65}))
   if(/^E_.01$/.test(id))first.push(event('caption',{text:'《'+ir.endings.find(e=>e.entry===id).title+'》',seconds:2}))
   first.push(...cues('in'))
-  if(!st.conditional_portrait)first.push(portrait(id==='A4_01'?'POR_CELINE':st.portrait_id))
+  if(!st.conditional_portrait&&id!=='END_FRAME')first.push(portrait(st.portrait_id))
  }
  let target=rows(n.dialogue,choiceId)
  if(st.conditional_portrait){
@@ -160,6 +165,16 @@ for(const n of nodes){
  if(n.asset)assert(Object.values(bindings).some(b=>b.file.endsWith('/'+n.asset+(b.file.startsWith('Art/')?'.png':'.wav'))),n.asset)
 }
 if(stage===4){
+ assert.equal(events.length,44)
+ assert.equal(new Set(events.map(e=>e.id+'/'+e.index)).size,44)
+ assert.equal(events.filter(e=>e.choice).length,6)
+ assert.equal(Object.keys(actors).length,6)
+ for(const e of events){
+   const c=N[e.id].audio.cues[e.index]
+   assert.equal(e.at,c.line_id||'in')
+   assert.equal(native[e.native].asset,c.sfx_id.toLowerCase())
+ }
+
  for(const l of lines){const targets=[mapping[reverse[l.id]||'END_SCREEN'].lines[l.id]].flat()
   for(const id of targets){assert.equal(native[id].text,l.text);assert.equal(native[id].speaker,l.speaker)}
  }
@@ -179,7 +194,10 @@ const publish=JSON.stringify(data)
 for(const k of ['design_note','presentation','characters','meaning','compatibility_note','trigger','source_boundary','state_rules','portrait_rule','core_evidence'])assert(!publish.includes('"'+k+'"'))
 assert.equal(SHA(fs.readFileSync(path.join(include,'formal.json'))),'adb21b6ee6b80374948e5054f3d2f305fd9d96f484eea2a0c543f590dffeb3df')
 save('Sources.lock.json',locks)
-save('Mapping.json',{stage,sources:mapping,native:reverse,predicates,events})
+const anchors=Object.fromEntries(events.map(e=>[e.native,{origin:e.id,sourceIndex:e.index,anchor:e.at}]))
+const optionsById=Object.fromEntries(chapters.flatMap(n=>n.choices.map(c=>[c.id,{source:n.id,page:mapping[n.id].options[c.id].page}])))
+const linesById=Object.fromEntries(chapters.flatMap(n=>n.dialogue.concat(...n.choices.map(c=>c.feedback)).flatMap(l=>[mapping[n.id].lines[l.id]].flat().map(k=>[k,l.id]))))
+save('Mapping.json',{stage,revision:campaign.version,sources:mapping,native:reverse,linesById,optionsById,anchors,predicates,events,cast:ir.characters.map(({id,name,portrait})=>({id,name,portrait}))})
 save('Resources.json',{bindings,lights,objects:objects.map(x=>[x.id,x.image]),interface:{cover:'menu',theme:'mus_routine',click:'click',paper:'page'}})
 save('campaign.json',data,include)
 console.log({stage,chapters:chapters.length,native:nodes.length,events:events.length,sha256:SHA(fs.readFileSync(path.join(include,'campaign.json')))})

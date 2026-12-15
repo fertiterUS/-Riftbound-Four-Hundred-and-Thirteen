@@ -20,7 +20,7 @@ namespace Gatekeeper
         bool sample, legacy, legacyTest;
         bool Official => story?.Campaign != null;
         CampaignUI UI => story.Campaign.ui;
-        string StoryFolder => legacy ? SaveFolder(sample) : Path.Combine(storage,"FourHundred","StoryV1");
+        string StoryFolder => legacy ? SaveFolder(sample) : Path.Combine(storage,"FourHundred","StoryV1_1");
         public const string FormalFile="formal.json", SampleFile="story.json";
         #if UNITY_EDITOR
         public const string PreviewNodeKey="Gatekeeper.PreviewNode", PreviewSampleKey="Gatekeeper.PreviewSample";
@@ -107,7 +107,7 @@ namespace Gatekeeper
         {
             var json=File.ReadAllText(Path.Combine(Application.streamingAssetsPath,legacy?(useSample?SampleFile:FormalFile):"campaign.json"));
             var nextStory=new NarrativeManager(json);
-            var nextSaves=new SaveShelf(legacy ? SaveFolder(useSample) : Path.Combine(storage,"FourHundred","StoryV1"),json);
+            var nextSaves=new SaveShelf(legacy ? SaveFolder(useSample) : Path.Combine(storage,"FourHundred","StoryV1_1"),json);
             story=nextStory;
             saves=nextSaves;
             sample=useSample;
@@ -124,7 +124,7 @@ namespace Gatekeeper
             if(!legacyTest)
             {
                 storySwitchLabel.text=Official?"切换至五幕预览":sample?"切换至正式剧情":"切换至 V0.2 演出测试";
-                versionLabel.text=Official?"V0.4    ·    "+UI.title:sample?"V0.2    ·    演出测试":"V0.3-A    ·    五幕预览";
+                versionLabel.text=Official?"V0.4.1    ·    "+UI.title:sample?"V0.2    ·    演出测试":"V0.3-A    ·    五幕预览";
             }
             #else
             storySwitchLabel.transform.parent.gameObject.SetActive(false);
@@ -170,6 +170,7 @@ namespace Gatekeeper
 
         void Home()
         {
+            CancelExecution();
             Close();
             busy=false;
             autoplay=false;
@@ -278,10 +279,11 @@ namespace Gatekeeper
                     if(e is InvalidOperationException){Notice(e.Message);return;}
                     Debug.LogException(e);Fatal(e.Message);return;
                 }
-                if(restored) ApplyState(story.State,.4f);
+                if(restored) ApplyState(story.State,string.IsNullOrEmpty(story.State.music)?0:.4f);
                 else if(menu.gameObject.activeSelf)ApplyState(null,.4f);
                 autosave=false; change=null;
             }
+            if(LockInProgress || restored)CancelExecution();
             Close();
             toast.gameObject.SetActive(false);
             try { change?.Invoke(); }
@@ -363,6 +365,7 @@ namespace Gatekeeper
         void Update()
         {
             if(!overlay)return;
+            if(Official && UnityEngine.InputSystem.Keyboard.current?.f8Key.wasPressedThisFrame==true)RequestSkip();
             TickAtmosphere();
             #if UNITY_EDITOR || DEBUG
             if(TickWorkshop())return;
@@ -377,7 +380,7 @@ namespace Gatekeeper
                 return;
             }
             if(menu.gameObject.activeSelf){ if((Time.frameCount&1)==0)embers.Refresh();return; }
-            if(overlay.gameObject.activeSelf || story.Current.type!="dialogue")return;
+            if(LockInProgress || overlay.gameObject.activeSelf || story.Current.type!="dialogue")return;
             if(letters<count)
             {
                 letters=Mathf.Min(count,letters+Time.unscaledDeltaTime*preferences.speed);

@@ -1,9 +1,9 @@
 // The release tree must contain only the approved runtime projection, no source dossier or legacy JSON.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto')
-const root=path.resolve(__dirname,'../..'),sources=process.argv[2]||path.dirname(root)
+const root=path.resolve(__dirname,'../..'),sources=process.argv[2]||path.join(root,'Narrative')
 const release=path.join(root,'Builds/Windows'),stream=path.join(release,'Gatekeeper_Data/StreamingAssets')
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex'),readJson=p=>JSON.parse(fs.readFileSync(p,'utf8'))
-const locks=readJson(path.join(root,'Design/V04/Sources.lock.json'))
+const locks=readJson(path.join(root,'Design/V041/Sources.lock.json'))
 const [book,ir]=Object.keys(locks).map(x=>{
  const bytes=fs.readFileSync(path.join(sources,x))
  assert.equal(locks[x],sha(bytes))
@@ -37,7 +37,7 @@ for(const p of compiled.nodes){
  for(const o of p.options||[]){exact(o,'id text guard next');assert(whitelist.has(o.text))}
 }
 // Full UTF-8 and UTF-16 probes from the actual private source, not a blacklist of ambiguous in-story words.
-const protectedText=book.split(/\r?\n/).slice(465,508).filter(l=>l.length>25)
+const protectedText=book.split(/\r?\n/).slice(465,530).filter(l=>l.length>25)
 const probes=['AUTHOR_ONLY','design_note','source_boundary','compatibility_note','portrait_rule','断界_四百与十三_叙事中间数据','剧情导入技术审查报告',
  ...protectedText.map(x=>x.slice(-25)),...ir.nodes.map(n=>n.design_note).filter(x=>x&&x.length>10)]
 const needles=probes.flatMap(p=>[Buffer.from(p),Buffer.from(p,'utf16le')])
@@ -50,6 +50,6 @@ for(const rel of fs.readdirSync(release,{recursive:true})){
  hashes.push(sha(bytes)+'  '+rel)
  for(const needle of needles)assert(!bytes.includes(needle),'Forbidden content in '+rel)
 }
-const list=path.join(root,'Builds/Verification/V04/Player.sha256')
+const list=path.join(root,'Builds/Verification/V041/Player.sha256')
 fs.writeFileSync(list,hashes.sort().join('\n')+'\n')
 console.log('PASS',hashes.length,'release files,',needles.length,'byte probes/file, 3 approved StreamingAssets, exact field checks')

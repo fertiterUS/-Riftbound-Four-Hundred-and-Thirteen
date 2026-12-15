@@ -15,7 +15,7 @@ namespace Gatekeeper.Editor
             int i=Array.IndexOf(args,"-saved-session");
             if(i<0 || !Guid.TryParse(args[i+1],out Guid session))throw new ArgumentException("-saved-session");
             string root=Path.Combine(Path.GetTempPath(),"FracturedRealm","Gatekeeper","GatekeeperTests",
-                session.ToString("N"),"FourHundred","StoryV1");
+                session.ToString("N"),"FourHundred","StoryV1_1");
             var file=File.ReadAllText(Path.Combine(Application.streamingAssetsPath,"campaign.json"));
             var shelf=new SaveShelf(root,file);
             var player=new NarrativeManager(file);

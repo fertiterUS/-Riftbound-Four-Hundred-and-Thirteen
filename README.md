@@ -1,20 +1,22 @@
-# 《断界：四百与十三》V0.4 候选版
+# Riftbound · 断界：四百与十三
 
-[双击 Windows 玩家版](Builds/Windows/Gatekeeper.exe)　·　[完整 ZIP](Builds/Gatekeeper-Windows.zip)　·　[开发版](Builds/Development/Gatekeeper.exe)
+V0.4.1 Windows 候选版采用叙事 v1.1。五幕剧情、调查、文书、选择和三个结局均可从标题进入。美术和音频采用已有占位资源。
 
-在另一台电脑上运行时，先完整解压 ZIP，再双击 Gatekeeper.exe。请将程序与同目录的 Gatekeeper_Data、MonoBleedingEdge 和 DLL 放在一起。
+## 直接游玩
 
-## 开始值守
+**[下载 Windows 玩家版 ZIP](https://github.com/fertiterUS/Riftbound/blob/builds/v0.4.1/Riftbound-V0.4.1-Windows.zip)**　·　[开发版 ZIP](https://github.com/fertiterUS/Riftbound/blob/builds/v0.4.1/Riftbound-V0.4.1-Development.zip)　·　[SHA-256](https://github.com/fertiterUS/Riftbound/blob/builds/v0.4.1/SHA256SUMS.txt)
 
-- 选择“开始值守”进入第一幕。点击对话区显示全文，再次点击前进。下方可查看对话历史或切换自动播放。
-- 桌面物件可点击调查。标有“必读”的文书打开后收起即可继续。阅读和暂停不推进游戏时刻。右上角“经手记录”可查当时形成的文件与历史版本。
-- 在暂停菜单中保存、读取或调整设置。打开文书时也可以保存。一个自动档和三个手动档与旧版隔离。
-- 片尾名单结束后才登记本次结局，可回看本次报告和附件清单。开发版右下角保留旧版入口。
+完整解压后双击 **Gatekeeper.exe**。保持程序和同目录的 DLL、Gatekeeper_Data、MonoBleedingEdge 在一起。开发版请另行解压。项目本机的两个入口分别在 `Builds/Windows` 和 `Builds/Development`。
 
-## 工程资料
+- 点击对白区域显示全文或继续。必须阅读的文书会标注，收起后返回当前剧情页。
+- 暂停菜单支持保存和读取。新版使用独立存档，继续旧进度请打开 V0.4。
+- F8 提前完成当前演出。开发版可用 F2 打开调试工具。
+- 本机已完成自动化与构建验证。首次玩家的理解与节奏待观察。
 
-[开发报告](V0.4_开发报告.md)　·　[剧情逻辑验收](Design/V04/剧情逻辑验收报告.md)　·　[转换与复验](Tools/V04/README.md)　·　[源节点映射](Design/V04/源节点与原生节点映射表.md)
+## 工程与记录
 
-[资源绑定](Design/V04/正式资源绑定表.md)　·　[美术和音频制作清单](Design/V04/正式美术和音频制作清单.md)　·　[待核勘误](Design/V04/剩余剧情勘误及待确认事项.md)　·　[旧版说明存档](README-V03A.md)
+用 Unity 6000.7.0f1 打开本目录，主场景为 `Assets/Scenes/Gatekeeper.unity`。v1.1 正式运行文件为 `Assets/StreamingAssets/campaign.json`，使用 [转换和验收工具](Tools/V04/README.md) 从私有 Narrative 资料生成。作者资料、测试证据及设计文档不用于分发。
 
-当前使用临时美术和合成音频。内部报告含分支条件，请只向玩家分发完整 ZIP。
+[开发报告](V0.4.1_开发报告.md) · [剧情逻辑验收](Design/V041/V0.4.1_剧情逻辑验收报告.md) · [节点映射](Design/V041/源节点与原生节点映射表.md) · [资源绑定](Design/V041/v1.1资源绑定更新说明.md) · [存档兼容](Design/V041/存档隔离与兼容性说明.md) · [人工试玩表](Design/V041/剩余问题及人工试玩观察清单.md)
+
+历史基线见 [V0.4 开发报告](V0.4_开发报告.md) 和 [V0.3-A 说明](README-V03A.md)。旧版报告中的构建位置和原生节点数量只适用于相应历史版本。

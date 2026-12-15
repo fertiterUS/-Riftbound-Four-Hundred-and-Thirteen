@@ -78,8 +78,14 @@ namespace Gatekeeper
             speaker.text=credits?"制作人员名单":frame?"尾声":p.items?.Length>0?"值守桌":"值守记录";
             string tip=credits||frame?"":p.items?.Length>0?UI.inspect_prompt:"";
             if(p.origin=="A5_01")tip=UI.testimony_no_file;
+            if(p.origin=="A4_03")speaker.text="经手记录";
             if(p.origin=="A2_02" && story.GateMet)tip=UI.not_interactive_gate;
-            if(p.origin=="A5_04")tip=story.GetVar("report_mode")=="official"?"救援结报　·　附卷清单":"亲历陈述　·　附卷清单";
+            if(p.origin=="A5_04")
+            {
+                string where=story.GetVar("custody");
+                tip=(story.GetVar("report_mode")=="official"?"救援结报":"亲历陈述")+"　·　附卷清单　·　"+
+                    (where=="family"?"家属保管":where=="home"?"家中保管":"随卷封存");
+            }
             Label(actions,"Prompt",tip,520,753,1250,65,25,dim,TextAlignmentOptions.Right);
             int total=story.Options.Count;
             float width=Mathf.Min(793,(1620-22*(total-1))/total);
@@ -214,7 +220,7 @@ namespace Gatekeeper
             var path=story.Campaign.endings.Single(e=>e.id==story.Current.value);
             Label(r,"Name","《"+path.title+"》",140,293,920,83,51,gold);
             Label(r,"Result",story.Campaign.frame,95,399,1010,120,32,ivory);
-            Label(r,"Progress","已完成    "+saves.Endings.Count+"  /  3",120,537,960,60,26,dim);
+            // Progress belongs to the title menu. Keep the ending free of scores.
             Btn(r,"Home",UI.end_buttons[0],150,630,420,83,Home,true);
             Btn(r,"Review",UI.end_buttons[1],630,630,420,83,()=>Catalogue(0));
         }

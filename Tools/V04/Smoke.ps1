@@ -2,8 +2,8 @@ param([ValidateSet("Windows","Development")][string]$Build="Windows")
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $exe=Join-Path $root "Builds/$Build/Gatekeeper.exe"
-$log=Join-Path $root "Builds/Verification/V04/Launch-$Build.log"
-$report=Join-Path $root "Builds/Verification/V04/Launch-$Build.txt"
+$log=Join-Path $root "Builds/Verification/V041/Launch-$Build.log"
+$report=Join-Path $root "Builds/Verification/V041/Launch-$Build.txt"
 if(-not ('CampaignLaunch' -as [type])){
  Add-Type @'
 using System;

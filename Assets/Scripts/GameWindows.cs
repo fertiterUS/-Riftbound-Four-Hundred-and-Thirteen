@@ -199,15 +199,19 @@ namespace Gatekeeper
         }
         Preferences preferences=new Preferences();
         static readonly int[] widths={1280,1600,1920,2560,3840};
-        string PrefPath => Path.Combine(Official?StoryFolder:storage,"settings.json");
+        // Read legacy preferences only as an initial fallback. Progress is never shared.
+        string PrefPath => Official ? Path.Combine(storage,"FourHundred","settings.json") : Path.Combine(storage,"settings.json");
+        string PreferenceInput => Official && !File.Exists(PrefPath) ?
+            Path.Combine(storage,"FourHundred","StoryV1","settings.json") : PrefPath;
 
         void ReadPreferences()
         {
-            if(File.Exists(PrefPath))
+            preferences=new Preferences();
+            if(File.Exists(PreferenceInput))
             {
                 try
                 {
-                    var data=JsonUtility.FromJson<Preferences>(File.ReadAllText(PrefPath));
+                    var data=JsonUtility.FromJson<Preferences>(File.ReadAllText(PreferenceInput));
                     data.resolution=Mathf.Clamp(data.resolution,0,widths.Length-1);
                     data.speed=Mathf.Clamp(data.speed,4,45);
                     preferences=data; Display(preferences);

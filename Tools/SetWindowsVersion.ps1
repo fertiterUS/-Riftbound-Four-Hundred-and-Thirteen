@@ -8,8 +8,8 @@ $ui = Get-Content -LiteralPath (Join-Path $dir 'Gatekeeper_Data/StreamingAssets/
 $title = $ui.title + [char]0xff1a + $ui.subtitle
 $version = ($ui.version -split '\s+')[0]
 $english = $ui.english
-if ($version -notmatch '^V(\d+)\.(\d+)(-[A-Z])?$') { throw 'Invalid UI version' }
-$numeric = "$($Matches[1]),$($Matches[2]),0,0"
+if ($version -notmatch '^V(\d+)\.(\d+)(?:\.(\d+))?(-[A-Z])?$') { throw 'Invalid UI version' }
+$numeric = "$($Matches[1]),$($Matches[2]),$([int]$Matches[3]),0"
 if (($title+$english) -match '["\\\r\n]') { throw 'Invalid title in ui.json' }
 $info = [Diagnostics.FileVersionInfo]::GetVersionInfo($exe)
 if ($info.ProductName -eq $title -and $info.FileDescription -eq $english -and $info.ProductVersion -eq $version) { return }

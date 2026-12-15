@@ -1,0 +1,2999 @@
+OK Input module
+OK Isolated shelf
+OK Visible TitleScreen/Continue
+OK Empty shelf
+OK Test entry hidden in player
+Screen 640 x 480
+OK Visible TitleScreen/Settings
+OK Hit TitleScreen/Settings @ (135.67, 187.00) first=Settings
+OK Visible Overlay/Window/Scale
+OK Hit Overlay/Window/Scale @ (363.17, 144.17) first=Scale
+OK Visible Overlay/Window/Apply
+OK Hit Overlay/Window/Apply @ (386.00, 102.17) first=Apply
+OK Visible TitleScreen/New
+OK Hit TitleScreen/New @ (135.67, 245.67) first=New
+OK Start from title
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Audio A1_01_L001 sfx_cup
+OK Before terminal A1_01_L001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_01_L001
+OK Audio A1_01_L002 
+OK Before terminal A1_01_L002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_01_L002
+OK Audio A1_01_L003 
+OK Before terminal A1_01_L003
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_01_L003
+OK Audio A1_01_L004 
+OK Before terminal A1_01_L004
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_01_L004
+OK Audio A1_01_L005 
+OK Before terminal A1_01_L005
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_01_L005
+OK Audio A1_01_L006 
+OK Before terminal A1_01_L006
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_01_L006
+OK Audio A1_01_L007 
+OK Before terminal A1_01_L007
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_01_L007
+OK Audio A1_01_L101 
+OK Before terminal A1_01_L101
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_01_L101
+OK Audio A1_01_L102 
+OK Before terminal A1_01_L102
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_01_L102
+OK Audio A1_01_L103 
+OK Before terminal A1_01_L103
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_01_L103
+OK Audio A1_01_menu 
+OK Before terminal A1_01_menu
+OK Visible Narrative/Page/ChoicesAndItems/IT_DUTY
+OK Available IT_DUTY
+OK Visible Narrative/Page/ChoicesAndItems/IT_DUTY
+OK Hit Narrative/Page/ChoicesAndItems/IT_DUTY @ (191.67, 214.83) first=IT_DUTY
+OK Opened IT_DUTY
+OK Visible Overlay/Window/Next
+OK Hit Overlay/Window/Next @ (500.83, 133.67) first=Next
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Visible Narrative/Page/ChoicesAndItems/IT_HOME_NOTE
+OK Available IT_HOME_NOTE
+OK Visible Narrative/Page/ChoicesAndItems/IT_HOME_NOTE
+OK Hit Narrative/Page/ChoicesAndItems/IT_HOME_NOTE @ (320.00, 214.83) first=IT_HOME_NOTE
+OK Opened IT_HOME_NOTE
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Visible Narrative/Page/ChoicesAndItems/IT_CUP
+OK Available IT_CUP
+OK Visible Narrative/Page/ChoicesAndItems/IT_CUP
+OK Hit Narrative/Page/ChoicesAndItems/IT_CUP @ (448.33, 214.83) first=IT_CUP
+OK Opened IT_CUP
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Gate ready
+OK Visible Narrative/Page/ChoicesAndItems/open_shift
+OK Visible Narrative/Page/ChoicesAndItems/open_shift
+OK Hit Narrative/Page/ChoicesAndItems/open_shift @ (320.00, 123.17) first=open_shift
+OK One receipt open_shift
+OK Audio A1_01_open_shift_F001 
+OK Before terminal A1_01_open_shift_F001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_01_open_shift_F001
+OK Audio A1_02_L001 sfx_wood_tags
+OK Before terminal A1_02_L001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_02_L001
+OK Audio A1_02_L002 
+OK Before terminal A1_02_L002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_02_L002
+OK Audio A1_02_L003 
+OK Before terminal A1_02_L003
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_02_L003
+OK Audio A1_02_L004 
+OK Before terminal A1_02_L004
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_02_L004
+OK Audio A1_02_L005 
+OK Before terminal A1_02_L005
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_02_L005
+OK Audio A1_02_L006 
+OK Before terminal A1_02_L006
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_02_L006
+OK Audio A1_02_L007 
+OK Before terminal A1_02_L007
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_02_L007
+OK Audio A1_02_L008 
+OK Before terminal A1_02_L008
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_02_L008
+OK Audio A1_02_L009 
+OK Before terminal A1_02_L009
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_02_L009
+OK Audio A1_02_L101 
+OK Workers offscreen A1_02_L101
+OK Before terminal A1_02_L101
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_02_L101
+OK Audio A1_02_L102 
+OK Workers offscreen A1_02_L102
+OK Visible Narrative/Page/Body
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Full text A1_02_L102
+OK Before terminal A1_02_L102
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_02_L102
+OK Audio A1_02_L103 
+OK Workers offscreen A1_02_L103
+OK Before terminal A1_02_L103
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_02_L103
+OK Audio A1_02_L104 
+OK Workers offscreen A1_02_L104
+OK Before terminal A1_02_L104
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_02_L104
+OK Audio A1_02_L105 
+OK Workers offscreen A1_02_L105
+OK Before terminal A1_02_L105
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_02_L105
+OK Audio A1_02_menu 
+OK Before terminal A1_02_menu
+OK Visible Narrative/Page/ChoicesAndItems/names
+OK Locked before read
+OK Visible Narrative/Page/ChoicesAndItems/IT_ROSTER
+OK Available IT_ROSTER
+OK Visible Narrative/Page/ChoicesAndItems/IT_ROSTER
+OK Hit Narrative/Page/ChoicesAndItems/IT_ROSTER @ (255.83, 214.83) first=IT_ROSTER
+OK Opened IT_ROSTER
+OK Visible Overlay/Window/Next
+OK Hit Overlay/Window/Next @ (500.83, 133.67) first=Next
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Visible Narrative/Page/ChoicesAndItems/IT_TAGS
+OK Available IT_TAGS
+OK Visible Narrative/Page/ChoicesAndItems/IT_TAGS
+OK Hit Narrative/Page/ChoicesAndItems/IT_TAGS @ (384.17, 214.83) first=IT_TAGS
+OK Opened IT_TAGS
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Gate ready
+OK Visible Narrative/Page/ChoicesAndItems/tokens
+OK Visible Narrative/Page/ChoicesAndItems/tokens
+OK Hit Narrative/Page/ChoicesAndItems/tokens @ (455.83, 123.17) first=tokens
+OK One receipt tokens
+OK Audio A1_02_tokens_F001 
+OK Before terminal A1_02_tokens_F001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_02_tokens_F001
+OK Audio A1_02_tokens_F002 
+OK Before terminal A1_02_tokens_F002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_02_tokens_F002
+OK Audio A1_02_tokens_F003 
+OK Before terminal A1_02_tokens_F003
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_02_tokens_F003
+OK Audio A1_03_L001 
+OK Before terminal A1_03_L001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_03_L001
+OK Audio A1_03_L002 
+OK Before terminal A1_03_L002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_03_L002
+OK Audio A1_03_L003 
+OK Before terminal A1_03_L003
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_03_L003
+OK Audio A1_03_L004 
+OK Before terminal A1_03_L004
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_03_L004
+OK Audio A1_03_L005 
+OK Before terminal A1_03_L005
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_03_L005
+OK Audio A1_03_L006 
+OK Before terminal A1_03_L006
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_03_L006
+OK Audio A1_03_L007 
+OK Before terminal A1_03_L007
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_03_L007
+OK Audio A1_03_L008 
+OK Before terminal A1_03_L008
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_03_L008
+OK Audio A1_03_L009 
+OK Before terminal A1_03_L009
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_03_L009
+OK Audio A1_03_L010 
+OK Before terminal A1_03_L010
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_03_L010
+OK Audio A1_03_menu 
+OK Before terminal A1_03_menu
+OK Visible Narrative/Page/ChoicesAndItems/IT_LETTER_SEALED
+OK Available IT_LETTER_SEALED
+OK Visible Narrative/Page/ChoicesAndItems/IT_LETTER_SEALED
+OK Hit Narrative/Page/ChoicesAndItems/IT_LETTER_SEALED @ (255.83, 214.83) first=IT_LETTER_SEALED
+OK Opened IT_LETTER_SEALED
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Visible Narrative/Page/ChoicesAndItems/IT_CHAIR_SKETCH
+OK Available IT_CHAIR_SKETCH
+OK Visible Narrative/Page/ChoicesAndItems/IT_CHAIR_SKETCH
+OK Hit Narrative/Page/ChoicesAndItems/IT_CHAIR_SKETCH @ (384.17, 214.83) first=IT_CHAIR_SKETCH
+OK Opened IT_CHAIR_SKETCH
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Gate ready
+OK Visible Narrative/Page/ChoicesAndItems/store
+OK Visible Narrative/Page/ChoicesAndItems/store
+OK Hit Narrative/Page/ChoicesAndItems/store @ (320.00, 123.17) first=store
+OK One receipt store
+OK Audio A1_03_store_F001 
+OK Before terminal A1_03_store_F001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_03_store_F001
+OK Audio A1_03_store_F002 sfx_drawer
+OK Visible Narrative/Page/Pause
+OK Hit Narrative/Page/Pause @ (597.00, 393.50) first=Pause
+OK Visible Overlay/Window/Save
+OK Hit Overlay/Window/Save @ (320.00, 277.00) first=Save
+OK Visible Overlay/Window/Slot3
+OK Hit Overlay/Window/Slot3 @ (320.00, 197.33) first=Slot3
+OK Visible Overlay/Window/Resume
+OK Hit Overlay/Window/Resume @ (320.00, 310.00) first=Resume
+OK Visible Narrative/Page/Pause
+OK Hit Narrative/Page/Pause @ (597.00, 393.50) first=Pause
+OK Visible Overlay/Window/Load
+OK Hit Overlay/Window/Load @ (320.00, 244.00) first=Load
+OK Visible Overlay/Window/Slot3
+OK Hit Overlay/Window/Slot3 @ (320.00, 175.00) first=Slot3
+OK Visible Overlay/Window/Confirm
+OK Hit Overlay/Window/Confirm @ (258.00, 205.33) first=Confirm
+OK Restore no replay A1_03_store_F002
+OK Before terminal A1_03_store_F002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_03_store_F002
+OK Audio A1_04_L001 sfx_paper
+OK Before terminal A1_04_L001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_04_L001
+OK Audio A1_04_L002 
+OK Before terminal A1_04_L002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_04_L002
+OK Audio A1_04_L003 
+OK Before terminal A1_04_L003
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_04_L003
+OK Audio A1_04_L004 
+OK Before terminal A1_04_L004
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_04_L004
+OK Audio A1_04_L005 
+OK Before terminal A1_04_L005
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_04_L005
+OK Audio A1_04_L006 
+OK Before terminal A1_04_L006
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_04_L006
+OK Audio A1_04_L007 
+OK Before terminal A1_04_L007
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_04_L007
+OK Audio A1_04_menu 
+OK Before terminal A1_04_menu
+OK Visible Narrative/Page/ChoicesAndItems/IT_PASS_RULE
+OK Available IT_PASS_RULE
+OK Visible Narrative/Page/ChoicesAndItems/IT_PASS_RULE
+OK Hit Narrative/Page/ChoicesAndItems/IT_PASS_RULE @ (255.83, 214.83) first=IT_PASS_RULE
+OK Opened IT_PASS_RULE
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Gate ready
+OK Visible Narrative/Page/ChoicesAndItems/take_post
+OK Visible Narrative/Page/ChoicesAndItems/take_post
+OK Hit Narrative/Page/ChoicesAndItems/take_post @ (320.00, 123.17) first=take_post
+OK One receipt take_post
+OK Audio A1_04_take_post_F001 
+OK Before terminal A1_04_take_post_F001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A1_04_take_post_F001
+OK Audio A2_01_L001 sfx_run,sfx_bell_short
+OK Before terminal A2_01_L001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_01_L001
+OK Audio A2_01_L002 
+OK Before terminal A2_01_L002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_01_L002
+OK Audio A2_01_L003 
+OK Before terminal A2_01_L003
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_01_L003
+OK Audio A2_01_L004 
+OK Before terminal A2_01_L004
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_01_L004
+OK Audio A2_01_L005 
+OK Before terminal A2_01_L005
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_01_L005
+OK Audio A2_01_L006 
+OK Before terminal A2_01_L006
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_01_L006
+OK Audio A2_01_L007 
+OK Before terminal A2_01_L007
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_01_L007
+OK Audio A2_01_menu 
+OK Before terminal A2_01_menu
+OK Gate ready
+OK Visible Narrative/Page/ChoicesAndItems/temporary_pass
+OK Visible Narrative/Page/ChoicesAndItems/temporary_pass
+OK Hit Narrative/Page/ChoicesAndItems/temporary_pass @ (320.00, 123.17) first=temporary_pass
+OK One receipt temporary_pass
+OK Audio A2_01_temporary_pass_F001 
+OK Before terminal A2_01_temporary_pass_F001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_01_temporary_pass_F001
+OK Audio A2_01_temporary_pass_F002 
+OK Before terminal A2_01_temporary_pass_F002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_01_temporary_pass_F002
+OK Audio A2_02_L001 sfx_paper
+OK Before terminal A2_02_L001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_02_L001
+OK Audio A2_02_L002 
+OK Before terminal A2_02_L002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_02_L002
+OK Audio A2_02_L003 
+OK Before terminal A2_02_L003
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_02_L003
+OK Audio A2_02_L004 
+OK Before terminal A2_02_L004
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_02_L004
+OK Audio A2_02_L005 
+OK Before terminal A2_02_L005
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_02_L005
+OK Audio A2_02_L006 
+OK Before terminal A2_02_L006
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_02_L006
+OK Audio A2_02_L007 sfx_gate_temp
+OK Before terminal A2_02_L007
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_02_L007
+OK Audio A2_02_L008 
+OK Before terminal A2_02_L008
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_02_L008
+OK Audio A2_02_menu 
+OK Before terminal A2_02_menu
+OK Visible Narrative/Page/ChoicesAndItems/copy_order
+OK Locked before read
+OK Visible Narrative/Page/ChoicesAndItems/IT_TEMP_ORDER
+OK Available IT_TEMP_ORDER
+OK Visible Narrative/Page/ChoicesAndItems/IT_TEMP_ORDER
+OK Hit Narrative/Page/ChoicesAndItems/IT_TEMP_ORDER @ (255.83, 214.83) first=IT_TEMP_ORDER
+OK Opened IT_TEMP_ORDER
+OK Visible Overlay/Window/Next
+OK Hit Overlay/Window/Next @ (500.83, 133.67) first=Next
+OK Last leaf D06
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Visible Narrative/Page/ChoicesAndItems/IT_SAFETY_CARD
+OK Available IT_SAFETY_CARD
+OK Visible Narrative/Page/ChoicesAndItems/IT_SAFETY_CARD
+OK Hit Narrative/Page/ChoicesAndItems/IT_SAFETY_CARD @ (384.17, 214.83) first=IT_SAFETY_CARD
+OK Opened IT_SAFETY_CARD
+OK Last leaf D07
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Gate ready
+OK Visible Narrative/Page/ChoicesAndItems/log_order
+OK Visible Narrative/Page/ChoicesAndItems/log_order
+OK Hit Narrative/Page/ChoicesAndItems/log_order @ (455.83, 123.17) first=log_order
+OK One receipt log_order
+OK Audio A2_02_log_order_F001 
+OK Before terminal A2_02_log_order_F001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_02_log_order_F001
+OK Audio A2_02_log_order_F002 
+OK Before terminal A2_02_log_order_F002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_02_log_order_F002
+OK Audio A2_03_L001 sfx_paper
+OK Before terminal A2_03_L001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_03_L001
+OK Audio A2_03_L002 
+OK Before terminal A2_03_L002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_03_L002
+OK Audio A2_03_L003 
+OK Before terminal A2_03_L003
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_03_L003
+OK Audio A2_03_L004 
+OK Before terminal A2_03_L004
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_03_L004
+OK Audio A2_03_menu 
+OK Before terminal A2_03_menu
+OK Visible Narrative/Page/ChoicesAndItems/count_400
+OK Locked before read
+OK Visible Narrative/Page/ChoicesAndItems/IT_BATCHES
+OK Available IT_BATCHES
+OK Visible Narrative/Page/ChoicesAndItems/IT_BATCHES
+OK Hit Narrative/Page/ChoicesAndItems/IT_BATCHES @ (320.00, 214.83) first=IT_BATCHES
+OK Opened IT_BATCHES
+OK Visible Overlay/Window/Next
+OK Hit Overlay/Window/Next @ (500.83, 133.67) first=Next
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Gate ready
+OK Visible Narrative/Page/ChoicesAndItems/count_399
+OK Visible Narrative/Page/ChoicesAndItems/count_399
+OK Hit Narrative/Page/ChoicesAndItems/count_399 @ (455.83, 123.17) first=count_399
+OK Audio A2_03_count_399_F001 
+OK Before terminal A2_03_count_399_F001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_03_count_399_F001
+OK Audio A2_03_count_399_F002 
+OK Before terminal A2_03_count_399_F002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_03_count_399_F002
+OK Audio A2_03_menu 
+OK Before terminal A2_03_menu
+OK Gate ready
+OK Visible Narrative/Page/ChoicesAndItems/count_399
+OK Visible Narrative/Page/ChoicesAndItems/count_399
+OK Hit Narrative/Page/ChoicesAndItems/count_399 @ (455.83, 123.17) first=count_399
+OK Audio A2_03_count_399_F001 
+OK Before terminal A2_03_count_399_F001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_03_count_399_F001
+OK Audio A2_03_count_399_F002 
+OK Before terminal A2_03_count_399_F002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_03_count_399_F002
+OK Audio A2_03_menu 
+OK Before terminal A2_03_menu
+OK Gate ready
+OK Visible Narrative/Page/ChoicesAndItems/count_400
+OK Visible Narrative/Page/ChoicesAndItems/count_400
+OK Hit Narrative/Page/ChoicesAndItems/count_400 @ (184.17, 123.17) first=count_400
+OK One receipt count_400
+OK Audio A2_03_count_400_F001 
+OK Before terminal A2_03_count_400_F001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_03_count_400_F001
+OK Audio A2_03_count_400_F002 
+OK Before terminal A2_03_count_400_F002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_03_count_400_F002
+OK Audio A2_03_count_400_F003 
+OK Before terminal A2_03_count_400_F003
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_03_count_400_F003
+OK Audio A2_04_L001 sfx_cup
+OK Before terminal A2_04_L001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_04_L001
+OK Audio A2_04_L002 
+OK Before terminal A2_04_L002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_04_L002
+OK Audio A2_04_L003 
+OK Before terminal A2_04_L003
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_04_L003
+OK Audio A2_04_L004 
+OK Before terminal A2_04_L004
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_04_L004
+OK Audio A2_04_L005 
+OK Before terminal A2_04_L005
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_04_L005
+OK Audio A2_04_L006 
+OK Before terminal A2_04_L006
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_04_L006
+OK Audio A2_04_L007 
+OK Before terminal A2_04_L007
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_04_L007
+OK Audio A2_04_menu 
+OK Before terminal A2_04_menu
+OK Visible Narrative/Page/ChoicesAndItems/IT_SETTLEMENT
+OK Available IT_SETTLEMENT
+OK Visible Narrative/Page/ChoicesAndItems/IT_SETTLEMENT
+OK Hit Narrative/Page/ChoicesAndItems/IT_SETTLEMENT @ (320.00, 214.83) first=IT_SETTLEMENT
+OK Opened IT_SETTLEMENT
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Gate ready
+OK Visible Narrative/Page/ChoicesAndItems/group_contact
+OK Visible Narrative/Page/ChoicesAndItems/group_contact
+OK Hit Narrative/Page/ChoicesAndItems/group_contact @ (455.83, 123.17) first=group_contact
+OK One receipt group_contact
+OK Audio A2_04_group_contact_F001 
+OK Before terminal A2_04_group_contact_F001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_04_group_contact_F001
+OK Audio A2_04_group_contact_F002 
+OK Before terminal A2_04_group_contact_F002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_04_group_contact_F002
+OK Audio A2_05_L001 
+OK Before terminal A2_05_L001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_05_L001
+OK Audio A2_05_L002 
+OK Before terminal A2_05_L002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_05_L002
+OK Audio A2_05_L003 
+OK Before terminal A2_05_L003
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_05_L003
+OK Audio A2_05_L004 
+OK Before terminal A2_05_L004
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_05_L004
+OK Audio A2_05_L005 
+OK Before terminal A2_05_L005
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_05_L005
+OK Audio A2_05_L006 
+OK Before terminal A2_05_L006
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_05_L006
+OK Audio A2_05_L007 
+OK Before terminal A2_05_L007
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_05_L007
+OK Audio A2_05_menu 
+OK Before terminal A2_05_menu
+OK Visible Narrative/Page/ChoicesAndItems/IT_RESCUE_ACK
+OK Available IT_RESCUE_ACK
+OK Visible Narrative/Page/ChoicesAndItems/IT_RESCUE_ACK
+OK Hit Narrative/Page/ChoicesAndItems/IT_RESCUE_ACK @ (255.83, 214.83) first=IT_RESCUE_ACK
+OK Opened IT_RESCUE_ACK
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Gate ready
+OK Visible Narrative/Page/ChoicesAndItems/finish_rescue
+OK Visible Narrative/Page/ChoicesAndItems/finish_rescue
+OK Hit Narrative/Page/ChoicesAndItems/finish_rescue @ (320.00, 123.17) first=finish_rescue
+OK One receipt finish_rescue
+OK Audio A2_05_finish_rescue_F001 sfx_stamp
+OK Visible Narrative/Page/Pause
+OK Hit Narrative/Page/Pause @ (597.00, 393.50) first=Pause
+OK Visible Overlay/Window/Save
+OK Hit Overlay/Window/Save @ (320.00, 277.00) first=Save
+OK Visible Overlay/Window/Slot3
+OK Hit Overlay/Window/Slot3 @ (320.00, 197.33) first=Slot3
+OK Visible Overlay/Window/Confirm
+OK Hit Overlay/Window/Confirm @ (378.33, 200.50) first=Confirm
+OK Visible Overlay/Window/Resume
+OK Hit Overlay/Window/Resume @ (320.00, 310.00) first=Resume
+OK Visible Narrative/Page/Pause
+OK Hit Narrative/Page/Pause @ (597.00, 393.50) first=Pause
+OK Visible Overlay/Window/Load
+OK Hit Overlay/Window/Load @ (320.00, 244.00) first=Load
+OK Visible Overlay/Window/Slot3
+OK Hit Overlay/Window/Slot3 @ (320.00, 175.00) first=Slot3
+OK Visible Overlay/Window/Confirm
+OK Hit Overlay/Window/Confirm @ (258.00, 205.33) first=Confirm
+OK Restore no replay A2_05_finish_rescue_F001
+OK Before terminal A2_05_finish_rescue_F001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A2_05_finish_rescue_F001
+OK Audio A3_01_L001 sfx_distant_impact,sfx_paper
+OK Before terminal A3_01_L001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_01_L001
+OK Audio A3_01_L002 
+OK Before terminal A3_01_L002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_01_L002
+OK Audio A3_01_L003 
+OK Before terminal A3_01_L003
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_01_L003
+OK Audio A3_01_L004 
+OK Before terminal A3_01_L004
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_01_L004
+OK Audio A3_01_L005 
+OK Before terminal A3_01_L005
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_01_L005
+OK Audio A3_01_L006 
+OK Before terminal A3_01_L006
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_01_L006
+OK Audio A3_01_L007 
+OK Before terminal A3_01_L007
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_01_L007
+OK Audio A3_01_L008 
+OK Before terminal A3_01_L008
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_01_L008
+OK Audio A3_01_menu 
+OK Before terminal A3_01_menu
+OK Visible Narrative/Page/ChoicesAndItems/separate_failure
+OK Locked before read
+OK Visible Narrative/Page/ChoicesAndItems/IT_DAMAGE
+OK Available IT_DAMAGE
+OK Visible Narrative/Page/ChoicesAndItems/IT_DAMAGE
+OK Hit Narrative/Page/ChoicesAndItems/IT_DAMAGE @ (191.67, 214.83) first=IT_DAMAGE
+OK Opened IT_DAMAGE
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Gate ready
+OK Visible Narrative/Page/ChoicesAndItems/general_delay
+OK Visible Narrative/Page/ChoicesAndItems/general_delay
+OK Hit Narrative/Page/ChoicesAndItems/general_delay @ (455.83, 123.17) first=general_delay
+OK One receipt general_delay
+OK Audio A3_01_general_delay_F001 
+OK Before terminal A3_01_general_delay_F001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_01_general_delay_F001
+OK Audio A3_01_general_delay_F002 
+OK Before terminal A3_01_general_delay_F002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_01_general_delay_F002
+OK Audio A3_02_L001 sfx_chair
+OK Before terminal A3_02_L001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_02_L001
+OK Audio A3_02_L002 
+OK Before terminal A3_02_L002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_02_L002
+OK Audio A3_02_L003 
+OK Before terminal A3_02_L003
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_02_L003
+OK Audio A3_02_L004 
+OK Before terminal A3_02_L004
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_02_L004
+OK Audio A3_02_L005 
+OK Before terminal A3_02_L005
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_02_L005
+OK Audio A3_02_menu 
+OK Before terminal A3_02_menu
+OK Visible Narrative/Page/ChoicesAndItems/IT_FAMILY_INQUIRY
+OK Available IT_FAMILY_INQUIRY
+OK Visible Narrative/Page/ChoicesAndItems/IT_FAMILY_INQUIRY
+OK Hit Narrative/Page/ChoicesAndItems/IT_FAMILY_INQUIRY @ (384.17, 214.83) first=IT_FAMILY_INQUIRY
+OK Opened IT_FAMILY_INQUIRY
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Gate ready
+OK Visible Narrative/Page/ChoicesAndItems/promise_notice
+OK Visible Narrative/Page/ChoicesAndItems/promise_notice
+OK Hit Narrative/Page/ChoicesAndItems/promise_notice @ (320.00, 123.17) first=promise_notice
+OK One receipt promise_notice
+OK Audio A3_02_promise_notice_F001 
+OK Before terminal A3_02_promise_notice_F001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_02_promise_notice_F001
+OK Audio A3_02_promise_notice_F002 
+OK Before terminal A3_02_promise_notice_F002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_02_promise_notice_F002
+OK Audio A3_02_promise_notice_F003 
+OK Before terminal A3_02_promise_notice_F003
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_02_promise_notice_F003
+OK Audio A3_02_promise_notice_F004 
+OK Before terminal A3_02_promise_notice_F004
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_02_promise_notice_F004
+OK Audio A3_03_L001 sfx_ledger
+OK Before terminal A3_03_L001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_03_L001
+OK Audio A3_03_L002 
+OK Before terminal A3_03_L002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_03_L002
+OK Audio A3_03_L003 
+OK Before terminal A3_03_L003
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_03_L003
+OK Audio A3_03_L004 
+OK Before terminal A3_03_L004
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_03_L004
+OK Audio A3_03_L005 
+OK Before terminal A3_03_L005
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_03_L005
+OK Audio A3_03_L101 
+OK Before terminal A3_03_L101
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_03_L101
+OK Audio A3_03_L102 sfx_drawer
+OK Sealed A3_03_L102
+OK Visible Narrative/Page/Pause
+OK Hit Narrative/Page/Pause @ (597.00, 393.50) first=Pause
+OK Visible Overlay/Window/Save
+OK Hit Overlay/Window/Save @ (320.00, 277.00) first=Save
+OK Visible Overlay/Window/Slot3
+OK Hit Overlay/Window/Slot3 @ (320.00, 197.33) first=Slot3
+OK Visible Overlay/Window/Confirm
+OK Hit Overlay/Window/Confirm @ (378.33, 200.50) first=Confirm
+OK Visible Overlay/Window/Resume
+OK Hit Overlay/Window/Resume @ (320.00, 310.00) first=Resume
+OK Visible Narrative/Page/Pause
+OK Hit Narrative/Page/Pause @ (597.00, 393.50) first=Pause
+OK Visible Overlay/Window/Load
+OK Hit Overlay/Window/Load @ (320.00, 244.00) first=Load
+OK Visible Overlay/Window/Slot3
+OK Hit Overlay/Window/Slot3 @ (320.00, 175.00) first=Slot3
+OK Visible Overlay/Window/Confirm
+OK Hit Overlay/Window/Confirm @ (258.00, 205.33) first=Confirm
+OK Restore no replay A3_03_L102
+OK Before terminal A3_03_L102
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_03_L102
+OK Audio A3_03_L103 
+OK Before terminal A3_03_L103
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_03_L103
+OK Audio A3_03_menu 
+OK Before terminal A3_03_menu
+OK Versions
+OK Visible Narrative/Page/Notes
+OK Hit Narrative/Page/Notes @ (523.00, 393.50) first=Notes
+OK Visible Overlay/Window/Record15
+OK Hit Overlay/Window/Record15 @ (320.00, 285.67) first=Record15
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK Visible Overlay/Window/Done
+OK Hit Overlay/Window/Done @ (320.00, 99.67) first=Done
+OK Catalogue returns
+OK Visible Narrative/Page/ChoicesAndItems/IT_ADVANCE_RULE
+OK Available IT_ADVANCE_RULE
+OK Visible Narrative/Page/ChoicesAndItems/IT_ADVANCE_RULE
+OK Hit Narrative/Page/ChoicesAndItems/IT_ADVANCE_RULE @ (255.83, 214.83) first=IT_ADVANCE_RULE
+OK Opened IT_ADVANCE_RULE
+OK Visible Overlay/Window/Next
+OK Hit Overlay/Window/Next @ (500.83, 133.67) first=Next
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Visible Narrative/Page/ChoicesAndItems/IT_PAY_RECEIPT
+OK Available IT_PAY_RECEIPT
+OK Visible Narrative/Page/ChoicesAndItems/IT_PAY_RECEIPT
+OK Hit Narrative/Page/ChoicesAndItems/IT_PAY_RECEIPT @ (384.17, 214.83) first=IT_PAY_RECEIPT
+OK Opened IT_PAY_RECEIPT
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Gate ready
+OK Visible Narrative/Page/ChoicesAndItems/regular_pay
+OK Visible Narrative/Page/ChoicesAndItems/regular_pay
+OK Hit Narrative/Page/ChoicesAndItems/regular_pay @ (455.83, 123.17) first=regular_pay
+OK One receipt regular_pay
+OK Audio A3_03_regular_pay_F001 
+OK Before terminal A3_03_regular_pay_F001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_03_regular_pay_F001
+OK Audio A3_03_regular_pay_F002 
+OK Before terminal A3_03_regular_pay_F002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_03_regular_pay_F002
+OK Audio A3_03_regular_pay_F003 
+OK Before terminal A3_03_regular_pay_F003
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_03_regular_pay_F003
+OK Audio A3_04_L001 sfx_paper
+OK Before terminal A3_04_L001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_04_L001
+OK Audio A3_04_L002 
+OK Before terminal A3_04_L002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_04_L002
+OK Audio A3_04_L003 
+OK Before terminal A3_04_L003
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_04_L003
+OK Audio A3_04_L004 
+OK Before terminal A3_04_L004
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_04_L004
+OK Audio A3_04_L005 
+OK Before terminal A3_04_L005
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_04_L005
+OK Audio A3_04_L006 
+OK Before terminal A3_04_L006
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_04_L006
+OK Audio A3_04_L007 
+OK Before terminal A3_04_L007
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_04_L007
+OK Audio A3_04_L008 
+OK Before terminal A3_04_L008
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_04_L008
+OK Audio A3_04_L009 
+OK Before terminal A3_04_L009
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_04_L009
+OK Audio A3_04_menu 
+OK Before terminal A3_04_menu
+OK Visible Narrative/Page/ChoicesAndItems/IT_PETITION
+OK Available IT_PETITION
+OK Visible Narrative/Page/ChoicesAndItems/IT_PETITION
+OK Hit Narrative/Page/ChoicesAndItems/IT_PETITION @ (255.83, 214.83) first=IT_PETITION
+OK Opened IT_PETITION
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Visible Narrative/Page/ChoicesAndItems/IT_DIVISION_SLIPS
+OK Available IT_DIVISION_SLIPS
+OK Visible Narrative/Page/ChoicesAndItems/IT_DIVISION_SLIPS
+OK Hit Narrative/Page/ChoicesAndItems/IT_DIVISION_SLIPS @ (384.17, 214.83) first=IT_DIVISION_SLIPS
+OK Opened IT_DIVISION_SLIPS
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Gate ready
+OK Visible Narrative/Page/ChoicesAndItems/routine_petition
+OK Visible Narrative/Page/ChoicesAndItems/routine_petition
+OK Hit Narrative/Page/ChoicesAndItems/routine_petition @ (455.83, 123.17) first=routine_petition
+OK One receipt routine_petition
+OK Audio A3_04_routine_petition_F001 
+OK Before terminal A3_04_routine_petition_F001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_04_routine_petition_F001
+OK Audio A3_04_routine_petition_F002 
+OK Before terminal A3_04_routine_petition_F002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_04_routine_petition_F002
+OK Audio A3_04_routine_petition_F003 
+OK Before terminal A3_04_routine_petition_F003
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_04_routine_petition_F003
+OK Audio A3_05_L002 sfx_wet_boot
+OK Before terminal A3_05_L002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_05_L002
+OK Audio A3_05_L003 
+OK Before terminal A3_05_L003
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_05_L003
+OK Audio A3_05_L004 
+OK Before terminal A3_05_L004
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_05_L004
+OK Audio A3_05_L005 
+OK Before terminal A3_05_L005
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_05_L005
+OK Audio A3_05_L006 
+OK Before terminal A3_05_L006
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_05_L006
+OK Audio A3_05_L007 
+OK Before terminal A3_05_L007
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_05_L007
+OK Audio A3_05_L008 
+OK Before terminal A3_05_L008
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_05_L008
+OK Audio A3_05_L009 sfx_lamp_light
+OK Before terminal A3_05_L009
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_05_L009
+OK Audio A3_05_L101 
+OK Before terminal A3_05_L101
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_05_L101
+OK Audio A3_05_L102 
+OK Before terminal A3_05_L102
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_05_L102
+OK Audio A3_05_menu 
+OK Before terminal A3_05_menu
+OK Visible Narrative/Page/ChoicesAndItems/IT_PETITION_REPLY
+OK Available IT_PETITION_REPLY
+OK Visible Narrative/Page/ChoicesAndItems/IT_PETITION_REPLY
+OK Hit Narrative/Page/ChoicesAndItems/IT_PETITION_REPLY @ (191.67, 214.83) first=IT_PETITION_REPLY
+OK Opened IT_PETITION_REPLY
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Visible Narrative/Page/ChoicesAndItems/IT_CONTACT_LOG
+OK Available IT_CONTACT_LOG
+OK Visible Narrative/Page/ChoicesAndItems/IT_CONTACT_LOG
+OK Hit Narrative/Page/ChoicesAndItems/IT_CONTACT_LOG @ (320.00, 214.83) first=IT_CONTACT_LOG
+OK Opened IT_CONTACT_LOG
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Gate ready
+OK Visible Narrative/Page/ChoicesAndItems/register_deadline
+OK Visible Narrative/Page/ChoicesAndItems/register_deadline
+OK Hit Narrative/Page/ChoicesAndItems/register_deadline @ (320.00, 123.17) first=register_deadline
+OK One receipt register_deadline
+OK Audio A3_05_register_deadline_F001 
+OK Before terminal A3_05_register_deadline_F001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_05_register_deadline_F001
+OK Audio A3_06_L001 sfx_key
+OK Before terminal A3_06_L001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_06_L001
+OK Audio A3_06_L002 
+OK Before terminal A3_06_L002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_06_L002
+OK Audio A3_06_L003 
+OK Before terminal A3_06_L003
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_06_L003
+OK Audio A3_06_L004 
+OK Before terminal A3_06_L004
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_06_L004
+OK Audio A3_06_L005 
+OK Before terminal A3_06_L005
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_06_L005
+OK Audio A3_06_L009 
+OK Before terminal A3_06_L009
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_06_L009
+OK Audio A3_06_L010 
+OK Before terminal A3_06_L010
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_06_L010
+OK Audio A3_06_menu 
+OK Before terminal A3_06_menu
+OK Visible Narrative/Page/ChoicesAndItems/IT_HANDOVER
+OK Available IT_HANDOVER
+OK Visible Narrative/Page/ChoicesAndItems/IT_HANDOVER
+OK Hit Narrative/Page/ChoicesAndItems/IT_HANDOVER @ (320.00, 214.83) first=IT_HANDOVER
+OK Opened IT_HANDOVER
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Gate ready
+OK Visible Narrative/Page/ChoicesAndItems/handover_night
+OK Visible Narrative/Page/ChoicesAndItems/handover_night
+OK Hit Narrative/Page/ChoicesAndItems/handover_night @ (320.00, 123.17) first=handover_night
+OK One receipt handover_night
+OK Audio A3_06_handover_night_F001 
+OK Before terminal A3_06_handover_night_F001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_06_handover_night_F001
+OK Audio A3_06_handover_night_F002 
+OK Before terminal A3_06_handover_night_F002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A3_06_handover_night_F002
+OK Audio A4_01_L001 
+OK Before terminal A4_01_L001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_01_L001
+OK Audio A4_01_L002 
+OK Before terminal A4_01_L002
+OK D19 first
+OK Visible Narrative/Page/ChoicesAndItems/IT_NIGHT_LOG
+OK Available IT_NIGHT_LOG
+OK Visible Narrative/Page/ChoicesAndItems/IT_NIGHT_LOG
+OK Hit Narrative/Page/ChoicesAndItems/IT_NIGHT_LOG @ (320.00, 214.83) first=IT_NIGHT_LOG
+OK Opened IT_NIGHT_LOG
+OK Last leaf D19
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_01_L002
+OK Audio A4_01_L003 sfx_wax,sfx_paper
+OK Visible Narrative/Page/Pause
+OK Hit Narrative/Page/Pause @ (597.00, 393.50) first=Pause
+OK Visible Overlay/Window/Save
+OK Hit Overlay/Window/Save @ (320.00, 277.00) first=Save
+OK Visible Overlay/Window/Slot3
+OK Hit Overlay/Window/Slot3 @ (320.00, 197.33) first=Slot3
+OK Visible Overlay/Window/Confirm
+OK Hit Overlay/Window/Confirm @ (378.33, 200.50) first=Confirm
+OK Visible Overlay/Window/Resume
+OK Hit Overlay/Window/Resume @ (320.00, 310.00) first=Resume
+OK Visible Narrative/Page/Pause
+OK Hit Narrative/Page/Pause @ (597.00, 393.50) first=Pause
+OK Visible Overlay/Window/Load
+OK Hit Overlay/Window/Load @ (320.00, 244.00) first=Load
+OK Visible Overlay/Window/Slot3
+OK Hit Overlay/Window/Slot3 @ (320.00, 175.00) first=Slot3
+OK Visible Overlay/Window/Confirm
+OK Hit Overlay/Window/Confirm @ (258.00, 205.33) first=Confirm
+OK Restore no replay A4_01_L003
+OK Before terminal A4_01_L003
+OK D19 read
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_01_L003
+OK Audio A4_01_L004 
+OK Before terminal A4_01_L004
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_01_L004
+OK Audio A4_01_L005 
+OK Before terminal A4_01_L005
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_01_L005
+OK Audio A4_01_L006 
+OK Before terminal A4_01_L006
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_01_L006
+OK Audio A4_01_L007 
+OK Before terminal A4_01_L007
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_01_L007
+OK Audio A4_01_L008 
+OK Before terminal A4_01_L008
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_01_L008
+OK Audio A4_01_menu 
+OK Before terminal A4_01_menu
+OK Visible Narrative/Page/ChoicesAndItems/compare_orders
+OK Locked before read
+OK Visible Narrative/Page/ChoicesAndItems/IT_NIGHT_LOG
+OK Available IT_NIGHT_LOG
+OK Visible Narrative/Page/ChoicesAndItems/IT_NIGHT_LOG
+OK Hit Narrative/Page/ChoicesAndItems/IT_NIGHT_LOG @ (191.67, 214.83) first=IT_NIGHT_LOG
+OK Opened IT_NIGHT_LOG
+OK Last leaf D19
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Visible Narrative/Page/ChoicesAndItems/IT_PERM_ORDER
+OK Available IT_PERM_ORDER
+OK Visible Narrative/Page/ChoicesAndItems/IT_PERM_ORDER
+OK Hit Narrative/Page/ChoicesAndItems/IT_PERM_ORDER @ (320.00, 214.83) first=IT_PERM_ORDER
+OK Opened IT_PERM_ORDER
+OK Visible Overlay/Window/Next
+OK Hit Overlay/Window/Next @ (500.83, 133.67) first=Next
+OK Last leaf D20
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Gate ready
+OK Visible Narrative/Page/ChoicesAndItems/compare_orders
+OK Visible Narrative/Page/ChoicesAndItems/compare_orders
+OK Hit Narrative/Page/ChoicesAndItems/compare_orders @ (320.00, 123.17) first=compare_orders
+OK One receipt compare_orders
+OK Audio A4_01_compare_orders_F001 
+OK Before terminal A4_01_compare_orders_F001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_01_compare_orders_F001
+OK Audio A4_02_L001 sfx_glove
+OK Before terminal A4_02_L001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_02_L001
+OK Audio A4_02_L002 
+OK Before terminal A4_02_L002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_02_L002
+OK Audio A4_02_L003 
+OK Before terminal A4_02_L003
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_02_L003
+OK Audio A4_02_L004 
+OK Before terminal A4_02_L004
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_02_L004
+OK Audio A4_02_L005 
+OK Before terminal A4_02_L005
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_02_L005
+OK Audio A4_02_L006 
+OK Before terminal A4_02_L006
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_02_L006
+OK Audio A4_02_L007 
+OK Before terminal A4_02_L007
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_02_L007
+OK Audio A4_02_L008 
+OK Before terminal A4_02_L008
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_02_L008
+OK Audio A4_02_L009 
+OK Before terminal A4_02_L009
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_02_L009
+OK Audio A4_02_L010 
+OK Before terminal A4_02_L010
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_02_L010
+OK Audio A4_02_menu 
+OK Before terminal A4_02_menu
+OK Gate ready
+OK Visible Narrative/Page/ChoicesAndItems/ask_duty
+OK Visible Narrative/Page/ChoicesAndItems/ask_duty
+OK Hit Narrative/Page/ChoicesAndItems/ask_duty @ (455.83, 123.17) first=ask_duty
+OK One receipt ask_duty
+OK Audio A4_02_ask_duty_F001 
+OK Before terminal A4_02_ask_duty_F001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_02_ask_duty_F001
+OK Audio A4_02_ask_duty_F002 
+OK Before terminal A4_02_ask_duty_F002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_02_ask_duty_F002
+OK Audio A4_02_ask_duty_F003 
+OK Before terminal A4_02_ask_duty_F003
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_02_ask_duty_F003
+OK Audio A4_02_ask_duty_F004 
+OK Before terminal A4_02_ask_duty_F004
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_02_ask_duty_F004
+OK Audio A4_03_L001 sfx_paper
+OK Before terminal A4_03_L001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_03_L001
+OK Audio A4_03_L002 
+OK Before terminal A4_03_L002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_03_L002
+OK Audio A4_03_L003 
+OK Before terminal A4_03_L003
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_03_L003
+OK Audio A4_03_L004 
+OK Before terminal A4_03_L004
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_03_L004
+OK Audio A4_03_L005 
+OK Before terminal A4_03_L005
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_03_L005
+OK Audio A4_03_L006 
+OK Before terminal A4_03_L006
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_03_L006
+OK Audio A4_03_L101 
+OK Dona A4_03_L101
+OK Before terminal A4_03_L101
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_03_L101
+OK Audio A4_03_L103 
+OK Reply A4_03_L103
+OK Visible Narrative/Page/Body
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Full text A4_03_L103
+OK Visible Narrative/Page/Pause
+OK Hit Narrative/Page/Pause @ (597.00, 393.50) first=Pause
+OK Visible Overlay/Window/Save
+OK Hit Overlay/Window/Save @ (320.00, 277.00) first=Save
+OK Visible Overlay/Window/Slot3
+OK Hit Overlay/Window/Slot3 @ (320.00, 197.33) first=Slot3
+OK Visible Overlay/Window/Confirm
+OK Hit Overlay/Window/Confirm @ (378.33, 200.50) first=Confirm
+OK Visible Overlay/Window/Resume
+OK Hit Overlay/Window/Resume @ (320.00, 310.00) first=Resume
+OK Visible Narrative/Page/Pause
+OK Hit Narrative/Page/Pause @ (597.00, 393.50) first=Pause
+OK Visible Overlay/Window/Load
+OK Hit Overlay/Window/Load @ (320.00, 244.00) first=Load
+OK Visible Overlay/Window/Slot3
+OK Hit Overlay/Window/Slot3 @ (320.00, 175.00) first=Slot3
+OK Visible Overlay/Window/Confirm
+OK Hit Overlay/Window/Confirm @ (258.00, 205.33) first=Confirm
+OK Restore no replay A4_03_L103
+OK Before terminal A4_03_L103
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_03_L103
+OK Audio A4_03_L105 
+OK Before terminal A4_03_L105
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_03_L105
+OK Audio A4_03_L106 
+OK Before terminal A4_03_L106
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_03_L106
+OK Audio A4_03_L107 
+OK Before terminal A4_03_L107
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_03_L107
+OK Audio A4_03_L108 
+OK Before terminal A4_03_L108
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_03_L108
+OK Audio A4_03_L109 
+OK Before terminal A4_03_L109
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_03_L109
+OK Audio A4_03_L110 
+OK Before terminal A4_03_L110
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_03_L110
+OK Audio A4_03_L111 
+OK Before terminal A4_03_L111
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_03_L111
+OK Audio A4_03_L112 
+OK Before terminal A4_03_L112
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_03_L112
+OK Audio A4_03_L113 
+OK Before terminal A4_03_L113
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_03_L113
+OK Audio A4_03_L114 
+OK Olen
+OK Before terminal A4_03_L114
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_03_L114
+OK Audio A4_03_L115 
+OK Before records A4_03_L115
+OK Visible Narrative/Page/Pause
+OK Hit Narrative/Page/Pause @ (597.00, 393.50) first=Pause
+OK Visible Overlay/Window/Save
+OK Hit Overlay/Window/Save @ (320.00, 277.00) first=Save
+OK Visible Overlay/Window/Slot3
+OK Hit Overlay/Window/Slot3 @ (320.00, 197.33) first=Slot3
+OK Visible Overlay/Window/Confirm
+OK Hit Overlay/Window/Confirm @ (378.33, 200.50) first=Confirm
+OK Visible Overlay/Window/Resume
+OK Hit Overlay/Window/Resume @ (320.00, 310.00) first=Resume
+OK Visible Narrative/Page/Pause
+OK Hit Narrative/Page/Pause @ (597.00, 393.50) first=Pause
+OK Visible Overlay/Window/Load
+OK Hit Overlay/Window/Load @ (320.00, 244.00) first=Load
+OK Visible Overlay/Window/Slot3
+OK Hit Overlay/Window/Slot3 @ (320.00, 175.00) first=Slot3
+OK Visible Overlay/Window/Confirm
+OK Hit Overlay/Window/Confirm @ (258.00, 205.33) first=Confirm
+OK Restore no replay A4_03_L115
+OK Before terminal A4_03_L115
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Execution/Clock
+OK Single lock group with no page or portrait
+OK One spaced clip 1.5
+OK Knock samples
+OK Three attacks, delayed last
+OK Muted clock
+OK Advanced A4_03_L115
+OK Audio A4_03_L007 sfx_lock_iron
+OK Before records A4_03_L007
+OK Visible Narrative/Page/Body
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Full text A4_03_L007
+OK Visible Narrative/Page/Pause
+OK Hit Narrative/Page/Pause @ (597.00, 393.50) first=Pause
+OK Visible Overlay/Window/Save
+OK Hit Overlay/Window/Save @ (320.00, 277.00) first=Save
+OK Visible Overlay/Window/Slot3
+OK Hit Overlay/Window/Slot3 @ (320.00, 197.33) first=Slot3
+OK Visible Overlay/Window/Confirm
+OK Hit Overlay/Window/Confirm @ (378.33, 200.50) first=Confirm
+OK Visible Overlay/Window/Resume
+OK Hit Overlay/Window/Resume @ (320.00, 310.00) first=Resume
+OK Visible Narrative/Page/Pause
+OK Hit Narrative/Page/Pause @ (597.00, 393.50) first=Pause
+OK Visible Overlay/Window/Load
+OK Hit Overlay/Window/Load @ (320.00, 244.00) first=Load
+OK Visible Overlay/Window/Slot3
+OK Hit Overlay/Window/Slot3 @ (320.00, 175.00) first=Slot3
+OK Visible Overlay/Window/Confirm
+OK Hit Overlay/Window/Confirm @ (258.00, 205.33) first=Confirm
+OK Restore no replay A4_03_L007
+OK Before terminal A4_03_L007
+OK Actor left
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_03_L007
+OK Audio A4_03_L008 
+OK Before records A4_03_L008
+OK Before terminal A4_03_L008
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_03_L008
+OK Audio A4_03_L009 
+OK Before records A4_03_L009
+OK Before terminal A4_03_L009
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_03_L009
+OK Audio A4_03_L116 
+OK Dona A4_03_L116
+OK Before terminal A4_03_L116
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_03_L116
+OK Audio A4_03_L010 
+OK Before terminal A4_03_L010
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_03_L010
+OK Audio A4_03_menu 
+OK Before terminal A4_03_menu
+OK Visible Narrative/Page/ChoicesAndItems/IT_EXEC_ACK
+OK Available IT_EXEC_ACK
+OK Visible Narrative/Page/ChoicesAndItems/IT_EXEC_ACK
+OK Hit Narrative/Page/ChoicesAndItems/IT_EXEC_ACK @ (384.17, 214.83) first=IT_EXEC_ACK
+OK Opened IT_EXEC_ACK
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Gate ready
+OK Visible Narrative/Page/ChoicesAndItems/archive_execution
+OK Visible Narrative/Page/ChoicesAndItems/archive_execution
+OK Hit Narrative/Page/ChoicesAndItems/archive_execution @ (455.83, 123.17) first=archive_execution
+OK One receipt archive_execution
+OK Audio A4_03_archive_execution_F001 
+OK Before terminal A4_03_archive_execution_F001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_03_archive_execution_F001
+OK Audio A4_03_archive_execution_F002 
+OK Before terminal A4_03_archive_execution_F002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_03_archive_execution_F002
+OK Audio A4_03_archive_execution_F101 
+OK Visible Narrative/Page/Pause
+OK Hit Narrative/Page/Pause @ (597.00, 393.50) first=Pause
+OK Visible Overlay/Window/Save
+OK Hit Overlay/Window/Save @ (320.00, 277.00) first=Save
+OK Visible Overlay/Window/Slot3
+OK Hit Overlay/Window/Slot3 @ (320.00, 197.33) first=Slot3
+OK Visible Overlay/Window/Confirm
+OK Hit Overlay/Window/Confirm @ (378.33, 200.50) first=Confirm
+OK Visible Overlay/Window/Resume
+OK Hit Overlay/Window/Resume @ (320.00, 310.00) first=Resume
+OK Visible Narrative/Page/Pause
+OK Hit Narrative/Page/Pause @ (597.00, 393.50) first=Pause
+OK Visible Overlay/Window/Load
+OK Hit Overlay/Window/Load @ (320.00, 244.00) first=Load
+OK Visible Overlay/Window/Slot3
+OK Hit Overlay/Window/Slot3 @ (320.00, 175.00) first=Slot3
+OK Visible Overlay/Window/Confirm
+OK Hit Overlay/Window/Confirm @ (258.00, 205.33) first=Confirm
+OK Restore no replay A4_03_archive_execution_F101
+OK Before terminal A4_03_archive_execution_F101
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_03_archive_execution_F101
+OK Audio A4_04_L001 sfx_helmet
+OK Before terminal A4_04_L001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_04_L001
+OK Audio A4_04_L002 
+OK Before terminal A4_04_L002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_04_L002
+OK Audio A4_04_L004 
+OK Before terminal A4_04_L004
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_04_L004
+OK Audio A4_04_L005 
+OK Before terminal A4_04_L005
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_04_L005
+OK Audio A4_04_L006 
+OK Before terminal A4_04_L006
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_04_L006
+OK Audio A4_04_L007 
+OK Before terminal A4_04_L007
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_04_L007
+OK Audio A4_04_L009 
+OK Before terminal A4_04_L009
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_04_L009
+OK Audio A4_04_menu 
+OK Before terminal A4_04_menu
+OK Visible Narrative/Page/ChoicesAndItems/IT_WITNESS
+OK Available IT_WITNESS
+OK Visible Narrative/Page/ChoicesAndItems/IT_WITNESS
+OK Hit Narrative/Page/ChoicesAndItems/IT_WITNESS @ (320.00, 214.83) first=IT_WITNESS
+OK Opened IT_WITNESS
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Gate ready
+OK Visible Narrative/Page/ChoicesAndItems/protect_anonymity
+OK Visible Narrative/Page/ChoicesAndItems/protect_anonymity
+OK Hit Narrative/Page/ChoicesAndItems/protect_anonymity @ (455.83, 123.17) first=protect_anonymity
+OK One receipt protect_anonymity
+OK Audio A4_04_protect_anonymity_F001 
+OK Before terminal A4_04_protect_anonymity_F001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_04_protect_anonymity_F001
+OK Audio A4_04_protect_anonymity_F002 
+OK Before terminal A4_04_protect_anonymity_F002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_04_protect_anonymity_F002
+OK Audio A4_04_protect_anonymity_F003 
+OK Before terminal A4_04_protect_anonymity_F003
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_04_protect_anonymity_F003
+OK Audio A4_05_L001 sfx_cloth
+OK Before terminal A4_05_L001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_05_L001
+OK Audio A4_05_L002 
+OK Before terminal A4_05_L002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_05_L002
+OK Audio A4_05_L003 
+OK Before terminal A4_05_L003
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_05_L003
+OK Audio A4_05_L006 
+OK Before terminal A4_05_L006
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_05_L006
+OK Audio A4_05_L007 
+OK Before terminal A4_05_L007
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_05_L007
+OK Audio A4_05_L008 
+OK Before terminal A4_05_L008
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_05_L008
+OK Audio A4_05_L009 
+OK Before terminal A4_05_L009
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_05_L009
+OK Audio A4_05_L010 
+OK Before terminal A4_05_L010
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_05_L010
+OK Audio A4_05_L101 
+OK Before terminal A4_05_L101
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_05_L101
+OK Audio A4_05_L102 
+OK Before terminal A4_05_L102
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_05_L102
+OK Audio A4_05_L103 
+OK Before terminal A4_05_L103
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_05_L103
+OK Audio A4_05_menu 
+OK Before terminal A4_05_menu
+OK Visible Narrative/Page/ChoicesAndItems/IT_HOME_LUNCH
+OK Available IT_HOME_LUNCH
+OK Visible Narrative/Page/ChoicesAndItems/IT_HOME_LUNCH
+OK Hit Narrative/Page/ChoicesAndItems/IT_HOME_LUNCH @ (320.00, 214.83) first=IT_HOME_LUNCH
+OK Opened IT_HOME_LUNCH
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Gate ready
+OK Visible Narrative/Page/ChoicesAndItems/keep_home_clear
+OK Visible Narrative/Page/ChoicesAndItems/keep_home_clear
+OK Hit Narrative/Page/ChoicesAndItems/keep_home_clear @ (455.83, 123.17) first=keep_home_clear
+OK One receipt keep_home_clear
+OK Audio A4_05_keep_home_clear_F001 
+OK Before terminal A4_05_keep_home_clear_F001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_05_keep_home_clear_F001
+OK Audio A4_05_keep_home_clear_F002 
+OK Before terminal A4_05_keep_home_clear_F002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_05_keep_home_clear_F002
+OK Audio A4_05_keep_home_clear_F003 
+OK Before terminal A4_05_keep_home_clear_F003
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_05_keep_home_clear_F003
+OK Audio A4_05_keep_home_clear_F004 
+OK Before terminal A4_05_keep_home_clear_F004
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_05_keep_home_clear_F004
+OK Audio A4_06_L002 
+OK Before terminal A4_06_L002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_06_L002
+OK Audio A4_06_L003 
+OK Before terminal A4_06_L003
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_06_L003
+OK Audio A4_06_L004 
+OK Before terminal A4_06_L004
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_06_L004
+OK Audio A4_06_L005 
+OK Before terminal A4_06_L005
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_06_L005
+OK Audio A4_06_L006 
+OK Before terminal A4_06_L006
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_06_L006
+OK Audio A4_06_L007 
+OK Before terminal A4_06_L007
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_06_L007
+OK Audio A4_06_L008 
+OK Before terminal A4_06_L008
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_06_L008
+OK Audio A4_06_L009 
+OK Before terminal A4_06_L009
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_06_L009
+OK Audio A4_06_L010 
+OK Before terminal A4_06_L010
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_06_L010
+OK Audio A4_06_L011 
+OK Before terminal A4_06_L011
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_06_L011
+OK Audio A4_06_L012 
+OK Sealed A4_06_L012
+OK Before terminal A4_06_L012
+OK Sealed
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_06_L012
+OK Audio A4_06_L013 
+OK D24 authorized
+OK Before terminal A4_06_L013
+OK Visible Narrative/Page/ChoicesAndItems/IT_LETTER_OPEN
+OK Available IT_LETTER_OPEN
+OK Visible Narrative/Page/ChoicesAndItems/IT_LETTER_OPEN
+OK Hit Narrative/Page/ChoicesAndItems/IT_LETTER_OPEN @ (320.00, 214.83) first=IT_LETTER_OPEN
+OK Opened IT_LETTER_OPEN
+OK Visible Overlay/Window/Next
+OK Hit Overlay/Window/Next @ (500.83, 133.67) first=Next
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_06_L013
+OK Audio A4_06_menu 
+OK Before terminal A4_06_menu
+OK Visible Narrative/Page/ChoicesAndItems/IT_PRIVATE_RECEIPT
+OK Available IT_PRIVATE_RECEIPT
+OK Visible Narrative/Page/ChoicesAndItems/IT_PRIVATE_RECEIPT
+OK Hit Narrative/Page/ChoicesAndItems/IT_PRIVATE_RECEIPT @ (384.17, 214.83) first=IT_PRIVATE_RECEIPT
+OK Opened IT_PRIVATE_RECEIPT
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Gate ready
+OK Visible Narrative/Page/ChoicesAndItems/return_letter
+OK Visible Narrative/Page/ChoicesAndItems/return_letter
+OK Hit Narrative/Page/ChoicesAndItems/return_letter @ (184.17, 123.17) first=return_letter
+OK One receipt return_letter
+OK Audio A4_06_return_letter_F001 
+OK Visible Narrative/Page/Pause
+OK Hit Narrative/Page/Pause @ (597.00, 393.50) first=Pause
+OK Visible Overlay/Window/Save
+OK Hit Overlay/Window/Save @ (320.00, 277.00) first=Save
+OK Visible Overlay/Window/Slot3
+OK Hit Overlay/Window/Slot3 @ (320.00, 197.33) first=Slot3
+OK Visible Overlay/Window/Confirm
+OK Hit Overlay/Window/Confirm @ (378.33, 200.50) first=Confirm
+OK Visible Overlay/Window/Resume
+OK Hit Overlay/Window/Resume @ (320.00, 310.00) first=Resume
+OK Visible Narrative/Page/Pause
+OK Hit Narrative/Page/Pause @ (597.00, 393.50) first=Pause
+OK Visible Overlay/Window/Load
+OK Hit Overlay/Window/Load @ (320.00, 244.00) first=Load
+OK Visible Overlay/Window/Slot3
+OK Hit Overlay/Window/Slot3 @ (320.00, 175.00) first=Slot3
+OK Visible Overlay/Window/Confirm
+OK Hit Overlay/Window/Confirm @ (258.00, 205.33) first=Confirm
+OK Restore no replay A4_06_return_letter_F001
+OK Before terminal A4_06_return_letter_F001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_06_return_letter_F001
+OK Audio A4_06_return_letter_F002 
+OK Before terminal A4_06_return_letter_F002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A4_06_return_letter_F002
+OK Audio A5_01_L101 sfx_paper
+OK Visible Narrative/Page/Pause
+OK Hit Narrative/Page/Pause @ (597.00, 393.50) first=Pause
+OK Visible Overlay/Window/Save
+OK Hit Overlay/Window/Save @ (320.00, 277.00) first=Save
+OK Visible Overlay/Window/Slot3
+OK Hit Overlay/Window/Slot3 @ (320.00, 197.33) first=Slot3
+OK Visible Overlay/Window/Confirm
+OK Hit Overlay/Window/Confirm @ (378.33, 200.50) first=Confirm
+OK Visible Overlay/Window/Resume
+OK Hit Overlay/Window/Resume @ (320.00, 310.00) first=Resume
+OK Visible Narrative/Page/Pause
+OK Hit Narrative/Page/Pause @ (597.00, 393.50) first=Pause
+OK Visible Overlay/Window/Load
+OK Hit Overlay/Window/Load @ (320.00, 244.00) first=Load
+OK Visible Overlay/Window/Slot3
+OK Hit Overlay/Window/Slot3 @ (320.00, 175.00) first=Slot3
+OK Visible Overlay/Window/Confirm
+OK Hit Overlay/Window/Confirm @ (258.00, 205.33) first=Confirm
+OK Restore no replay A5_01_L101
+OK Before terminal A5_01_L101
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A5_01_L101
+OK Audio A5_01_L001 
+OK Before terminal A5_01_L001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A5_01_L001
+OK Audio A5_01_L002 
+OK Before terminal A5_01_L002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A5_01_L002
+OK Audio A5_01_L003 
+OK Before terminal A5_01_L003
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A5_01_L003
+OK Audio A5_01_L004 
+OK Before terminal A5_01_L004
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A5_01_L004
+OK Audio A5_01_L005 
+OK Before terminal A5_01_L005
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A5_01_L005
+OK Audio A5_01_L006 
+OK Before terminal A5_01_L006
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A5_01_L006
+OK Audio A5_01_L007 
+OK Before terminal A5_01_L007
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A5_01_L007
+OK Audio A5_01_L008 
+OK Before terminal A5_01_L008
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A5_01_L008
+OK Audio A5_01_menu 
+OK Before terminal A5_01_menu
+OK Visible Narrative/Page/ChoicesAndItems/official_report
+OK Locked before read
+OK Visible Narrative/Page/ChoicesAndItems/IT_REPORT_OFFICIAL
+OK Available IT_REPORT_OFFICIAL
+OK Visible Narrative/Page/ChoicesAndItems/IT_REPORT_OFFICIAL
+OK Hit Narrative/Page/ChoicesAndItems/IT_REPORT_OFFICIAL @ (191.67, 214.83) first=IT_REPORT_OFFICIAL
+OK Opened IT_REPORT_OFFICIAL
+OK Last leaf D26
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Visible Narrative/Page/ChoicesAndItems/IT_REPORT_TESTIMONY
+OK Available IT_REPORT_TESTIMONY
+OK Visible Narrative/Page/ChoicesAndItems/IT_REPORT_TESTIMONY
+OK Hit Narrative/Page/ChoicesAndItems/IT_REPORT_TESTIMONY @ (320.00, 214.83) first=IT_REPORT_TESTIMONY
+OK Opened IT_REPORT_TESTIMONY
+OK Long document
+OK Visible Overlay/Window/Next
+OK Hit Overlay/Window/Next @ (500.83, 133.67) first=Next
+OK Visible Overlay/Window/Save
+OK Hit Overlay/Window/Save @ (260.50, 105.00) first=Save
+OK Visible Overlay/Window/Slot2
+OK Hit Overlay/Window/Slot2 @ (320.00, 240.33) first=Slot2
+OK Saved exact leaf
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK Visible Narrative/Page/Pause
+OK Hit Narrative/Page/Pause @ (597.00, 393.50) first=Pause
+OK Visible Overlay/Window/Load
+OK Hit Overlay/Window/Load @ (320.00, 244.00) first=Load
+OK Visible Overlay/Window/Slot2
+OK Hit Overlay/Window/Slot2 @ (320.00, 218.00) first=Slot2
+OK Visible Overlay/Window/Confirm
+OK Hit Overlay/Window/Confirm @ (258.00, 205.33) first=Confirm
+OK Restore reader
+OK Last leaf D27
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Gate ready
+OK Visible Narrative/Page/ChoicesAndItems/testimony_report
+OK Visible Narrative/Page/ChoicesAndItems/testimony_report
+OK Hit Narrative/Page/ChoicesAndItems/testimony_report @ (455.83, 123.17) first=testimony_report
+OK One receipt testimony_report
+OK Audio A5_01_testimony_report_F001 
+OK Before terminal A5_01_testimony_report_F001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A5_01_testimony_report_F001
+OK Audio A5_01_testimony_report_F002 
+OK Before terminal A5_01_testimony_report_F002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A5_01_testimony_report_F002
+OK Audio A5_01_testimony_report_F003 
+OK Before terminal A5_01_testimony_report_F003
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A5_01_testimony_report_F003
+OK Audio A5_01_testimony_report_F004 
+OK Before terminal A5_01_testimony_report_F004
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A5_01_testimony_report_F004
+OK Audio A5_02_L008 sfx_ledger
+OK Before terminal A5_02_L008
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A5_02_L008
+OK Audio A5_02_L009 
+OK Before terminal A5_02_L009
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A5_02_L009
+OK Audio A5_02_L011 
+OK Before terminal A5_02_L011
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A5_02_L011
+OK Audio A5_02_menu 
+OK Before terminal A5_02_menu
+OK Conditional portrait
+OK Visible Narrative/Page/ChoicesAndItems/IT_PACKET_LIST
+OK Available IT_PACKET_LIST
+OK Visible Narrative/Page/ChoicesAndItems/IT_PACKET_LIST
+OK Hit Narrative/Page/ChoicesAndItems/IT_PACKET_LIST @ (127.50, 214.83) first=IT_PACKET_LIST
+OK Opened IT_PACKET_LIST
+OK Visible Overlay/Window/Next
+OK Hit Overlay/Window/Next @ (500.83, 133.67) first=Next
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Visible Narrative/Page/ChoicesAndItems/IT_BASE_EXTRACT
+OK Available IT_BASE_EXTRACT
+OK Visible Narrative/Page/ChoicesAndItems/IT_BASE_EXTRACT
+OK Hit Narrative/Page/ChoicesAndItems/IT_BASE_EXTRACT @ (255.83, 214.83) first=IT_BASE_EXTRACT
+OK Opened IT_BASE_EXTRACT
+OK Visible Overlay/Window/Next
+OK Hit Overlay/Window/Next @ (500.83, 133.67) first=Next
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Visible Narrative/Page/ChoicesAndItems/IT_SETTLEMENT_ACK
+OK Available IT_SETTLEMENT_ACK
+OK Visible Narrative/Page/ChoicesAndItems/IT_SETTLEMENT_ACK
+OK Hit Narrative/Page/ChoicesAndItems/IT_SETTLEMENT_ACK @ (384.17, 214.83) first=IT_SETTLEMENT_ACK
+OK Opened IT_SETTLEMENT_ACK
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Visible Narrative/Page/ChoicesAndItems/IT_WITNESS
+OK Available IT_WITNESS
+OK Visible Narrative/Page/ChoicesAndItems/IT_WITNESS
+OK Hit Narrative/Page/ChoicesAndItems/IT_WITNESS @ (512.50, 214.83) first=IT_WITNESS
+OK Opened IT_WITNESS
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Gate ready
+OK Visible Narrative/Page/ChoicesAndItems/assemble
+OK Visible Narrative/Page/ChoicesAndItems/assemble
+OK Hit Narrative/Page/ChoicesAndItems/assemble @ (320.00, 123.17) first=assemble
+OK One receipt assemble
+OK Audio A5_02_assemble_F001 
+OK Before terminal A5_02_assemble_F001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A5_02_assemble_F001
+OK Audio A5_02_assemble_F002 
+OK Before terminal A5_02_assemble_F002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A5_02_assemble_F002
+OK Audio A5_03_L001 sfx_paper
+OK Before terminal A5_03_L001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A5_03_L001
+OK Audio A5_03_L101 
+OK Before terminal A5_03_L101
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A5_03_L101
+OK Audio A5_03_L102 
+OK Before terminal A5_03_L102
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A5_03_L102
+OK Audio A5_03_L002 
+OK Before terminal A5_03_L002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A5_03_L002
+OK Audio A5_03_L005 
+OK Before terminal A5_03_L005
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A5_03_L005
+OK Audio A5_03_L006 
+OK Before terminal A5_03_L006
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A5_03_L006
+OK Audio A5_03_L007 
+OK Before terminal A5_03_L007
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A5_03_L007
+OK Audio A5_03_menu 
+OK Before terminal A5_03_menu
+OK Visible Narrative/Page/ChoicesAndItems/IT_CUSTODY_NOTE
+OK Available IT_CUSTODY_NOTE
+OK Visible Narrative/Page/ChoicesAndItems/IT_CUSTODY_NOTE
+OK Hit Narrative/Page/ChoicesAndItems/IT_CUSTODY_NOTE @ (448.33, 214.83) first=IT_CUSTODY_NOTE
+OK Opened IT_CUSTODY_NOTE
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Gate ready
+OK Visible Narrative/Page/ChoicesAndItems/archive_testimony
+OK Visible Narrative/Page/ChoicesAndItems/archive_testimony
+OK Hit Narrative/Page/ChoicesAndItems/archive_testimony @ (320.00, 123.17) first=archive_testimony
+OK One receipt archive_testimony
+OK Audio A5_03_archive_testimony_F001 
+OK Before terminal A5_03_archive_testimony_F001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A5_03_archive_testimony_F001
+OK Audio A5_03_archive_testimony_F002 
+OK Before terminal A5_03_archive_testimony_F002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A5_03_archive_testimony_F002
+OK Audio A5_04_L001 
+OK Before terminal A5_04_L001
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A5_04_L001
+OK Audio A5_04_L002 
+OK Before terminal A5_04_L002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A5_04_L002
+OK Audio A5_04_L003 
+OK Before terminal A5_04_L003
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A5_04_L003
+OK Audio A5_04_L004 
+OK Before terminal A5_04_L004
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A5_04_L004
+OK Audio A5_04_L005 
+OK Before terminal A5_04_L005
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A5_04_L005
+OK Audio A5_04_menu 
+OK Before terminal A5_04_menu
+OK Visible Narrative/Page/ChoicesAndItems/IT_FINAL_REPORT
+OK Available IT_FINAL_REPORT
+OK Visible Narrative/Page/ChoicesAndItems/IT_FINAL_REPORT
+OK Hit Narrative/Page/ChoicesAndItems/IT_FINAL_REPORT @ (191.67, 214.83) first=IT_FINAL_REPORT
+OK Opened IT_FINAL_REPORT
+OK Visible Overlay/Window/Next
+OK Hit Overlay/Window/Next @ (500.83, 133.67) first=Next
+OK Last leaf D27
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Visible Narrative/Page/ChoicesAndItems/IT_CUSTODY_NOTE
+OK Available IT_CUSTODY_NOTE
+OK Visible Narrative/Page/ChoicesAndItems/IT_CUSTODY_NOTE
+OK Hit Narrative/Page/ChoicesAndItems/IT_CUSTODY_NOTE @ (448.33, 214.83) first=IT_CUSTODY_NOTE
+OK Opened IT_CUSTODY_NOTE
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Gate ready
+OK Only derived seal
+OK Visible Narrative/Page/ChoicesAndItems/seal_testimony
+OK Hit Narrative/Page/ChoicesAndItems/seal_testimony @ (320.00, 123.17) first=seal_testimony
+OK Failed autosave, unchanged receipt and sound
+OK Visible Narrative/Page/ChoicesAndItems/seal_testimony
+OK Visible Narrative/Page/ChoicesAndItems/seal_testimony
+OK Hit Narrative/Page/ChoicesAndItems/seal_testimony @ (320.00, 123.17) first=seal_testimony
+OK One receipt seal_testimony
+OK Audio A5_04_seal_testimony_F101 sfx_string
+OK Seal only A5_04_seal_testimony_F101
+OK Visible Narrative/Page/Pause
+OK Hit Narrative/Page/Pause @ (597.00, 393.50) first=Pause
+OK Visible Overlay/Window/Save
+OK Hit Overlay/Window/Save @ (320.00, 277.00) first=Save
+OK Visible Overlay/Window/Slot3
+OK Hit Overlay/Window/Slot3 @ (320.00, 197.33) first=Slot3
+OK Visible Overlay/Window/Confirm
+OK Hit Overlay/Window/Confirm @ (378.33, 200.50) first=Confirm
+OK Visible Overlay/Window/Resume
+OK Hit Overlay/Window/Resume @ (320.00, 310.00) first=Resume
+OK Visible Narrative/Page/Pause
+OK Hit Narrative/Page/Pause @ (597.00, 393.50) first=Pause
+OK Visible Overlay/Window/Load
+OK Hit Overlay/Window/Load @ (320.00, 244.00) first=Load
+OK Visible Overlay/Window/Slot3
+OK Hit Overlay/Window/Slot3 @ (320.00, 175.00) first=Slot3
+OK Visible Overlay/Window/Confirm
+OK Hit Overlay/Window/Confirm @ (258.00, 205.33) first=Confirm
+OK Restore no replay A5_04_seal_testimony_F101
+OK Before terminal A5_04_seal_testimony_F101
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced A5_04_seal_testimony_F101
+OK Audio E_T01_L002 sfx_stamp
+OK Before terminal E_T01_L002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced E_T01_L002
+OK Audio E_T01_L003 
+OK Before terminal E_T01_L003
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced E_T01_L003
+OK Audio E_T01_L004 
+OK Before terminal E_T01_L004
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced E_T01_L004
+OK Audio E_T01_L005 
+OK Before terminal E_T01_L005
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced E_T01_L005
+OK Audio E_T01_L006 
+OK Before terminal E_T01_L006
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced E_T01_L006
+OK Audio E_T01_L007 
+OK Before terminal E_T01_L007
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced E_T01_L007
+OK Audio E_T01_L008 
+OK Before terminal E_T01_L008
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced E_T01_L008
+OK Audio E_T01_menu 
+OK Before terminal E_T01_menu
+OK Visible Narrative/Page/ChoicesAndItems/IT_RECEIPT_TESTIMONY
+OK Available IT_RECEIPT_TESTIMONY
+OK Visible Narrative/Page/ChoicesAndItems/IT_RECEIPT_TESTIMONY
+OK Hit Narrative/Page/ChoicesAndItems/IT_RECEIPT_TESTIMONY @ (255.83, 214.83) first=IT_RECEIPT_TESTIMONY
+OK Opened IT_RECEIPT_TESTIMONY
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Visible Narrative/Page/ChoicesAndItems/IT_REASSIGNMENT
+OK Available IT_REASSIGNMENT
+OK Visible Narrative/Page/ChoicesAndItems/IT_REASSIGNMENT
+OK Hit Narrative/Page/ChoicesAndItems/IT_REASSIGNMENT @ (384.17, 214.83) first=IT_REASSIGNMENT
+OK Opened IT_REASSIGNMENT
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Gate ready
+OK Visible Narrative/Page/ChoicesAndItems/take_receipt
+OK Visible Narrative/Page/ChoicesAndItems/take_receipt
+OK Hit Narrative/Page/ChoicesAndItems/take_receipt @ (320.00, 123.17) first=take_receipt
+OK One receipt take_receipt
+OK Audio E_T02_L002 sfx_paper,sfx_key_far
+OK Before terminal E_T02_L002
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced E_T02_L002
+OK Audio E_T02_L003 
+OK Before terminal E_T02_L003
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced E_T02_L003
+OK Audio E_T02_L004 
+OK Before terminal E_T02_L004
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced E_T02_L004
+OK Audio E_T02_L005 
+OK Before terminal E_T02_L005
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced E_T02_L005
+OK Audio E_T02_L007 
+OK Before terminal E_T02_L007
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced E_T02_L007
+OK Audio E_T02_L008 
+OK Before terminal E_T02_L008
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced E_T02_L008
+OK Audio E_T02_L011 
+OK Before terminal E_T02_L011
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced E_T02_L011
+OK Audio E_T02_L012 
+OK Before terminal E_T02_L012
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced E_T02_L012
+OK Audio E_T02_L101 
+OK Before terminal E_T02_L101
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced E_T02_L101
+OK Audio E_T02_L016 
+OK Before terminal E_T02_L016
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced E_T02_L016
+OK Audio E_T02_L017 
+OK Before terminal E_T02_L017
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced E_T02_L017
+OK Audio E_T02_menu 
+OK Before terminal E_T02_menu
+OK Visible Narrative/Page/ChoicesAndItems/IT_DAY35_TESTIMONY
+OK Available IT_DAY35_TESTIMONY
+OK Visible Narrative/Page/ChoicesAndItems/IT_DAY35_TESTIMONY
+OK Hit Narrative/Page/ChoicesAndItems/IT_DAY35_TESTIMONY @ (255.83, 214.83) first=IT_DAY35_TESTIMONY
+OK Opened IT_DAY35_TESTIMONY
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK No time consumed
+OK Gate ready
+OK Visible Narrative/Page/ChoicesAndItems/leave_old_post
+OK Visible Narrative/Page/ChoicesAndItems/leave_old_post
+OK Hit Narrative/Page/ChoicesAndItems/leave_old_post @ (320.00, 123.17) first=leave_old_post
+OK One receipt leave_old_post
+OK Audio END_FRAME_L002 
+OK Silent end frame
+OK Before terminal END_FRAME_L002
+OK Visible Narrative/Page/Pause
+OK Hit Narrative/Page/Pause @ (597.00, 393.50) first=Pause
+OK Visible Overlay/Window/Save
+OK Hit Overlay/Window/Save @ (320.00, 277.00) first=Save
+OK Visible Overlay/Window/Slot3
+OK Hit Overlay/Window/Slot3 @ (320.00, 197.33) first=Slot3
+OK Visible Overlay/Window/Confirm
+OK Hit Overlay/Window/Confirm @ (378.33, 200.50) first=Confirm
+OK Visible Overlay/Window/Resume
+OK Hit Overlay/Window/Resume @ (320.00, 310.00) first=Resume
+OK Visible Narrative/Page/Pause
+OK Hit Narrative/Page/Pause @ (597.00, 393.50) first=Pause
+OK Visible Overlay/Window/Load
+OK Hit Overlay/Window/Load @ (320.00, 244.00) first=Load
+OK Visible Overlay/Window/Slot3
+OK Hit Overlay/Window/Slot3 @ (320.00, 175.00) first=Slot3
+OK Visible Overlay/Window/Confirm
+OK Hit Overlay/Window/Confirm @ (258.00, 205.33) first=Confirm
+OK Restore no replay END_FRAME_L002
+OK Silent frame restored
+OK Visible Narrative/Page/Advance
+OK Hit Narrative/Page/Advance @ (320.00, 240.00) first=Advance
+OK Advanced END_FRAME_L002
+OK Audio END_FRAME_menu 
+OK Silent end frame
+OK Before terminal END_FRAME_menu
+OK Gate ready
+OK Visible Narrative/Page/ChoicesAndItems/credits
+OK Visible Narrative/Page/ChoicesAndItems/credits
+OK Hit Narrative/Page/ChoicesAndItems/credits @ (320.00, 123.17) first=credits
+OK One receipt credits
+OK Audio CREDITS_menu 
+OK Visible Narrative/Page/ChoicesAndItems/Roll
+OK Credit text and music
+OK Before terminal CREDITS_menu
+OK Gate ready
+OK Visible Narrative/Page/ChoicesAndItems/finish_credits
+OK Visible Narrative/Page/ChoicesAndItems/finish_credits
+OK Hit Narrative/Page/ChoicesAndItems/finish_credits @ (320.00, 123.17) first=finish_credits
+OK One receipt finish_credits
+OK Audio END_SCREEN_L001_testimony 
+OK Execution sequence
+OK Single tie and knock group
+CUES A1_01_e6 A1_02_e8 A1_03_e1 A1_04_e6 A2_01_e7 A2_01_e8 A2_02_e8 A2_02_e10 A2_03_e8 A2_04_e10 A2_05_e1 A3_01_e11 A3_01_e12 A3_02_e16 A3_03_e12 A3_03_e14 A3_04_e14 A3_05_e6 A3_05_e10 A3_06_e6 A4_01_e10 A4_01_e11 A4_02_e9 A4_03_e10 A4_03_e14 A4_04_e11 A4_05_e8 A5_01_e10 A5_02_e6 A5_03_e20 A5_04_e2 E_T01_e7 E_T02_e6 E_T02_e7
+OK End testimony
+OK Visible Overlay/Window/Review
+OK Hit Overlay/Window/Review @ (400.00, 146.17) first=Review
+OK Only final report and list
+OK Visible Overlay/Window/Record39
+OK Hit Overlay/Window/Record39 @ (320.00, 337.67) first=Record39
+OK Final item IT_FINAL_REPORT
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK Visible Overlay/Window/Record35
+OK Hit Overlay/Window/Record35 @ (320.00, 311.67) first=Record35
+OK Final item IT_PACKET_LIST
+OK Visible Overlay/Window/ClosePaper
+OK Hit Overlay/Window/ClosePaper @ (379.50, 105.00) first=ClosePaper
+OK Visible Overlay/Window/Done
+OK Hit Overlay/Window/Done @ (320.00, 99.67) first=Done
+OK Visible Overlay/Window/Home
+OK Hit Overlay/Window/Home @ (240.00, 146.17) first=Home
+OK Visible TitleScreen/Continue
+OK Hit TitleScreen/Continue @ (135.67, 216.33) first=Continue
+OK Terminal resume
+OK Visible Overlay/Window/Home
+OK Hit Overlay/Window/Home @ (240.00, 146.17) first=Home
+OK Visible TitleScreen/New
+OK Hit TitleScreen/New @ (135.67, 245.67) first=New
+OK Visible Overlay/Window/Confirm
+OK Hit Overlay/Window/Confirm @ (258.00, 205.33) first=Confirm
+OK New run keeps only profile
+PASS 2996 checks 

@@ -1,0 +1,2660 @@
+{
+  "summary": {
+    "categories": {
+      "纯文本修改": 148,
+      "数据逻辑修改": 3,
+      "新增内容": 46,
+      "演出修改": 18
+    },
+    "preserved": 395,
+    "inserted": [
+      "A1_01_L101",
+      "A1_01_L102",
+      "A1_01_L103",
+      "A1_02_L101",
+      "A1_02_L102",
+      "A1_02_L103",
+      "A1_02_L104",
+      "A1_02_L105",
+      "A3_03_L101",
+      "A3_03_L102",
+      "A3_03_L103",
+      "A3_05_L101",
+      "A3_05_L102",
+      "A4_03_L101",
+      "A4_03_L102",
+      "A4_03_L103",
+      "A4_03_L104",
+      "A4_03_L105",
+      "A4_03_L106",
+      "A4_03_L107",
+      "A4_03_L108",
+      "A4_03_L109",
+      "A4_03_L110",
+      "A4_03_L111",
+      "A4_03_L112",
+      "A4_03_L113",
+      "A4_03_L114",
+      "A4_03_L115",
+      "A4_03_L116",
+      "A4_03_copy_execution_F101",
+      "A4_03_archive_execution_F101",
+      "A4_05_L101",
+      "A4_05_L102",
+      "A4_05_L103",
+      "A5_01_L101",
+      "A5_03_L101",
+      "A5_03_L102",
+      "A5_04_seal_merit_F101",
+      "A5_04_seal_testimony_F101",
+      "A5_04_seal_copy_F101",
+      "E_T02_L101"
+    ],
+    "cues": 44
+  },
+  "entries": [
+    {
+      "id": "SRC-001",
+      "key": "version",
+      "cat": "纯文本修改",
+      "applied": "author-only",
+      "tests": [
+        "RT01",
+        "RT08",
+        "RT15",
+        "RT17"
+      ],
+      "after": "8174b51d31435611b74582d914c803fb800b9ff5cf4ce30d4a4437af39c13166"
+    },
+    {
+      "id": "SRC-002",
+      "key": "compatibility_note",
+      "cat": "纯文本修改",
+      "applied": "author-only",
+      "tests": [
+        "RT01",
+        "RT08",
+        "RT15",
+        "RT17"
+      ],
+      "after": "ef3b4c0c5d2ab7e6e427ae7e06cbf3dc2826bef6fa997444cf6bc5ac401c3110"
+    },
+    {
+      "id": "SRC-003",
+      "key": "state_rules/read_semantics",
+      "cat": "数据逻辑修改",
+      "applied": "runtime",
+      "tests": [
+        "RT01",
+        "RT08",
+        "RT15",
+        "RT17"
+      ],
+      "after": "9c4fe4dcce90ca0cb6c34bc5ef6f99d50e8e83fa9902cb0befed80e547ccfac0"
+    },
+    {
+      "id": "SRC-004",
+      "key": "state_rules/repeat_rule",
+      "cat": "数据逻辑修改",
+      "applied": "runtime",
+      "tests": [
+        "RT01",
+        "RT08",
+        "RT15",
+        "RT17"
+      ],
+      "after": "245a7c98cd449942f2f3e2e6cd25b82d5c1dae007f97da0d6ffd99674b6d60ed"
+    },
+    {
+      "id": "SRC-005",
+      "key": "source_boundary",
+      "cat": "纯文本修改",
+      "applied": "author-only",
+      "tests": [
+        "RT01",
+        "RT08",
+        "RT15",
+        "RT17"
+      ],
+      "after": "f6ae752a4149a7dbe612b7cfc60796341f633ef70414a434e9720da155701a30"
+    },
+    {
+      "id": "SRC-006",
+      "key": "A1_01_L101",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT02",
+        "RT07",
+        "RT18"
+      ],
+      "after": "e975b3160b10054df14247cfc2f79ac7ef36107f5a0798fc85b32b906b48d8f1"
+    },
+    {
+      "id": "SRC-007",
+      "key": "A1_01_L102",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT02",
+        "RT07",
+        "RT18"
+      ],
+      "after": "f9afd88d9409a5518ecb99b9f89221eaf26da193aafa24b109b834194fb3e037"
+    },
+    {
+      "id": "SRC-008",
+      "key": "A1_01_L103",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT02",
+        "RT07",
+        "RT18"
+      ],
+      "after": "d221611c13a14f89e9366d46065b02a2f0389facbcc23a49d0636689a3e3e36d"
+    },
+    {
+      "id": "SRC-009",
+      "key": "D02/body",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT02",
+        "RT07",
+        "RT18"
+      ],
+      "after": "8d06991ec2af5f59a492b3e32123932f122076dc921b57e66e4389cbd10c2994"
+    },
+    {
+      "id": "SRC-010",
+      "key": "A1_04_L006",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT02",
+        "RT07",
+        "RT18"
+      ],
+      "after": "0ce533188e563d9a2e1d4a8de93372d59e4b8de85bf24f9dda02f789e9cac084"
+    },
+    {
+      "id": "SRC-011",
+      "key": "A1_01/design_note",
+      "cat": "纯文本修改",
+      "applied": "author-only",
+      "tests": [
+        "RT02",
+        "RT07",
+        "RT18"
+      ],
+      "after": "8a137a64a431a1cf72d81dc05e0173bd488989a74ce050a9b9ffb826886df3f8"
+    },
+    {
+      "id": "SRC-012",
+      "key": "characters/NIVE",
+      "cat": "新增内容",
+      "applied": "direction",
+      "tests": [
+        "RT02",
+        "RT09",
+        "RT16"
+      ],
+      "after": "f6570f40e8ee63ee65e41c30d811d60c381ce1be892aec387a256cb8fdc65925"
+    },
+    {
+      "id": "SRC-013",
+      "key": "characters/HARO",
+      "cat": "新增内容",
+      "applied": "direction",
+      "tests": [
+        "RT02",
+        "RT09",
+        "RT16"
+      ],
+      "after": "4eb91d03b2a57e37153d6103df100185a81d83b1e1d57cedbf8736ec25bd7606"
+    },
+    {
+      "id": "SRC-014",
+      "key": "A1_02/characters",
+      "cat": "新增内容",
+      "applied": "direction",
+      "tests": [
+        "RT02",
+        "RT09",
+        "RT16"
+      ],
+      "after": "3d37e7bc52cd66e11cbdf6370a5fdce87999dc8b649eada44ee79f9866e1b89e"
+    },
+    {
+      "id": "SRC-015",
+      "key": "A1_02_L101",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT02",
+        "RT09",
+        "RT16"
+      ],
+      "after": "8adce994af9cef5eb21b50df4d657e04f069e75821529e699955f4ac24d23f4b"
+    },
+    {
+      "id": "SRC-016",
+      "key": "A1_02_L102",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT02",
+        "RT09",
+        "RT16"
+      ],
+      "after": "a2440a202825e6dd626bde6881a843ce2ba2ec10d9bf67fb1b12e844caf7b8ba"
+    },
+    {
+      "id": "SRC-017",
+      "key": "A1_02_L103",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT02",
+        "RT09",
+        "RT16"
+      ],
+      "after": "202ca8d4a13d8d78d50f90706f7292e06e739102013d3e947ef97b304510a3db"
+    },
+    {
+      "id": "SRC-018",
+      "key": "A1_02_L104",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT02",
+        "RT09",
+        "RT16"
+      ],
+      "after": "a89ebe4d997d87a331ac671622d7bd370313907514ad2bf9e77156fae00550b5"
+    },
+    {
+      "id": "SRC-019",
+      "key": "A1_02_L105",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT02",
+        "RT09",
+        "RT16"
+      ],
+      "after": "6a8ae0ad4940ab56ea68b2d51f9fbbccb1bd6e42b0771e3a331350645e8a922b"
+    },
+    {
+      "id": "SRC-020",
+      "key": "A1_02_names_F003",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT02",
+        "RT09",
+        "RT16"
+      ],
+      "after": "6fde73842e3bdb0b2d093c44fe39a46d3e7e6ad4e14d6336309c28f25e4b2a83"
+    },
+    {
+      "id": "SRC-021",
+      "key": "A1_02_tokens_F003",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT02",
+        "RT09",
+        "RT16"
+      ],
+      "after": "1afdd4fdf84b7d29e4391dbbe4d45a361b307dd4bc4734ac66d9f62384ef9d0b"
+    },
+    {
+      "id": "SRC-022",
+      "key": "A1_03_store_F002",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT02",
+        "RT09",
+        "RT16"
+      ],
+      "after": "5b28074e09de54230b809caa1b62d65cf26b981cc4e84270e2a011a80dc98142"
+    },
+    {
+      "id": "SRC-023",
+      "key": "A1_03/characters",
+      "cat": "新增内容",
+      "applied": "direction",
+      "tests": [
+        "RT02",
+        "RT09",
+        "RT16"
+      ],
+      "after": "f1bec78af56ed96cd7267680be7b7bc9b6ddb15c3e3c4969a6e222e811895108"
+    },
+    {
+      "id": "SRC-024",
+      "key": "A1_02/design_note",
+      "cat": "纯文本修改",
+      "applied": "author-only",
+      "tests": [
+        "RT02",
+        "RT09",
+        "RT16"
+      ],
+      "after": "b1963b3a46b645d07d8ad3d67075e7c9f6f43eceeb479c13d884bb664e75eb9a"
+    },
+    {
+      "id": "SRC-025",
+      "key": "A5_02_L010",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT02",
+        "RT09",
+        "RT16"
+      ],
+      "after": "1f2df30fc13c0de322daf6a5eccbeb942f54125374cbf12ff4735d66198dd263"
+    },
+    {
+      "id": "SRC-026",
+      "key": "A5_02_L011",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT02",
+        "RT09",
+        "RT16"
+      ],
+      "after": "84f436336c6934be4013b8aaa437d4e649284cdeb41ccab419939e56812141cc"
+    },
+    {
+      "id": "SRC-027",
+      "key": "A5_03_L101",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT02",
+        "RT09",
+        "RT16"
+      ],
+      "after": "ee750e4523768e4f397fccefcb84cb026bcd08261fc5d240251843f548819d2a"
+    },
+    {
+      "id": "SRC-028",
+      "key": "A5_03_L102",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT02",
+        "RT09",
+        "RT16"
+      ],
+      "after": "d5845452822c7452a24d9959a9d9bb360ee8644ff553c1adeb9d87d976b57d6e"
+    },
+    {
+      "id": "SRC-029",
+      "key": "variables/letter_custody/meaning",
+      "cat": "数据逻辑修改",
+      "applied": "author-only",
+      "tests": [
+        "RT03",
+        "RT08",
+        "RT13",
+        "RT15"
+      ],
+      "after": "28d3ffc19b8960e0410fa086aae191457d1e794b5e627ebeb05984531d9be855"
+    },
+    {
+      "id": "SRC-030",
+      "key": "A1_03_L001",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT03",
+        "RT08",
+        "RT13",
+        "RT15"
+      ],
+      "after": "09d26911415ff02407cd6ef69beee3241563e6792e5ccaa1278988a25d987cb6"
+    },
+    {
+      "id": "SRC-031",
+      "key": "A1_03/presentation",
+      "cat": "演出修改",
+      "applied": "direction",
+      "tests": [
+        "RT03",
+        "RT08",
+        "RT13",
+        "RT15"
+      ],
+      "after": "74dbcd91f9366e342dbc905ac3b45d4b3df7d01209a8e7724e496fdf0cbd8ec0"
+    },
+    {
+      "id": "SRC-032",
+      "key": "A3_03_L101",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT03",
+        "RT08",
+        "RT13",
+        "RT15"
+      ],
+      "after": "358354a8a4ae34a8f9757acb35acad5661ad7bdbdf206d7e585f87ddb60afa41"
+    },
+    {
+      "id": "SRC-033",
+      "key": "A3_03_L102",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT03",
+        "RT08",
+        "RT13",
+        "RT15"
+      ],
+      "after": "16394ba8a3f644ee09574aa3753496f48241c562db0cf897df525e4baed06eca"
+    },
+    {
+      "id": "SRC-034",
+      "key": "A3_03_L103",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT03",
+        "RT08",
+        "RT13",
+        "RT15"
+      ],
+      "after": "e8b91a33b7d2dea62076d0e888533cacca19139bc5b2fc621858b5797b66cd2f"
+    },
+    {
+      "id": "SRC-035",
+      "key": "A3_03/presentation",
+      "cat": "演出修改",
+      "applied": "direction",
+      "tests": [
+        "RT03",
+        "RT08",
+        "RT13",
+        "RT15"
+      ],
+      "after": "c36ba57ba1c461bdaf0dca5b5697c0cdeaa2ada5a404ac28e82e92cbe43efadd"
+    },
+    {
+      "id": "SRC-036",
+      "key": "A4_06_L003",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT03",
+        "RT08",
+        "RT13",
+        "RT15"
+      ],
+      "after": "7047e7959fe289b9ab5259c9b790141d9ecaf746659fa6adc15a455cc2a65d90"
+    },
+    {
+      "id": "SRC-037",
+      "key": "A4_06_L004",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT03",
+        "RT08",
+        "RT13",
+        "RT15"
+      ],
+      "after": "2b69cc670ab1a9529a432b0eab2ee9d08b4ed1e581bdf8c3b6c9a7313fab07dc"
+    },
+    {
+      "id": "SRC-038",
+      "key": "A4_06_L005",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT03",
+        "RT08",
+        "RT13",
+        "RT15"
+      ],
+      "after": "007895afb77bb8fc9a2b5d25c57c34d1cb60ad347a3d041d80831752cc65f4b4"
+    },
+    {
+      "id": "SRC-039",
+      "key": "A4_06_L006",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT03",
+        "RT08",
+        "RT13",
+        "RT15"
+      ],
+      "after": "2e53ff77db2642def1f07b14c9ac0314a6dba74408d04d60ddcbd5ab1b3bb5cb"
+    },
+    {
+      "id": "SRC-040",
+      "key": "A4_06_L007",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT03",
+        "RT08",
+        "RT13",
+        "RT15"
+      ],
+      "after": "45b4a80e24648e5612c73015550ef7d1f1813d07b1ed9f83b80a979c43930852"
+    },
+    {
+      "id": "SRC-041",
+      "key": "A4_06_L008",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT03",
+        "RT08",
+        "RT13",
+        "RT15"
+      ],
+      "after": "85d62dabcc1fec0ccd097164842b83dcb0750e76f491b0da89e2206e9b5408e7"
+    },
+    {
+      "id": "SRC-042",
+      "key": "A4_06_L009",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT03",
+        "RT08",
+        "RT13",
+        "RT15"
+      ],
+      "after": "2d0cbe4920d86c8a72521dc018344a057dd0801953fcc674d17834d4f0a44800"
+    },
+    {
+      "id": "SRC-043",
+      "key": "A4_06_L010",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT03",
+        "RT08",
+        "RT13",
+        "RT15"
+      ],
+      "after": "eb6572b630298d4bd23774f9ed6ac43d21c05e8d02b42ca6ebc76cc3418023b3"
+    },
+    {
+      "id": "SRC-044",
+      "key": "A4_06/presentation",
+      "cat": "演出修改",
+      "applied": "direction",
+      "tests": [
+        "RT03",
+        "RT08",
+        "RT13",
+        "RT15"
+      ],
+      "after": "0e70aaf7c9be346e0d606d9ee070f7fa58aa2e0c805253e02a6266d43ebdfad3"
+    },
+    {
+      "id": "SRC-045",
+      "key": "A4_06_return_letter_F002",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT03",
+        "RT08",
+        "RT13",
+        "RT15"
+      ],
+      "after": "b5ec50421321fade9431a6a69ce683293f5ebae9eec3e3a9fbd396345c6264f3"
+    },
+    {
+      "id": "SRC-046",
+      "key": "A4_06_store_letter_F001",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT03",
+        "RT08",
+        "RT13",
+        "RT15"
+      ],
+      "after": "1b60b022d4038555deb62696d490208fa73a090183a3c44546dcccb74ff5d962"
+    },
+    {
+      "id": "SRC-047",
+      "key": "D25/block1/text",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT03",
+        "RT08",
+        "RT13",
+        "RT15"
+      ],
+      "after": "40df665596ea1caa03afccf89e4b72701da27e86907cac0567d5056ec3c7f4e8"
+    },
+    {
+      "id": "SRC-048",
+      "key": "D25/block2/text",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT03",
+        "RT08",
+        "RT13",
+        "RT15"
+      ],
+      "after": "3eb4f6c59eeb97a124a36373e2b03a1b2a60b0bcd8cfa3fec4b5a7c08d366151"
+    },
+    {
+      "id": "SRC-049",
+      "key": "D25/block3/text",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT03",
+        "RT08",
+        "RT13",
+        "RT15"
+      ],
+      "after": "5489998b8c458dd8b40af45b8d5b8f9f6eef5868014dd1162de774e5e10314e2"
+    },
+    {
+      "id": "SRC-050",
+      "key": "D25/block4/text",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT03",
+        "RT08",
+        "RT13",
+        "RT15"
+      ],
+      "after": "e9cce1192823c391349ac3a17266befbe4bc8880ec535758826698cdd09299fb"
+    },
+    {
+      "id": "SRC-051",
+      "key": "IT_LETTER_OPEN/description",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT03",
+        "RT08",
+        "RT13",
+        "RT15"
+      ],
+      "after": "600858cfea3103ba1ff21ad6433702a6df69b0fcbe141d4e9f9d3baba9c53cf3"
+    },
+    {
+      "id": "SRC-052",
+      "key": "A4_06/design_note",
+      "cat": "纯文本修改",
+      "applied": "author-only",
+      "tests": [
+        "RT03",
+        "RT08",
+        "RT13",
+        "RT15"
+      ],
+      "after": "4ff00c68d2d049ef6d705d68672b21a6b21bc992a55aa1b6828a9f2d703d8ac8"
+    },
+    {
+      "id": "SRC-053",
+      "key": "A3_03/audio",
+      "cat": "演出修改",
+      "applied": "direction",
+      "tests": [
+        "RT03",
+        "RT08",
+        "RT13",
+        "RT15"
+      ],
+      "after": "8229af03433838fdd362c19982545ae38f9c37e003235bb3a91ba296735461fb"
+    },
+    {
+      "id": "SRC-054",
+      "key": "A3_01_L005",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT04",
+        "RT08"
+      ],
+      "after": "386425fba9c0f485ab43dfe8086435ed6532183a8ccb0e8d84886dcde4ff157d"
+    },
+    {
+      "id": "SRC-055",
+      "key": "D10/body",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT04",
+        "RT08"
+      ],
+      "after": "328015da939c1b4460f1720dcd8f144a281dda68be1c9aa7c899bd584700e11d"
+    },
+    {
+      "id": "SRC-056",
+      "key": "A3_05_L001",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT04",
+        "RT08"
+      ],
+      "after": "06d405ffae8e5a5b55889cab7f3da95c9716acb3dd27ed1d55bff4fde636c07a"
+    },
+    {
+      "id": "SRC-057",
+      "key": "A3_05_L002",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT04",
+        "RT08"
+      ],
+      "after": "48d2dfbaad007a5360996a06771d87977a218fc318b47465a71ce61fa01871ab"
+    },
+    {
+      "id": "SRC-058",
+      "key": "D16/block1/text",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT04",
+        "RT08"
+      ],
+      "after": "4f3244e4780a8edbb1ad24911733cfa6786ab3154201aca1e85c42b64409eceb"
+    },
+    {
+      "id": "SRC-059",
+      "key": "D16/block2/text",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT04",
+        "RT08"
+      ],
+      "after": "eff6d55759d4eb2597fcd49bff1ce4219fe2c147a93a984c4909bcb8a1ddcf3d"
+    },
+    {
+      "id": "SRC-060",
+      "key": "A3_01_L008",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT05",
+        "RT04",
+        "RT18"
+      ],
+      "after": "e0f59608a0d7e92c8ebd5912795b98b30be17198561849950dea877c1ae88ec9"
+    },
+    {
+      "id": "SRC-061",
+      "key": "A3_01/separate_failure/label",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT05",
+        "RT04",
+        "RT18"
+      ],
+      "after": "beb5f9a6c3de1e532ee5402f1f47582146100bb415f2ecc7695f3e9dbb29f5c4"
+    },
+    {
+      "id": "SRC-062",
+      "key": "A3_01/general_delay/label",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT05",
+        "RT04",
+        "RT18"
+      ],
+      "after": "d9d58dad9d741f4b052f3496def0c146f67da09b1d33fea064bd386a27c3ae4c"
+    },
+    {
+      "id": "SRC-063",
+      "key": "A3_02_L005",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT05",
+        "RT04",
+        "RT18"
+      ],
+      "after": "2026162e3e3f7f5298a1fe1e5f381a9175b5f2f602f13a14a0ea533d734b9807"
+    },
+    {
+      "id": "SRC-064",
+      "key": "A3_02_tell_facts_F003",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT05",
+        "RT04",
+        "RT18"
+      ],
+      "after": "8c001934aa18ec8b0e6642acfe328f5888d23a1601afa16f774a83a6b79f6819"
+    },
+    {
+      "id": "SRC-065",
+      "key": "A3_02_promise_notice_F004",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT05",
+        "RT04",
+        "RT18"
+      ],
+      "after": "911c4c8351e87a9662c339769541c725065925e699d37fba3e7b41a74731aaa8"
+    },
+    {
+      "id": "SRC-066",
+      "key": "A3_02/tell_facts/label",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT05",
+        "RT04",
+        "RT18"
+      ],
+      "after": "38d358bb3a92a8269690c05391069f3e770bfb8cf7d9cf84ed4856997947a888"
+    },
+    {
+      "id": "SRC-067",
+      "key": "A3_02/promise_notice/label",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT05",
+        "RT04",
+        "RT18"
+      ],
+      "after": "4e807de5bd2235ba7a433b237573cb695e43b4c86d17c472b49bb383dcebdea7"
+    },
+    {
+      "id": "SRC-068",
+      "key": "A3_02/refer_written/label",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT05",
+        "RT04",
+        "RT18"
+      ],
+      "after": "8ffcf8cff02bc743873aa43784446240dc515ed90426da3df92c0976cc5ed610"
+    },
+    {
+      "id": "SRC-069",
+      "key": "A3_03_L005",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT05",
+        "RT04",
+        "RT18"
+      ],
+      "after": "890510933e4197fa856518745c105a3beb3a041f683da21bf919ad9f01c79348"
+    },
+    {
+      "id": "SRC-070",
+      "key": "A3_04_L001",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT05",
+        "RT04",
+        "RT18"
+      ],
+      "after": "ddac0ce76edc0e6710fbe9c875c09fa8d34c04ffa6e026b04f1e000127bdbdea"
+    },
+    {
+      "id": "SRC-071",
+      "key": "A3_04_L003",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT05",
+        "RT04",
+        "RT18"
+      ],
+      "after": "2c800fd6f78c6f4e2dc833ff8e523f225bce1f2956b922db1d388d7bb3ad77d1"
+    },
+    {
+      "id": "SRC-072",
+      "key": "A3_04_L007",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT05",
+        "RT04",
+        "RT18"
+      ],
+      "after": "90a16bd1cc0d6e44e64934a465544c181982988cbe74160e4fd4fd4fca67d6c7"
+    },
+    {
+      "id": "SRC-073",
+      "key": "A3_04_L009",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT05",
+        "RT04",
+        "RT18"
+      ],
+      "after": "896be5d7e95ad7b2bcc43c8756c183cc14dc1e78f8ae1f809184820638eb57f5"
+    },
+    {
+      "id": "SRC-074",
+      "key": "A3_04/signed_petition/label",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT05",
+        "RT04",
+        "RT18"
+      ],
+      "after": "e297885f40da57a08d28ada43fb3b50a36394478f3f81c36080694833e9c2c7b"
+    },
+    {
+      "id": "SRC-075",
+      "key": "A3_04/routine_petition/label",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT05",
+        "RT04",
+        "RT18"
+      ],
+      "after": "bfd4ce800513c3917b5c6ba0fc34a98ce833741bdb433bfd245ee153bd585c88"
+    },
+    {
+      "id": "SRC-076",
+      "key": "A3_05_L007",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT05",
+        "RT04",
+        "RT18"
+      ],
+      "after": "96cce07f27e6d816b3decbe40bac24b8d0143ad44230654d5e663d04c7bdcf10"
+    },
+    {
+      "id": "SRC-077",
+      "key": "A3_05_L009",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT05",
+        "RT04",
+        "RT18"
+      ],
+      "after": "b90a9a67a101f9dd55fdd5a105dc10836ae4ec7d854cbca878d8daf72cf83d35"
+    },
+    {
+      "id": "SRC-078",
+      "key": "A3_05_L101",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT05",
+        "RT04",
+        "RT18"
+      ],
+      "after": "0b39370055abdc7c47894d2713f2c476b5124bc5fd799effc4951f3a8e3bcb8a"
+    },
+    {
+      "id": "SRC-079",
+      "key": "A3_05_L102",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT05",
+        "RT04",
+        "RT18"
+      ],
+      "after": "9ed273576a5f29f6a479e40e8cefc99cee6468357735656376cd48250577bda2"
+    },
+    {
+      "id": "SRC-080",
+      "key": "A3_05/register_deadline/label",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT05",
+        "RT04",
+        "RT18"
+      ],
+      "after": "67a61f924c7fb7f1133325ef3b5f736701382f73eb5d0fa527559fa564a225a6"
+    },
+    {
+      "id": "SRC-081",
+      "key": "A3_05_register_deadline_F001",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT05",
+        "RT04",
+        "RT18"
+      ],
+      "after": "88356011b890de0b10df3a66cb30645dd40bdecf416d15a34516d315be396f55"
+    },
+    {
+      "id": "SRC-082",
+      "key": "A3_05/presentation",
+      "cat": "演出修改",
+      "applied": "direction",
+      "tests": [
+        "RT05",
+        "RT04",
+        "RT18"
+      ],
+      "after": "36d81ab01bd1fddb3b27a700f211d7d4e0c8b15db14aeda0ebd00310d64bd0a0"
+    },
+    {
+      "id": "SRC-083",
+      "key": "A3_06_L004",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT05",
+        "RT04",
+        "RT18"
+      ],
+      "after": "258bcb4eceacd83eba563615b7090333a6c0a2986214cff211241978f8548891"
+    },
+    {
+      "id": "SRC-084",
+      "key": "A3_06_L005",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT05",
+        "RT04",
+        "RT18"
+      ],
+      "after": "a4647f461e13cd282259aaf95c3dc5a8e9d8954bf3a76c164c1fdb2d14966995"
+    },
+    {
+      "id": "SRC-085",
+      "key": "A3_06_L006",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT05",
+        "RT04",
+        "RT18"
+      ],
+      "after": "3ae184e25f4094e89ec307a96242faf7b417688cc41af9a047631a1ec11ea293"
+    },
+    {
+      "id": "SRC-086",
+      "key": "A3_06_L007",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT05",
+        "RT04",
+        "RT18"
+      ],
+      "after": "a269f25d892c02d9f276169e3b80baf1f24f04f89e407b02bbd03014dd69bbdd"
+    },
+    {
+      "id": "SRC-087",
+      "key": "A3_06/design_note",
+      "cat": "纯文本修改",
+      "applied": "author-only",
+      "tests": [
+        "RT05",
+        "RT04",
+        "RT18"
+      ],
+      "after": "20f5274f398cd68688058c4f5ce560063fcb3020712795aa771595e6fed2f22c"
+    },
+    {
+      "id": "SRC-088",
+      "key": "A4_01_L004",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT06",
+        "RT05",
+        "RT15",
+        "RT16"
+      ],
+      "after": "fb867bd06ed97d56f01a386698f19cfd99d01abad81f580bb323fe49a3677665"
+    },
+    {
+      "id": "SRC-089",
+      "key": "A4_01_L006",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT06",
+        "RT05",
+        "RT15",
+        "RT16"
+      ],
+      "after": "36f98fa53fbfe312845bbdd2f776188bab349ca82302667a30e0b4bdf3904437"
+    },
+    {
+      "id": "SRC-090",
+      "key": "A4_01/compare_orders/label",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT06",
+        "RT05",
+        "RT15",
+        "RT16"
+      ],
+      "after": "6ba2e3957398ce7dd3ab8949f4e7498c1bcc719382591959ff92c0cad78441c7"
+    },
+    {
+      "id": "SRC-091",
+      "key": "A4_02_L010",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT06",
+        "RT05",
+        "RT15",
+        "RT16"
+      ],
+      "after": "ed9ba91d9b62161aaeaf0047108e380fdf04061e02982abe7f695a619a30116b"
+    },
+    {
+      "id": "SRC-092",
+      "key": "A4_03/characters",
+      "cat": "新增内容",
+      "applied": "direction",
+      "tests": [
+        "RT06",
+        "RT05",
+        "RT15",
+        "RT16"
+      ],
+      "after": "0d0d20efb0f46bd8a3354ff5aa1263870972aa70b7de88db8415033798a323c9"
+    },
+    {
+      "id": "SRC-093",
+      "key": "A4_03_L101",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT06",
+        "RT05",
+        "RT15",
+        "RT16"
+      ],
+      "after": "3fd77f127c82b4df5b6033ca343ae1f25cdf9f4b17642cde1b8c4bdca4bfff85"
+    },
+    {
+      "id": "SRC-094",
+      "key": "A4_03_L102",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT06",
+        "RT05",
+        "RT15",
+        "RT16"
+      ],
+      "after": "6154f3d0fc90f45545988d74eb41952d5e51afdafdfbb98442ef9844a8635647"
+    },
+    {
+      "id": "SRC-095",
+      "key": "A4_03_L103",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT06",
+        "RT05",
+        "RT15",
+        "RT16"
+      ],
+      "after": "c6702a702a270f6eed13d9ad39abaeca21f4e01ff22a24a0820b2c9d615cecbb"
+    },
+    {
+      "id": "SRC-096",
+      "key": "A4_03_L104",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT06",
+        "RT05",
+        "RT15",
+        "RT16"
+      ],
+      "after": "df2158b80d0ba2965f9ebf0df703a16f5197a913eeef951bd4e2be151288ea3c"
+    },
+    {
+      "id": "SRC-097",
+      "key": "A4_03_L105",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT06",
+        "RT05",
+        "RT15",
+        "RT16"
+      ],
+      "after": "a257f5d74e5c3d95e307e9a63f1fbacc7e04cb4e1d5705b3070e01f72ebb6963"
+    },
+    {
+      "id": "SRC-098",
+      "key": "A4_03_L106",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT06",
+        "RT05",
+        "RT15",
+        "RT16"
+      ],
+      "after": "83d3769dcd2563f1d71e19e9ec8cc38c6f5c3453481b5c3293b73b1b7bced08b"
+    },
+    {
+      "id": "SRC-099",
+      "key": "A4_03_L107",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT06",
+        "RT05",
+        "RT15",
+        "RT16"
+      ],
+      "after": "950b14c7423a33617339e27d86e5e53d3d8eabbf8f06c80105297c8435278efe"
+    },
+    {
+      "id": "SRC-100",
+      "key": "A4_03_L108",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT06",
+        "RT05",
+        "RT15",
+        "RT16"
+      ],
+      "after": "9b6f2954e21c59e1cbc7dffa4393b3cb2728623b3920245a97a815c315d88de5"
+    },
+    {
+      "id": "SRC-101",
+      "key": "A4_03_L109",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT06",
+        "RT05",
+        "RT15",
+        "RT16"
+      ],
+      "after": "19c9168cde5fcc0422a88c3ab42d8ba4b7b98497c549107f40ba9e48b622443d"
+    },
+    {
+      "id": "SRC-102",
+      "key": "A4_03_L110",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT06",
+        "RT05",
+        "RT15",
+        "RT16"
+      ],
+      "after": "6a9a31641e7e759cb3578dbcb3ec82d81725abea33013d6e8a16b123b68639b8"
+    },
+    {
+      "id": "SRC-103",
+      "key": "A4_03_L111",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT06",
+        "RT05",
+        "RT15",
+        "RT16"
+      ],
+      "after": "9c740a2a2c94d6d1c28f315e9573e967bcdf64dd9dd50142f427d34c880d392e"
+    },
+    {
+      "id": "SRC-104",
+      "key": "A4_03_L112",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT06",
+        "RT05",
+        "RT15",
+        "RT16"
+      ],
+      "after": "a929eec59248a8086cf789d50722c549d9ef1e753c6f2419c48ffbd37ae01f39"
+    },
+    {
+      "id": "SRC-105",
+      "key": "A4_03_L113",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT06",
+        "RT05",
+        "RT15",
+        "RT16"
+      ],
+      "after": "0debf619cc9e6584eba7e4a050c62285ee7d01d17eb0da61d22d3c05771babcc"
+    },
+    {
+      "id": "SRC-106",
+      "key": "A4_03_L114",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT06",
+        "RT05",
+        "RT15",
+        "RT16"
+      ],
+      "after": "dc18ac51b4aac9b1d1ec7c495cc1144b6d3c8c3f2f23f8feb9cbf2b7c107b260"
+    },
+    {
+      "id": "SRC-107",
+      "key": "A4_03_L115",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT06",
+        "RT05",
+        "RT15",
+        "RT16"
+      ],
+      "after": "841358a06de52c3f5274e88aba79b44b4125b0f4487affe1633227fbc3141211"
+    },
+    {
+      "id": "SRC-108",
+      "key": "A4_03_L007",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT06",
+        "RT05",
+        "RT15",
+        "RT16"
+      ],
+      "after": "a544bf93c7579b0998e28c3ed2c2b3efbf87d16a9207892533e9c46f6e6dcc89"
+    },
+    {
+      "id": "SRC-109",
+      "key": "A4_03_L009",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT06",
+        "RT05",
+        "RT15",
+        "RT16"
+      ],
+      "after": "749aabb28d535cbf2407f7a6a44a0ece81554ada669d62a7afffd585bb77e043"
+    },
+    {
+      "id": "SRC-110",
+      "key": "A4_03_L116",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT06",
+        "RT05",
+        "RT15",
+        "RT16"
+      ],
+      "after": "e43da5e3325794787ea7cc648b1b58694699af8cadf065f2c0f08c771fbfca79"
+    },
+    {
+      "id": "SRC-111",
+      "key": "A4_03/presentation",
+      "cat": "演出修改",
+      "applied": "direction",
+      "tests": [
+        "RT06",
+        "RT05",
+        "RT15",
+        "RT16"
+      ],
+      "after": "cde4a4917e262e6a5d884112fd95bd7e454f70110a4b5e68e92154f1d244d8fc"
+    },
+    {
+      "id": "SRC-112",
+      "key": "A4_03/design_note",
+      "cat": "纯文本修改",
+      "applied": "author-only",
+      "tests": [
+        "RT06",
+        "RT05",
+        "RT15",
+        "RT16"
+      ],
+      "after": "c73b3079bd8c411ba0ef21ce8b0813633da86cecc753ebe11c8e15ae45b893c2"
+    },
+    {
+      "id": "SRC-113",
+      "key": "A4_03/copy_execution/label",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT06",
+        "RT05",
+        "RT15",
+        "RT16"
+      ],
+      "after": "0e7b416c8fa50c4a95854ebf671641a9c158371c3d5fa46d8333f631f2c1cffa"
+    },
+    {
+      "id": "SRC-114",
+      "key": "A4_03/archive_execution/label",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT06",
+        "RT05",
+        "RT15",
+        "RT16"
+      ],
+      "after": "6b8a41f81d574980f6c80875a3fc33bec1be61f6d0857a7a8bb481e5df479059"
+    },
+    {
+      "id": "SRC-115",
+      "key": "A4_03_copy_execution_F002",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT06",
+        "RT05",
+        "RT15",
+        "RT16"
+      ],
+      "after": "3240fceb128b0948e3a65a2c66d2b5514e77a5a18e233ed9da837fde92765ca2"
+    },
+    {
+      "id": "SRC-116",
+      "key": "A4_03_copy_execution_F101",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT06",
+        "RT05",
+        "RT15",
+        "RT16"
+      ],
+      "after": "c81c00f5252b5d10d0c9d6521340ed89e492f7d96676fc373913de495b0eefb7"
+    },
+    {
+      "id": "SRC-117",
+      "key": "A4_03_archive_execution_F002",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT06",
+        "RT05",
+        "RT15",
+        "RT16"
+      ],
+      "after": "b9d93c7356fc39cedd0ed83e2abc6e7ee709f32ef3eb553fc40c39d78bbc81ca"
+    },
+    {
+      "id": "SRC-118",
+      "key": "A4_03_archive_execution_F101",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT06",
+        "RT05",
+        "RT15",
+        "RT16"
+      ],
+      "after": "906e5053879fc1d5e424aac471ea71a193f52ce7458b0f97cd494efb859d6328"
+    },
+    {
+      "id": "SRC-119",
+      "key": "variables/home_consent/meaning",
+      "cat": "纯文本修改",
+      "applied": "author-only",
+      "tests": [
+        "RT07",
+        "RT09",
+        "RT15"
+      ],
+      "after": "7aef3ba359e2be8d4d0dcb41b6b35a02974330f2158e0199c92a9fb0d92cde1d"
+    },
+    {
+      "id": "SRC-120",
+      "key": "A4_04_L001",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT07",
+        "RT09",
+        "RT15"
+      ],
+      "after": "afa26746d9fe7f3745a96dc14b7533f85dc3cfcdebcf8e2ce040f39bd7439129"
+    },
+    {
+      "id": "SRC-121",
+      "key": "A4_04_invite_signature_F001",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT07",
+        "RT09",
+        "RT15"
+      ],
+      "after": "71955ba3caf0365eec37d5778df1f9c9200181915bee19159e6235c11d65ba1f"
+    },
+    {
+      "id": "SRC-122",
+      "key": "A4_04_invite_signature_F004",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT07",
+        "RT09",
+        "RT15"
+      ],
+      "after": "59be1ef3f0d86a3d43eead88c181f31d923a39b051288b9ed0af81ef684392ae"
+    },
+    {
+      "id": "SRC-123",
+      "key": "A4_04_protect_anonymity_F002",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT07",
+        "RT09",
+        "RT15"
+      ],
+      "after": "48a57823afc7e0d5f97008b8a4cf39b13130b7515adaf82940ab1dd1851a3d34"
+    },
+    {
+      "id": "SRC-124",
+      "key": "D22/block4/text",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT07",
+        "RT09",
+        "RT15"
+      ],
+      "after": "4f3c8049036290ae46ad5f6713ca57dfb9621389169b2e1c98218b30d549605a"
+    },
+    {
+      "id": "SRC-125",
+      "key": "A4_05_L002",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT07",
+        "RT09",
+        "RT15"
+      ],
+      "after": "74ac5c3e0134c112116931c2fcc7de9df313783df7374c67d317c5dcbb0885fc"
+    },
+    {
+      "id": "SRC-126",
+      "key": "A4_05_L003",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT07",
+        "RT09",
+        "RT15"
+      ],
+      "after": "f58e1333cf5e659ea17a693606f00165fd30b72b1241bd464b6e8cef83fc5ab5"
+    },
+    {
+      "id": "SRC-127",
+      "key": "A4_05_L007",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT07",
+        "RT09",
+        "RT15"
+      ],
+      "after": "8b067649e118fd851059f22a7323cd6a97e7b85d719cf112824ff7d9942c43c7"
+    },
+    {
+      "id": "SRC-128",
+      "key": "A4_05_L008",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT07",
+        "RT09",
+        "RT15"
+      ],
+      "after": "8c40116c938b7a38b7bdc3d56445343f550d3dad0b4739364d24986a3b7313a3"
+    },
+    {
+      "id": "SRC-129",
+      "key": "A4_05_L009",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT07",
+        "RT09",
+        "RT15"
+      ],
+      "after": "25b257456052a7f5290965c098bb108c638b5ad7bbbb0ffc38f69a38fb6effa2"
+    },
+    {
+      "id": "SRC-130",
+      "key": "A4_05_L010",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT07",
+        "RT09",
+        "RT15"
+      ],
+      "after": "e8bbe7dbd49db0f9717d4ed8b767091a90bd9d249aabba9c38a88261106519fb"
+    },
+    {
+      "id": "SRC-131",
+      "key": "A4_05_L101",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT07",
+        "RT09",
+        "RT15"
+      ],
+      "after": "0740665d2a37a9bb907b71047f4593ac3341edd3eda2d13507fdab5b1664cb0c"
+    },
+    {
+      "id": "SRC-132",
+      "key": "A4_05_L102",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT07",
+        "RT09",
+        "RT15"
+      ],
+      "after": "f523bf96cffe1546c68648f847aa5a2c8761417b627d6d7d5d8112a350b88dd3"
+    },
+    {
+      "id": "SRC-133",
+      "key": "A4_05_L103",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT07",
+        "RT09",
+        "RT15"
+      ],
+      "after": "b3522ee59b43d1d7485aa91f4e2698f1d0e908032e853b82b6578feda7a17610"
+    },
+    {
+      "id": "SRC-134",
+      "key": "A4_05/share_risk/label",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT07",
+        "RT09",
+        "RT15"
+      ],
+      "after": "b2d387821117ebab932081ac8852602bcd3508cbf2ce4ba1fd2b3138f059a3bc"
+    },
+    {
+      "id": "SRC-135",
+      "key": "A4_05/keep_home_clear/label",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT07",
+        "RT09",
+        "RT15"
+      ],
+      "after": "8840b2fd82c07eadeeafab49e0c169e6635bc518203c4d8402089417ae256a09"
+    },
+    {
+      "id": "SRC-136",
+      "key": "A4_05_share_risk_F001",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT07",
+        "RT09",
+        "RT15"
+      ],
+      "after": "30d5ca4f1e9e2a3a2cb30f767100e0e2fe9579eaec03566c533d3eac24292855"
+    },
+    {
+      "id": "SRC-137",
+      "key": "A4_05_share_risk_F002",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT07",
+        "RT09",
+        "RT15"
+      ],
+      "after": "11e729cf75a3d7f799df77d2eaa9b7621b20fd8b679df48e1207b0139e42be06"
+    },
+    {
+      "id": "SRC-138",
+      "key": "A4_05_share_risk_F004",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT07",
+        "RT09",
+        "RT15"
+      ],
+      "after": "6f0a7734601eff2a3259d6daecdbf13a9d004ee8e23d1f60626388be8f3fc579"
+    },
+    {
+      "id": "SRC-139",
+      "key": "A4_05_keep_home_clear_F001",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT07",
+        "RT09",
+        "RT15"
+      ],
+      "after": "492bf9638a6271154fb01234c915fd9d5b67c0dbd0d3dc12a0b8e4df99d9603d"
+    },
+    {
+      "id": "SRC-140",
+      "key": "A4_05_keep_home_clear_F002",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT07",
+        "RT09",
+        "RT15"
+      ],
+      "after": "66c0a1c0e81ece412f410f122bb1f472275e574dabc08da84542dcd4a7435a76"
+    },
+    {
+      "id": "SRC-141",
+      "key": "D23/body",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT07",
+        "RT09",
+        "RT15"
+      ],
+      "after": "55e318761244b6cb939b8a227e74bd50c2eb31f626df899587ee14e223dd5a5f"
+    },
+    {
+      "id": "SRC-142",
+      "key": "A4_05/design_note",
+      "cat": "纯文本修改",
+      "applied": "author-only",
+      "tests": [
+        "RT07",
+        "RT09",
+        "RT15"
+      ],
+      "after": "d2aa1fd494872a507f42b3852fa8e56846349d45be4108192770d4711ac940fa"
+    },
+    {
+      "id": "SRC-143",
+      "key": "A5_01_L101",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT09",
+        "RT07",
+        "RT14"
+      ],
+      "after": "0bb5f3287173146faec8680a763de5309088703253dbaa8803533050b3e94d60"
+    },
+    {
+      "id": "SRC-144",
+      "key": "A5_01_L001",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT09",
+        "RT07",
+        "RT14"
+      ],
+      "after": "6fc3e0715d3f44e672a8621f7bac37eb824f35bc89fd71f80c6244e23bd8aff3"
+    },
+    {
+      "id": "SRC-145",
+      "key": "A5_01_L005",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT09",
+        "RT07",
+        "RT14"
+      ],
+      "after": "ebda8b28b1c283c38e5a7e2119d8ab6f56f6299548b40f93457161f7da8e8353"
+    },
+    {
+      "id": "SRC-146",
+      "key": "A5_01_L008",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT09",
+        "RT07",
+        "RT14"
+      ],
+      "after": "ab510effad93348f939c9e7c8a5275de5fb6feddd3fc3a0617b46e337a898e08"
+    },
+    {
+      "id": "SRC-147",
+      "key": "A5_01/official_report/label",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT09",
+        "RT07",
+        "RT14"
+      ],
+      "after": "721c1f82d2c3cf8f3cd9d496e9c1890e211f9312e9c2850ccf8ca250c45d29df"
+    },
+    {
+      "id": "SRC-148",
+      "key": "A5_01/testimony_report/label",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT09",
+        "RT07",
+        "RT14"
+      ],
+      "after": "730a073cbde4ca3a936f06683762e33e3b2520436ebc508c10729f381949ca89"
+    },
+    {
+      "id": "SRC-149",
+      "key": "A5_01_official_report_F002",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT09",
+        "RT07",
+        "RT14"
+      ],
+      "after": "de7fa47b07c246468e32596c5b22d1529b366444fab529c69479799b85c32f33"
+    },
+    {
+      "id": "SRC-150",
+      "key": "A5_01_testimony_report_F004",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT09",
+        "RT07",
+        "RT14"
+      ],
+      "after": "a0f2c13506aa88222b0e457b68a0deb2caf270bfe36fad7a1dcdf5ac37a88533"
+    },
+    {
+      "id": "SRC-151",
+      "key": "A5_02_L003",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT09",
+        "RT07",
+        "RT14"
+      ],
+      "after": "7ceeb003969687786268d123941db685b9fc5a6e80aa21fb8a828a6bffefaf7d"
+    },
+    {
+      "id": "SRC-152",
+      "key": "A5_02_L004",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT09",
+        "RT07",
+        "RT14"
+      ],
+      "after": "ea4fce3b2c0604387f59e85ae8ced1dc474897281f902c16633cba7bfc557b58"
+    },
+    {
+      "id": "SRC-153",
+      "key": "A5_02_L005",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT09",
+        "RT07",
+        "RT14"
+      ],
+      "after": "ab8bd4eb7dcc7bef4e29a2e6be1e81ed314709853ef2b721f0a600511794f4d4"
+    },
+    {
+      "id": "SRC-154",
+      "key": "A5_02_L006",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT09",
+        "RT07",
+        "RT14"
+      ],
+      "after": "397721fa5c794a35a288b90887e20d445e4e01a796f2671f34c32116a1ba01cf"
+    },
+    {
+      "id": "SRC-155",
+      "key": "A5_02_L007",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT09",
+        "RT07",
+        "RT14"
+      ],
+      "after": "61730fff06d7c9f966ba229dcd1515ec719a01868fee8f14aadc38fcc6b49880"
+    },
+    {
+      "id": "SRC-156",
+      "key": "A5_02_L015",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT09",
+        "RT07",
+        "RT14"
+      ],
+      "after": "a158a67ca016d2760ae0e9ec2f221ecc702128eea22405617a6cbeb77baa6b3f"
+    },
+    {
+      "id": "SRC-157",
+      "key": "A5_02/assemble/label",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT09",
+        "RT07",
+        "RT14"
+      ],
+      "after": "847203cdd33f1d2d101252deecf3f2ef096bc58ada4f268b2e80f3493ff8302c"
+    },
+    {
+      "id": "SRC-158",
+      "key": "A5_03_L003",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT09",
+        "RT07",
+        "RT14"
+      ],
+      "after": "13a635f19508d589f98e4395fd9e63f7618746bf2558ade62e71e03e8dd3f43c"
+    },
+    {
+      "id": "SRC-159",
+      "key": "A5_03_L004",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT09",
+        "RT07",
+        "RT14"
+      ],
+      "after": "a0811fdc54561f5b8daefa62d7830fc4ba75a298d12a4d99ffe6789a1466a14f"
+    },
+    {
+      "id": "SRC-160",
+      "key": "A5_03_L005",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT09",
+        "RT07",
+        "RT14"
+      ],
+      "after": "d4e7b5ac2a500dada3ac79814126be8e8ff4644f37d6d39bc6160e5555710ad9"
+    },
+    {
+      "id": "SRC-161",
+      "key": "A5_03_L007",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT09",
+        "RT07",
+        "RT14"
+      ],
+      "after": "3214234992f2a241d27580fa7ebc5e58c9a44a18fb5eed8565267ca5f8519bdc"
+    },
+    {
+      "id": "SRC-162",
+      "key": "A5_03_home_testimony_F001",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT09",
+        "RT07",
+        "RT14"
+      ],
+      "after": "37c5bae823a985d03588cbe63ca3c8e8cdcda45861c80d4569dfe7b2e5f1af7d"
+    },
+    {
+      "id": "SRC-163",
+      "key": "A5_03_archive_official_F001",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT09",
+        "RT07",
+        "RT14"
+      ],
+      "after": "555adeccaa7df19bb8413bf60038106907341296cd0bb3a11648dc26c9e148a1"
+    },
+    {
+      "id": "SRC-164",
+      "key": "A5_03_archive_testimony_F001",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT09",
+        "RT07",
+        "RT14"
+      ],
+      "after": "6ee5340a92d18dacd6a3668a27da8f8d0acaef2d043dbb6be6a3f0bfa0ef94a3"
+    },
+    {
+      "id": "SRC-165",
+      "key": "E_M01_L006",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT10",
+        "RT14"
+      ],
+      "after": "5da377ed63fbb3364818590b7d8fd4f827895b4e6074a6e7b27342b578411471"
+    },
+    {
+      "id": "SRC-166",
+      "key": "E_M01_L007",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT10",
+        "RT14"
+      ],
+      "after": "293b76d5b4451b09ca89663a66ea94ac563079e60ba472e8cc11dab839ff22ef"
+    },
+    {
+      "id": "SRC-167",
+      "key": "E_M02_L001",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT10",
+        "RT14"
+      ],
+      "after": "fc93046e2a8d60afec291e6e14be7be66105cb9ddca8227cc36c2797560528cb"
+    },
+    {
+      "id": "SRC-168",
+      "key": "E_M02_L002",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT10",
+        "RT14"
+      ],
+      "after": "7706a3dd0e7448e52e0f485046d200ae46a35da781358636c92e30c6040e0e84"
+    },
+    {
+      "id": "SRC-169",
+      "key": "E_M02_L005",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT10",
+        "RT14"
+      ],
+      "after": "d71e92ab34ce314769ec859f88e5514db5b91a21f7d75117673aac09a6ef4631"
+    },
+    {
+      "id": "SRC-170",
+      "key": "E_M02_L014",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT10",
+        "RT14"
+      ],
+      "after": "5914e9e4fcad5ed9baab9c80ee026381b85b51bd78fc820f565f39033ffab960"
+    },
+    {
+      "id": "SRC-171",
+      "key": "E_T01_L008",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT11",
+        "RT09"
+      ],
+      "after": "6b2979ce4d3b665816c474d0c69fb8c3b2e03080b2163a8a7cf1d514a627b911"
+    },
+    {
+      "id": "SRC-172",
+      "key": "E_T01_L009",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT11",
+        "RT09"
+      ],
+      "after": "48c3ae0ce450b17bbf2d80abd298fbbd450dc633ef06773b4cc211653aeb6b85"
+    },
+    {
+      "id": "SRC-173",
+      "key": "E_T02_L005",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT11",
+        "RT09"
+      ],
+      "after": "4ece9b212a13f3c562b8c80934f9f5b04339837c51ea30b46ca6edfb8a63f2f6"
+    },
+    {
+      "id": "SRC-174",
+      "key": "E_T02_L011",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT11",
+        "RT09"
+      ],
+      "after": "750f59a0d3466b5d8ffdb019be95588926974ac1b9ffa41ba232a17ada8bd929"
+    },
+    {
+      "id": "SRC-175",
+      "key": "E_T02_L012",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT11",
+        "RT09"
+      ],
+      "after": "99a5aec25f2e86d9ea075d7cdd6da9dc3e5b5cdd3ff762d341af0a0a5dc30999"
+    },
+    {
+      "id": "SRC-176",
+      "key": "E_T02_L101",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT11",
+        "RT09"
+      ],
+      "after": "ab244c28ed269204fc2d97f34d9a57831926811168629149730be3c7a73acfe9"
+    },
+    {
+      "id": "SRC-177",
+      "key": "E_T02_L015",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT11",
+        "RT09"
+      ],
+      "after": "4f071ebdd8b0b23975f0cea37ab2ad6b14110412f3d8b7ecb0909144d11d484d"
+    },
+    {
+      "id": "SRC-178",
+      "key": "E_T02_L016",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT11",
+        "RT09"
+      ],
+      "after": "74d30169b19a713655e7fafc45268c8b2f46a136e42f76794dbe514784a7031e"
+    },
+    {
+      "id": "SRC-179",
+      "key": "A5_03_home_official_F001",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT12",
+        "RT09"
+      ],
+      "after": "94137ef03d0d2fff63da6fee2c2784ba9c250d804957bcebfbf7d6f10c6d8c16"
+    },
+    {
+      "id": "SRC-180",
+      "key": "E_C01_L002",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT12",
+        "RT09"
+      ],
+      "after": "005aa47a622c08b7cfb8d4fb5973f8ab1cbbc9f44d47368a27685d8b474cd154"
+    },
+    {
+      "id": "SRC-181",
+      "key": "E_C01_L003",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT12",
+        "RT09"
+      ],
+      "after": "6df3aa39bd6f9ed0e187a148d893b58a73dd29dce46ae1dafdc56105cde6a82b"
+    },
+    {
+      "id": "SRC-182",
+      "key": "E_C01_L006",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT12",
+        "RT09"
+      ],
+      "after": "31268c4b1bf7b3654411af19c2d2f6eab8cdb5a69a7f85cb03dd45fcd3f25a97"
+    },
+    {
+      "id": "SRC-183",
+      "key": "E_C01_L007",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT12",
+        "RT09"
+      ],
+      "after": "61b7d0e9820c06d3c4fda06dda8b7771c74455429dd24c7d0f054085f78c784f"
+    },
+    {
+      "id": "SRC-184",
+      "key": "E_C02_L002",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT12",
+        "RT09"
+      ],
+      "after": "8ef613601ce83c047eb9f0565b2a8136cad034e751fa5baf7fe5b47a69500b9e"
+    },
+    {
+      "id": "SRC-185",
+      "key": "E_C02_L003",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT12",
+        "RT09"
+      ],
+      "after": "d0ee5ba6da5a6d8781dcaef5b13c08fb72b39ec24fad189def9da3523b844c8f"
+    },
+    {
+      "id": "SRC-186",
+      "key": "E_C02_L004",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT12",
+        "RT09"
+      ],
+      "after": "0c78074f8e2877aaf07f052d6404f128991ca64b706bc737c2b2e5be1a511d01"
+    },
+    {
+      "id": "SRC-187",
+      "key": "E_C02_L005",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT12",
+        "RT09"
+      ],
+      "after": "41860ba1735fa0f1d0f26b683727b25c9871827a9afa5c6b4365423ab26bee99"
+    },
+    {
+      "id": "SRC-188",
+      "key": "E_C02_L006",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT12",
+        "RT09"
+      ],
+      "after": "47a94f96fbc9bc2bea3cead40f9da402d501b0144bebb90016c09770695606ba"
+    },
+    {
+      "id": "SRC-189",
+      "key": "E_C02_L012",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT12",
+        "RT09"
+      ],
+      "after": "a035cb7a18351c2f29da93da10ec217983da5b17b0b19da36a54b2e49d2d6395"
+    },
+    {
+      "id": "SRC-190",
+      "key": "E_C02/make_another_extract/label",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT12",
+        "RT09"
+      ],
+      "after": "81a511a60a1bfe35f7cfcd0ccb7d9ab44016094e64b6f40ba0a92c2f111c11b9"
+    },
+    {
+      "id": "SRC-191",
+      "key": "E_C02_make_another_extract_F001",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT12",
+        "RT09"
+      ],
+      "after": "cad34ab296bbeee3a6d4a00c14053a95d3bdbc6e0f0a4060465ac62c16d9f967"
+    },
+    {
+      "id": "SRC-192",
+      "key": "D37/block1/text",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT12",
+        "RT09"
+      ],
+      "after": "62ab4cd5015f088d73e49683c777c6f8b3aa5828f856085229e5e37d72388c55"
+    },
+    {
+      "id": "SRC-193",
+      "key": "D37/block4/text",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT12",
+        "RT09"
+      ],
+      "after": "ed3678cabf38edd150979fe9c4dc06c82ac4476d898c108b9a086cdfba27f253"
+    },
+    {
+      "id": "SRC-194",
+      "key": "END_FRAME/presentation",
+      "cat": "演出修改",
+      "applied": "direction",
+      "tests": [
+        "RT14",
+        "RT18"
+      ],
+      "after": "6871ad85c0c0fa8ef6b00dcbe2f2e84f1d997b97645939e5d01d8e8d14a67ff7"
+    },
+    {
+      "id": "SRC-195",
+      "key": "END_FRAME/audio",
+      "cat": "演出修改",
+      "applied": "direction",
+      "tests": [
+        "RT14",
+        "RT18"
+      ],
+      "after": "a5b944d16bc3bf21ebc1df16f1fb0f59536a5db6fbfcc8b03f0d36173b993d93"
+    },
+    {
+      "id": "SRC-196",
+      "key": "D06/body",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT08",
+        "RT04",
+        "RT18"
+      ],
+      "after": "ed56c07bf82ce91db7b37b036a86574573075d26d7c863c2b0efdb13eaacb30a"
+    },
+    {
+      "id": "SRC-197",
+      "key": "D07/body",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT08",
+        "RT04",
+        "RT18"
+      ],
+      "after": "875d2218b94d0a457f64b8a4a05d86188eb212c86f981edda33a4266bb11fbbf"
+    },
+    {
+      "id": "SRC-198",
+      "key": "D19/body",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT08",
+        "RT04",
+        "RT18"
+      ],
+      "after": "98aebc9fb6a4e85406eb0b4ee82dbc46f1633dfe69c3af51c39211cfddf47d15"
+    },
+    {
+      "id": "SRC-199",
+      "key": "D20/body",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT08",
+        "RT04",
+        "RT18"
+      ],
+      "after": "af3fa84d15eb0281feadeb213b598ed115c04d8b8f4f7445f1950c139a563d0d"
+    },
+    {
+      "id": "SRC-200",
+      "key": "D26/body",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT08",
+        "RT04",
+        "RT18"
+      ],
+      "after": "e05dd478ba0cf37b210bc7f040bf6f6375b8aaf281b6c372d494522dbe3ea118"
+    },
+    {
+      "id": "SRC-201",
+      "key": "D27/body",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT08",
+        "RT04",
+        "RT18"
+      ],
+      "after": "8928ff24327266abfd8384c5ab6387cccec432a6ca622acbd3663f5d58fc8bd3"
+    },
+    {
+      "id": "SRC-202",
+      "key": "A3_04/presentation",
+      "cat": "演出修改",
+      "applied": "direction",
+      "tests": [
+        "RT13",
+        "RT06",
+        "RT15"
+      ],
+      "after": "84821f226d1a4e67f93535414c7b9459a265a02c53004ee6007e9e62d2bc229f"
+    },
+    {
+      "id": "SRC-203",
+      "key": "A4_01/stage",
+      "cat": "演出修改",
+      "applied": "direction",
+      "tests": [
+        "RT13",
+        "RT06",
+        "RT15"
+      ],
+      "after": "094ec4b492eff4fc11d9239035a7921b87628c304f063e71f419805aead86605"
+    },
+    {
+      "id": "SRC-204",
+      "key": "A4_01/presentation",
+      "cat": "演出修改",
+      "applied": "direction",
+      "tests": [
+        "RT13",
+        "RT06",
+        "RT15"
+      ],
+      "after": "b601eceed926b8cccef260d9f4e157826379a372a27912bfeaed62779ca10377"
+    },
+    {
+      "id": "SRC-205",
+      "key": "A1_03/audio",
+      "cat": "演出修改",
+      "applied": "direction",
+      "tests": [
+        "RT13",
+        "RT06",
+        "RT15"
+      ],
+      "after": "2f1b53c10a3ff136ce8e5d7e894102769fadfb8cc9762ad6cfea179ac5ff9ee2"
+    },
+    {
+      "id": "SRC-206",
+      "key": "A2_05/audio",
+      "cat": "演出修改",
+      "applied": "direction",
+      "tests": [
+        "RT13",
+        "RT06",
+        "RT15"
+      ],
+      "after": "2d737d473e442ebc3a335aa7b454231b2bf875f0495f59fdf3913addb36f44ce"
+    },
+    {
+      "id": "SRC-207",
+      "key": "A4_01/audio",
+      "cat": "演出修改",
+      "applied": "direction",
+      "tests": [
+        "RT13",
+        "RT06",
+        "RT15"
+      ],
+      "after": "d35d583737c230c22b06bd9795900372338752dcce6de4f101baedc71aedbe8d"
+    },
+    {
+      "id": "SRC-208",
+      "key": "A4_06/audio",
+      "cat": "演出修改",
+      "applied": "direction",
+      "tests": [
+        "RT13",
+        "RT06",
+        "RT15"
+      ],
+      "after": "fb7f220dbe193f3db8866eda3c879bd0ac453ba6ff0610b72199c2476221ec15"
+    },
+    {
+      "id": "SRC-209",
+      "key": "E_M01/audio",
+      "cat": "演出修改",
+      "applied": "direction",
+      "tests": [
+        "RT13",
+        "RT06",
+        "RT15"
+      ],
+      "after": "cca4d853f32d6a9dceb01a2e994ff8abcbe68af48dde8a08e6f818f4ef35fb79"
+    },
+    {
+      "id": "SRC-210",
+      "key": "A5_04_seal_merit_F101",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT13",
+        "RT06",
+        "RT15"
+      ],
+      "after": "244d38aa71ea2bfc87c713b0db7dcc19c27add28d394232b64c0272447f4980e"
+    },
+    {
+      "id": "SRC-211",
+      "key": "A5_04_seal_testimony_F101",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT13",
+        "RT06",
+        "RT15"
+      ],
+      "after": "7547a81317715b96ad2a9a258cabbace750925b34b38063723c6e07a02bd1bc1"
+    },
+    {
+      "id": "SRC-212",
+      "key": "A5_04_seal_copy_F101",
+      "cat": "新增内容",
+      "applied": "text",
+      "tests": [
+        "RT13",
+        "RT06",
+        "RT15"
+      ],
+      "after": "cee5622620e01f135c66b688f754768db02f9b7db40d8cceff96b19c49777542"
+    },
+    {
+      "id": "SRC-213",
+      "key": "A5_04/audio",
+      "cat": "演出修改",
+      "applied": "direction",
+      "tests": [
+        "RT13",
+        "RT06",
+        "RT15"
+      ],
+      "after": "26b2fd76ea71480db5f42a3724f070d97fb77a2b426c8469d623168c231f15d9"
+    },
+    {
+      "id": "SRC-214",
+      "key": "A5_04/presentation",
+      "cat": "演出修改",
+      "applied": "direction",
+      "tests": [
+        "RT13",
+        "RT06",
+        "RT15"
+      ],
+      "after": "2519a2490a9ba9de392b53f68e97f9177d1afed547cdfe4784dc857c3e85e600"
+    },
+    {
+      "id": "SRC-215",
+      "key": "A5_02_L012",
+      "cat": "纯文本修改",
+      "applied": "text",
+      "tests": [
+        "RT04",
+        "RT09"
+      ],
+      "after": "8359c76a86044337532725585af2502fd8b74c91dc3aff7d384624bbf8f64ab3"
+    }
+  ]
+}

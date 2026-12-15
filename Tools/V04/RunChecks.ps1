@@ -1,13 +1,14 @@
 param(
     [ValidateSet("merit","testimony","copy","formal","sample","save","load","display")][string]$Route,
-    [int]$Width=1280,[int]$Height=720,[guid]$Session=[guid]::NewGuid()
+    [int]$Width=1280,[int]$Height=720,[guid]$Session=[guid]::NewGuid(),[switch]$NativeTiming
 )
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $exe=Join-Path $root 'Builds/Checks/Gatekeeper.exe'
-$folder=Join-Path $root 'Builds/Verification/V04'
+$folder=Join-Path $root 'Builds/Verification/V041'
 $log=Join-Path $folder "$Route-$Width-$Height.log"
 $flags="-v04-test $Session -$Route"
+if ($NativeTiming) { $flags+=" -native-timing" }
 if ($Route -in @("sample","formal","save","load","display")) {
     $flags="-gatekeeper-test $Session"
     if ($Route -ne "sample") { $flags+=" -test-$Route" }

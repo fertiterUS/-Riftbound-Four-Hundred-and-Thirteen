@@ -71,7 +71,7 @@ namespace Gatekeeper.Editor
             var face=CreateTypeface();
             PlayerSettings.companyName="FracturedRealm";
             PlayerSettings.productName="Gatekeeper";
-            PlayerSettings.bundleVersion="0.4.0";
+            PlayerSettings.bundleVersion="0.4.1";
             PlayerSettings.defaultScreenWidth=1920; PlayerSettings.defaultScreenHeight=1080;
             PlayerSettings.defaultIsNativeResolution=false;
             PlayerSettings.resizableWindow=true;
@@ -147,7 +147,7 @@ namespace Gatekeeper.Editor
                 extraScriptingDefines=acceptance?new[]{"GK_ACCEPTANCE"}:Array.Empty<string>()
             };
             var data=new NarrativeManager(File.ReadAllText(Path.Combine(Application.streamingAssetsPath,"campaign.json")));
-            if(data.Campaign?.stage!=4)throw new BuildFailedException("阶段数据不允许打包。");
+            if(data.Campaign?.stage!=4 || !data.Campaign.version.StartsWith("StoryV1_1.v041-4-",StringComparison.Ordinal))throw new BuildFailedException("阶段数据不允许打包。");
             var report=BuildPipeline.BuildPlayer(options);
             var s=report.summary;
             Debug.Log($"[Gatekeeper] {s.result} size={s.totalSize} errors={s.totalErrors} warnings={s.totalWarnings} time={s.totalTime}");
@@ -155,7 +155,7 @@ namespace Gatekeeper.Editor
             if(!acceptance && !development)
             {
                 string stream=Path.Combine(folder,"Gatekeeper_Data","StreamingAssets");
-                string excluded=Path.Combine("Builds","Verification","V04","Legacy",Guid.NewGuid().ToString("N"));
+                string excluded=Path.Combine("Builds","Verification","V041","Legacy",Guid.NewGuid().ToString("N"));
                 Directory.CreateDirectory(excluded);
                 // Move only this build's compiler side directory, never an earlier release.
                 var debugPath=Path.GetFullPath(Path.Combine(folder,"Gatekeeper_BackUpThisFolder_ButDontShipItWithYourGame"));

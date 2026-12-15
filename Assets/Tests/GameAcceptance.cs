@@ -42,7 +42,7 @@ namespace Gatekeeper.Tests
             string root=Application.isEditor?Directory.GetCurrentDirectory():
                 Directory.GetParent(Application.dataPath).Parent.Parent.FullName;
             folder=Path.Combine(root,"Builds","Verification","V03A",Application.isEditor?"EditorRun":"PlayerRun");
-            if(Flag("-v04-test"))folder=Path.Combine(root,"Builds","Verification","V04",Application.isEditor?"Play":"Windows-"+PathName);
+            if(Flag("-v04-test"))folder=Path.Combine(root,"Builds","Verification","V041",Application.isEditor?"Play":"Windows-"+PathName);
             Directory.CreateDirectory(folder);
             Application.logMessageReceived+=OnLog;
             StartCoroutine(Run());

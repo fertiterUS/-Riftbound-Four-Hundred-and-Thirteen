@@ -2,13 +2,37 @@
 'use strict'
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto')
 const root=path.resolve(__dirname,'../..'),read=p=>JSON.parse(fs.readFileSync(p,'utf8'))
-const design=path.join(root,'Design/V04')
+const design=path.join(root,'Design/V041')
 const json=path.join(root,'Assets/StreamingAssets/campaign.json')
 const data=read(json),meta=data.campaign,idx=a=>Object.fromEntries(a.map(x=>[x.id,x]))
 const lock=read(path.join(design,'Sources.lock.json'))
-for(const [file,hash] of Object.entries(lock))assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(process.argv[2]||path.dirname(root),file))).digest('hex'),hash)
-const ir=read(path.join(process.argv[2]||path.dirname(root),Object.keys(lock).find(x=>x.endsWith('json'))))
+for(const [file,hash] of Object.entries(lock))assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(process.argv[2]||path.join(root,'Narrative'),file))).digest('hex'),hash)
+const ir=read(path.join(process.argv[2]||path.join(root,'Narrative'),Object.keys(lock).find(x=>x.endsWith('json'))))
 const graph=idx(data.nodes),N=idx(ir.nodes),I=idx(ir.items),D=idx(ir.documents),objects=idx(meta.objects),papers=idx(meta.papers)
+const map=read(path.join(design,'Mapping.json'))
+assert.equal(map.revision,meta.version)
+assert.equal(map.predicates.length,133)
+assert.equal(Object.keys(map.native).length,data.nodes.length)
+assert.equal(map.events.length,44)
+assert.equal(map.events.filter(e=>e.choice).length,6)
+for(const p of data.nodes)assert.equal(map.native[p.id],p.origin)
+const responses={facts:0,assure:0,office:0}
+for(const n of ir.nodes){
+ const m=map.sources[n.id]
+ assert.deepEqual(m.order,n.dialogue.map(l=>l.id))
+ for(const l of n.dialogue.concat(...n.choices.map(c=>c.feedback))){
+  for(const id of [m.lines[l.id]].flat()){
+   assert.equal(map.linesById[id],l.id)
+   assert.equal(graph[id].speaker,l.speaker)
+   assert.equal(graph[id].text,l.text)
+  }
+ }
+ for(const c of n.choices){
+  assert.equal(map.optionsById[c.id].source,n.id)
+  assert.equal(graph[m.options[c.id].page].options.find(o=>o.id===c.id).text,c.label)
+  assert.deepEqual(m.options[c.id].feedback,c.feedback.map(f=>f.id))
+ }
+}
 const keys=Object.keys(ir.variables),typed=(k,v)=>ir.variables[k].type==='bool'?v==='1':v
 const canonical=s=>keys.map(k=>s[k]).join('/')
 const init=Object.fromEntries(meta.definitions.map(d=>[d.key,typed(d.key,d.initial)]))
@@ -64,12 +88,32 @@ function paper(k,s,publish){
  return d
 }
 function run(id,s,origin,feedback=false){
- const shown=[],available=new Set(),gates=[]
+ const shown=[],available=new Set(),gates=[],cues=[]
+ let portrait='',music=''
+ const snap={}
  let budget=1024
  while(--budget){
   const p=graph[id];assert(p,id)
   if(origin!==p.origin||feedback&&p.type==='choice')break
   native.add(id)
+  if(p.type==='sound'){
+   const link=map.anchors[p.id]
+   assert.equal(link.origin,origin)
+   const cue=N[origin].audio.cues[link.sourceIndex]
+   assert.equal(cue.sfx_id.toLowerCase(),p.asset)
+   assert.equal(link.anchor,cue.line_id||'in')
+   assert(p.once)
+   if(cue.line_id){
+    let target=p.next
+    while(graph[target].type==='sound')target=graph[target].next
+    assert.equal(target,cue.line_id)
+   }
+   if(cue.sfx_id==='SFX_LOCK_IRON')assert(!portrait&&!music)
+   cues.push(link.sourceIndex)
+  }
+  if(p.type==='portrait')portrait=p.asset
+  if(p.type==='music')music=p.asset
+  if(p.type==='dialogue')snap[id]=portrait
   if(p.publish)paper(p.publish,s,true)
   if(p.type==='set')s[p.key]=typed(p.key,p.value)
   if(p.items)for(const k of p.items)available.add(paper(k,s,false))
@@ -81,6 +125,16 @@ function run(id,s,origin,feedback=false){
   id=p.type==='condition'&&!test(p.guard,s)?p.otherwise:p.next
  }
  assert(budget>0)
+ const expected=N[origin].audio.cues.flatMap((c,i)=>c.line_id?shown.includes(c.line_id)?[i]:[]:feedback?[]:[i])
+ assert.deepEqual(cues,expected)
+ if(origin==='A4_03'&&!feedback){
+  const found=shown.filter(k=>/^A4_03_L10[234]$/.test(k))
+  assert.deepEqual(found,['A4_03_'+({facts:'L102',assure:'L103',office:'L104'})[s.family_reply]])
+  responses[s.family_reply]++
+  assert.deepEqual(shown.slice(-6),['L115','L007','L008','L009','L116','L010'].map(x=>'A4_03_'+x))
+  for(const [k,v] of Object.entries({L101:'por_dona',L114:'por_olen',L115:'por_olen',L007:'',L008:'',L009:'',L116:'por_dona'}))assert.equal(snap[origin+'_'+k],v)
+ }
+ if(!feedback&&['END_FRAME','CREDITS','END_SCREEN'].includes(origin))assert.equal(music,origin==='CREDITS'?'mus_after':'')
  return {to:id,shown,gates}
 }
 function dfs(k,s){
@@ -123,9 +177,11 @@ function dfs(k,s){
  return paths
 }
 const paths=dfs(data.start,init)
-const report={sourceNodes:sources.size,nativeNodes:data.nodes.length,visitedNative:native.size,choices:opts.size,dialogueAndFeedback:lines.size,papers:docs.size,objects:items.size,states:walked.size,transitions,selfStates:loops,finals:Object.values(endings).reduce((a,b)=>a+b),paths,endings,strong,limited:endings.testimony-strong,blocks:block.size,onlyAfterCommit:[...block].filter(x=>!initial.has(x)).sort(),D28:variants.size}
+assert.deepEqual(responses,{facts:64,assure:64,office:64})
+assert.equal(variants.size,64)
+const report={revision:meta.version,sourceCues:map.events.length,feedbackCues:map.events.filter(e=>e.choice).length,conditions:map.predicates.length,responses,sourceNodes:sources.size,nativeNodes:data.nodes.length,visitedNative:native.size,choices:opts.size,dialogueAndFeedback:lines.size,papers:docs.size,objects:items.size,states:walked.size,transitions,selfStates:loops,finals:Object.values(endings).reduce((a,b)=>a+b),paths,endings,strong,limited:endings.testimony-strong,blocks:block.size,onlyAfterCommit:[...block].filter(x=>!initial.has(x)).sort(),D28:variants.size}
 console.log(report)
-assert.deepEqual([sources.size,opts.size,lines.size,docs.size,items.size,walked.size,transitions,loops,paths,report.finals,strong,block.size,initial.size],[35,56,395,37,43,99075,99270,4,26624,13312,1248,57,49])
+assert.deepEqual([sources.size,opts.size,lines.size,docs.size,items.size,walked.size,transitions,loops,paths,report.finals,strong,block.size,initial.size],[35,56,436,37,43,99075,99270,4,26624,13312,1248,57,49])
 assert.deepEqual(endings,{merit:3072,testimony:6656,copy:3584})
 assert.equal(native.size,data.nodes.length)
 fs.writeFileSync(path.join(design,'Coverage.json'),JSON.stringify(report,null,2)+'\n')

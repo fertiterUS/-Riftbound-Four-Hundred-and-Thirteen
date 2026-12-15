@@ -16,7 +16,7 @@ namespace Gatekeeper.Tests
         const string desk=ui+"ChoicesAndItems/";
         IEnumerator Stable()
         {
-            while(game.InTransition)yield return null;
+            while(game.InTransition||game.LockInProgress)yield return null;
             yield return null;
             Canvas.ForceUpdateCanvases();
             foreach(var t in game.GetComponentsInChildren<TextMeshProUGUI>())
@@ -28,7 +28,7 @@ namespace Gatekeeper.Tests
         IEnumerator CampaignWalk()
         {
             yield return Stable();
-            Check(Story.Campaign.stage==4 && game.StoragePath.EndsWith("StoryV1"),"Isolated shelf");
+            Check(Story.Campaign.stage==4 && game.StoragePath.EndsWith("StoryV1_1"),"Isolated shelf");
             Check(!Find(menu+"Continue").GetComponent<Button>().interactable,"Empty shelf");
             Check(stage.Find(menu+"SwitchStory").gameObject.activeSelf==Application.isEditor,"Test entry hidden in player");
             log.Add($"Screen {Screen.width} x {Screen.height}");
@@ -45,11 +45,80 @@ namespace Gatekeeper.Tests
                 "names copy_order named_contact separate_failure tell_facts advance_pay signed_petition ask_record copy_execution invite_signature share_risk store_letter official_report":
                 "tokens log_order group_contact general_delay promise_notice regular_pay routine_petition ask_duty archive_execution protect_anonymity keep_home_clear return_letter testimony_report").Split(' '));
             select.Add(PathName=="merit"?"archive_official":PathName=="testimony"?"archive_testimony":"family_official");
+            if(PathName=="copy"){select.Remove("tell_facts");select.Add("refer_written");}
             var seen=new HashSet<string>();int retry=0;
+            var audio=game.GetComponent<SoundDesk>();
+            int played=0,replies=0;
+            var portrait=stage.Find(world+"Portraits/Portrait").GetComponent<RawImage>();
+            var beat=new List<string>();int sealedGroup=0;
+            var allCueIds=new List<string>();
+            bool slot3=false;
+            IEnumerator FullLine(string label)
+            {
+                var body=Find(ui+"Body").GetComponent<TMP_Text>();
+                if(body.maxVisibleCharacters<body.textInfo.characterCount)yield return Use(ui+"Advance");
+                Check(!body.isTextTruncated && !body.isTextOverflowing && body.maxVisibleCharacters>=body.textInfo.characterCount,
+                    "Full text "+Node);
+                yield return Shot(label);
+            }
+            IEnumerator Recover(string id)
+            {
+                int count=audio.Played.Count;
+                var once=Story.State.once.ToArray();var receipts=Story.State.commits.ToArray();
+                yield return Use(ui+"Pause");yield return Use(win+"Save");yield return Use(win+"Slot3");
+                if(slot3)yield return Use(win+"Confirm");
+                slot3=true;
+                yield return Use(win+"Resume");
+                yield return Use(ui+"Pause");yield return Use(win+"Load");yield return Use(win+"Slot3");yield return Use(win+"Confirm");
+                Check(Node==id && Story.Effects.Count==0 && audio.Played.Count==count && Story.State.once.SequenceEqual(once) &&
+                    Story.State.commits.SequenceEqual(receipts),"Restore no replay "+id);
+            }
             for(int i=0;i<490;i++)
             {
                 var p=Story.Current;
+                var actual=audio.Played.Skip(played).ToArray();
+                var cues=Story.Effects.Where(e=>e.type=="sound").ToArray();
+                Check(actual.SequenceEqual(cues.Select(e=>e.asset)),"Audio "+p.id+" "+string.Join(",",actual));
+                allCueIds.AddRange(cues.Select(e=>e.id));played=audio.Played.Count;
+                if(p.id.StartsWith("A5_04_seal_") && p.id.EndsWith("_F101")){
+                    Check(p.feedback=="seal_"+PathName && actual.SequenceEqual(new[]{"sfx_string"}),"Seal only "+p.id);
+                    sealedGroup++;
+                }
+                if(p.id=="E_C01_L001")Check(actual.SequenceEqual(new[]{"sfx_string","sfx_paper"}),"Independent copy opening");
                 if(p.type=="ending")break;
+                if(p.id.StartsWith("A1_02_L10")){
+                    Check(portrait.texture.name=="por_mare" && p.speaker.Contains("门外"),"Workers offscreen "+p.id);
+                    if(p.id=="A1_02_L102")yield return FullLine("02-Workers");
+                }
+                if(p.id=="A3_03_L102"||p.id=="A4_06_L012")Check(Story.Latest("IT_LETTER_OPEN")<0&&Story.GetVar("letter_custody")=="pending","Sealed "+p.id);
+                if(p.id=="A4_06_L013")Check(Story.Latest("IT_LETTER_OPEN")>=0,"D24 authorized");
+                if(p.origin=="A4_03")
+                {
+                    if(p.id=="A4_03_L101"||p.id=="A4_03_L116")Check(portrait.enabled&&portrait.texture.name=="por_dona","Dona "+p.id);
+                    if(p.id=="A4_03_L114")Check(portrait.enabled&&portrait.texture.name=="por_olen","Olen");
+                    if(new[]{"A4_03_L102","A4_03_L103","A4_03_L104"}.Contains(p.id)){
+                        Check(p.id=="A4_03_L"+(PathName=="merit"?"102":PathName=="testimony"?"103":"104"),"Reply "+p.id);
+                        replies++; yield return FullLine("05-Reply");yield return Recover(p.id);
+                    }
+                    if(new[]{"A4_03_L115","A4_03_L007","A4_03_L008","A4_03_L009"}.Contains(p.id)){
+                        beat.Add(p.id);
+                        Check(p.id=="A4_03_L115"||(!portrait.enabled && Story.Latest("IT_EXEC_ACK")<0 && p.stamp.Contains("09:10")),"Before records "+p.id);
+                    }
+                    if(p.id=="A4_03_L007"){
+                        if(PathName=="merit"){
+                            yield return Use(ui+"Auto");yield return Use(ui+"Pause");yield return Use(win+"Load");
+                            yield return Use(win+"Slot3");yield return Use(win+"Confirm");
+                            Check(Node==p.id && !game.LockInProgress && audio.Played.Count(x=>x=="sfx_lock_iron")==1,"Recover from mid-knock pause");
+                        }
+                        if(PathName=="testimony")audio.Mix(.8f,.56f,.8f,.65f);
+                        yield return FullLine("07-Clock");
+                    }
+                }
+                if(p.id=="A5_01_L101"||p.id=="A4_03_L007"||p.id=="A4_03_L115"||p.id.EndsWith("_F101")||
+                   p.id=="A3_03_L102"||p.id=="A1_03_store_F002"||p.id=="A2_05_finish_rescue_F001"||
+                   p.id=="E_M01_L004"||p.id=="A4_01_L003"||p.id=="A4_06_store_letter_F004"||p.id=="A4_06_return_letter_F001")yield return Recover(p.id);
+                if(p.origin=="END_FRAME")Check(!audio.MusicPlaying&&string.IsNullOrEmpty(Story.State.music),"Silent end frame");
+                if(p.origin=="CREDITS")Check(Story.State.music=="mus_after"&&Find(desk+"Roll").GetComponent<TMP_Text>().text==Story.Campaign.credits,"Credit text and music");
                 Check(Story.State.endings.Count==0,"Before terminal "+Node);
                 if(p.id=="A4_01_L002")Check(Story.Latest("IT_PERM_ORDER")<0,"D19 first");
                 if(p.id=="A4_01_L003")Check(Story.State.read.Contains("D19"),"D19 read");
@@ -93,6 +162,10 @@ namespace Gatekeeper.Tests
                         Check(Story.Reading&&Story.State.leaf==1&&Story.OpenEntry.paper=="D27","Restore reader");
                     }
                     while(Story.State.leaf+1<pages.Length)yield return Use(win+"Next");
+                    if(new[]{"D06","D07","D19","D20","D26","D27"}.Contains(Story.OpenEntry.paper)){
+                        Check(Story.State.leaf==pages.Length-1,"Last leaf "+Story.OpenEntry.paper);
+                        yield return Shot("Last-"+Story.OpenEntry.paper);
+                    }
                     yield return Use(win+"ClosePaper");Check(Node==p.id,"No time consumed");
                 }
                 if(p.type=="dialogue")
@@ -102,9 +175,45 @@ namespace Gatekeeper.Tests
                         yield return Use(ui+"Pause");yield return Use(win+"Load");yield return Use(win+"Slot1");yield return Use(win+"Confirm");
                         Check(Node==p.id&&Story.Effects.Count==0&&Story.State.commits.Count(k=>k=="names")==1,"Feedback restore");
                     }
-                    if(p.origin=="END_FRAME")yield return Shot("10-Frame");
-                    yield return Tap(ui+"Advance");
-                    if(Node==p.id)yield return Tap(ui+"Advance");
+                    if(p.origin=="END_FRAME"){
+                        yield return Recover(p.id);
+                        Check(!audio.MusicPlaying,"Silent frame restored");
+                        yield return Shot("10-Frame");
+                    }
+                    if(p.id=="A4_03_L115"&&PathName=="merit"){
+                        yield return Use(ui+"Auto");
+                        while(Node==p.id)yield return null;
+                    }else{
+                        if(p.id=="A4_03_L115"&&PathName=="testimony")audio.Mix(0,0,0,0);
+                        yield return Tap(ui+"Advance");
+                        if(Node==p.id)yield return Tap(ui+"Advance");
+                    }
+                    if(p.id=="A4_03_L115"){
+                        while(game.InTransition)yield return null;
+                        Check(game.LockInProgress && !portrait.enabled && !stage.Find("Narrative/Page").gameObject.activeSelf &&
+                            Find("Narrative/Execution/Clock").GetComponent<TMP_Text>().text.Contains("09:10") &&
+                            !audio.MusicPlaying && audio.Played.Count(s=>s=="sfx_lock_iron")==1,"Single lock group with no page or portrait");
+                        var group=audio.GetComponents<AudioSource>().Single(s=>s.clip&&s.clip.name=="sfx_lock_iron").clip;
+                        Check(Mathf.Abs(group.length-1.50f)<.03f,"One spaced clip "+group.length);
+                        var samples=new float[group.samples*group.channels];
+                        Check(group.GetData(samples,0),"Knock samples");
+                        float Peak(float start,float length)=>samples.Skip((int)(start*group.frequency)*group.channels)
+                            .Take((int)(length*group.frequency)*group.channels).Max(x=>Mathf.Abs(x));
+                        Check(Peak(0,.09f)>.04f && Peak(.31f,.09f)>.04f && Peak(.8f,.09f)>.04f && Peak(.63f,.14f)<.001f,"Three attacks, delayed last");
+                        if(PathName=="copy"){game.RequestSkip();Check(game.LockInProgress,"F8 requested");}
+                        else if(PathName=="testimony")Check(audio.SilentEffects,"Muted clock");
+                        else {
+                            yield return Tap("Narrative/Execution/Pause");
+                            yield return new WaitForSecondsRealtime(1.65f);
+                            yield return Tap(win+"Save");yield return Tap(win+"Slot3");
+                            if(slot3)yield return Tap(win+"Confirm");
+                            slot3=true;
+                            Check(Story.State.once.Count>0 && File.Exists(Path.Combine(game.StoragePath,"slot3.json")),"Save during lock");
+                            Check(game.LockInProgress && Node=="A4_03_L007","Auto held during pause");
+                            yield return Tap(win+"Resume");
+                            yield return Shot("07-Knocks");
+                        }
+                    }
                     yield return Stable();
                     Check(Node!=p.id,"Advanced "+p.id);
                     continue;
@@ -113,12 +222,26 @@ namespace Gatekeeper.Tests
                 var o=Story.Options.FirstOrDefault(c=>select.Contains(c.id))??Story.Options.First();
                 if(p.origin=="A2_03"&&retry++<2)o=Story.Options.Single(c=>c.id=="count_399");
                 if(p.origin=="CREDITS")yield return Shot("11-Credits");
+                if(p.origin=="A5_04"){
+                    Check(Story.Options.Count==1,"Only derived seal");
+                    string auto=Path.Combine(game.StoragePath,"auto.json");
+                    var state=File.ReadAllBytes(auto);var old=Story.Epoch;
+                    Directory.CreateDirectory(auto+".tmp");
+                    yield return Use(desk+o.id);
+                    Check(Node==p.id && Story.Epoch==old && !Story.State.commits.Contains(o.id) && audio.Played.Count==played &&
+                        File.ReadAllBytes(auto).SequenceEqual(state),"Failed autosave, unchanged receipt and sound");
+                    Directory.Move(auto+".tmp",auto+".test-"+Guid.NewGuid().ToString("N"));
+                }
                 var button=Find(desk+o.id).GetComponent<Button>();
                 yield return Tap(desk+o.id);
                 button.onClick.Invoke();
                 yield return Stable();
                 if(o.id!="count_399")Check(Story.State.commits.Count(k=>k==o.id)==1,"One receipt "+o.id);
             }
+            Check(replies==1&&beat.SequenceEqual(new[]{"A4_03_L115","A4_03_L007","A4_03_L008","A4_03_L009"}),"Execution sequence");
+            Check(allCueIds.Distinct().Count()==allCueIds.Count && sealedGroup==1 && audio.Played.Count(x=>x=="sfx_string")== (PathName=="copy"?2:1) &&
+                audio.Played.Count(x=>x=="sfx_lock_iron")==1,"Single tie and knock group");
+            log.Add("CUES "+string.Join(" ",allCueIds));
             Check(Story.Current.type=="ending"&&Story.Current.value==PathName&&Story.State.endings.Count==1,"End "+PathName);
             yield return Shot("12-End");
             yield return Use(win+"Review");

@@ -1,0 +1,6668 @@
+{
+  "schema": "fr413.narrative-ir/1.0",
+  "language": "zh-CN",
+  "title": "断界：四百与十三",
+  "version": "叙事交付1.1",
+  "date": "2026-12-14",
+  "compatibility_note": "这是以v1.0为基线修订的引擎无关叙事中间数据，schema保持fr413.narrative-ir/1.0。现有V0.4由转换器生成campaign.json；本文件不能直接运行或覆盖Unity数据。本次未运行Unity。保留稳定ID、变量、选项条件与结果；新增行使用各源节点L101起及反馈F101起，按数组顺序插入。before_line可锚定本节点主对白或选项反馈的稳定行；具体接入、阶段授权和旧档隔离见完整剧本第24章。",
+  "entry_node": "P00",
+  "terminal_nodes": [
+    "END_SCREEN"
+  ],
+  "state_rules": {
+    "initialization": "新游戏重置variables默认值；不以结局解锁元数据改写故事。",
+    "condition_operators": [
+      "eq",
+      "ne",
+      "all",
+      "any",
+      "not"
+    ],
+    "choice_commit": "先快照校验when及required_reads，再原子写effects与target；禁止双击重复提交；反馈按提交后的变量显示，反馈进度随存档保存。",
+    "read_semantics": "required_reads仍只要求打开正文并收起，不计停留秒数。seen_items/read_documents与剧情变量分开；已读不授予副本。沿用V0.4阶段授权：A4_01_L002后先D19，L003后新令；A4_06_L012本人许可后于L013开放D24。D1交封信不授阅读权。条件文书保留当时快照；D11/D13/D14/D25在相应选择反馈完成后形成结果版本，不要求先读样张。",
+    "time_semantics": "故事时间由节点控制。查物、读文、设置与停顿不消耗世界时间。",
+    "route_priority": "report_mode=testimony始终归证词；否则home/family归副本；否则archive归功绩。ending_id只是此前选择的派生缓存。",
+    "repeat_rule": "稳定页按数组顺序播放，ID数字不表示时序。恢复重建当前状态但不重播已完成的单次演出，不重复选择effects。A2_03纠错仍回选择页，不重播人群和入口动作，不推进时间。",
+    "source_security": "本数据不含作者层十三人生死分配；开发档案不得自动导入玩家线索。"
+  },
+  "variables": {
+    "roster_verified": {
+      "type": "bool",
+      "default": false,
+      "meaning": "逐名点验并在值守簿留有完整姓名；不是仅打开名册。"
+    },
+    "copy_temp": {
+      "type": "bool",
+      "default": false,
+      "meaning": "持有临时令的署时誊副。"
+    },
+    "copy_chain": {
+      "type": "bool",
+      "default": false,
+      "meaning": "保留永久令要项与执行回执的对应誊副。"
+    },
+    "aid_receipt": {
+      "type": "bool",
+      "default": false,
+      "meaning": "朵娜的未结劳酬暂付请求已入册并取得回联。"
+    },
+    "family_reply": {
+      "type": "enum",
+      "values": [
+        "unset",
+        "facts",
+        "assure",
+        "office"
+      ],
+      "default": "unset",
+      "meaning": "首次向朵娜答复的方式；决定后续信任对白及自愿托管可能。"
+    },
+    "petition": {
+      "type": "enum",
+      "values": [
+        "unset",
+        "signed",
+        "routine"
+      ],
+      "default": "unset",
+      "meaning": "复开/勘路申请是否由埃文具名承接、保留退回联。"
+    },
+    "exception_logged": {
+      "type": "bool",
+      "default": false,
+      "meaning": "将未复开单列为尚未完成事项，而非合并进救援总况。"
+    },
+    "noel_consent": {
+      "type": "bool",
+      "default": false,
+      "meaning": "诺尔明确同意在其亲见事实上签名；不可由关系自动推定。"
+    },
+    "refugee_contact": {
+      "type": "bool",
+      "default": false,
+      "meaning": "芮莎取得可直接返询的个人回联，形成实际再访关系。"
+    },
+    "letter_custody": {
+      "type": "enum",
+      "values": [
+        "pending",
+        "return",
+        "archive"
+      ],
+      "default": "pending",
+      "meaning": "D1密封信已交给朵娜本人；此键仅记录D2出示并授权阅读后的带回(return)或自愿再暂存(archive)。pending表示本次处置未选，不表示信一直留在埃文手中。"
+    },
+    "home_consent": {
+      "type": "bool",
+      "default": false,
+      "meaning": "莉娅在两条路线都已知具名陈述可能影响岗位、补贴和官舍；true仅表示另明确同意家中共同保管副本，不表示替埃文决定是否作证。"
+    },
+    "report_mode": {
+      "type": "enum",
+      "values": [
+        "unset",
+        "official",
+        "testimony"
+      ],
+      "default": "unset",
+      "meaning": "第五幕实际成文的报告类别。"
+    },
+    "custody": {
+      "type": "enum",
+      "values": [
+        "unset",
+        "archive",
+        "home",
+        "family"
+      ],
+      "default": "unset",
+      "meaning": "额外工作摘录的真实去处；正本不受影响。"
+    },
+    "ending_id": {
+      "type": "enum",
+      "values": [
+        "unset",
+        "merit",
+        "testimony",
+        "copy"
+      ],
+      "default": "unset",
+      "meaning": "系统依据此前已写入的成文与保管方式派生，不由结束按钮任选。"
+    }
+  },
+  "characters": [
+    {
+      "id": "EVAN",
+      "name": "埃文·里德",
+      "portrait": null
+    },
+    {
+      "id": "CELINE",
+      "name": "赛琳·佩尔",
+      "portrait": "POR_CELINE"
+    },
+    {
+      "id": "MARE",
+      "name": "玛蕾·瓦恩",
+      "portrait": "POR_MARE"
+    },
+    {
+      "id": "LES",
+      "name": "莱斯·维尔",
+      "portrait": null
+    },
+    {
+      "id": "NOEL",
+      "name": "诺尔·赛特",
+      "portrait": "POR_NOEL"
+    },
+    {
+      "id": "RISA",
+      "name": "芮莎·贝恩",
+      "portrait": "POR_RISA"
+    },
+    {
+      "id": "DONA",
+      "name": "朵娜·维尔",
+      "portrait": "POR_DONA"
+    },
+    {
+      "id": "OLEN",
+      "name": "奥伦·凯斯",
+      "portrait": "POR_OLEN"
+    },
+    {
+      "id": "VAAN",
+      "name": "瓦恩",
+      "portrait": null
+    },
+    {
+      "id": "LIA",
+      "name": "莉娅·里德",
+      "portrait": null
+    },
+    {
+      "id": "NIVE",
+      "name": "妮芙·艾丹",
+      "portrait": null
+    },
+    {
+      "id": "HARO",
+      "name": "哈罗·本特",
+      "portrait": null
+    }
+  ],
+  "nodes": [
+    {
+      "id": "P00",
+      "act": 0,
+      "time": "主菜单",
+      "scene": "SALT_DUTY_ROOM",
+      "characters": [],
+      "presentation": [
+        "黑底，细白标题；背景为关闭的文书抽屉局部，不预告闸内人数。",
+        "标题：《断界：四百与十三》；副标题：Fractured Realm: The Four Hundred and the Thirteen。"
+      ],
+      "audio": {
+        "ambience": "AMB_ROOM",
+        "music": null,
+        "sfx": [],
+        "cues": []
+      },
+      "dialogue": [],
+      "choices": [
+        {
+          "id": "start",
+          "label": "开始值守",
+          "target": "A1_01",
+          "effects": {},
+          "feedback": []
+        }
+      ],
+      "inspectables": [],
+      "on_enter": {},
+      "trigger": "由有向边进入；可调查项不推动剧情时间；重复读物不重复发放效果。",
+      "design_note": "继续、设置、退出由既有系统处理；未进入故事前不解锁任何结局。主菜单系统文案见UI表。",
+      "stage": {
+        "background_id": "BG_TITLE",
+        "light_id": "L_DIM",
+        "portrait_id": null,
+        "fade_seconds": 0.35,
+        "portrait_rule": "在场发言者若有立绘可替换当前单立绘；门外/画外/传声口仅字幕，旁白保持；不同时显示两人。"
+      },
+      "required_reads": [],
+      "next_nodes": [
+        "A1_01"
+      ]
+    },
+    {
+      "id": "A1_01",
+      "act": 1,
+      "time": "复桥纪422年春 · 事发当日 08:10",
+      "scene": "SALT_DUTY_ROOM",
+      "characters": [
+        "EVAN",
+        "CELINE"
+      ],
+      "presentation": [
+        "BG_DAY；暖灰晨光；窗开一掌宽，值守桌有墨瓶、水壶和两本簿。",
+        "赛琳立绘出现一次，指向桌角；无镜头移动。"
+      ],
+      "audio": {
+        "ambience": "AMB_ROOM",
+        "music": "MUS_ROUTINE",
+        "sfx": [
+          "SFX_CUP"
+        ],
+        "cues": [
+          {
+            "event": "on_enter",
+            "sfx_id": "SFX_CUP"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "speaker": "赛琳",
+          "text": "先把水喝了。你昨晚把墨瓶当杯子拿过一次。",
+          "id": "A1_01_L001"
+        },
+        {
+          "speaker": "埃文",
+          "text": "没喝下去。",
+          "id": "A1_01_L002"
+        },
+        {
+          "speaker": "赛琳",
+          "text": "所以我今天才敢把笔交给你。",
+          "id": "A1_01_L003"
+        },
+        {
+          "speaker": "旁白",
+          "text": "交班簿被杯底压住。封面写着：盐闸军务值守室。",
+          "id": "A1_01_L004"
+        },
+        {
+          "speaker": "赛琳",
+          "text": "桥上归桥务，里头归工务。有人来问，你先记他叫什么，再问他找谁。",
+          "id": "A1_01_L005"
+        },
+        {
+          "speaker": "埃文",
+          "text": "第几次教我了？",
+          "id": "A1_01_L006"
+        },
+        {
+          "speaker": "赛琳",
+          "text": "每次教新兵，我就顺带再教你一次。省口水。",
+          "id": "A1_01_L007"
+        },
+        {
+          "speaker": "赛琳",
+          "text": "新班表在底下。夜班还是你的。家里那副缝架，攒够了没有？",
+          "id": "A1_01_L101"
+        },
+        {
+          "speaker": "埃文",
+          "text": "再攒两旬。莉娅量过北棚那间小屋，放得下。",
+          "id": "A1_01_L102"
+        },
+        {
+          "speaker": "赛琳",
+          "text": "班表先别拿杯子压。",
+          "id": "A1_01_L103"
+        }
+      ],
+      "choices": [
+        {
+          "id": "open_shift",
+          "label": "移开杯子，翻开今天的值守簿",
+          "target": "A1_02",
+          "effects": {},
+          "feedback": [
+            {
+              "speaker": "旁白",
+              "text": "湿圆印留在昨天那页的边上，没有盖住任何名字。",
+              "id": "A1_01_open_shift_F001"
+            }
+          ]
+        }
+      ],
+      "inspectables": [
+        "IT_DUTY",
+        "IT_HOME_NOTE",
+        "IT_CUP"
+      ],
+      "on_enter": {},
+      "trigger": "由有向边进入；可调查项不推动剧情时间；重复读物不重复发放效果。",
+      "design_note": "官舍与夜班补贴在故事开头就支持一家人的计划。主要家庭事实放进必经对话，便笺补足女儿与莉娅的日常；不以必须查阅可选便笺换取理解终局的资格。",
+      "stage": {
+        "background_id": "BG_ROOM",
+        "light_id": "L_DAY",
+        "portrait_id": "POR_CELINE",
+        "fade_seconds": 0.35,
+        "portrait_rule": "在场发言者若有立绘可替换当前单立绘；门外/画外/传声口仅字幕，旁白保持；不同时显示两人。"
+      },
+      "required_reads": [],
+      "next_nodes": [
+        "A1_02"
+      ]
+    },
+    {
+      "id": "A1_02",
+      "act": 1,
+      "time": "D1 08:25",
+      "scene": "SALT_DUTY_ROOM",
+      "characters": [
+        "EVAN",
+        "MARE",
+        "LES",
+        "NOEL",
+        "NIVE",
+        "HARO"
+      ],
+      "presentation": [
+        "玛蕾立绘，工具袋挂在一边；莱斯只在门外发言。",
+        "桌面增加工班单和十三枚入闸木牌；不制作拖拽或逐人立绘。"
+      ],
+      "audio": {
+        "ambience": "AMB_ROOM",
+        "music": "MUS_ROUTINE",
+        "sfx": [
+          "SFX_WOOD_TAGS"
+        ],
+        "cues": [
+          {
+            "event": "on_enter",
+            "sfx_id": "SFX_WOOD_TAGS"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "speaker": "莱斯（门外）",
+          "text": "十三个。最小的不是少收一份工钱的意思，先说好。",
+          "id": "A1_02_L001"
+        },
+        {
+          "speaker": "玛蕾",
+          "text": "他说艾珂。人还在后面系鞋。",
+          "id": "A1_02_L002"
+        },
+        {
+          "speaker": "诺尔",
+          "text": "名册上是十二个签名。",
+          "id": "A1_02_L003"
+        },
+        {
+          "speaker": "玛蕾",
+          "text": "佩塔的手裂了。那枚拇指印也算一个人。",
+          "id": "A1_02_L004"
+        },
+        {
+          "speaker": "埃文",
+          "text": "今天做什么？",
+          "id": "A1_02_L005"
+        },
+        {
+          "speaker": "玛蕾",
+          "text": "三号廊的接框和灯管。上回谁把长螺钉当短的用，今天谁拆。",
+          "id": "A1_02_L006"
+        },
+        {
+          "speaker": "莱斯（门外）",
+          "text": "我拆。我都说第三遍了。",
+          "id": "A1_02_L007"
+        },
+        {
+          "speaker": "玛蕾",
+          "text": "我只是喜欢听你说。",
+          "id": "A1_02_L008"
+        },
+        {
+          "speaker": "旁白",
+          "text": "她把名单翻到背面，替没有写在格子里的拇指印画了个框。",
+          "id": "A1_02_L009"
+        },
+        {
+          "speaker": "妮芙（门外）",
+          "text": "哈罗，昨晚那四枚铜子。",
+          "id": "A1_02_L101"
+        },
+        {
+          "speaker": "哈罗（门外）",
+          "text": "先欠着。下班我请你吃。",
+          "id": "A1_02_L102"
+        },
+        {
+          "speaker": "妮芙（门外）",
+          "text": "先还我。吃什么我自己挑。",
+          "id": "A1_02_L103"
+        },
+        {
+          "speaker": "哈罗（门外）",
+          "text": "两枚。还有两枚在换下的裤子里。",
+          "id": "A1_02_L104"
+        },
+        {
+          "speaker": "妮芙（门外）",
+          "text": "每次欠钱，你就换裤子。",
+          "id": "A1_02_L105"
+        }
+      ],
+      "choices": [
+        {
+          "id": "names",
+          "label": "逐名点验，把姓名誊在值守簿留底",
+          "target": "A1_03",
+          "effects": {
+            "roster_verified": true
+          },
+          "feedback": [
+            {
+              "speaker": "埃文",
+              "text": "柯林·德洛。尾字是洛，工单上抄成了罗。",
+              "id": "A1_02_names_F001"
+            },
+            {
+              "speaker": "莱斯（门外）",
+              "text": "他昨天自己也签错了。你帮他改，别扣他工钱。",
+              "id": "A1_02_names_F002"
+            },
+            {
+              "speaker": "旁白",
+              "text": "你接着念到妮芙、哈罗，把其余名字也逐行誊完。莱斯带走工务正单，本室留下十三人的姓名。",
+              "id": "A1_02_names_F003"
+            }
+          ]
+        },
+        {
+          "id": "tokens",
+          "label": "核足十三枚入闸牌，按工单编号登记总数",
+          "target": "A1_03",
+          "effects": {
+            "roster_verified": false
+          },
+          "feedback": [
+            {
+              "speaker": "埃文",
+              "text": "十三人。工单三—一七，随班名册由莱斯带回。",
+              "id": "A1_02_tokens_F001"
+            },
+            {
+              "speaker": "莱斯（门外）",
+              "text": "成。够我报工钱就行。",
+              "id": "A1_02_tokens_F002"
+            },
+            {
+              "speaker": "旁白",
+              "text": "你记下工单号和十三人。门外，妮芙让哈罗把那两枚先交出来。本地留底没有逐名誊写。",
+              "id": "A1_02_tokens_F003"
+            }
+          ]
+        }
+      ],
+      "inspectables": [
+        "IT_ROSTER",
+        "IT_TAGS"
+      ],
+      "on_enter": {},
+      "trigger": "由有向边进入；可调查项不推动剧情时间；重复读物不重复发放效果。",
+      "design_note": "两种点验均不漏人。妮芙讨回私借、哈罗还一半，建立同事间的小摩擦；不会因这些性格缺点改变任何工人的生命权利。画外字幕使用既有系统，不加立绘。",
+      "stage": {
+        "background_id": "BG_ROOM",
+        "light_id": "L_DAY",
+        "portrait_id": "POR_MARE",
+        "fade_seconds": 0.35,
+        "portrait_rule": "在场发言者若有立绘可替换当前单立绘；门外/画外/传声口仅字幕，旁白保持；不同时显示两人。"
+      },
+      "required_reads": [
+        "D03"
+      ],
+      "next_nodes": [
+        "A1_03"
+      ]
+    },
+    {
+      "id": "A1_03",
+      "act": 1,
+      "time": "D1 08:35",
+      "scene": "SALT_DUTY_ROOM",
+      "characters": [
+        "EVAN",
+        "MARE",
+        "LES",
+        "NIVE",
+        "HARO"
+      ],
+      "presentation": [
+        "玛蕾低头整理工具袋；密封信先置于桌上，store提交后才合入干燥抽屉。",
+        "妮芙与哈罗的门外动静由反馈文字表现，无新增语音、硬币或工具动画。"
+      ],
+      "audio": {
+        "ambience": "AMB_ROOM",
+        "music": "MUS_ROUTINE",
+        "sfx": [
+          "SFX_DRAWER"
+        ],
+        "cues": [
+          {
+            "event": "before_line",
+            "sfx_id": "SFX_DRAWER",
+            "line_id": "A1_03_store_F002"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "speaker": "莱斯（门外）",
+          "text": "这个替我留一下。朵娜来就交给她本人，别让跑腿的捎。",
+          "id": "A1_03_L001"
+        },
+        {
+          "speaker": "埃文",
+          "text": "不带回家？",
+          "id": "A1_03_L002"
+        },
+        {
+          "speaker": "莱斯（门外）",
+          "text": "我一带回家，就会先拿它垫桌脚，然后忘了。",
+          "id": "A1_03_L003"
+        },
+        {
+          "speaker": "玛蕾",
+          "text": "他写了四遍。最好别让杯子碰到。",
+          "id": "A1_03_L004"
+        },
+        {
+          "speaker": "埃文",
+          "text": "有什么要转告的？",
+          "id": "A1_03_L005"
+        },
+        {
+          "speaker": "莱斯（门外）",
+          "text": "没有。她看了会来找我吵。那就让她来。",
+          "id": "A1_03_L006"
+        },
+        {
+          "speaker": "旁白",
+          "text": "信封上写着“给朵娜”，下面又写了一遍她的姓。",
+          "id": "A1_03_L007"
+        },
+        {
+          "speaker": "玛蕾",
+          "text": "你家芙那把小椅子，松的是横档，不是腿。别再把腿锯短了。",
+          "id": "A1_03_L008"
+        },
+        {
+          "speaker": "埃文",
+          "text": "我就锯过一回。",
+          "id": "A1_03_L009"
+        },
+        {
+          "speaker": "玛蕾",
+          "text": "现在它有三条一回的腿。下班我带两颗短钉来。",
+          "id": "A1_03_L010"
+        }
+      ],
+      "choices": [
+        {
+          "id": "store",
+          "label": "登记代存私信，合上抽屉",
+          "target": "A1_04",
+          "effects": {},
+          "feedback": [
+            {
+              "speaker": "埃文",
+              "text": "给朵娜本人。记下了。",
+              "id": "A1_03_store_F001"
+            },
+            {
+              "speaker": "旁白",
+              "text": "你合上抽屉。门外的人开始分工具袋，妮芙报着灯管的数，哈罗嫌她连这个也数两遍。",
+              "id": "A1_03_store_F002"
+            }
+          ]
+        }
+      ],
+      "inspectables": [
+        "IT_LETTER_SEALED",
+        "IT_CHAIR_SKETCH"
+      ],
+      "on_enter": {},
+      "trigger": "由有向边进入；可调查项不推动剧情时间；重复读物不重复发放效果。",
+      "design_note": "信不是遗书和线索钥匙。日常幽默建立玛蕾手艺与独立人格；不使用原作后来识别用的反绕补缝实物。",
+      "stage": {
+        "background_id": "BG_ROOM",
+        "light_id": "L_DAY",
+        "portrait_id": "POR_MARE",
+        "fade_seconds": 0.35,
+        "portrait_rule": "在场发言者若有立绘可替换当前单立绘；门外/画外/传声口仅字幕，旁白保持；不同时显示两人。"
+      },
+      "required_reads": [],
+      "next_nodes": [
+        "A1_04"
+      ]
+    },
+    {
+      "id": "A1_04",
+      "act": 1,
+      "time": "D1 09:05",
+      "scene": "SALT_DUTY_ROOM",
+      "characters": [
+        "EVAN",
+        "NOEL",
+        "CELINE"
+      ],
+      "presentation": [
+        "诺尔立绘；把一张空白通行回联拿反，自己发觉后转正。"
+      ],
+      "audio": {
+        "ambience": "AMB_ROOM",
+        "music": "MUS_ROUTINE",
+        "sfx": [
+          "SFX_PAPER"
+        ],
+        "cues": [
+          {
+            "event": "on_enter",
+            "sfx_id": "SFX_PAPER"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "speaker": "诺尔",
+          "text": "没带工牌的人，要等队长回来吗？",
+          "id": "A1_04_L001"
+        },
+        {
+          "speaker": "赛琳",
+          "text": "平时查保人。逃难时先查人数、伤员和去处，证件后补。翻到黄边那页。",
+          "id": "A1_04_L002"
+        },
+        {
+          "speaker": "诺尔",
+          "text": "我娘把家里的契纸缝在衣里，睡觉也不解。",
+          "id": "A1_04_L003"
+        },
+        {
+          "speaker": "埃文",
+          "text": "我四岁过桥时，只有我爹的一只鞋。登记的人在纸上画了三口人，让我们先进棚。",
+          "id": "A1_04_L004"
+        },
+        {
+          "speaker": "诺尔",
+          "text": "你记得那么小的事？",
+          "id": "A1_04_L005"
+        },
+        {
+          "speaker": "埃文",
+          "text": "那鞋后来一直塞在门边。我爹说，等有自己的钥匙就扔。拿到官舍钥匙那天，他还来摸过那把钥匙。",
+          "id": "A1_04_L006"
+        },
+        {
+          "speaker": "赛琳",
+          "text": "所以不是所有空格都得填满才准人过。也不是准人过了，后面就不用填。",
+          "id": "A1_04_L007"
+        }
+      ],
+      "choices": [
+        {
+          "id": "take_post",
+          "label": "把临时通行页放到手边，继续值守",
+          "target": "A2_01",
+          "effects": {},
+          "feedback": [
+            {
+              "speaker": "旁白",
+              "text": "午前的几张工料单依次入簿。水壶空了一次，又被添满。",
+              "id": "A1_04_take_post_F001"
+            }
+          ]
+        }
+      ],
+      "inspectables": [
+        "IT_PASS_RULE",
+        "IT_HOME_NOTE"
+      ],
+      "on_enter": {},
+      "trigger": "由有向边进入；可调查项不推动剧情时间；重复读物不重复发放效果。",
+      "design_note": "以制度曾有效救助埃文支撑其信任。黑屏显时推进到11:25，无现实倒计时。",
+      "stage": {
+        "background_id": "BG_ROOM",
+        "light_id": "L_DAY",
+        "portrait_id": "POR_NOEL",
+        "fade_seconds": 0.35,
+        "portrait_rule": "在场发言者若有立绘可替换当前单立绘；门外/画外/传声口仅字幕，旁白保持；不同时显示两人。"
+      },
+      "required_reads": [],
+      "next_nodes": [
+        "A2_01"
+      ]
+    },
+    {
+      "id": "A2_01",
+      "act": 2,
+      "time": "D1 11:25",
+      "scene": "SALT_DUTY_ROOM",
+      "characters": [
+        "EVAN",
+        "NOEL",
+        "RISA"
+      ],
+      "presentation": [
+        "BG_DAY转为略暗；窗外脚步由零散变密；芮莎立绘湿肩、扶着一只空担架把手。",
+        "门外跑动与人声不配大规模人群动画。"
+      ],
+      "audio": {
+        "ambience": "AMB_CROWD",
+        "music": null,
+        "sfx": [
+          "SFX_RUN",
+          "SFX_BELL_SHORT"
+        ],
+        "cues": [
+          {
+            "event": "on_enter",
+            "sfx_id": "SFX_RUN"
+          },
+          {
+            "event": "on_enter",
+            "sfx_id": "SFX_BELL_SHORT"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "speaker": "诺尔",
+          "text": "向源渡口退下来了。桥头报四百，后面有追兵。",
+          "id": "A2_01_L001"
+        },
+        {
+          "speaker": "芮莎",
+          "text": "这是最后一队的领行牌。担架上那人叫乌曼，不是我家里人，别把他并进我户里。",
+          "id": "A2_01_L002"
+        },
+        {
+          "speaker": "埃文",
+          "text": "你家几口？",
+          "id": "A2_01_L003"
+        },
+        {
+          "speaker": "芮莎",
+          "text": "我和米菈。她在后面帮忙。十五岁，个子高，别让她扛最前头。",
+          "id": "A2_01_L004"
+        },
+        {
+          "speaker": "诺尔",
+          "text": "她说自己十七。",
+          "id": "A2_01_L005"
+        },
+        {
+          "speaker": "芮莎",
+          "text": "那就问她去年说自己几岁。",
+          "id": "A2_01_L006"
+        },
+        {
+          "speaker": "旁白",
+          "text": "她抹了把袖口，把领行牌朝向你。手背上有没洗净的白色皂垢。",
+          "id": "A2_01_L007"
+        }
+      ],
+      "choices": [
+        {
+          "id": "temporary_pass",
+          "label": "按临时身验登记两口人，先发通行回联",
+          "target": "A2_02",
+          "effects": {},
+          "feedback": [
+            {
+              "speaker": "埃文",
+              "text": "名字我听清了。担架另记，孩子算进本队。",
+              "id": "A2_01_temporary_pass_F001"
+            },
+            {
+              "speaker": "芮莎",
+              "text": "好。她要回来找我，让她看这张。",
+              "id": "A2_01_temporary_pass_F002"
+            }
+          ]
+        }
+      ],
+      "inspectables": [
+        "IT_PASS_RULE"
+      ],
+      "on_enter": {},
+      "trigger": "由有向边进入；可调查项不推动剧情时间；重复读物不重复发放效果。",
+      "design_note": "救援按既有临时规程必经，不设置把难民堵死以测试善恶的假分支。",
+      "stage": {
+        "background_id": "BG_ROOM",
+        "light_id": "L_DAY",
+        "portrait_id": "POR_RISA",
+        "fade_seconds": 0.35,
+        "portrait_rule": "在场发言者若有立绘可替换当前单立绘；门外/画外/传声口仅字幕，旁白保持；不同时显示两人。"
+      },
+      "required_reads": [],
+      "next_nodes": [
+        "A2_02"
+      ]
+    },
+    {
+      "id": "A2_02",
+      "act": 2,
+      "time": "D1 11:36—11:40",
+      "scene": "SALT_DUTY_ROOM",
+      "characters": [
+        "EVAN",
+        "VAAN",
+        "OLEN",
+        "MARE"
+      ],
+      "presentation": [
+        "画面始终在值守室；瓦恩的临时令被从门外递到桌面；不显示可操纵的闸柄。",
+        "玛蕾由工务传声口传来声音，不显示内侧景象。瓦恩亲自走向外侧操作位只由脚步和台词表示。"
+      ],
+      "audio": {
+        "ambience": "AMB_CROWD",
+        "music": null,
+        "sfx": [
+          "SFX_PAPER",
+          "SFX_GATE_TEMP"
+        ],
+        "cues": [
+          {
+            "event": "on_enter",
+            "sfx_id": "SFX_PAPER"
+          },
+          {
+            "event": "before_line",
+            "sfx_id": "SFX_GATE_TEMP",
+            "line_id": "A2_02_L007"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "speaker": "瓦恩（门外）",
+          "text": "桥务副官瓦恩。第三维修闸临时关闭，由我操作。请复诵时间。",
+          "id": "A2_02_L001"
+        },
+        {
+          "speaker": "埃文",
+          "text": "十一时四十。目标十五时四十复开，保障至十七时四十。",
+          "id": "A2_02_L002"
+        },
+        {
+          "speaker": "瓦恩（门外）",
+          "text": "对。桥过完还要卸载和复位，不能直接掀闸。内侧十三人，气、水、灯都已验过。",
+          "id": "A2_02_L003"
+        },
+        {
+          "speaker": "玛蕾（传声口）",
+          "text": "工班收到了。阿伊，灯管接好了。你把左手换下来，别又硬扳。",
+          "id": "A2_02_L004"
+        },
+        {
+          "speaker": "瓦恩（门外）",
+          "text": "我记着。比保障刻线早两个时。",
+          "id": "A2_02_L005"
+        },
+        {
+          "speaker": "奥伦（门外）",
+          "text": "两端应答齐。桥队走。复开的班不要撤，过完人还要干活。",
+          "id": "A2_02_L006"
+        },
+        {
+          "speaker": "旁白",
+          "text": "铁链均匀走过滑轮。没有撞击，只有最后一声重物落稳的低响。",
+          "id": "A2_02_L007"
+        },
+        {
+          "speaker": "埃文",
+          "text": "十一时四十，临时关闭已执行。",
+          "id": "A2_02_L008"
+        }
+      ],
+      "choices": [
+        {
+          "id": "copy_order",
+          "label": "把保障条件和复开时间誊成一份留底",
+          "target": "A2_03",
+          "effects": {
+            "copy_temp": true
+          },
+          "feedback": [
+            {
+              "speaker": "旁白",
+              "text": "你注明“据瓦恩署时临时令誊录”，签下自己的名字。",
+              "id": "A2_02_copy_order_F001"
+            },
+            {
+              "speaker": "埃文",
+              "text": "原件请桥务副官留存。这张跟值守簿走。",
+              "id": "A2_02_copy_order_F002"
+            }
+          ]
+        },
+        {
+          "id": "log_order",
+          "label": "只在流水簿登记令号与时刻，转去整理过桥批单",
+          "target": "A2_03",
+          "effects": {
+            "copy_temp": false
+          },
+          "feedback": [
+            {
+              "speaker": "旁白",
+              "text": "流水簿记下两个时刻与令号；完整条件仍留在瓦恩持有的原件上。",
+              "id": "A2_02_log_order_F001"
+            },
+            {
+              "speaker": "埃文",
+              "text": "原令请桥务副官留存。最后一队的批单拿给我。",
+              "id": "A2_02_log_order_F002"
+            }
+          ]
+        }
+      ],
+      "inspectables": [
+        "IT_TEMP_ORDER",
+        "IT_SAFETY_CARD"
+      ],
+      "on_enter": {},
+      "trigger": "由有向边进入；可调查项不推动剧情时间；重复读物不重复发放效果。",
+      "design_note": "瓦恩有合理、已检验的救援安排，不能让玩家决定关闭与否。六小时不是按真实游玩时间运行。保留原件归属。",
+      "stage": {
+        "background_id": "BG_ROOM",
+        "light_id": "L_DAY",
+        "portrait_id": null,
+        "fade_seconds": 0.35,
+        "portrait_rule": "在场发言者若有立绘可替换当前单立绘；门外/画外/传声口仅字幕，旁白保持；不同时显示两人。"
+      },
+      "required_reads": [
+        "D06",
+        "D07"
+      ],
+      "next_nodes": [
+        "A2_03"
+      ]
+    },
+    {
+      "id": "A2_03",
+      "act": 2,
+      "time": "D1 13:10",
+      "scene": "SALT_DUTY_ROOM",
+      "characters": [
+        "EVAN",
+        "NOEL",
+        "RISA"
+      ],
+      "presentation": [
+        "BG_DAY变亮一点；嘈杂脚步逐渐远去；四张批单在阅读界面逐项列出。"
+      ],
+      "audio": {
+        "ambience": "AMB_CROWD_FADE",
+        "music": null,
+        "sfx": [
+          "SFX_PAPER"
+        ],
+        "cues": [
+          {
+            "event": "on_enter",
+            "sfx_id": "SFX_PAPER"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "speaker": "诺尔",
+          "text": "第一队一百零六，第二队九十四，第三队一百二十八。最后一队七十一张牌。",
+          "id": "A2_03_L001"
+        },
+        {
+          "speaker": "芮莎",
+          "text": "最后一个孩子在她爹外衣里。领牌的时候睡着了，没另拿。",
+          "id": "A2_03_L002"
+        },
+        {
+          "speaker": "诺尔",
+          "text": "我抱过他。差点把他爹也算两回。",
+          "id": "A2_03_L003"
+        },
+        {
+          "speaker": "埃文",
+          "text": "到这边的人数要和牌数分开。",
+          "id": "A2_03_L004"
+        }
+      ],
+      "choices": [
+        {
+          "id": "count_400",
+          "label": "实到四百人；末队七十二人、七十一张牌",
+          "target": "A2_04",
+          "effects": {},
+          "feedback": [
+            {
+              "speaker": "埃文",
+              "text": "四百。两边领队都到，担架也到。",
+              "id": "A2_03_count_400_F001"
+            },
+            {
+              "speaker": "诺尔",
+              "text": "桥头说没落下人。",
+              "id": "A2_03_count_400_F002"
+            },
+            {
+              "speaker": "旁白",
+              "text": "芮莎松开担架把手，揉了很久的手掌才慢慢张开。",
+              "id": "A2_03_count_400_F003"
+            }
+          ]
+        },
+        {
+          "id": "count_399",
+          "label": "先按牌数填三百九十九",
+          "target": "A2_03",
+          "effects": {},
+          "feedback": [
+            {
+              "speaker": "诺尔",
+              "text": "等一下。怀里的孩子还没进这格。",
+              "id": "A2_03_count_399_F001"
+            },
+            {
+              "speaker": "埃文",
+              "text": "嗯，改人数，别改牌数。",
+              "id": "A2_03_count_399_F002"
+            }
+          ]
+        }
+      ],
+      "inspectables": [
+        "IT_BATCHES"
+      ],
+      "on_enter": {},
+      "trigger": "由有向边进入；可调查项不推动剧情时间；重复读物不重复发放效果。",
+      "design_note": "一次可纠正的实际核数。错误不让四百变成三百九十九、不扣分、不消耗世界时间。重复节点不重播外部过桥。",
+      "stage": {
+        "background_id": "BG_ROOM",
+        "light_id": "L_DAY",
+        "portrait_id": "POR_NOEL",
+        "fade_seconds": 0.35,
+        "portrait_rule": "在场发言者若有立绘可替换当前单立绘；门外/画外/传声口仅字幕，旁白保持；不同时显示两人。"
+      },
+      "required_reads": [
+        "D05"
+      ],
+      "next_nodes": [
+        "A2_04",
+        "A2_03"
+      ]
+    },
+    {
+      "id": "A2_04",
+      "act": 2,
+      "time": "D1 13:15",
+      "scene": "SALT_DUTY_ROOM",
+      "characters": [
+        "EVAN",
+        "RISA",
+        "NOEL"
+      ],
+      "presentation": [
+        "芮莎第一次把湿外套解开。背景有人笑，笑声很短，像终于敢喘气。"
+      ],
+      "audio": {
+        "ambience": "AMB_ROOM_AFTER_CROWD",
+        "music": "MUS_ARRIVAL",
+        "sfx": [
+          "SFX_CUP"
+        ],
+        "cues": [
+          {
+            "event": "on_enter",
+            "sfx_id": "SFX_CUP"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "speaker": "芮莎",
+          "text": "有热水吗？不是喝。米菈手上全是血，洗不掉，她怕是自己的。",
+          "id": "A2_04_L001"
+        },
+        {
+          "speaker": "埃文",
+          "text": "那壶还温。柜里有布。",
+          "id": "A2_04_L002"
+        },
+        {
+          "speaker": "芮莎",
+          "text": "我会做皂。给我一个锅，能换几顿吃的。",
+          "id": "A2_04_L003"
+        },
+        {
+          "speaker": "诺尔",
+          "text": "营里有锅。就是里面已经有饭。",
+          "id": "A2_04_L004"
+        },
+        {
+          "speaker": "芮莎",
+          "text": "那先别拿来做皂。",
+          "id": "A2_04_L005"
+        },
+        {
+          "speaker": "旁白",
+          "text": "诺尔笑出声，又捂住嘴。芮莎也笑了。",
+          "id": "A2_04_L006"
+        },
+        {
+          "speaker": "埃文",
+          "text": "北棚按领队收人。需要工活的话，登记栏在回联背面。",
+          "id": "A2_04_L007"
+        }
+      ],
+      "choices": [
+        {
+          "id": "named_contact",
+          "label": "替她补一张具名回联，留下值守室返询栏",
+          "target": "A2_05",
+          "effects": {
+            "refugee_contact": true
+          },
+          "feedback": [
+            {
+              "speaker": "埃文",
+              "text": "芮莎·贝恩，两人；皂工。找不到工棚，就拿这半张回来。",
+              "id": "A2_04_named_contact_F001"
+            },
+            {
+              "speaker": "芮莎",
+              "text": "不是让你替我找活。你告诉我哪儿收人就行。",
+              "id": "A2_04_named_contact_F002"
+            },
+            {
+              "speaker": "埃文",
+              "text": "明白。",
+              "id": "A2_04_named_contact_F003"
+            }
+          ]
+        },
+        {
+          "id": "group_contact",
+          "label": "按整批安置交给领队，说明明早的工活登记地点",
+          "target": "A2_05",
+          "effects": {
+            "refugee_contact": false
+          },
+          "feedback": [
+            {
+              "speaker": "埃文",
+              "text": "你们这队的住宿票由领队一起领。明早去北棚外的工活桌，别排粮队。",
+              "id": "A2_04_group_contact_F001"
+            },
+            {
+              "speaker": "芮莎",
+              "text": "好。我把米菈找着，今天不让她再抬了。",
+              "id": "A2_04_group_contact_F002"
+            }
+          ]
+        }
+      ],
+      "inspectables": [
+        "IT_SETTLEMENT"
+      ],
+      "on_enter": {},
+      "trigger": "由有向边进入；可调查项不推动剧情时间；重复读物不重复发放效果。",
+      "design_note": "两种安置均有效。具名回联决定她后来能直接返回联系；没有回联不等于难民失去住宿。",
+      "stage": {
+        "background_id": "BG_ROOM",
+        "light_id": "L_DAY",
+        "portrait_id": "POR_RISA",
+        "fade_seconds": 0.35,
+        "portrait_rule": "在场发言者若有立绘可替换当前单立绘；门外/画外/传声口仅字幕，旁白保持；不同时显示两人。"
+      },
+      "required_reads": [],
+      "next_nodes": [
+        "A2_05"
+      ]
+    },
+    {
+      "id": "A2_05",
+      "act": 2,
+      "time": "D1 13:25",
+      "scene": "SALT_DUTY_ROOM",
+      "characters": [
+        "EVAN",
+        "CELINE",
+        "VAAN"
+      ],
+      "presentation": [
+        "桌面盖上“实到四百”的确认页；光照保持温暖，不立即配恐怖音。"
+      ],
+      "audio": {
+        "ambience": "AMB_ROOM_AFTER_CROWD",
+        "music": "MUS_ARRIVAL",
+        "sfx": [
+          "SFX_STAMP"
+        ],
+        "cues": [
+          {
+            "event": "before_line",
+            "sfx_id": "SFX_STAMP",
+            "line_id": "A2_05_finish_rescue_F001"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "speaker": "赛琳",
+          "text": "这一页可以签。两边都核过了。",
+          "id": "A2_05_L001"
+        },
+        {
+          "speaker": "埃文",
+          "text": "四百人，已过桥。",
+          "id": "A2_05_L002"
+        },
+        {
+          "speaker": "瓦恩（门外）",
+          "text": "收到。桥面清完了，卸载班现在进去，按原时刻准备复开。",
+          "id": "A2_05_L003"
+        },
+        {
+          "speaker": "埃文",
+          "text": "里头的人呢？",
+          "id": "A2_05_L004"
+        },
+        {
+          "speaker": "瓦恩（门外）",
+          "text": "还在作业段。我去盯复位。玛蕾说晚点要来找两颗钉子。",
+          "id": "A2_05_L005"
+        },
+        {
+          "speaker": "赛琳",
+          "text": "你先吃一口。今天至少有四百个人能在这边吃。",
+          "id": "A2_05_L006"
+        },
+        {
+          "speaker": "旁白",
+          "text": "你掰下一角面饼。它已经凉了，咬起来还是甜的。",
+          "id": "A2_05_L007"
+        }
+      ],
+      "choices": [
+        {
+          "id": "finish_rescue",
+          "label": "签下过桥确认，把复开栏留在桌面",
+          "target": "A3_01",
+          "effects": {},
+          "feedback": [
+            {
+              "speaker": "旁白",
+              "text": "纸页下沿没有被墨填满。那里还留着另一班工作的时间。",
+              "id": "A2_05_finish_rescue_F001"
+            }
+          ]
+        }
+      ],
+      "inspectables": [
+        "IT_RESCUE_ACK",
+        "IT_TEMP_ORDER"
+      ],
+      "on_enter": {},
+      "trigger": "由有向边进入；可调查项不推动剧情时间；重复读物不重复发放效果。",
+      "design_note": "第二幕确实以救援成功告一段落；主题不能通过取消或讽刺四百人获救来成立。13:25至14:50准备一直在做。",
+      "stage": {
+        "background_id": "BG_ROOM",
+        "light_id": "L_DAY",
+        "portrait_id": "POR_CELINE",
+        "fade_seconds": 0.35,
+        "portrait_rule": "在场发言者若有立绘可替换当前单立绘；门外/画外/传声口仅字幕，旁白保持；不同时显示两人。"
+      },
+      "required_reads": [],
+      "next_nodes": [
+        "A3_01"
+      ]
+    },
+    {
+      "id": "A3_01",
+      "act": 3,
+      "time": "D1 14:50—15:40",
+      "scene": "SALT_DUTY_ROOM",
+      "characters": [
+        "EVAN",
+        "NOEL",
+        "VAAN",
+        "CELINE"
+      ],
+      "presentation": [
+        "一张沾灰的报修片压上复开栏；光转为阴天。",
+        "通过黑屏两行时刻推进：14:50 支护架受损；15:40 原定复开时刻。不得用等候倒数。"
+      ],
+      "audio": {
+        "ambience": "AMB_WIND",
+        "music": null,
+        "sfx": [
+          "SFX_DISTANT_IMPACT",
+          "SFX_PAPER"
+        ],
+        "cues": [
+          {
+            "event": "on_enter",
+            "sfx_id": "SFX_DISTANT_IMPACT"
+          },
+          {
+            "event": "on_enter",
+            "sfx_id": "SFX_PAPER"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "speaker": "诺尔",
+          "text": "从桥下来的。卸载已经做了一半，东侧落梁把新架子压偏了。",
+          "id": "A3_01_L001"
+        },
+        {
+          "speaker": "埃文",
+          "text": "桥面没人了，还不能开？",
+          "id": "A3_01_L002"
+        },
+        {
+          "speaker": "瓦恩（门外）",
+          "text": "闭闸时桥基由锁座承力。得先把独立支护补上，才能松锁。现在硬开，桥墩会往工廊里错。",
+          "id": "A3_01_L003"
+        },
+        {
+          "speaker": "埃文",
+          "text": "用谁补？",
+          "id": "A3_01_L004"
+        },
+        {
+          "speaker": "瓦恩（门外）",
+          "text": "我和两名工兵在下面守锁座。初报还要四名卸载工，支护缺几人得勘过再定。那队工务现在搭伤员渡架，还得另派掩护。",
+          "id": "A3_01_L005"
+        },
+        {
+          "speaker": "赛琳",
+          "text": "我把调工请求再送一回。",
+          "id": "A3_01_L006"
+        },
+        {
+          "speaker": "瓦恩（门外）",
+          "text": "要回执。不要只让那边说听见了。",
+          "id": "A3_01_L007"
+        },
+        {
+          "speaker": "旁白",
+          "text": "十五时四十。你把出班簿翻到空页。门外有人问木料卸在哪儿，你照常答了；没有人来领出班牌。",
+          "id": "A3_01_L008"
+        }
+      ],
+      "choices": [
+        {
+          "id": "separate_failure",
+          "label": "另开一栏：十三人的返回还没有完成",
+          "target": "A3_02",
+          "effects": {
+            "exception_logged": true
+          },
+          "feedback": [
+            {
+              "speaker": "埃文",
+              "text": "“难民通行完成；工班返回未完成。”分开写。",
+              "id": "A3_01_separate_failure_F001"
+            },
+            {
+              "speaker": "赛琳",
+              "text": "这页要连同未结事项送上去。你知道吗？",
+              "id": "A3_01_separate_failure_F002"
+            },
+            {
+              "speaker": "埃文",
+              "text": "知道。",
+              "id": "A3_01_separate_failure_F003"
+            }
+          ]
+        },
+        {
+          "id": "general_delay",
+          "label": "记作战损延后，留下报修号供下一班追查",
+          "target": "A3_02",
+          "effects": {
+            "exception_logged": false
+          },
+          "feedback": [
+            {
+              "speaker": "埃文",
+              "text": "总况写延后。报修号留着，下一班能追到。",
+              "id": "A3_01_general_delay_F001"
+            },
+            {
+              "speaker": "赛琳",
+              "text": "能追到。前提是有人再打开这张报修片。",
+              "id": "A3_01_general_delay_F002"
+            }
+          ]
+        }
+      ],
+      "inspectables": [
+        "IT_DAMAGE",
+        "IT_SAFETY_CARD",
+        "IT_RESCUE_ACK"
+      ],
+      "on_enter": {},
+      "trigger": "由有向边进入；可调查项不推动剧情时间；重复读物不重复发放效果。",
+      "design_note": "延误有真实物理原因，未结责任仍可明确。术法不能忽然替代支护；新战损不追溯取消先前保障。",
+      "stage": {
+        "background_id": "BG_ROOM",
+        "light_id": "L_OVERCAST",
+        "portrait_id": "POR_NOEL",
+        "fade_seconds": 0.35,
+        "portrait_rule": "在场发言者若有立绘可替换当前单立绘；门外/画外/传声口仅字幕，旁白保持；不同时显示两人。"
+      },
+      "required_reads": [
+        "D10"
+      ],
+      "next_nodes": [
+        "A3_02"
+      ]
+    },
+    {
+      "id": "A3_02",
+      "act": 3,
+      "time": "D1 15:50",
+      "scene": "SALT_DUTY_ROOM",
+      "characters": [
+        "EVAN",
+        "DONA"
+      ],
+      "presentation": [
+        "朵娜立绘，臂弯夹着一卷待补的帆布；没有哭泣表情起手。",
+        "她把椅子拉近桌子，却不坐。"
+      ],
+      "audio": {
+        "ambience": "AMB_WIND",
+        "music": null,
+        "sfx": [
+          "SFX_CHAIR"
+        ],
+        "cues": [
+          {
+            "event": "on_enter",
+            "sfx_id": "SFX_CHAIR"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "speaker": "朵娜",
+          "text": "莱斯今天不去铺子了？说好替我搬那口油罐。",
+          "id": "A3_02_L001"
+        },
+        {
+          "speaker": "埃文",
+          "text": "复开没赶上。下面的新支架出了损伤。",
+          "id": "A3_02_L002"
+        },
+        {
+          "speaker": "朵娜",
+          "text": "他跟人抬价钱，所以你们没放？",
+          "id": "A3_02_L003"
+        },
+        {
+          "speaker": "埃文",
+          "text": "不是。人手调不开。",
+          "id": "A3_02_L004"
+        },
+        {
+          "speaker": "朵娜",
+          "text": "那要晚多久？我该等他，还是现在去雇人？再迟，人都收工了。",
+          "id": "A3_02_L005"
+        }
+      ],
+      "choices": [
+        {
+          "id": "tell_facts",
+          "label": "把已验时限告诉她，也说清现在不能保证回来",
+          "target": "A3_03",
+          "effects": {
+            "family_reply": "facts"
+          },
+          "feedback": [
+            {
+              "speaker": "埃文",
+              "text": "十七时四十以前的气、水、灯是验过的。之后够不够，现在没人能向你保证。我会把每次回话留在这张纸上。",
+              "id": "A3_02_tell_facts_F001"
+            },
+            {
+              "speaker": "朵娜",
+              "text": "那你给我看这张纸。别只记在你脑子里。",
+              "id": "A3_02_tell_facts_F002"
+            },
+            {
+              "speaker": "旁白",
+              "text": "她坐下来，在帆布边上记了十七时四十，又把原先画的小车划掉。",
+              "id": "A3_02_tell_facts_F003"
+            }
+          ]
+        },
+        {
+          "id": "promise_notice",
+          "label": "让她回摊做活，答应有消息就送过去",
+          "target": "A3_03",
+          "effects": {
+            "family_reply": "assure"
+          },
+          "feedback": [
+            {
+              "speaker": "埃文",
+              "text": "你先回去把活收好。我替你盯着，有消息就送到摊上。",
+              "id": "A3_02_promise_notice_F001"
+            },
+            {
+              "speaker": "朵娜",
+              "text": "连坏消息也送。",
+              "id": "A3_02_promise_notice_F002"
+            },
+            {
+              "speaker": "埃文",
+              "text": "送。",
+              "id": "A3_02_promise_notice_F003"
+            },
+            {
+              "speaker": "旁白",
+              "text": "她问清你值到什么时候，说会在摊上等，不让邻摊替她收话。",
+              "id": "A3_02_promise_notice_F004"
+            }
+          ]
+        },
+        {
+          "id": "refer_written",
+          "label": "写下经手号，请工务给她答复",
+          "target": "A3_03",
+          "effects": {
+            "family_reply": "office"
+          },
+          "feedback": [
+            {
+              "speaker": "埃文",
+              "text": "调人归工务。我写清收文号，你过去能问到办这件事的人。",
+              "id": "A3_02_refer_written_F001"
+            },
+            {
+              "speaker": "朵娜",
+              "text": "我从那儿来的。他们说人是从你这里进去的。",
+              "id": "A3_02_refer_written_F002"
+            },
+            {
+              "speaker": "埃文",
+              "text": "我在回条上写我经手，请他们直接回这里。",
+              "id": "A3_02_refer_written_F003"
+            },
+            {
+              "speaker": "朵娜",
+              "text": "那这张我拿着。别到了那里，又算我走错门。",
+              "id": "A3_02_refer_written_F004"
+            }
+          ]
+        }
+      ],
+      "inspectables": [
+        "IT_DAMAGE",
+        "IT_FAMILY_INQUIRY"
+      ],
+      "on_enter": {},
+      "trigger": "由有向边进入；可调查项不推动剧情时间；重复读物不重复发放效果。",
+      "design_note": "不提供“肯定平安”谎言作为廉价坏选项。实话、私人承诺与正式转询各有成本，后续兑现其具体差异。",
+      "stage": {
+        "background_id": "BG_ROOM",
+        "light_id": "L_OVERCAST",
+        "portrait_id": "POR_DONA",
+        "fade_seconds": 0.35,
+        "portrait_rule": "在场发言者若有立绘可替换当前单立绘；门外/画外/传声口仅字幕，旁白保持；不同时显示两人。"
+      },
+      "required_reads": [],
+      "next_nodes": [
+        "A3_03"
+      ]
+    },
+    {
+      "id": "A3_03",
+      "act": 3,
+      "time": "D1 16:00",
+      "scene": "SALT_DUTY_ROOM",
+      "characters": [
+        "EVAN",
+        "DONA",
+        "CELINE"
+      ],
+      "presentation": [
+        "赛琳替换朵娜立绘；朵娜声线仍在画外。桌面出现劳酬暂付条。",
+        "D1在L102完成密封信的实物交付，朵娜带走；不显示D24标题或正文，不写letter_custody，不生成D25结果。此时没有阅读授权。"
+      ],
+      "audio": {
+        "ambience": "AMB_WIND",
+        "music": null,
+        "sfx": [
+          "SFX_LEDGER",
+          "SFX_DRAWER"
+        ],
+        "cues": [
+          {
+            "event": "on_enter",
+            "sfx_id": "SFX_LEDGER"
+          },
+          {
+            "event": "before_line",
+            "sfx_id": "SFX_DRAWER",
+            "line_id": "A3_03_L102"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "speaker": "朵娜（画外）",
+          "text": "他这旬的钱今天该结。我先领一半行吗？我不把他写成死的。",
+          "id": "A3_03_L001"
+        },
+        {
+          "speaker": "赛琳",
+          "text": "没有人让你这样写。未归工班有暂付条，但要经手人把入闸记录钩在一起。",
+          "id": "A3_03_L002"
+        },
+        {
+          "speaker": "埃文",
+          "text": "承包行会不会退？",
+          "id": "A3_03_L003"
+        },
+        {
+          "speaker": "赛琳",
+          "text": "可能问你凭什么先付。问的时候，你得把这一页找出来。",
+          "id": "A3_03_L004"
+        },
+        {
+          "speaker": "朵娜（画外）",
+          "text": "我借过两天摊租。今天不结，我就得把那口罐留下。",
+          "id": "A3_03_L005"
+        },
+        {
+          "speaker": "埃文",
+          "text": "还有这个。莱斯今早留的，交给你本人。",
+          "id": "A3_03_L101"
+        },
+        {
+          "speaker": "旁白",
+          "text": "你把密封信递给朵娜。她把沾油的手在围布上擦净，接住信封，夹进摊位契据的布套。",
+          "id": "A3_03_L102"
+        },
+        {
+          "speaker": "朵娜（画外）",
+          "text": "收到了。他总要写下来才肯说。工钱这件，咱们先办完。",
+          "id": "A3_03_L103"
+        }
+      ],
+      "choices": [
+        {
+          "id": "advance_pay",
+          "label": "按未结劳酬暂付条受理，给朵娜带走回联",
+          "target": "A3_04",
+          "effects": {
+            "aid_receipt": true
+          },
+          "feedback": [
+            {
+              "speaker": "埃文",
+              "text": "入闸记录在我班内。先申请本旬已做工钱的一半，不能扣成抚恤。",
+              "id": "A3_03_advance_pay_F001"
+            },
+            {
+              "speaker": "赛琳",
+              "text": "我替你写条款号，你签经手。",
+              "id": "A3_03_advance_pay_F002"
+            },
+            {
+              "speaker": "朵娜（画外）",
+              "text": "钱什么时候到，我去问谁？",
+              "id": "A3_03_advance_pay_F003"
+            },
+            {
+              "speaker": "埃文",
+              "text": "明早帐房。拿着这联，不用再从头讲。",
+              "id": "A3_03_advance_pay_F004"
+            }
+          ]
+        },
+        {
+          "id": "regular_pay",
+          "label": "把领款问题附在工务返询单，等承包行照常结算",
+          "target": "A3_04",
+          "effects": {
+            "aid_receipt": false
+          },
+          "feedback": [
+            {
+              "speaker": "埃文",
+              "text": "我把你的请求附上。承包行结算时一起回。",
+              "id": "A3_03_regular_pay_F001"
+            },
+            {
+              "speaker": "朵娜（画外）",
+              "text": "那我今天先去找摊主再说一次。",
+              "id": "A3_03_regular_pay_F002"
+            },
+            {
+              "speaker": "赛琳",
+              "text": "回条给她。不能连问过工钱也不留。",
+              "id": "A3_03_regular_pay_F003"
+            }
+          ]
+        }
+      ],
+      "inspectables": [
+        "IT_ADVANCE_RULE",
+        "IT_PAY_RECEIPT"
+      ],
+      "on_enter": {},
+      "trigger": "由有向边进入；可调查项不推动剧情时间；重复读物不重复发放效果。",
+      "design_note": "局部有效行动确实改变家属现金与等待成本。暂付款来自已做劳酬，不偷难民口粮；两路线都不等于死亡认定。",
+      "stage": {
+        "background_id": "BG_ROOM",
+        "light_id": "L_OVERCAST",
+        "portrait_id": "POR_CELINE",
+        "fade_seconds": 0.35,
+        "portrait_rule": "在场发言者若有立绘可替换当前单立绘；门外/画外/传声口仅字幕，旁白保持；不同时显示两人。"
+      },
+      "required_reads": [],
+      "next_nodes": [
+        "A3_04"
+      ]
+    },
+    {
+      "id": "A3_04",
+      "act": 3,
+      "time": "D1 16:20",
+      "scene": "SALT_DUTY_ROOM",
+      "characters": [
+        "EVAN",
+        "CELINE",
+        "NOEL"
+      ],
+      "presentation": [
+        "复开申请D14与两处调度答复D15在现有阅读界面切页；没有另造的军方通行回执。",
+        "雨声维持低音量；本段每次递送对应一个明确行动，不增加等待页。"
+      ],
+      "audio": {
+        "ambience": "AMB_RAIN",
+        "music": null,
+        "sfx": [
+          "SFX_PAPER"
+        ],
+        "cues": [
+          {
+            "event": "on_enter",
+            "sfx_id": "SFX_PAPER"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "speaker": "赛琳",
+          "text": "卸载队说：先等护送。军方回的是：先看哪里能站人。你刚才请的那一班，还没动。",
+          "id": "A3_04_L001"
+        },
+        {
+          "speaker": "埃文",
+          "text": "不去，怎么知道能不能站？",
+          "id": "A3_04_L002"
+        },
+        {
+          "speaker": "赛琳",
+          "text": "两边都怕把人再送进去出事。可这两张都在等对面先落笔。",
+          "id": "A3_04_L003"
+        },
+        {
+          "speaker": "诺尔",
+          "text": "我会打绳结。我能去。",
+          "id": "A3_04_L004"
+        },
+        {
+          "speaker": "埃文",
+          "text": "你会看支架受力吗？",
+          "id": "A3_04_L005"
+        },
+        {
+          "speaker": "诺尔",
+          "text": "不会。",
+          "id": "A3_04_L006"
+        },
+        {
+          "speaker": "赛琳",
+          "text": "你一个人去，工务也不能凭你一句话搬架子。得把勘路、支护、护送一起叫到。",
+          "id": "A3_04_L007"
+        },
+        {
+          "speaker": "埃文",
+          "text": "本地河防指挥点。",
+          "id": "A3_04_L008"
+        },
+        {
+          "speaker": "赛琳",
+          "text": "对。我能替你转过去。要他们一起回话，申请得用你自己的名字。照原路递也可以。",
+          "id": "A3_04_L009"
+        }
+      ],
+      "choices": [
+        {
+          "id": "signed_petition",
+          "label": "用我的名字，请指挥点把勘路和作业班一起调来",
+          "target": "A3_05",
+          "effects": {
+            "petition": "signed"
+          },
+          "feedback": [
+            {
+              "speaker": "埃文",
+              "text": "“十三人返回未核。请明确谁负责下一次复开尝试。”加这一句。",
+              "id": "A3_04_signed_petition_F001"
+            },
+            {
+              "speaker": "诺尔",
+              "text": "我送到值印桌，让他们签收到。",
+              "id": "A3_04_signed_petition_F002"
+            },
+            {
+              "speaker": "赛琳",
+              "text": "你只负责送到。回来的时候把联带回来，别替谁担保。",
+              "id": "A3_04_signed_petition_F003"
+            }
+          ]
+        },
+        {
+          "id": "routine_petition",
+          "label": "沿原分工催办，把未开成的时刻留在流水号后",
+          "target": "A3_05",
+          "effects": {
+            "petition": "routine"
+          },
+          "feedback": [
+            {
+              "speaker": "埃文",
+              "text": "按工务请调的原路再递。把已到复开时刻注明。",
+              "id": "A3_04_routine_petition_F001"
+            },
+            {
+              "speaker": "诺尔",
+              "text": "我去送。",
+              "id": "A3_04_routine_petition_F002"
+            },
+            {
+              "speaker": "赛琳",
+              "text": "流水号记这里。今晚交班时别把它划成办结。",
+              "id": "A3_04_routine_petition_F003"
+            }
+          ]
+        }
+      ],
+      "inspectables": [
+        "IT_PETITION",
+        "IT_DIVISION_SLIPS"
+      ],
+      "on_enter": {},
+      "trigger": "由有向边进入；可调查项不推动剧情时间；重复读物不重复发放效果。",
+      "design_note": "行动不是“求救/不求救”。两路都求救；具名路径明确承接和留联，普通路径保职业边界但仍有真实尝试。",
+      "stage": {
+        "background_id": "BG_ROOM",
+        "light_id": "L_OVERCAST",
+        "portrait_id": "POR_CELINE",
+        "fade_seconds": 0.35,
+        "portrait_rule": "在场发言者若有立绘可替换当前单立绘；门外/画外/传声口仅字幕，旁白保持；不同时显示两人。"
+      },
+      "required_reads": [],
+      "next_nodes": [
+        "A3_05"
+      ]
+    },
+    {
+      "id": "A3_05",
+      "act": 3,
+      "time": "D1 17:25—17:40",
+      "scene": "SALT_DUTY_ROOM",
+      "characters": [
+        "EVAN",
+        "NOEL",
+        "OLEN"
+      ],
+      "presentation": [
+        "诺尔回来，衣角滴水；时刻条由17:25推进到17:40，无实时倒数。",
+        "L007之后保留玩家自行推进的一次停顿；不新增空白等待节点，不锁按钮，不加音乐。",
+        "L009前只点亮值守室夜灯。内侧余量未知；不得灭灯、播断气或绝命声。运盐车的普通通行继续。"
+      ],
+      "audio": {
+        "ambience": "AMB_RAIN",
+        "music": null,
+        "sfx": [
+          "SFX_WET_BOOT",
+          "SFX_LAMP_LIGHT"
+        ],
+        "cues": [
+          {
+            "event": "on_enter",
+            "sfx_id": "SFX_WET_BOOT"
+          },
+          {
+            "event": "before_line",
+            "sfx_id": "SFX_LAMP_LIGHT",
+            "line_id": "A3_05_L009"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "speaker": "诺尔",
+          "text": "指挥点的回联。勘过了：四人卸载，另两人补支护，合起来六人。守锁座的工兵不能顶。工务班还在伤员渡架。",
+          "when": {
+            "eq": [
+              "petition",
+              "signed"
+            ]
+          },
+          "id": "A3_05_L001"
+        },
+        {
+          "speaker": "诺尔",
+          "text": "工务收了，还在等护送。外岗勘过：四人卸载、两人补支护，要另调六人；守锁座的工兵不算。人还没来。",
+          "when": {
+            "eq": [
+              "petition",
+              "routine"
+            ]
+          },
+          "id": "A3_05_L002"
+        },
+        {
+          "speaker": "埃文",
+          "text": "内侧最后一次应答？",
+          "id": "A3_05_L003"
+        },
+        {
+          "speaker": "诺尔",
+          "text": "十五时零五。说气水灯尚稳，问何时复开。之后铜声管进了水。外岗在查接头。",
+          "id": "A3_05_L004"
+        },
+        {
+          "speaker": "埃文",
+          "text": "他们没回话，和他们没活人，不是一件事。",
+          "id": "A3_05_L005"
+        },
+        {
+          "speaker": "奥伦（门外）",
+          "text": "按你确认过的写。现在缺的是人手，不是往上多添一个“已死”。",
+          "id": "A3_05_L006"
+        },
+        {
+          "speaker": "埃文",
+          "text": "十七时四十了。",
+          "id": "A3_05_L007"
+        },
+        {
+          "speaker": "奥伦（门外）",
+          "text": "我知道。南渡架还有伤员。夜班勘路继续，今天不能拿未经支护的桥去赌。",
+          "id": "A3_05_L008"
+        },
+        {
+          "speaker": "旁白",
+          "text": "赛琳点起夜班灯。出班簿还摊在手边，你把它往灯下挪了挪，写下“保障余量未知”。",
+          "id": "A3_05_L009"
+        },
+        {
+          "speaker": "诺尔",
+          "text": "门口的运盐车还放不放？",
+          "id": "A3_05_L101"
+        },
+        {
+          "speaker": "埃文",
+          "text": "核好单子就放。别占着工班出来的道。",
+          "id": "A3_05_L102"
+        }
+      ],
+      "choices": [
+        {
+          "id": "register_deadline",
+          "label": "把未收到返回确认的十三人交给下一班继续查问",
+          "target": "A3_06",
+          "effects": {},
+          "feedback": [
+            {
+              "speaker": "旁白",
+              "text": "你在夜班续查栏写下“十三人，返回未核”。出班簿保持打开，等十九时当面交接。",
+              "id": "A3_05_register_deadline_F001"
+            }
+          ]
+        }
+      ],
+      "inspectables": [
+        "IT_PETITION_REPLY",
+        "IT_CONTACT_LOG",
+        "IT_SAFETY_CARD"
+      ],
+      "on_enter": {},
+      "trigger": "由有向边进入；可调查项不推动剧情时间；重复读物不重复发放效果。",
+      "design_note": "六小时保障结束时绝不演为即时死亡。回声中断有外部通讯故障，不泄露内侧逃亡去向。",
+      "stage": {
+        "background_id": "BG_ROOM",
+        "light_id": "L_NIGHT",
+        "portrait_id": "POR_NOEL",
+        "fade_seconds": 0.35,
+        "portrait_rule": "在场发言者若有立绘可替换当前单立绘；门外/画外/传声口仅字幕，旁白保持；不同时显示两人。"
+      },
+      "required_reads": [],
+      "next_nodes": [
+        "A3_06"
+      ]
+    },
+    {
+      "id": "A3_06",
+      "act": 3,
+      "time": "D1 19:00",
+      "scene": "SALT_DUTY_ROOM",
+      "characters": [
+        "EVAN",
+        "CELINE",
+        "DONA"
+      ],
+      "presentation": [
+        "BG_NIGHT；赛琳的杯子换到桌另一侧，表示夜班接手。朵娜只在门外短暂出现。"
+      ],
+      "audio": {
+        "ambience": "AMB_RAIN",
+        "music": null,
+        "sfx": [
+          "SFX_KEY"
+        ],
+        "cues": [
+          {
+            "event": "on_enter",
+            "sfx_id": "SFX_KEY"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "speaker": "赛琳",
+          "text": "你回去。名单、联络时刻、未结请求，我都看见了。",
+          "id": "A3_06_L001"
+        },
+        {
+          "speaker": "埃文",
+          "text": "我再等一班。",
+          "id": "A3_06_L002"
+        },
+        {
+          "speaker": "赛琳",
+          "text": "再等一班，明天还是你来接。我需要你明天还能看清字。",
+          "id": "A3_06_L003"
+        },
+        {
+          "speaker": "朵娜（门外）",
+          "text": "我没让邻摊替我收话，怕听岔。你快交班了，我才自己来。没有消息，也该算一句吧？",
+          "when": {
+            "eq": [
+              "family_reply",
+              "assure"
+            ]
+          },
+          "id": "A3_06_L004"
+        },
+        {
+          "speaker": "埃文",
+          "text": "该算。明知还没开，我也该让人去说一声。明早我在这里，你来找我。",
+          "when": {
+            "eq": [
+              "family_reply",
+              "assure"
+            ]
+          },
+          "id": "A3_06_L005"
+        },
+        {
+          "speaker": "朵娜（门外）",
+          "text": "我照你写的时刻回了一趟摊。到了那个时候，就不敢再走远。明早我还来。",
+          "when": {
+            "eq": [
+              "family_reply",
+              "facts"
+            ]
+          },
+          "id": "A3_06_L006"
+        },
+        {
+          "speaker": "朵娜（门外）",
+          "text": "这张回条转了两处。一个等调人，一个等护送。明早我还是来问你。",
+          "when": {
+            "eq": [
+              "family_reply",
+              "office"
+            ]
+          },
+          "id": "A3_06_L007"
+        },
+        {
+          "speaker": "朵娜（门外）",
+          "text": "暂付回联我收好了。先别让它也跟着转没了。",
+          "when": {
+            "eq": [
+              "aid_receipt",
+              true
+            ]
+          },
+          "id": "A3_06_L008"
+        },
+        {
+          "speaker": "旁白",
+          "text": "你把值守钥匙交给赛琳。门口的泥印里，有一个人的鞋跟缺了一角。",
+          "id": "A3_06_L009"
+        },
+        {
+          "speaker": "赛琳",
+          "text": "明早见，埃文。",
+          "id": "A3_06_L010"
+        }
+      ],
+      "choices": [
+        {
+          "id": "handover_night",
+          "label": "完成交班，回家；翌日重新上值",
+          "target": "A4_01",
+          "effects": {},
+          "feedback": [
+            {
+              "speaker": "黑屏字幕",
+              "text": "翌日 · 08:35",
+              "id": "A3_06_handover_night_F001"
+            },
+            {
+              "speaker": "黑屏字幕",
+              "text": "夜班没有收到十三人的返回确认。",
+              "id": "A3_06_handover_night_F002"
+            }
+          ]
+        }
+      ],
+      "inspectables": [
+        "IT_HANDOVER"
+      ],
+      "on_enter": {},
+      "trigger": "由有向边进入；可调查项不推动剧情时间；重复读物不重复发放效果。",
+      "design_note": "此前答复确实改变朵娜这一下午的安排。assure只许诺送消息，并未保证丈夫平安；她不能据此指责埃文失约救出所有人。私信已在A3_03交给她，夜访只是追询；双方约定翌日早晨再见。主角仍正常交班回家。",
+      "stage": {
+        "background_id": "BG_ROOM",
+        "light_id": "L_NIGHT",
+        "portrait_id": "POR_CELINE",
+        "fade_seconds": 0.35,
+        "portrait_rule": "在场发言者若有立绘可替换当前单立绘；门外/画外/传声口仅字幕，旁白保持；不同时显示两人。"
+      },
+      "required_reads": [],
+      "next_nodes": [
+        "A4_01"
+      ]
+    },
+    {
+      "id": "A4_01",
+      "act": 4,
+      "time": "D2 08:35—08:45",
+      "scene": "SALT_DUTY_ROOM",
+      "characters": [
+        "EVAN",
+        "CELINE",
+        "OLEN"
+      ],
+      "presentation": [
+        "同一值守室阴天晨光；夜班湿纸已晾干。开场赛琳在场。",
+        "A4_01_L002后仅开放D19；正文收起并继续，时刻更新至08:45，才从L003引入奥伦、开封与D20。D06可在后段对照。",
+        "D19与D20仍须各打开收起；先前读过D06不代替这两项。此顺序沿用V0.4。"
+      ],
+      "audio": {
+        "ambience": "AMB_WIND",
+        "music": null,
+        "sfx": [
+          "SFX_WAX",
+          "SFX_PAPER"
+        ],
+        "cues": [
+          {
+            "event": "before_line",
+            "sfx_id": "SFX_WAX",
+            "line_id": "A4_01_L003"
+          },
+          {
+            "event": "before_line",
+            "sfx_id": "SFX_PAPER",
+            "line_id": "A4_01_L003"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "speaker": "赛琳",
+          "text": "夜里查了两次声管。外岗走过低堤，没找到可以直接把人带出来的路。瓦恩随支护班试到四时，后撤了。",
+          "id": "A4_01_L001"
+        },
+        {
+          "speaker": "埃文",
+          "text": "今天再去？",
+          "id": "A4_01_L002"
+        },
+        {
+          "speaker": "奥伦",
+          "text": "指挥点改令了。八时二十签发，刚送到。",
+          "id": "A4_01_L003"
+        },
+        {
+          "speaker": "旁白",
+          "text": "你把纸翻回来。不是昨夜的催办。标题写着：第三维修闸转永久军事封闭。",
+          "id": "A4_01_L004"
+        },
+        {
+          "speaker": "埃文",
+          "text": "他们知道十三个人还没回来？",
+          "id": "A4_01_L005"
+        },
+        {
+          "speaker": "奥伦",
+          "text": "知道。十三人未归写在夜班摘记上，随请求一起送过。",
+          "id": "A4_01_L006"
+        },
+        {
+          "speaker": "埃文",
+          "text": "这里又写“人员事务另转”。谁接人？",
+          "id": "A4_01_L007"
+        },
+        {
+          "speaker": "奥伦",
+          "text": "承包行接档。人在哪里，指挥点没给出答案。",
+          "id": "A4_01_L008"
+        }
+      ],
+      "choices": [
+        {
+          "id": "compare_orders",
+          "label": "把今天的令放在昨日记录旁，核对两次签发",
+          "target": "A4_02",
+          "effects": {},
+          "feedback": [
+            {
+              "speaker": "旁白",
+              "text": "昨日十一时四十，临时关闭。今日八时二十，另令签发。两道签押没有重叠。",
+              "id": "A4_01_compare_orders_F001"
+            }
+          ]
+        }
+      ],
+      "inspectables": [
+        "IT_NIGHT_LOG",
+        "IT_PERM_ORDER",
+        "IT_TEMP_ORDER"
+      ],
+      "on_enter": {},
+      "trigger": "由有向边进入；可调查项不推动剧情时间；重复读物不重复发放效果。",
+      "design_note": "永久令来自本地指挥点，不设置远距即时通信。不指定原作未定的签发个人。所有路径都读到新令知道十三未归。",
+      "stage": {
+        "background_id": "BG_ROOM",
+        "light_id": "L_OVERCAST",
+        "portrait_id": "POR_CELINE",
+        "fade_seconds": 0.35,
+        "portrait_rule": "在场发言者若有立绘可替换当前单立绘；门外/画外/传声口仅字幕，旁白保持；不同时显示两人。"
+      },
+      "required_reads": [
+        "D19",
+        "D20"
+      ],
+      "next_nodes": [
+        "A4_02"
+      ]
+    },
+    {
+      "id": "A4_02",
+      "act": 4,
+      "time": "D2 08:50",
+      "scene": "SALT_DUTY_ROOM",
+      "characters": [
+        "EVAN",
+        "OLEN",
+        "CELINE"
+      ],
+      "presentation": [
+        "奥伦把干手套按在桌边，避免湿手碰卷。背景雨停，能听到远处开始修新渡线。"
+      ],
+      "audio": {
+        "ambience": "AMB_HAMMER_DISTANT",
+        "music": null,
+        "sfx": [
+          "SFX_GLOVE"
+        ],
+        "cues": [
+          {
+            "event": "on_enter",
+            "sfx_id": "SFX_GLOVE"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "speaker": "埃文",
+          "text": "桥已经过完了。为什么把“再试”也撤掉？",
+          "id": "A4_02_L001"
+        },
+        {
+          "speaker": "奥伦",
+          "text": "北侧退了，新渡线不能再少人。旧军路留着，追兵能从下游摸过来。指挥点要一个能守住的口子。",
+          "id": "A4_02_L002"
+        },
+        {
+          "speaker": "埃文",
+          "text": "留一队看住返回口，等工班出来呢？",
+          "id": "A4_02_L003"
+        },
+        {
+          "speaker": "奥伦",
+          "text": "要人、要支架，还要承担有人跟着出来的风险。那一队现在拨给新渡线。",
+          "id": "A4_02_L004"
+        },
+        {
+          "speaker": "埃文",
+          "text": "这些是代价。不是里面已经没人。",
+          "id": "A4_02_L005"
+        },
+        {
+          "speaker": "奥伦",
+          "text": "我没有说里面没人。",
+          "id": "A4_02_L006"
+        },
+        {
+          "speaker": "赛琳",
+          "text": "要不要在执行前再发一次保留返回口的请求？",
+          "id": "A4_02_L007"
+        },
+        {
+          "speaker": "奥伦",
+          "text": "请求可以附。执行时刻不改。",
+          "id": "A4_02_L008"
+        },
+        {
+          "speaker": "埃文",
+          "text": "你的意思是，回话来之前就封？",
+          "id": "A4_02_L009"
+        },
+        {
+          "speaker": "奥伦",
+          "text": "是。我也认为新渡线不能再抽人。这个决定我照办，由我去封。执行人不要写成瓦恩。",
+          "id": "A4_02_L010"
+        }
+      ],
+      "choices": [
+        {
+          "id": "ask_record",
+          "label": "把“十三人未归、仍撤销返回准备”作为附记读给奥伦",
+          "target": "A4_03",
+          "effects": {},
+          "feedback": [
+            {
+              "speaker": "埃文",
+              "text": "附记：执行时尚无工班返回确认，取消原复开与低堤勘路安排。",
+              "id": "A4_02_ask_record_F001"
+            },
+            {
+              "speaker": "奥伦",
+              "text": "照写。不能把“封闭完成”写成“人员已安置”。",
+              "id": "A4_02_ask_record_F002"
+            }
+          ]
+        },
+        {
+          "id": "ask_duty",
+          "label": "问他能否以现场执行人的身份暂缓",
+          "target": "A4_03",
+          "effects": {},
+          "feedback": [
+            {
+              "speaker": "埃文",
+              "text": "现场出了新情况，你有暂缓的权限。",
+              "id": "A4_02_ask_duty_F001"
+            },
+            {
+              "speaker": "奥伦",
+              "text": "有。可十三人未归已经在他们手里，我没有比他们多出的新情况。我也认为新渡线不能再抽人。",
+              "id": "A4_02_ask_duty_F002"
+            },
+            {
+              "speaker": "埃文",
+              "text": "所以这也是你的判断。",
+              "id": "A4_02_ask_duty_F003"
+            },
+            {
+              "speaker": "奥伦",
+              "text": "是。",
+              "id": "A4_02_ask_duty_F004"
+            }
+          ]
+        }
+      ],
+      "inspectables": [
+        "IT_PERM_ORDER",
+        "IT_DIVISION_SLIPS"
+      ],
+      "on_enter": {},
+      "trigger": "由有向边进入；可调查项不推动剧情时间；重复读物不重复发放效果。",
+      "design_note": "这两个问句改变揭示角度，明确为表达选项，不冒充宏观分支。承认真实军情，同时不把永久封闭说成物理必然。奥伦保有判断责任。",
+      "stage": {
+        "background_id": "BG_ROOM",
+        "light_id": "L_OVERCAST",
+        "portrait_id": "POR_OLEN",
+        "fade_seconds": 0.35,
+        "portrait_rule": "在场发言者若有立绘可替换当前单立绘；门外/画外/传声口仅字幕，旁白保持；不同时显示两人。"
+      },
+      "required_reads": [],
+      "next_nodes": [
+        "A4_03"
+      ]
+    },
+    {
+      "id": "A4_03",
+      "act": 4,
+      "time": "D2 09:00—09:10",
+      "scene": "SALT_DUTY_ROOM",
+      "characters": [
+        "EVAN",
+        "OLEN",
+        "VAAN",
+        "NOEL",
+        "DONA"
+      ],
+      "presentation": [
+        "09:00，瓦恩在门外退回临时令手续，奥伦在桌旁。朵娜于L101进入；换已有POR_DONA，无第二人物层。",
+        "L102/103/104仅按既有family_reply显示一项。承诺只是送消息，不把任何路线改写成保证工人归来。",
+        "L115奥伦离开后，在原A4_03_L007前清空整个人物层（包括此时可能显示的朵娜），将时刻条更新为09:10。只播放一次SFX_LOCK_IRON整组三响，第三响稍迟。",
+        "三声期间不插音乐、哲学旁白、选择按钮或提示弹出；已有快进、音量及暂停仍可用，不添加真实等待关卡。L007保留为可读环境字幕，静音也知道发生了什么。",
+        "L008门外报告不召回奥伦。L116朵娜发言时可重显POR_DONA。原闸柄及主体保留。封闭独立于稍后是否留摘录的选择。"
+      ],
+      "audio": {
+        "ambience": "AMB_WIND",
+        "music": null,
+        "sfx": [
+          "SFX_PAPER",
+          "SFX_LOCK_IRON"
+        ],
+        "cues": [
+          {
+            "event": "on_enter",
+            "sfx_id": "SFX_PAPER"
+          },
+          {
+            "event": "before_line",
+            "sfx_id": "SFX_LOCK_IRON",
+            "line_id": "A4_03_L007"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "speaker": "瓦恩（门外）",
+          "text": "把昨日起的临时令退回桥务。我不在这份永久令上补签。",
+          "id": "A4_03_L001"
+        },
+        {
+          "speaker": "奥伦",
+          "text": "原件是你的。后面的由我执行。",
+          "id": "A4_03_L002"
+        },
+        {
+          "speaker": "瓦恩（门外）",
+          "text": "我还会申。给我转呈回联。",
+          "id": "A4_03_L003"
+        },
+        {
+          "speaker": "埃文",
+          "text": "给你。",
+          "id": "A4_03_L004"
+        },
+        {
+          "speaker": "诺尔",
+          "text": "长官，回执的“处置人数”怎么填？",
+          "id": "A4_03_L005"
+        },
+        {
+          "speaker": "奥伦",
+          "text": "划掉。写“封闭一处”。人数单列未核。",
+          "id": "A4_03_L006"
+        },
+        {
+          "speaker": "朵娜",
+          "text": "埃文，我又来了。",
+          "id": "A4_03_L101"
+        },
+        {
+          "speaker": "朵娜",
+          "text": "你昨日说不知道，我听明白了。我今天来问，还找不找？",
+          "when": {
+            "eq": [
+              "family_reply",
+              "facts"
+            ]
+          },
+          "id": "A4_03_L102"
+        },
+        {
+          "speaker": "朵娜",
+          "text": "昨晚你说该来告诉我。今天有回话了？",
+          "when": {
+            "eq": [
+              "family_reply",
+              "assure"
+            ]
+          },
+          "id": "A4_03_L103"
+        },
+        {
+          "speaker": "朵娜",
+          "text": "工务让我等这里的令。我又回来了。现在到哪儿问？",
+          "when": {
+            "eq": [
+              "family_reply",
+              "office"
+            ]
+          },
+          "id": "A4_03_L104"
+        },
+        {
+          "speaker": "埃文",
+          "text": "今天改令了。复开班撤掉，主返回口也不再留。",
+          "id": "A4_03_L105"
+        },
+        {
+          "speaker": "朵娜",
+          "text": "那我下午还来吗？",
+          "id": "A4_03_L106"
+        },
+        {
+          "speaker": "埃文",
+          "text": "你可以来。我还在这里。",
+          "id": "A4_03_L107"
+        },
+        {
+          "speaker": "朵娜",
+          "text": "我知道你在。我来，是想知道还有谁去接莱斯。",
+          "id": "A4_03_L108"
+        },
+        {
+          "speaker": "埃文",
+          "text": "我没有收到还有人去的安排。",
+          "id": "A4_03_L109"
+        },
+        {
+          "speaker": "朵娜",
+          "text": "那我下午就不来等开门了。",
+          "id": "A4_03_L110"
+        },
+        {
+          "speaker": "埃文",
+          "text": "你可以先回摊上，把活做完。",
+          "id": "A4_03_L111"
+        },
+        {
+          "speaker": "朵娜",
+          "text": "先让我待一会儿。现在别劝我回去。",
+          "id": "A4_03_L112"
+        },
+        {
+          "speaker": "埃文",
+          "text": "好。",
+          "id": "A4_03_L113"
+        },
+        {
+          "speaker": "奥伦",
+          "text": "时刻到了。我去执行。人员仍列未归。",
+          "id": "A4_03_L114"
+        },
+        {
+          "speaker": "旁白",
+          "text": "奥伦从门边出去。朵娜把帆布卷放到脚边，没有跟过去。",
+          "id": "A4_03_L115"
+        },
+        {
+          "speaker": "环境字幕",
+          "text": "门外传来三次敲紧锁件的声音。最后一次隔得稍久。",
+          "id": "A4_03_L007"
+        },
+        {
+          "speaker": "奥伦（门外）",
+          "text": "九时十分。第三维修闸永久军事封闭执行完毕。执行人，奥伦·凯斯。",
+          "id": "A4_03_L008"
+        },
+        {
+          "speaker": "埃文",
+          "text": "九时十分。执行人奥伦·凯斯。十三人，返回未核。",
+          "id": "A4_03_L009"
+        },
+        {
+          "speaker": "朵娜",
+          "text": "我去问工务接谁的单。下午交完帆，再回来。",
+          "id": "A4_03_L116"
+        },
+        {
+          "speaker": "旁白",
+          "text": "昨日的临时令由瓦恩收回。今日正本封入闸军军务箱。你桌上只留下经手抄件。",
+          "id": "A4_03_L010"
+        }
+      ],
+      "choices": [
+        {
+          "id": "copy_execution",
+          "label": "留下两页对应摘录，让她下次还能在这里查到",
+          "target": "A4_04",
+          "effects": {
+            "copy_chain": true
+          },
+          "feedback": [
+            {
+              "speaker": "旁白",
+              "text": "你把两页誊在同一张副纸的正反面，没有抄军路图。",
+              "id": "A4_03_copy_execution_F001"
+            },
+            {
+              "speaker": "埃文",
+              "text": "这份是值守摘录。我留着，你下次来，可以查。原件在军务箱。",
+              "id": "A4_03_copy_execution_F002"
+            },
+            {
+              "speaker": "朵娜",
+              "text": "那下次不从昨天重新讲了。",
+              "id": "A4_03_copy_execution_F101"
+            }
+          ]
+        },
+        {
+          "id": "archive_execution",
+          "label": "完整抄件随副卷交回，在本室留下令号与执行时刻",
+          "target": "A4_04",
+          "effects": {
+            "copy_chain": false
+          },
+          "feedback": [
+            {
+              "speaker": "旁白",
+              "text": "副卷扎起。你手边的流水簿只留下令号、执行人和九时十分。",
+              "id": "A4_03_archive_execution_F001"
+            },
+            {
+              "speaker": "埃文",
+              "text": "完整抄件随卷交了。我这里只留令号和执行时刻。",
+              "id": "A4_03_archive_execution_F002"
+            },
+            {
+              "speaker": "朵娜",
+              "text": "号写给我。找不到的时候，你告诉我原卷在哪儿。",
+              "id": "A4_03_archive_execution_F101"
+            }
+          ]
+        }
+      ],
+      "inspectables": [
+        "IT_PERM_ORDER",
+        "IT_EXEC_ACK"
+      ],
+      "on_enter": {},
+      "trigger": "由有向边进入；可调查项不推动剧情时间；重复读物不重复发放效果。",
+      "design_note": "高潮追问玩家曾说过的话，而不是让普通记录员承担无权决定的封闸。facts路线保留诚实信用，assure回收送消息，office回收转询；三者都面对新令撤销返回准备的事实。记录选择发生在锁声和执行报时之后，绝不作为授权；正本去处与原作一致。",
+      "stage": {
+        "background_id": "BG_ROOM",
+        "light_id": "L_OVERCAST",
+        "portrait_id": "POR_OLEN",
+        "fade_seconds": 0.35,
+        "portrait_rule": "在场发言者若有立绘可替换当前单立绘；门外/画外/传声口仅字幕，旁白保持；不同时显示两人。"
+      },
+      "required_reads": [],
+      "next_nodes": [
+        "A4_04"
+      ]
+    },
+    {
+      "id": "A4_04",
+      "act": 4,
+      "time": "D2 11:10",
+      "scene": "SALT_DUTY_ROOM",
+      "characters": [
+        "EVAN",
+        "NOEL",
+        "CELINE"
+      ],
+      "presentation": [
+        "诺尔卸下头盔放到地上，不靠武器姿态表达痛苦。",
+        "petition=signed显示签收退回联；petition=routine显示流水页与口头摘记，不生成缺失回联。"
+      ],
+      "audio": {
+        "ambience": "AMB_ROOM",
+        "music": null,
+        "sfx": [
+          "SFX_HELMET"
+        ],
+        "cues": [
+          {
+            "event": "on_enter",
+            "sfx_id": "SFX_HELMET"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "speaker": "诺尔",
+          "text": "我昨天跟朵娜说，今天总能问清楚。她今早来了，我看见了，没敢先叫她。",
+          "id": "A4_04_L001"
+        },
+        {
+          "speaker": "埃文",
+          "text": "你现在知道哪一件事？",
+          "id": "A4_04_L002"
+        },
+        {
+          "speaker": "诺尔",
+          "text": "我把申请送到指挥点。有人签收，我拿着回联回来。后来我们都还在等。",
+          "when": {
+            "eq": [
+              "petition",
+              "signed"
+            ]
+          },
+          "id": "A4_04_L003"
+        },
+        {
+          "speaker": "诺尔",
+          "text": "我把申请递进工务窗口。对方说收了。我只记了自己送到的时刻。后来我们都还在等。",
+          "when": {
+            "eq": [
+              "petition",
+              "routine"
+            ]
+          },
+          "id": "A4_04_L004"
+        },
+        {
+          "speaker": "埃文",
+          "text": "那就只说这件。",
+          "id": "A4_04_L005"
+        },
+        {
+          "speaker": "诺尔",
+          "text": "会写我名字吗？",
+          "id": "A4_04_L006"
+        },
+        {
+          "speaker": "赛琳",
+          "text": "没问过你，不写。你不签，埃文仍能写自己经手的事。",
+          "id": "A4_04_L007"
+        },
+        {
+          "speaker": "诺尔",
+          "text": "你昨天把没开成另记了。我能认那页上的时刻。",
+          "when": {
+            "eq": [
+              "exception_logged",
+              true
+            ]
+          },
+          "id": "A4_04_L008"
+        },
+        {
+          "speaker": "诺尔",
+          "text": "昨天总况只写了延后。我能认自己送到的时候，别的没看见。",
+          "when": {
+            "eq": [
+              "exception_logged",
+              false
+            ]
+          },
+          "id": "A4_04_L009"
+        }
+      ],
+      "choices": [
+        {
+          "id": "invite_signature",
+          "label": "请他只核实亲见的递送；由他自己决定是否签名",
+          "target": "A4_05",
+          "effects": {
+            "noel_consent": true
+          },
+          "feedback": [
+            {
+              "speaker": "埃文",
+              "text": "只写你递送的事。这页可能随我的陈述递交，也会在留给家属的摘录里。有人可能来问你。看完再决定。",
+              "id": "A4_04_invite_signature_F001"
+            },
+            {
+              "speaker": "诺尔",
+              "text": "别加“已准救援”。他们只说收件，没准别的。",
+              "id": "A4_04_invite_signature_F002"
+            },
+            {
+              "speaker": "埃文",
+              "text": "就写收件。",
+              "id": "A4_04_invite_signature_F003"
+            },
+            {
+              "speaker": "诺尔",
+              "text": "那我签。哪张桌子、怎么递的，我记得。笔给我，我自己写。",
+              "id": "A4_04_invite_signature_F004"
+            }
+          ]
+        },
+        {
+          "id": "protect_anonymity",
+          "label": "不请他具名，只记录自己收到的回话与材料",
+          "target": "A4_05",
+          "effects": {
+            "noel_consent": false
+          },
+          "feedback": [
+            {
+              "speaker": "埃文",
+              "text": "你不用签。我写自己收到的回话与材料，不替你说别的。",
+              "id": "A4_04_protect_anonymity_F001"
+            },
+            {
+              "speaker": "诺尔",
+              "text": "好。有哪句是你转述我的，念给我听。我不署名，也不想让你记岔。",
+              "id": "A4_04_protect_anonymity_F002"
+            },
+            {
+              "speaker": "旁白",
+              "text": "他没有松一口气，也没有坚持把名字添上去。他把头盔捡起来，擦掉边沿的泥。",
+              "id": "A4_04_protect_anonymity_F003"
+            }
+          ]
+        }
+      ],
+      "inspectables": [
+        "IT_WITNESS"
+      ],
+      "on_enter": {},
+      "trigger": "由有向边进入；可调查项不推动剧情时间；重复读物不重复发放效果。",
+      "design_note": "邀请分支中诺尔自愿签署且先纠错；不是强迫未成年，新兵19岁。匿名选项不剥夺作证结局。",
+      "stage": {
+        "background_id": "BG_ROOM",
+        "light_id": "L_OVERCAST",
+        "portrait_id": "POR_NOEL",
+        "fade_seconds": 0.35,
+        "portrait_rule": "在场发言者若有立绘可替换当前单立绘；门外/画外/传声口仅字幕，旁白保持；不同时显示两人。"
+      },
+      "required_reads": [],
+      "next_nodes": [
+        "A4_05"
+      ]
+    },
+    {
+      "id": "A4_05",
+      "act": 4,
+      "time": "D2 12:00",
+      "scene": "SALT_DUTY_ROOM",
+      "characters": [
+        "EVAN",
+        "CELINE",
+        "LIA"
+      ],
+      "presentation": [
+        "背景无人立绘一段；桌上家里送来的布包，包内有便笺和半条干净帆线。",
+        "莉娅的对白以“午休时门外交谈”字幕呈现，无新增场景、无强制配音。"
+      ],
+      "audio": {
+        "ambience": "AMB_ROOM",
+        "music": "MUS_HOME",
+        "sfx": [
+          "SFX_CLOTH"
+        ],
+        "cues": [
+          {
+            "event": "on_enter",
+            "sfx_id": "SFX_CLOTH"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "speaker": "旁白",
+          "text": "布包里有午饭和莉娅的字。她让送饭的人带话：午休在门外等你。",
+          "id": "A4_05_L001"
+        },
+        {
+          "speaker": "莉娅（门外）",
+          "text": "芙今早问，玛蕾什么时候来修椅子。我说还没下工。听说你们要交报告，是这班人的事？",
+          "id": "A4_05_L002"
+        },
+        {
+          "speaker": "埃文",
+          "text": "是。四百人获救那页照交。我也在想，要不要把后来的经过用自己的名字接着写。",
+          "id": "A4_05_L003"
+        },
+        {
+          "speaker": "莉娅（门外）",
+          "text": "你已经单列过没开门的事了，是不是？",
+          "when": {
+            "eq": [
+              "exception_logged",
+              true
+            ]
+          },
+          "id": "A4_05_L004"
+        },
+        {
+          "speaker": "埃文",
+          "text": "是。我该昨晚就告诉你。",
+          "when": {
+            "eq": [
+              "exception_logged",
+              true
+            ]
+          },
+          "id": "A4_05_L005"
+        },
+        {
+          "speaker": "莉娅（门外）",
+          "text": "昨晚你说只是没忙完。我以为又是缺两枚印。",
+          "when": {
+            "eq": [
+              "exception_logged",
+              false
+            ]
+          },
+          "id": "A4_05_L006"
+        },
+        {
+          "speaker": "埃文",
+          "text": "我若具名写经过，可能要离开接令岗。另留一份纸放家里，也可能有人来问。",
+          "id": "A4_05_L007"
+        },
+        {
+          "speaker": "莉娅（门外）",
+          "text": "离岗以后，夜班的钱还有吗？",
+          "id": "A4_05_L008"
+        },
+        {
+          "speaker": "埃文",
+          "text": "大概没有。要按新差领钱，官舍也随岗位走。不是今晚赶出去，可不能再按原来的账过。",
+          "id": "A4_05_L009"
+        },
+        {
+          "speaker": "莉娅（门外）",
+          "text": "那缝架先不订。那笔得留着付住处。我的活够吃饭，添上租钱，就不能还照旧攒。",
+          "id": "A4_05_L010"
+        },
+        {
+          "speaker": "埃文",
+          "text": "我爹摸过那把官舍钥匙。那时我觉得，以后不用再求人腾地方了。",
+          "id": "A4_05_L101"
+        },
+        {
+          "speaker": "莉娅（门外）",
+          "text": "我也想住下去。你写不写，我不替你签。可要怎么搬、拿哪笔钱，我们得一起定。",
+          "id": "A4_05_L102"
+        },
+        {
+          "speaker": "埃文",
+          "text": "今晚把账摊开。还有这些记录，要不要放家里，我先问你。",
+          "id": "A4_05_L103"
+        }
+      ],
+      "choices": [
+        {
+          "id": "share_risk",
+          "label": "说清保管风险，请莉娅决定家里能否留这一份",
+          "target": "A4_06",
+          "effects": {
+            "home_consent": true
+          },
+          "feedback": [
+            {
+              "speaker": "埃文",
+              "text": "我想留住自己经手的。你不答应，纸就不进家。作证的事，今晚也说清。",
+              "id": "A4_05_share_risk_F001"
+            },
+            {
+              "speaker": "莉娅（门外）",
+              "text": "可以放。用我们柜上的箱子，别塞进芙的东西里。新添了什么，回来告诉我。",
+              "id": "A4_05_share_risk_F002"
+            },
+            {
+              "speaker": "埃文",
+              "text": "好。",
+              "id": "A4_05_share_risk_F003"
+            },
+            {
+              "speaker": "莉娅（门外）",
+              "text": "饭吃了。晚上我也有话说，别又先替我答应“都行”。",
+              "id": "A4_05_share_risk_F004"
+            }
+          ]
+        },
+        {
+          "id": "keep_home_clear",
+          "label": "不把纸放在家里，仍按约一起重算岗位变化的账",
+          "target": "A4_06",
+          "effects": {
+            "home_consent": false
+          },
+          "feedback": [
+            {
+              "speaker": "埃文",
+              "text": "纸不放家里。要不要另署陈述，今晚我告诉你，没交之前说。",
+              "id": "A4_05_keep_home_clear_F001"
+            },
+            {
+              "speaker": "莉娅（门外）",
+              "text": "那就今晚。先算住处，再算我的小铺，别自己把哪一项划掉。",
+              "id": "A4_05_keep_home_clear_F002"
+            },
+            {
+              "speaker": "埃文",
+              "text": "算数。",
+              "id": "A4_05_keep_home_clear_F003"
+            },
+            {
+              "speaker": "莉娅（门外）",
+              "text": "把饭拿着。",
+              "id": "A4_05_keep_home_clear_F004"
+            }
+          ]
+        }
+      ],
+      "inspectables": [
+        "IT_HOME_LUNCH"
+      ],
+      "on_enter": {},
+      "trigger": "由有向边进入；可调查项不推动剧情时间；重复读物不重复发放效果。",
+      "design_note": "两条路线的莉娅都已经知悉具名陈述与私留材料的不同风险。home_consent仅允许家中存纸，不给妻子一个替埃文批准作证的变量，也不把false写成瞒妻。双方在此约定今晚、报告递交前共同算账；A5_01必经回收。",
+      "stage": {
+        "background_id": "BG_ROOM",
+        "light_id": "L_OVERCAST",
+        "portrait_id": null,
+        "fade_seconds": 0.35,
+        "portrait_rule": "在场发言者若有立绘可替换当前单立绘；门外/画外/传声口仅字幕，旁白保持；不同时显示两人。"
+      },
+      "required_reads": [],
+      "next_nodes": [
+        "A4_06"
+      ]
+    },
+    {
+      "id": "A4_06",
+      "act": 4,
+      "time": "D2 16:30",
+      "scene": "SALT_DUTY_ROOM",
+      "characters": [
+        "EVAN",
+        "DONA",
+        "CELINE"
+      ],
+      "presentation": [
+        "朵娜带着已交完活的帆布边料到来；她从自己的契据布套中取出D1领走、夜间自行拆阅的私信。",
+        "A4_06_L011仍不能打开D24。L012是她对埃文的首次明确阅读许可，L013才开放；不因玩家知道她已拆信而提前解锁。",
+        "带回信不播放抽屉声；只有store_letter经她同意再存入时在原F004前播放一次。"
+      ],
+      "audio": {
+        "ambience": "AMB_ROOM",
+        "music": null,
+        "sfx": [
+          "SFX_DRAWER"
+        ],
+        "cues": [
+          {
+            "event": "before_line",
+            "sfx_id": "SFX_DRAWER",
+            "line_id": "A4_06_store_letter_F004"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "speaker": "朵娜",
+          "text": "帐房付了半旬。我在摊上多交了七天。",
+          "when": {
+            "eq": [
+              "aid_receipt",
+              true
+            ]
+          },
+          "id": "A4_06_L001"
+        },
+        {
+          "speaker": "朵娜",
+          "text": "承包行让等整批结算。我把油罐押在摊主那里，先把位置留下。",
+          "when": {
+            "eq": [
+              "aid_receipt",
+              false
+            ]
+          },
+          "id": "A4_06_L002"
+        },
+        {
+          "speaker": "埃文",
+          "text": "帆交完了？",
+          "id": "A4_06_L003"
+        },
+        {
+          "speaker": "朵娜",
+          "text": "交了。工务也去过。早上的话我记着，现在还有件我的事。",
+          "id": "A4_06_L004"
+        },
+        {
+          "speaker": "旁白",
+          "text": "朵娜从契据布套里取出昨天领走的信。封口已经拆过，纸角夹着一小段补帆用的线。",
+          "id": "A4_06_L005"
+        },
+        {
+          "speaker": "埃文",
+          "text": "你看过了？",
+          "id": "A4_06_L006"
+        },
+        {
+          "speaker": "朵娜",
+          "text": "昨晚看的。别看成遗物，他写的是我们还没商量完的事。",
+          "id": "A4_06_L007"
+        },
+        {
+          "speaker": "埃文",
+          "text": "嗯。你说。",
+          "id": "A4_06_L008"
+        },
+        {
+          "speaker": "旁白",
+          "text": "她把信摊开，在料仓那一行停住，嘴角动了一下。",
+          "id": "A4_06_L009"
+        },
+        {
+          "speaker": "朵娜",
+          "text": "他跟我说腰没事，转头又问料仓。我还不能少接大帆呢，他倒先替我算好了。",
+          "id": "A4_06_L010"
+        },
+        {
+          "speaker": "埃文",
+          "text": "要我回避吗？",
+          "id": "A4_06_L011"
+        },
+        {
+          "speaker": "朵娜",
+          "text": "不用。这封你可以看。他把我不同意的那半句替我写好了，我要划掉。",
+          "id": "A4_06_L012"
+        },
+        {
+          "speaker": "文件提示",
+          "text": "可阅读：莱斯给朵娜的信。",
+          "id": "A4_06_L013"
+        }
+      ],
+      "choices": [
+        {
+          "id": "return_letter",
+          "label": "让朵娜带走信和信封",
+          "target": "A5_01",
+          "effects": {
+            "letter_custody": "return"
+          },
+          "feedback": [
+            {
+              "speaker": "旁白",
+              "text": "她把信按原折痕收好，放进装摊位契据的布套。",
+              "id": "A4_06_return_letter_F001"
+            },
+            {
+              "speaker": "朵娜",
+              "text": "料仓的事，等他回来我们再谈。我没替他答应。",
+              "id": "A4_06_return_letter_F002"
+            }
+          ]
+        },
+        {
+          "id": "store_letter",
+          "label": "提议暂存干燥抽屉；经朵娜同意后给她随时领取的回条",
+          "target": "A5_01",
+          "effects": {
+            "letter_custody": "archive"
+          },
+          "feedback": [
+            {
+              "speaker": "埃文",
+              "text": "这纸你若怕淋湿，还可以借这个抽屉。你已经领过，想取随时来。",
+              "id": "A4_06_store_letter_F001"
+            },
+            {
+              "speaker": "朵娜",
+              "text": "那先借你这个抽屉。别把它并进军务卷。",
+              "id": "A4_06_store_letter_F002"
+            },
+            {
+              "speaker": "埃文",
+              "text": "单独记在你名下。",
+              "id": "A4_06_store_letter_F003"
+            },
+            {
+              "speaker": "旁白",
+              "text": "她自己折好信，放回信封。暂存回条由她签收。",
+              "id": "A4_06_store_letter_F004"
+            }
+          ]
+        }
+      ],
+      "inspectables": [
+        "IT_LETTER_OPEN",
+        "IT_PRIVATE_RECEIPT"
+      ],
+      "on_enter": {},
+      "trigger": "由有向边进入；可调查项不推动剧情时间；重复读物不重复发放效果。",
+      "design_note": "她已在D1取得密封私信，D2携来是自己的决定。同日上午的军事冲突不取消下午谈婚姻与工作的需求。只在L012本人许可后开放全文；带回或自愿再暂存不改变军事证据，不预告丈夫生死。转场：第三日09:00。",
+      "stage": {
+        "background_id": "BG_ROOM",
+        "light_id": "L_OVERCAST",
+        "portrait_id": "POR_DONA",
+        "fade_seconds": 0.35,
+        "portrait_rule": "在场发言者若有立绘可替换当前单立绘；门外/画外/传声口仅字幕，旁白保持；不同时显示两人。"
+      },
+      "required_reads": [],
+      "next_nodes": [
+        "A5_01"
+      ]
+    },
+    {
+      "id": "A5_01",
+      "act": 5,
+      "time": "D3 09:00",
+      "scene": "SALT_DUTY_ROOM",
+      "characters": [
+        "EVAN",
+        "CELINE"
+      ],
+      "presentation": [
+        "BG_DAY但少了窗边水壶；空白结报放桌中央，左边救援页、右边未归摘要。",
+        "界面使用两页文档与现有选择按钮；不需要自由输入或编辑器。"
+      ],
+      "audio": {
+        "ambience": "AMB_ROOM",
+        "music": null,
+        "sfx": [
+          "SFX_PAPER"
+        ],
+        "cues": [
+          {
+            "event": "on_enter",
+            "sfx_id": "SFX_PAPER"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "speaker": "旁白",
+          "text": "昨晚你把两种交法告诉莉娅，又把饭钱、房租和缝架的订钱分开算过。她没有替你选。那张账留在家里。",
+          "id": "A5_01_L101"
+        },
+        {
+          "speaker": "赛琳",
+          "text": "照现行格式，四百人的救援交这里，十三人的待核另转。另署亲历陈述，就把三天的经过放在你的名字下面。",
+          "id": "A5_01_L001"
+        },
+        {
+          "speaker": "埃文",
+          "text": "照格式交，算我说里面没人？",
+          "id": "A5_01_L002"
+        },
+        {
+          "speaker": "赛琳",
+          "text": "不算。你没有说。不过以后只摘救援页的人，也不会替你读右边。",
+          "id": "A5_01_L003"
+        },
+        {
+          "speaker": "埃文",
+          "text": "另署以后呢？",
+          "id": "A5_01_L004"
+        },
+        {
+          "speaker": "赛琳",
+          "text": "收文、核问，都要走。接令岗得避开核查，夜班补贴也会停；官舍随差走。也可能问过一轮，追人还是转回原处。",
+          "id": "A5_01_L005"
+        },
+        {
+          "speaker": "埃文",
+          "text": "你写过这种陈述？",
+          "id": "A5_01_L006"
+        },
+        {
+          "speaker": "赛琳",
+          "text": "我追过一笔欠饷。追了四年。每回都要再写一遍，他叫什么。",
+          "id": "A5_01_L007"
+        },
+        {
+          "speaker": "旁白",
+          "text": "你把自己的笔拿出来，先试了试墨。赛琳没有替你把署名栏转向哪一边。",
+          "id": "A5_01_L008"
+        }
+      ],
+      "choices": [
+        {
+          "id": "official_report",
+          "label": "按现行格式署名：救援结清，十三人另转待核",
+          "target": "A5_02",
+          "effects": {
+            "report_mode": "official"
+          },
+          "feedback": [
+            {
+              "speaker": "埃文",
+              "text": "救援页照实写。移交单上保留“未归、未获去向确认”。",
+              "id": "A5_01_official_report_F001"
+            },
+            {
+              "speaker": "赛琳",
+              "text": "这一句留在转交单上。家属再来，我仍给她们查号。",
+              "id": "A5_01_official_report_F002"
+            },
+            {
+              "speaker": "旁白",
+              "text": "你在结报经手栏署名，右页另编一个转交号。",
+              "id": "A5_01_official_report_F003"
+            }
+          ]
+        },
+        {
+          "id": "testimony_report",
+          "label": "用我个人的名字，把三天经过连在一起递交",
+          "target": "A5_02",
+          "effects": {
+            "report_mode": "testimony"
+          },
+          "feedback": [
+            {
+              "speaker": "埃文",
+              "text": "四百人获救也写进去。临时令、没开成、后来的令，按先后写。",
+              "id": "A5_01_testimony_report_F001"
+            },
+            {
+              "speaker": "赛琳",
+              "text": "不知道的？",
+              "id": "A5_01_testimony_report_F002"
+            },
+            {
+              "speaker": "埃文",
+              "text": "写不知道。不替他们写死，也不写已经安置。",
+              "id": "A5_01_testimony_report_F003"
+            },
+            {
+              "speaker": "旁白",
+              "text": "你把“埃文·里德”写完整。写到末字，手停了一下，随后把笔从纸上提开。",
+              "id": "A5_01_testimony_report_F004"
+            }
+          ]
+        }
+      ],
+      "inspectables": [
+        "IT_REPORT_OFFICIAL",
+        "IT_REPORT_TESTIMONY",
+        "IT_RESCUE_ACK"
+      ],
+      "on_enter": {},
+      "trigger": "由有向边进入；可调查项不推动剧情时间；重复读物不重复发放效果。",
+      "design_note": "真话资格不依赖搜证分数；前期证据影响可核范围、受理路径和他人结果。成文是实际决定，结局不在末尾菜单选择。",
+      "stage": {
+        "background_id": "BG_ROOM",
+        "light_id": "L_DAY",
+        "portrait_id": "POR_CELINE",
+        "fade_seconds": 0.35,
+        "portrait_rule": "在场发言者若有立绘可替换当前单立绘；门外/画外/传声口仅字幕，旁白保持；不同时显示两人。"
+      },
+      "required_reads": [
+        "D26",
+        "D27"
+      ],
+      "next_nodes": [
+        "A5_02"
+      ]
+    },
+    {
+      "id": "A5_02",
+      "act": 5,
+      "time": "D3 09:15",
+      "scene": "SALT_DUTY_ROOM",
+      "characters": [
+        "EVAN",
+        "RISA",
+        "CELINE"
+      ],
+      "presentation": [
+        "refugee_contact=true显示芮莎；否则显示赛琳递入北棚集体回执。",
+        "可持有材料逐件在“附卷清单”阅读页中显示；不显示缺失证据计分或完成度百分比。"
+      ],
+      "audio": {
+        "ambience": "AMB_ROOM",
+        "music": null,
+        "sfx": [
+          "SFX_LEDGER"
+        ],
+        "cues": [
+          {
+            "event": "on_enter",
+            "sfx_id": "SFX_LEDGER"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "speaker": "芮莎",
+          "text": "我来还半张回联。北棚给了一个角，今天能开皂锅了。",
+          "when": {
+            "eq": [
+              "refugee_contact",
+              true
+            ]
+          },
+          "id": "A5_02_L001"
+        },
+        {
+          "speaker": "埃文",
+          "text": "另一半留着。以后还可能用。",
+          "when": {
+            "eq": [
+              "refugee_contact",
+              true
+            ]
+          },
+          "id": "A5_02_L002"
+        },
+        {
+          "speaker": "芮莎",
+          "text": "米菈今天睡过了。刚叫醒，她还问要不要抬担架。我说今天只搬自己的皂。",
+          "when": {
+            "eq": [
+              "refugee_contact",
+              true
+            ]
+          },
+          "id": "A5_02_L003"
+        },
+        {
+          "speaker": "埃文",
+          "text": "那让她慢慢醒。四百人的接收，我已经写进去了。",
+          "when": {
+            "eq": [
+              "refugee_contact",
+              true
+            ]
+          },
+          "id": "A5_02_L004"
+        },
+        {
+          "speaker": "芮莎",
+          "text": "朵娜给我补了棚角。我本来想问她要不要一起租铺，话到嘴边又没问。",
+          "when": {
+            "eq": [
+              "refugee_contact",
+              true
+            ]
+          },
+          "id": "A5_02_L005"
+        },
+        {
+          "speaker": "埃文",
+          "text": "她会自己算价钱。你问她。",
+          "when": {
+            "eq": [
+              "refugee_contact",
+              true
+            ]
+          },
+          "id": "A5_02_L006"
+        },
+        {
+          "speaker": "芮莎",
+          "text": "也是。我一个人也租不起。总得先把价钱问出来。",
+          "when": {
+            "eq": [
+              "refugee_contact",
+              true
+            ]
+          },
+          "id": "A5_02_L007"
+        },
+        {
+          "speaker": "赛琳",
+          "text": "北棚回了集体安置单，四百人收到了。芮莎那户随队登记，回联在领队那里。",
+          "when": {
+            "eq": [
+              "refugee_contact",
+              false
+            ]
+          },
+          "id": "A5_02_L008"
+        },
+        {
+          "speaker": "赛琳",
+          "text": "把你确实留着的列出来。没有原件的就写摘录，没拿到的不能补一个印。",
+          "id": "A5_02_L009"
+        },
+        {
+          "speaker": "旁白",
+          "text": "姓名留底压在第一张。妮芙·艾丹在第四行，哈罗·本特在第十一行。",
+          "when": {
+            "eq": [
+              "roster_verified",
+              true
+            ]
+          },
+          "id": "A5_02_L010"
+        },
+        {
+          "speaker": "旁白",
+          "text": "你还记得妮芙催哈罗还钱的声音。但本地没有逐名留底，清单只列工单三—一七及人数，姓名须向原单核。",
+          "when": {
+            "eq": [
+              "roster_verified",
+              false
+            ]
+          },
+          "id": "A5_02_L011"
+        },
+        {
+          "speaker": "旁白",
+          "text": "临时令誊副上留着事发当日的誊录时刻和你的签名。",
+          "when": {
+            "eq": [
+              "copy_temp",
+              true
+            ]
+          },
+          "id": "A5_02_L012"
+        },
+        {
+          "speaker": "旁白",
+          "text": "永久令与执行回执的摘录，正反两面刚好接住前后的时刻。",
+          "when": {
+            "eq": [
+              "copy_chain",
+              true
+            ]
+          },
+          "id": "A5_02_L013"
+        },
+        {
+          "speaker": "旁白",
+          "text": "具名申请的退回联，附有本地指挥点签收。",
+          "when": {
+            "eq": [
+              "petition",
+              "signed"
+            ]
+          },
+          "id": "A5_02_L014"
+        },
+        {
+          "speaker": "旁白",
+          "text": "诺尔的名字只跟着他亲手递送的那一段。你没有把他签名下的空处接着写满。",
+          "when": {
+            "eq": [
+              "noel_consent",
+              true
+            ]
+          },
+          "id": "A5_02_L015"
+        }
+      ],
+      "choices": [
+        {
+          "id": "assemble",
+          "label": "把确实有的附上，把没有的留在缺件栏",
+          "target": "A5_03",
+          "effects": {},
+          "feedback": [
+            {
+              "speaker": "埃文",
+              "text": "缺的写明缺。正式原令分别在桥务副官与闸军卷内，可据令号调取。",
+              "id": "A5_02_assemble_F001"
+            },
+            {
+              "speaker": "赛琳",
+              "text": "这句留着。以后别让人说你拿一张摘录冒充全部。",
+              "id": "A5_02_assemble_F002"
+            }
+          ]
+        }
+      ],
+      "inspectables": [
+        "IT_PACKET_LIST",
+        "IT_BASE_EXTRACT",
+        "IT_SETTLEMENT_ACK",
+        "IT_WITNESS"
+      ],
+      "on_enter": {},
+      "trigger": "由有向边进入；可调查项不推动剧情时间；重复读物不重复发放效果。",
+      "design_note": "附卷按真实持有状态组装，不能临到终局把缺件生成。难民有自己的未来与行动，不成为替受困者赔罪的工具。",
+      "stage": {
+        "background_id": "BG_ROOM",
+        "light_id": "L_DAY",
+        "portrait_id": "POR_CELINE",
+        "fade_seconds": 0.35,
+        "portrait_rule": "在场发言者若有立绘可替换当前单立绘；门外/画外/传声口仅字幕，旁白保持；不同时显示两人。",
+        "conditional_portrait": [
+          {
+            "when": {
+              "eq": [
+                "refugee_contact",
+                true
+              ]
+            },
+            "portrait_id": "POR_RISA"
+          }
+        ]
+      },
+      "required_reads": [],
+      "next_nodes": [
+        "A5_03"
+      ]
+    },
+    {
+      "id": "A5_03",
+      "act": 5,
+      "time": "D3 09:35",
+      "scene": "SALT_DUTY_ROOM",
+      "characters": [
+        "EVAN",
+        "DONA",
+        "CELINE"
+      ],
+      "presentation": [
+        "朵娜来核对转交地址；有证据清单，但私人信不计入证据。",
+        "一个人物立绘，赛琳画外。保管选项只显示现实可行方式。"
+      ],
+      "audio": {
+        "ambience": "AMB_ROOM",
+        "music": null,
+        "sfx": [
+          "SFX_PAPER"
+        ],
+        "cues": [
+          {
+            "event": "on_enter",
+            "sfx_id": "SFX_PAPER"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "speaker": "朵娜",
+          "text": "转去承包行，就要在那里再留一份我的地址。写铺子，别写旧住处。",
+          "id": "A5_03_L001"
+        },
+        {
+          "speaker": "朵娜",
+          "text": "妮芙的弟弟、哈罗家里都问过工钱。他们不认得你，让我带两张空回联。",
+          "id": "A5_03_L101"
+        },
+        {
+          "speaker": "埃文",
+          "text": "给他们。本人和工班人的关系写清。先来查入闸工单，不用跟着你的丈夫那一项走。",
+          "id": "A5_03_L102"
+        },
+        {
+          "speaker": "埃文",
+          "text": "你要一份经过的摘录吗？交给你以前，我得说清楚，军务的人可能来问。",
+          "id": "A5_03_L002"
+        },
+        {
+          "speaker": "朵娜",
+          "text": "可以。你把办到哪一步说清过，我留一份。工钱和找人，我分别问。",
+          "when": {
+            "any": [
+              {
+                "eq": [
+                  "family_reply",
+                  "facts"
+                ]
+              },
+              {
+                "eq": [
+                  "aid_receipt",
+                  true
+                ]
+              }
+            ]
+          },
+          "id": "A5_03_L003"
+        },
+        {
+          "speaker": "朵娜",
+          "text": "我拿来问莱斯的事。你别把它算成我替你做完了。",
+          "when": {
+            "any": [
+              {
+                "eq": [
+                  "family_reply",
+                  "facts"
+                ]
+              },
+              {
+                "eq": [
+                  "aid_receipt",
+                  true
+                ]
+              }
+            ]
+          },
+          "id": "A5_03_L004"
+        },
+        {
+          "speaker": "朵娜",
+          "text": "我不接。你给我的回话还在两处转，我管不了再多一套。要写什么你自己写，别先替我安排好。",
+          "when": {
+            "not": {
+              "any": [
+                {
+                  "eq": [
+                    "family_reply",
+                    "facts"
+                  ]
+                },
+                {
+                  "eq": [
+                    "aid_receipt",
+                    true
+                  ]
+                }
+              ]
+            }
+          },
+          "id": "A5_03_L005"
+        },
+        {
+          "speaker": "赛琳（画外）",
+          "text": "正卷的去处已经确定了。现在只选你额外留的工作摘录。别动瓦恩那张原令，也别动军务箱。",
+          "id": "A5_03_L006"
+        },
+        {
+          "speaker": "旁白",
+          "text": "最少的一页是你经手的时刻与人数。其余页，有什么放什么；莱斯的私信不在这一叠里。",
+          "id": "A5_03_L007"
+        }
+      ],
+      "choices": [
+        {
+          "id": "archive_official",
+          "label": "不另留个人副本；工作摘录随副卷封存",
+          "target": "A5_04",
+          "effects": {
+            "custody": "archive",
+            "ending_id": "merit"
+          },
+          "feedback": [
+            {
+              "speaker": "埃文",
+              "text": "不另外存了。副卷照常走，她的地址也跟上。以后查问，凭转交号来找。",
+              "id": "A5_03_archive_official_F001"
+            },
+            {
+              "speaker": "旁白",
+              "text": "桌上没有留下另一叠纸。",
+              "id": "A5_03_archive_official_F002"
+            }
+          ],
+          "when": {
+            "eq": [
+              "report_mode",
+              "official"
+            ]
+          }
+        },
+        {
+          "id": "archive_testimony",
+          "label": "不另留个人副本；工作摘录随陈述附卷递交",
+          "target": "A5_04",
+          "effects": {
+            "custody": "archive",
+            "ending_id": "testimony"
+          },
+          "feedback": [
+            {
+              "speaker": "埃文",
+              "text": "我手里的都随陈述交。收文回条给我。住处若要变，我会来补地址。",
+              "id": "A5_03_archive_testimony_F001"
+            },
+            {
+              "speaker": "旁白",
+              "text": "你把附页排在自己的署名后面。",
+              "id": "A5_03_archive_testimony_F002"
+            }
+          ],
+          "when": {
+            "eq": [
+              "report_mode",
+              "testimony"
+            ]
+          }
+        },
+        {
+          "id": "home_official",
+          "label": "按与莉娅的约定，将一套额外摘录带回家共同保存",
+          "target": "A5_04",
+          "effects": {
+            "custody": "home",
+            "ending_id": "copy"
+          },
+          "feedback": [
+            {
+              "speaker": "埃文",
+              "text": "按昨晚说的放家里。莉娅知道要留什么，也知道这还不是提交陈述。",
+              "id": "A5_03_home_official_F001"
+            },
+            {
+              "speaker": "赛琳（画外）",
+              "text": "你自己抄，不用值守室公印。",
+              "id": "A5_03_home_official_F002"
+            },
+            {
+              "speaker": "旁白",
+              "text": "你在副纸上标明摘录来源和今日日期。",
+              "id": "A5_03_home_official_F003"
+            }
+          ],
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "report_mode",
+                  "official"
+                ]
+              },
+              {
+                "eq": [
+                  "home_consent",
+                  true
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "home_testimony",
+          "label": "递交陈述，同时按与莉娅的约定留一套家中摘录",
+          "target": "A5_04",
+          "effects": {
+            "custody": "home",
+            "ending_id": "testimony"
+          },
+          "feedback": [
+            {
+              "speaker": "埃文",
+              "text": "陈述送去，家里再留一套。莉娅知道它们是两回事。",
+              "id": "A5_03_home_testimony_F001"
+            },
+            {
+              "speaker": "旁白",
+              "text": "两套纸各有同一张来源清单，没有多出你未见过的内容。",
+              "id": "A5_03_home_testimony_F002"
+            }
+          ],
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "report_mode",
+                  "testimony"
+                ]
+              },
+              {
+                "eq": [
+                  "home_consent",
+                  true
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "family_official",
+          "label": "经朵娜明确同意，将额外摘录交给她保存",
+          "target": "A5_04",
+          "effects": {
+            "custody": "family",
+            "ending_id": "copy"
+          },
+          "feedback": [
+            {
+              "speaker": "埃文",
+              "text": "你确认愿意收？这不能保证他们回来。",
+              "id": "A5_03_family_official_F001"
+            },
+            {
+              "speaker": "朵娜",
+              "text": "我听见了。愿意。",
+              "id": "A5_03_family_official_F002"
+            },
+            {
+              "speaker": "旁白",
+              "text": "她先核自己的姓和摊位地址，再签领取。",
+              "id": "A5_03_family_official_F003"
+            }
+          ],
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "report_mode",
+                  "official"
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "eq": [
+                      "family_reply",
+                      "facts"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      "aid_receipt",
+                      true
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "family_testimony",
+          "label": "递交陈述，同时将额外摘录交给同意保存的朵娜",
+          "target": "A5_04",
+          "effects": {
+            "custody": "family",
+            "ending_id": "testimony"
+          },
+          "feedback": [
+            {
+              "speaker": "埃文",
+              "text": "陈述照交。这套按你刚才同意的给你。",
+              "id": "A5_03_family_testimony_F001"
+            },
+            {
+              "speaker": "朵娜",
+              "text": "那我的收件名字也写在清单上，别说不知交给了谁。",
+              "id": "A5_03_family_testimony_F002"
+            }
+          ],
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "report_mode",
+                  "testimony"
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "eq": [
+                      "family_reply",
+                      "facts"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      "aid_receipt",
+                      true
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "inspectables": [
+        "IT_PACKET_LIST",
+        "IT_BASE_EXTRACT",
+        "IT_CUSTODY_NOTE"
+      ],
+      "on_enter": {},
+      "trigger": "由有向边进入；可调查项不推动剧情时间；重复读物不重复发放效果。",
+      "design_note": "托管需要当场明确知情同意；早期事实答复/暂付回联使朵娜愿意谈托管，不代表自动替她签同意。家中方案依莉娅先前同意。证词优先决定结局类别，副本去处作尾声差分。",
+      "stage": {
+        "background_id": "BG_ROOM",
+        "light_id": "L_DAY",
+        "portrait_id": "POR_DONA",
+        "fade_seconds": 0.35,
+        "portrait_rule": "在场发言者若有立绘可替换当前单立绘；门外/画外/传声口仅字幕，旁白保持；不同时显示两人。"
+      },
+      "required_reads": [],
+      "next_nodes": [
+        "A5_04"
+      ]
+    },
+    {
+      "id": "A5_04",
+      "act": 5,
+      "time": "D3 09:50",
+      "scene": "SALT_DUTY_ROOM",
+      "characters": [
+        "EVAN",
+        "CELINE"
+      ],
+      "presentation": [
+        "报告、附卷与摘录去向都已选定，界面列出实际送交件和既定去向；正文可回看，无新增必读。",
+        "封卷绳声只在所选seal_*的F101动作前播放一次，入场不播；执行反馈后进入对应结局，不在本页重新选择。"
+      ],
+      "audio": {
+        "ambience": "AMB_ROOM",
+        "music": null,
+        "sfx": [
+          "SFX_STRING"
+        ],
+        "cues": [
+          {
+            "event": "before_line",
+            "sfx_id": "SFX_STRING",
+            "line_id": "A5_04_seal_merit_F101"
+          },
+          {
+            "event": "before_line",
+            "sfx_id": "SFX_STRING",
+            "line_id": "A5_04_seal_testimony_F101"
+          },
+          {
+            "event": "before_line",
+            "sfx_id": "SFX_STRING",
+            "line_id": "A5_04_seal_copy_F101"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "speaker": "赛琳",
+          "text": "再看一遍名字。",
+          "id": "A5_04_L001"
+        },
+        {
+          "speaker": "埃文",
+          "text": "都看过了。",
+          "id": "A5_04_L002"
+        },
+        {
+          "speaker": "赛琳",
+          "text": "我说你的。",
+          "id": "A5_04_L003"
+        },
+        {
+          "speaker": "旁白",
+          "text": "埃文·里德。墨已经干了。",
+          "id": "A5_04_L004"
+        },
+        {
+          "speaker": "系统提示",
+          "text": "封卷后结束本班工作。你递交的内容与副本去处已经写定。",
+          "id": "A5_04_L005"
+        }
+      ],
+      "choices": [
+        {
+          "id": "seal_merit",
+          "label": "缝好卷宗，交出本班钥匙",
+          "target": "E_M01",
+          "effects": {},
+          "feedback": [
+            {
+              "speaker": "旁白",
+              "text": "你收紧封卷绳，把本班钥匙交到赛琳手里。",
+              "id": "A5_04_seal_merit_F101"
+            }
+          ],
+          "when": {
+            "eq": [
+              "ending_id",
+              "merit"
+            ]
+          }
+        },
+        {
+          "id": "seal_testimony",
+          "label": "缝好卷宗，交出本班钥匙",
+          "target": "E_T01",
+          "effects": {},
+          "feedback": [
+            {
+              "speaker": "旁白",
+              "text": "你收紧封卷绳，把本班钥匙交到赛琳手里。",
+              "id": "A5_04_seal_testimony_F101"
+            }
+          ],
+          "when": {
+            "eq": [
+              "ending_id",
+              "testimony"
+            ]
+          }
+        },
+        {
+          "id": "seal_copy",
+          "label": "缝好卷宗，交出本班钥匙",
+          "target": "E_C01",
+          "effects": {},
+          "feedback": [
+            {
+              "speaker": "旁白",
+              "text": "你收紧封卷绳，把本班钥匙交到赛琳手里。",
+              "id": "A5_04_seal_copy_F101"
+            }
+          ],
+          "when": {
+            "eq": [
+              "ending_id",
+              "copy"
+            ]
+          }
+        }
+      ],
+      "inspectables": [
+        "IT_FINAL_REPORT",
+        "IT_PACKET_LIST",
+        "IT_CUSTODY_NOTE"
+      ],
+      "on_enter": {},
+      "trigger": "由有向边进入；可调查项不推动剧情时间；重复读物不重复发放效果。",
+      "design_note": "末按钮没有改选历史或结局权力。画面结果完全由已成文报告、实际留证、关系与保管方式派生。",
+      "stage": {
+        "background_id": "BG_ROOM",
+        "light_id": "L_DAY",
+        "portrait_id": "POR_CELINE",
+        "fade_seconds": 0.35,
+        "portrait_rule": "在场发言者若有立绘可替换当前单立绘；门外/画外/传声口仅字幕，旁白保持；不同时显示两人。"
+      },
+      "required_reads": [],
+      "next_nodes": [
+        "E_M01",
+        "E_T01",
+        "E_C01"
+      ]
+    },
+    {
+      "id": "E_M01",
+      "act": 6,
+      "time": "D3 10:10 · 《功绩》",
+      "scene": "SALT_DUTY_ROOM",
+      "characters": [
+        "EVAN",
+        "OLEN",
+        "CELINE"
+      ],
+      "presentation": [
+        "BG_DAY；公开救援页置于桌面，转交副页放入另一只文件袋；不焚毁。",
+        "结局名“功绩”在画面角落出现2秒，随后恢复人物对白。"
+      ],
+      "audio": {
+        "ambience": "AMB_ROOM",
+        "music": null,
+        "sfx": [
+          "SFX_ENVELOPE",
+          "SFX_STAMP"
+        ],
+        "cues": [
+          {
+            "event": "on_enter",
+            "sfx_id": "SFX_ENVELOPE"
+          },
+          {
+            "event": "before_line",
+            "sfx_id": "SFX_STAMP",
+            "line_id": "E_M01_L004"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "speaker": "奥伦",
+          "text": "通行人数核过了。桥务那一班的名字也留。",
+          "id": "E_M01_L001"
+        },
+        {
+          "speaker": "埃文",
+          "text": "十三人的转交号在第二袋。",
+          "id": "E_M01_L002"
+        },
+        {
+          "speaker": "奥伦",
+          "text": "按册转。",
+          "id": "E_M01_L003"
+        },
+        {
+          "speaker": "旁白",
+          "text": "奥伦在已办结页签了字，没在待核页停笔。",
+          "id": "E_M01_L004"
+        },
+        {
+          "speaker": "赛琳",
+          "text": "你的班表没改。下旬还是这个时辰。",
+          "id": "E_M01_L005"
+        },
+        {
+          "speaker": "埃文",
+          "text": "好。下旬那两班夜值，也照旧。",
+          "id": "E_M01_L006"
+        },
+        {
+          "speaker": "旁白",
+          "text": "门外的人念到“四百”时停下来，去数自家的孩子。你把班表折小，放进装饭钱的衣袋。",
+          "id": "E_M01_L007"
+        }
+      ],
+      "choices": [
+        {
+          "id": "month_later",
+          "label": "收好新班表",
+          "target": "E_M02",
+          "effects": {},
+          "feedback": []
+        }
+      ],
+      "inspectables": [
+        "IT_PUBLIC_NOTICE",
+        "IT_REPORT_OFFICIAL"
+      ],
+      "on_enter": {},
+      "trigger": "由有向边进入；可调查项不推动剧情时间；重复读物不重复发放效果。",
+      "design_note": "“功绩”真实成立；选择性摘要不等于全档消失。主角保住岗位与现有生活，不加惩罚性灾祸。",
+      "stage": {
+        "background_id": "BG_ROOM",
+        "light_id": "L_DAY",
+        "portrait_id": "POR_OLEN",
+        "fade_seconds": 0.35,
+        "portrait_rule": "在场发言者若有立绘可替换当前单立绘；门外/画外/传声口仅字幕，旁白保持；不同时显示两人。"
+      },
+      "required_reads": [],
+      "next_nodes": [
+        "E_M02"
+      ]
+    },
+    {
+      "id": "E_M02",
+      "act": 6,
+      "time": "事发后第三十五日 · 《功绩》尾声",
+      "scene": "SALT_DUTY_ROOM",
+      "characters": [
+        "EVAN",
+        "DONA",
+        "LIA",
+        "NOEL",
+        "RISA"
+      ],
+      "presentation": [
+        "同一BG_DAY，告示边缘卷起；桌下放着已修稳的小椅子，只需静态物件叠图。",
+        "小椅子由埃文亲自修，不暗示玛蕾回来。"
+      ],
+      "audio": {
+        "ambience": "AMB_ROOM",
+        "music": "MUS_AFTER",
+        "sfx": [
+          "SFX_CHAIR_STEADY"
+        ],
+        "cues": [
+          {
+            "event": "on_enter",
+            "sfx_id": "SFX_CHAIR_STEADY"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "speaker": "旁白",
+          "text": "小椅子是你照玛蕾的草图修的。短钉从料铺买了两颗。芙坐上去晃了晃，问她那条船怎么不走了。",
+          "id": "E_M02_L001"
+        },
+        {
+          "speaker": "莉娅（门外）",
+          "text": "今晚带回来。缝架的订钱付了，芙非要把这把也搬去，说她管收线头。",
+          "id": "E_M02_L002"
+        },
+        {
+          "speaker": "旁白",
+          "text": "朵娜仍在原来的摊位。那次暂付款替她留下了位置；她继续接活，也继续问。",
+          "when": {
+            "eq": [
+              "aid_receipt",
+              true
+            ]
+          },
+          "id": "E_M02_L003"
+        },
+        {
+          "speaker": "旁白",
+          "text": "朵娜退掉了原摊，租进别人铺子的一角。她来改地址，旧油罐还押在那里。",
+          "when": {
+            "eq": [
+              "aid_receipt",
+              false
+            ]
+          },
+          "id": "E_M02_L004"
+        },
+        {
+          "speaker": "朵娜",
+          "text": "信还在。我没划他的那句，等他回来自己改。",
+          "when": {
+            "eq": [
+              "letter_custody",
+              "return"
+            ]
+          },
+          "id": "E_M02_L005"
+        },
+        {
+          "speaker": "朵娜",
+          "text": "柜子借用了一个月。信今天我带走，棚顶补好了。",
+          "when": {
+            "eq": [
+              "letter_custody",
+              "archive"
+            ]
+          },
+          "id": "E_M02_L006"
+        },
+        {
+          "speaker": "埃文",
+          "text": "在这儿。你自己封的，没动过。",
+          "when": {
+            "eq": [
+              "letter_custody",
+              "archive"
+            ]
+          },
+          "id": "E_M02_L007"
+        },
+        {
+          "speaker": "旁白",
+          "text": "你按她的暂存回条交还信封。纸是干的。",
+          "when": {
+            "eq": [
+              "letter_custody",
+              "archive"
+            ]
+          },
+          "id": "E_M02_L008"
+        },
+        {
+          "speaker": "芮莎（门外）",
+          "text": "皂摊开在北棚口。朵娜给我补了棚布，我照价付的。",
+          "when": {
+            "eq": [
+              "refugee_contact",
+              true
+            ]
+          },
+          "id": "E_M02_L009"
+        },
+        {
+          "speaker": "诺尔",
+          "text": "这户三个人，只有两张牌。小的也记了。",
+          "id": "E_M02_L010"
+        },
+        {
+          "speaker": "埃文",
+          "text": "好。",
+          "id": "E_M02_L011"
+        },
+        {
+          "speaker": "朵娜",
+          "text": "承包行说，下一封会回这里。你下月还在吗？",
+          "id": "E_M02_L012"
+        },
+        {
+          "speaker": "埃文",
+          "text": "在。",
+          "id": "E_M02_L013"
+        },
+        {
+          "speaker": "旁白",
+          "text": "你再核一遍她留下的地址，写在莱斯名下。写完，把盖着班表的椅子草图收进衣袋，继续等下一个来办事的人。",
+          "id": "E_M02_L014"
+        }
+      ],
+      "choices": [
+        {
+          "id": "close_ledger",
+          "label": "合上今天的登记簿",
+          "target": "END_FRAME",
+          "effects": {},
+          "feedback": []
+        }
+      ],
+      "inspectables": [
+        "IT_DAY35_MERIT",
+        "IT_CHAIR_FIXED"
+      ],
+      "on_enter": {},
+      "trigger": "由有向边进入；可调查项不推动剧情时间；重复读物不重复发放效果。",
+      "design_note": "职位保全既有真正好处也延续面对家属的责任；没有道德评分。自愿暂存私信按约归还，承诺可以在小事上兑现。",
+      "stage": {
+        "background_id": "BG_ROOM",
+        "light_id": "L_DAY",
+        "portrait_id": "POR_DONA",
+        "fade_seconds": 0.35,
+        "portrait_rule": "在场发言者若有立绘可替换当前单立绘；门外/画外/传声口仅字幕，旁白保持；不同时显示两人。"
+      },
+      "required_reads": [],
+      "next_nodes": [
+        "END_FRAME"
+      ]
+    },
+    {
+      "id": "E_T01",
+      "act": 6,
+      "time": "D3 10:10 · 《证词》",
+      "scene": "SALT_DUTY_ROOM",
+      "characters": [
+        "EVAN",
+        "CELINE",
+        "OLEN"
+      ],
+      "presentation": [
+        "BG_DAY；收文回条有日期、号次、接收人；没有“已判决”印。",
+        "结局名“证词”短暂出现；单人物立绘切换。"
+      ],
+      "audio": {
+        "ambience": "AMB_ROOM",
+        "music": null,
+        "sfx": [
+          "SFX_STAMP"
+        ],
+        "cues": [
+          {
+            "event": "on_enter",
+            "sfx_id": "SFX_STAMP"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "speaker": "赛琳",
+          "text": "收了。结报照入，陈述另入复核附卷。",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "copy_temp",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "copy_chain",
+                  true
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "eq": [
+                      "petition",
+                      "signed"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      "noel_consent",
+                      true
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "id": "E_T01_L001"
+        },
+        {
+          "speaker": "赛琳",
+          "text": "收了，列作个人亲历陈述。缺的正本要另调，不会因为有署名就自动补全。",
+          "when": {
+            "not": {
+              "all": [
+                {
+                  "eq": [
+                    "copy_temp",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "copy_chain",
+                    true
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "eq": [
+                        "petition",
+                        "signed"
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "noel_consent",
+                        true
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "id": "E_T01_L002"
+        },
+        {
+          "speaker": "埃文",
+          "text": "会有人去找他们吗？",
+          "id": "E_T01_L003"
+        },
+        {
+          "speaker": "赛琳",
+          "text": "回条没答这件事。它只证明今天有人收下了你写的。",
+          "id": "E_T01_L004"
+        },
+        {
+          "speaker": "奥伦",
+          "text": "核查期间，你离开接令岗。先去料库按日工记薪，夜班补贴停。官舍期限另发。",
+          "id": "E_T01_L005"
+        },
+        {
+          "speaker": "埃文",
+          "text": "这一项也请写下来。",
+          "id": "E_T01_L006"
+        },
+        {
+          "speaker": "奥伦",
+          "text": "已经写了。",
+          "id": "E_T01_L007"
+        },
+        {
+          "speaker": "旁白",
+          "text": "通知没有留给你填写的经手栏。你看了两遍三十日的期限，把收文回条放在它上面。",
+          "id": "E_T01_L008"
+        },
+        {
+          "speaker": "赛琳",
+          "text": "诺尔得再来核对递送。他只签了那一行，你的其他话别让他代答。",
+          "when": {
+            "eq": [
+              "noel_consent",
+              true
+            ]
+          },
+          "id": "E_T01_L009"
+        },
+        {
+          "speaker": "埃文",
+          "text": "本来就不该。",
+          "when": {
+            "eq": [
+              "noel_consent",
+              true
+            ]
+          },
+          "id": "E_T01_L010"
+        }
+      ],
+      "choices": [
+        {
+          "id": "take_receipt",
+          "label": "领走收文回条与岗位通知",
+          "target": "E_T02",
+          "effects": {},
+          "feedback": []
+        }
+      ],
+      "inspectables": [
+        "IT_RECEIPT_TESTIMONY",
+        "IT_REASSIGNMENT"
+      ],
+      "on_enter": {},
+      "trigger": "由有向边进入；可调查项不推动剧情时间；重复读物不重复发放效果。",
+      "design_note": "公开是具名递交可供家属查号的申述副卷，不是现代传媒全民曝光。接收不等于审判成功，更不能确认生还地址。",
+      "stage": {
+        "background_id": "BG_ROOM",
+        "light_id": "L_DAY",
+        "portrait_id": "POR_CELINE",
+        "fade_seconds": 0.35,
+        "portrait_rule": "在场发言者若有立绘可替换当前单立绘；门外/画外/传声口仅字幕，旁白保持；不同时显示两人。"
+      },
+      "required_reads": [],
+      "next_nodes": [
+        "E_T02"
+      ]
+    },
+    {
+      "id": "E_T02",
+      "act": 6,
+      "time": "事发后第三十五日 · 《证词》尾声",
+      "scene": "SALT_DUTY_ROOM",
+      "characters": [
+        "EVAN",
+        "DONA",
+        "CELINE",
+        "LIA"
+      ],
+      "presentation": [
+        "同一值守室，视角不变；桌上你的钥匙位空了，另一人的杯子放在那里。",
+        "埃文以取回执的访客身份站在原位置，旁白说明，不需要移动系统。"
+      ],
+      "audio": {
+        "ambience": "AMB_ROOM",
+        "music": "MUS_AFTER",
+        "sfx": [
+          "SFX_PAPER",
+          "SFX_KEY_FAR"
+        ],
+        "cues": [
+          {
+            "event": "on_enter",
+            "sfx_id": "SFX_PAPER"
+          },
+          {
+            "event": "on_enter",
+            "sfx_id": "SFX_KEY_FAR"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "speaker": "赛琳",
+          "text": "复核答复下来了：临时与永久为两令，不能把后令的处置记在前令下面。追人还是转回工务。",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "copy_temp",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "copy_chain",
+                  true
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "eq": [
+                      "petition",
+                      "signed"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      "noel_consent",
+                      true
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "id": "E_T02_L001"
+        },
+        {
+          "speaker": "赛琳",
+          "text": "回函要求补原卷。你那份陈述没有退掉，附卷还在。追人还是转回工务。",
+          "when": {
+            "not": {
+              "all": [
+                {
+                  "eq": [
+                    "copy_temp",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "copy_chain",
+                    true
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "eq": [
+                        "petition",
+                        "signed"
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "noel_consent",
+                        true
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "id": "E_T02_L002"
+        },
+        {
+          "speaker": "埃文",
+          "text": "“未归”两个字呢？",
+          "id": "E_T02_L003"
+        },
+        {
+          "speaker": "赛琳",
+          "text": "留着。没有去向确认，不能填成已经安置。",
+          "id": "E_T02_L004"
+        },
+        {
+          "speaker": "朵娜",
+          "text": "我按收文号交了新地址。那人本来只说收了，我让他把名字写上，他写了。",
+          "id": "E_T02_L005"
+        },
+        {
+          "speaker": "旁白",
+          "text": "她的摊位还在。暂付款早些到账，让她不必先押掉油罐。",
+          "when": {
+            "eq": [
+              "aid_receipt",
+              true
+            ]
+          },
+          "id": "E_T02_L006"
+        },
+        {
+          "speaker": "旁白",
+          "text": "她已经换了小摊。新的申领回联收下了，旧日欠的摊租没有因此消失。",
+          "when": {
+            "eq": [
+              "aid_receipt",
+              false
+            ]
+          },
+          "id": "E_T02_L007"
+        },
+        {
+          "speaker": "朵娜",
+          "text": "莱斯那封信我看过好多遍。越看越想跟他吵。",
+          "when": {
+            "eq": [
+              "letter_custody",
+              "return"
+            ]
+          },
+          "id": "E_T02_L008"
+        },
+        {
+          "speaker": "朵娜",
+          "text": "信今天取了。赛琳替我保管得很好。",
+          "when": {
+            "eq": [
+              "letter_custody",
+              "archive"
+            ]
+          },
+          "id": "E_T02_L009"
+        },
+        {
+          "speaker": "埃文",
+          "text": "那就好。",
+          "when": {
+            "eq": [
+              "letter_custody",
+              "archive"
+            ]
+          },
+          "id": "E_T02_L010"
+        },
+        {
+          "speaker": "莉娅（门外）",
+          "text": "绳带短了。先系芙的椅子，空箱用手抱。她说这回别把船搬散了。",
+          "id": "E_T02_L011"
+        },
+        {
+          "speaker": "旁白",
+          "text": "官舍已按期限交还。你今天回来取回函、椅子和空箱。租住处用了原先攒的开铺钱；莉娅仍把帆摊在别人案上做。",
+          "id": "E_T02_L012"
+        },
+        {
+          "speaker": "莉娅（门外）",
+          "text": "房租这旬够。我把小屋的尺寸留着，先不订缝架。回来帮我把现用的案子垫平。",
+          "id": "E_T02_L101"
+        },
+        {
+          "speaker": "赛琳",
+          "text": "那份家中摘录别混进搬家的废纸。",
+          "when": {
+            "eq": [
+              "custody",
+              "home"
+            ]
+          },
+          "id": "E_T02_L013"
+        },
+        {
+          "speaker": "埃文",
+          "text": "莉娅单独装好了。",
+          "when": {
+            "eq": [
+              "custody",
+              "home"
+            ]
+          },
+          "id": "E_T02_L014"
+        },
+        {
+          "speaker": "朵娜",
+          "text": "我留的那份也还在。有人来核字，我让他照清单问，没替你补缺的。",
+          "when": {
+            "eq": [
+              "custody",
+              "family"
+            ]
+          },
+          "id": "E_T02_L015"
+        },
+        {
+          "speaker": "埃文",
+          "text": "明天料库开工早。我下工绕一趟工务，再问。",
+          "id": "E_T02_L016"
+        },
+        {
+          "speaker": "朵娜",
+          "text": "你去就问你的。我也去。",
+          "id": "E_T02_L017"
+        }
+      ],
+      "choices": [
+        {
+          "id": "leave_old_post",
+          "label": "把回条折好，离开原来的值守台",
+          "target": "END_FRAME",
+          "effects": {},
+          "feedback": []
+        }
+      ],
+      "inspectables": [
+        "IT_DAY35_TESTIMONY",
+        "IT_RECEIPT_TESTIMONY"
+      ],
+      "on_enter": {},
+      "trigger": "由有向边进入；可调查项不推动剧情时间；重复读物不重复发放效果。",
+      "design_note": "取得可核程序事实，未救出工人。承担失去补贴、官舍的现实后果，但保持劳动和关系。无英雄称号、鼓掌或历史立即翻案。",
+      "stage": {
+        "background_id": "BG_ROOM",
+        "light_id": "L_DAY",
+        "portrait_id": "POR_CELINE",
+        "fade_seconds": 0.35,
+        "portrait_rule": "在场发言者若有立绘可替换当前单立绘；门外/画外/传声口仅字幕，旁白保持；不同时显示两人。"
+      },
+      "required_reads": [],
+      "next_nodes": [
+        "END_FRAME"
+      ]
+    },
+    {
+      "id": "E_C01",
+      "act": 6,
+      "time": "D3 10:10 · 《副本》",
+      "scene": "SALT_DUTY_ROOM",
+      "characters": [
+        "EVAN",
+        "CELINE",
+        "DONA"
+      ],
+      "presentation": [
+        "正式结报扎紧；另一套纸标有“工作摘录，非原令”。",
+        "结局名“副本”短暂出现；不使用阴谋式耳语或密道。"
+      ],
+      "audio": {
+        "ambience": "AMB_ROOM",
+        "music": null,
+        "sfx": [
+          "SFX_STRING",
+          "SFX_PAPER"
+        ],
+        "cues": [
+          {
+            "event": "on_enter",
+            "sfx_id": "SFX_STRING"
+          },
+          {
+            "event": "on_enter",
+            "sfx_id": "SFX_PAPER"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "speaker": "赛琳",
+          "text": "正式卷已送。你的班表照旧。",
+          "id": "E_C01_L001"
+        },
+        {
+          "speaker": "埃文",
+          "text": "这些纸留在外面，正式卷里还是原来的交法。",
+          "id": "E_C01_L002"
+        },
+        {
+          "speaker": "赛琳",
+          "text": "对。哪天拿出来，要说清哪天写的、哪天才拿出来。",
+          "id": "E_C01_L003"
+        },
+        {
+          "speaker": "旁白",
+          "text": "你把额外摘录放进自己的饭包。家里有人知道你要带什么回去。",
+          "when": {
+            "eq": [
+              "custody",
+              "home"
+            ]
+          },
+          "id": "E_C01_L004"
+        },
+        {
+          "speaker": "朵娜",
+          "text": "纸我接了。下次有人问，你要认是你写的。",
+          "when": {
+            "eq": [
+              "custody",
+              "family"
+            ]
+          },
+          "id": "E_C01_L005"
+        },
+        {
+          "speaker": "埃文",
+          "text": "我认。有人要核字，让他找我，不让你替我解释。",
+          "when": {
+            "eq": [
+              "custody",
+              "family"
+            ]
+          },
+          "id": "E_C01_L006"
+        },
+        {
+          "speaker": "旁白",
+          "text": "她把已经签领的摘录收进契据布套。领取日期在第三日那栏，没有再次签收。",
+          "when": {
+            "eq": [
+              "custody",
+              "family"
+            ]
+          },
+          "id": "E_C01_L007"
+        },
+        {
+          "speaker": "旁白",
+          "text": "临时令与永久令都留下了可核的摘录。",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "copy_temp",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "copy_chain",
+                  true
+                ]
+              }
+            ]
+          },
+          "id": "E_C01_L008"
+        },
+        {
+          "speaker": "旁白",
+          "text": "摘录里有空缺。你没有给它们补一个并不存在的署印。",
+          "when": {
+            "not": {
+              "all": [
+                {
+                  "eq": [
+                    "copy_temp",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "copy_chain",
+                    true
+                  ]
+                }
+              ]
+            }
+          },
+          "id": "E_C01_L009"
+        }
+      ],
+      "choices": [
+        {
+          "id": "carry_copy",
+          "label": "处理完另一套纸，照常交班",
+          "target": "E_C02",
+          "effects": {},
+          "feedback": []
+        }
+      ],
+      "inspectables": [
+        "IT_BASE_EXTRACT",
+        "IT_PACKET_LIST",
+        "IT_CUSTODY_NOTE"
+      ],
+      "on_enter": {},
+      "trigger": "由有向边进入；可调查项不推动剧情时间；重复读物不重复发放效果。",
+      "design_note": "私留副本不是无代价真结局。工作可能暂保，未公开的责任仍在；保管地点是有同意的具体人。",
+      "stage": {
+        "background_id": "BG_ROOM",
+        "light_id": "L_DAY",
+        "portrait_id": "POR_CELINE",
+        "fade_seconds": 0.35,
+        "portrait_rule": "在场发言者若有立绘可替换当前单立绘；门外/画外/传声口仅字幕，旁白保持；不同时显示两人。"
+      },
+      "required_reads": [],
+      "next_nodes": [
+        "E_C02"
+      ]
+    },
+    {
+      "id": "E_C02",
+      "act": 6,
+      "time": "事发后第三十五日 · 《副本》尾声",
+      "scene": "SALT_DUTY_ROOM",
+      "characters": [
+        "EVAN",
+        "DONA",
+        "LIA",
+        "RISA"
+      ],
+      "presentation": [
+        "同一BG_DAY；墙上救援告示开始卷边；桌面出现一张索取旧记录的请求。",
+        "家中存放只通过莉娅便笺表现；家属存放只通过朵娜带来的布套表现。"
+      ],
+      "audio": {
+        "ambience": "AMB_ROOM",
+        "music": "MUS_AFTER",
+        "sfx": [
+          "SFX_CLOTH",
+          "SFX_PAPER"
+        ],
+        "cues": [
+          {
+            "event": "on_enter",
+            "sfx_id": "SFX_CLOTH"
+          },
+          {
+            "event": "on_enter",
+            "sfx_id": "SFX_PAPER"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "speaker": "旁白",
+          "text": "你仍来这里上值。救援页已经抄了几次，待核页的转交号没有变。",
+          "id": "E_C02_L001"
+        },
+        {
+          "speaker": "莉娅（便笺）",
+          "text": "我翻过那箱纸，最下面一页受了潮，已经晾开。你下班核一遍，别等有人问才发现少了字。",
+          "when": {
+            "eq": [
+              "custody",
+              "home"
+            ]
+          },
+          "id": "E_C02_L002"
+        },
+        {
+          "speaker": "旁白",
+          "text": "朵娜从布套里拿出摘录。潮气使最下面一页贴住了，她逐角揭开，没有把纸塞回去就算了。",
+          "when": {
+            "eq": [
+              "custody",
+              "family"
+            ]
+          },
+          "id": "E_C02_L003"
+        },
+        {
+          "speaker": "朵娜",
+          "text": "西芙的姐姐想抄一份。她问，纸上的字，她不认识怎么办？",
+          "id": "E_C02_L004"
+        },
+        {
+          "speaker": "埃文",
+          "text": "我念给她听。她要核哪一行，让她自己问。",
+          "id": "E_C02_L005"
+        },
+        {
+          "speaker": "朵娜",
+          "text": "那你约个下值的时刻。她也得干活，不能在门口等一天。",
+          "id": "E_C02_L006"
+        },
+        {
+          "speaker": "旁白",
+          "text": "暂付款让她保住了摊位。现在她腾出柜子的一格放回条。",
+          "when": {
+            "eq": [
+              "aid_receipt",
+              true
+            ]
+          },
+          "id": "E_C02_L007"
+        },
+        {
+          "speaker": "旁白",
+          "text": "她的新摊小了一半。回条和欠条只能放进同一只盒子。",
+          "when": {
+            "eq": [
+              "aid_receipt",
+              false
+            ]
+          },
+          "id": "E_C02_L008"
+        },
+        {
+          "speaker": "朵娜",
+          "text": "莱斯那封信，我没有给别人抄。那是我们俩的事。",
+          "when": {
+            "eq": [
+              "letter_custody",
+              "return"
+            ]
+          },
+          "id": "E_C02_L009"
+        },
+        {
+          "speaker": "朵娜",
+          "text": "自己的信，今天也取回了。这个我不给别人抄。",
+          "when": {
+            "eq": [
+              "letter_custody",
+              "archive"
+            ]
+          },
+          "id": "E_C02_L010"
+        },
+        {
+          "speaker": "芮莎（门外）",
+          "text": "朵娜，我把摊位那边问好了。能分一半，价钱也分一半。",
+          "when": {
+            "eq": [
+              "refugee_contact",
+              true
+            ]
+          },
+          "id": "E_C02_L011"
+        },
+        {
+          "speaker": "旁白",
+          "text": "你写下自己下值的时刻，和新抄的纸放在一起。去向一栏仍是“未核”。",
+          "id": "E_C02_L012"
+        }
+      ],
+      "choices": [
+        {
+          "id": "make_another_extract",
+          "label": "按现有记录再誊一份，把可来核对的时刻交给她",
+          "target": "END_FRAME",
+          "effects": {},
+          "feedback": [
+            {
+              "speaker": "旁白",
+              "text": "朵娜收起新抄的纸。你把约好的时刻记进自己的班表。",
+              "id": "E_C02_make_another_extract_F001"
+            }
+          ]
+        }
+      ],
+      "inspectables": [
+        "IT_DAY35_COPY",
+        "IT_BASE_EXTRACT"
+      ],
+      "on_enter": {},
+      "trigger": "由有向边进入；可调查项不推动剧情时间；重复读物不重复发放效果。",
+      "design_note": "副本可能流传，但不预定必被428主角发现；不充当主作唯一钥匙。传递的是422程序事实，不是工人新消息。",
+      "stage": {
+        "background_id": "BG_ROOM",
+        "light_id": "L_DAY",
+        "portrait_id": "POR_DONA",
+        "fade_seconds": 0.35,
+        "portrait_rule": "在场发言者若有立绘可替换当前单立绘；门外/画外/传声口仅字幕，旁白保持；不同时显示两人。"
+      },
+      "required_reads": [],
+      "next_nodes": [
+        "END_FRAME"
+      ]
+    },
+    {
+      "id": "END_FRAME",
+      "act": 6,
+      "time": "尾声结束",
+      "scene": "SALT_DUTY_ROOM",
+      "characters": [],
+      "presentation": [
+        "所有人物隐去；仍是用过的值守桌，纸面光慢慢收暗，文字保持可读。",
+        "画面文字：四百人已经抵达。／十三人仍无返回确认。",
+        "下面仅显示已派生的本轮结局名。保留玩家点击进入名单，不自动抢走停留时间，无补充评语或结局评分。"
+      ],
+      "audio": {
+        "ambience": "AMB_ROOM",
+        "music": null,
+        "sfx": [],
+        "cues": []
+      },
+      "dialogue": [
+        {
+          "speaker": "系统",
+          "text": "本次记录：《功绩》",
+          "when": {
+            "eq": [
+              "ending_id",
+              "merit"
+            ]
+          },
+          "id": "END_FRAME_L001"
+        },
+        {
+          "speaker": "系统",
+          "text": "本次记录：《证词》",
+          "when": {
+            "eq": [
+              "ending_id",
+              "testimony"
+            ]
+          },
+          "id": "END_FRAME_L002"
+        },
+        {
+          "speaker": "系统",
+          "text": "本次记录：《副本》",
+          "when": {
+            "eq": [
+              "ending_id",
+              "copy"
+            ]
+          },
+          "id": "END_FRAME_L003"
+        }
+      ],
+      "choices": [
+        {
+          "id": "credits",
+          "label": "查看制作人员名单",
+          "target": "CREDITS",
+          "effects": {},
+          "feedback": []
+        }
+      ],
+      "inspectables": [],
+      "on_enter": {},
+      "trigger": "由有向边进入；可调查项不推动剧情时间；重复读物不重复发放效果。",
+      "design_note": "不标好坏、真结局或完成百分比；结局结束时间是D35，不代替原作一年后认定。",
+      "stage": {
+        "background_id": "BG_ROOM",
+        "light_id": "L_DIM",
+        "portrait_id": null,
+        "fade_seconds": 0.35,
+        "portrait_rule": "在场发言者若有立绘可替换当前单立绘；门外/画外/传声口仅字幕，旁白保持；不同时显示两人。"
+      },
+      "required_reads": [],
+      "next_nodes": [
+        "CREDITS"
+      ]
+    },
+    {
+      "id": "CREDITS",
+      "act": 6,
+      "time": "制作人员名单",
+      "scene": "SALT_DUTY_ROOM",
+      "characters": [],
+      "presentation": [
+        "黑底白字静态分页，无需滚动字幕新组件。",
+        "完整默认文字：\n断界：四百与十三\nFractured Realm: The Four Hundred and the Thirteen\n\n《断界》独立前传\n制作\n《断界》项目组\n\n叙事设计协作\nChatGPT\n\n游戏引擎\nUnity 2D\n\n感谢游玩\n本作人物与事件属于虚构世界。"
+      ],
+      "audio": {
+        "ambience": null,
+        "music": "MUS_AFTER",
+        "sfx": [],
+        "cues": []
+      },
+      "dialogue": [],
+      "choices": [
+        {
+          "id": "finish_credits",
+          "label": "继续",
+          "target": "END_SCREEN",
+          "effects": {},
+          "feedback": []
+        }
+      ],
+      "inspectables": [],
+      "on_enter": {},
+      "trigger": "由有向边进入；可调查项不推动剧情时间；重复读物不重复发放效果。",
+      "design_note": "这是可直接显示的默认署名页，不虚构未提供的人员姓名或素材授权方；发布前须由项目方核实际职员和素材署名。默认署名待确认不会阻断剧本。",
+      "stage": {
+        "background_id": "BG_BLACK",
+        "light_id": "L_NONE",
+        "portrait_id": null,
+        "fade_seconds": 0.35,
+        "portrait_rule": "在场发言者若有立绘可替换当前单立绘；门外/画外/传声口仅字幕，旁白保持；不同时显示两人。"
+      },
+      "required_reads": [],
+      "next_nodes": [
+        "END_SCREEN"
+      ]
+    },
+    {
+      "id": "END_SCREEN",
+      "act": 6,
+      "time": "游戏结束画面",
+      "scene": "SALT_DUTY_ROOM",
+      "characters": [],
+      "presentation": [
+        "静态值守室桌面暗背景；显示“本次值守结束”。",
+        "按钮：返回标题；回看本次记录。后者复用文档阅读界面，显示本次报告与附卷目录。"
+      ],
+      "audio": {
+        "ambience": null,
+        "music": null,
+        "sfx": [],
+        "cues": []
+      },
+      "dialogue": [
+        {
+          "speaker": "系统",
+          "text": "本次值守结束。",
+          "id": "END_SCREEN_L001"
+        }
+      ],
+      "choices": [],
+      "inspectables": [
+        "IT_FINAL_REPORT",
+        "IT_PACKET_LIST"
+      ],
+      "on_enter": {},
+      "trigger": "由有向边进入；可调查项不推动剧情时间；重复读物不重复发放效果。",
+      "design_note": "终端节点。返回标题是系统导航，不在本次剧情图内重新执行开场；新游戏由P00 start先重置剧情状态、保留结局解锁元数据。",
+      "stage": {
+        "background_id": "BG_ROOM",
+        "light_id": "L_DIM",
+        "portrait_id": null,
+        "fade_seconds": 0.35,
+        "portrait_rule": "在场发言者若有立绘可替换当前单立绘；门外/画外/传声口仅字幕，旁白保持；不同时显示两人。"
+      },
+      "required_reads": [],
+      "next_nodes": []
+    }
+  ],
+  "documents": [
+    {
+      "id": "D01",
+      "title": "晨班交接簿",
+      "body": "盐闸军务值守室　复桥纪四二二年春\n晨班：埃文·里德。前班：赛琳·佩尔。\n一、第三维修工班入闸时，核工单、人数与入闸牌。原名册随班，本室可誊留姓名。\n二、军事接令记签发、送达与执行三时。经手人只证实自己经手之事。\n三、桥务负责桥面与复位；工务负责维修班及支护；军方负责警戒与战时通行。未结事项随交班续记，不因换班划去。\n四、代存私物记收件人。收件人领取或自愿暂存，分别给回条，不并入军务证物。\n桌脚又松了。下班前找一片合适的木片。别用文书。\n赛琳",
+      "core_evidence": false
+    },
+    {
+      "id": "D02",
+      "title": "莉娅的晨间便笺",
+      "body": "埃文：\n芙说她那把椅子是船，因为坐下就会摇。别再锯腿，昨晚那条已经够短。\n我量过北棚的小屋，窗下正好放缝架。夜班补贴再存两旬，能交那边的头一笔租。我们住官舍，这笔钱才攒得下来；先别把好消息告诉芙，她会连装线头的小盒也搬过去。\n我今日去补帆罩。若有人找我，别一概说我在家。\n面饼在布里。给赛琳留一点，她昨天又只喝水。\n莉娅",
+      "core_evidence": false
+    },
+    {
+      "id": "D03",
+      "title": "第三维修工班名册",
+      "body": "工务原单三—一七　第三维修闸当日工班\n名册随班领用；人数十三。点验时包括持牌者与拇指印者。\n01　玛蕾·瓦恩　21岁　接面维修\n02　莱斯·维尔　43岁　领班／木支护\n03　贝勒·索姆　56岁　测隙\n04　妮芙·艾丹　28岁　气灯维护\n05　欧塔·芒　44岁　校准\n06　柯林·德洛　24岁　绞盘\n07　简娜·苏　35岁　绳缆\n08　杜姆·雷赫　49岁　排水\n09　艾珂·菲斯　19岁　学徒\n10　罗温·缪尔　31岁　测量辅助\n11　哈罗·本特　38岁　运料\n12　西芙·阿伦　26岁　封缝\n13　佩塔·沃尔　52岁　气管\n备注：佩塔以拇指印代签；柯林的姓末字依本人核为“洛”。不得据漏签少计工钱。\n领班：莱斯·维尔。今日入闸人数：十三。",
+      "core_evidence": true
+    },
+    {
+      "id": "D04",
+      "title": "临时通行页：无证人员",
+      "body": "战时临时通行简则\n逃离战区而未携证者，可由领行人、同行人或临时身验确认户口人数，先引至安全接收点，再补记来处。\n伤员随担架另记，婴儿并计实到人数。领牌数与人数可以不同，须注明缘由。\n由本室发半联者，另一半留在接收簿。由领队集体领取者，接收处逐户登记。两式均不得因缺证扣留应先转移的人员。\n通行记录证明曾经过此处，不代替工活许可、房契或伤员出院记录。",
+      "core_evidence": false
+    },
+    {
+      "id": "D05",
+      "title": "四批过桥核数单",
+      "body": "桥头报入／接收核数栏\n第一队：106人，领行牌106。\n第二队：94人，领行牌94。\n第三队：128人，领行牌128。\n第四队：72人，领行牌71。其中一名襁褓幼儿未另领牌，随父同过，已经点验。\n领行牌合计：399。实到人数合计：400。\n伤员按人计入各队，不另重复累加。\n接收时刻：十三时十分。四名领行人已分别核回；无桥上滞留人员报告。\n领行牌上的报入数，不代替接收侧核回。",
+      "core_evidence": true
+    },
+    {
+      "id": "D06",
+      "title": "第三维修闸临时关闭令",
+      "body": "桥务临令　盐三—临一\n复桥纪四二二年春，事发当日十一时四十执行\n为连续放行四百名难民，临闭第三维修闸，固定桥基承力接面。内侧当班十三人已点验，气、水、灯备用供给经两端验收。\n目标复开：十五时四十。已验保障：十一时四十至十七时四十。\n过桥后立即清场、卸载、恢复独立支护，两端应答后解锁。若复开未成，桥务留现场，值守室列未结并请求支护、护送，不结清人员返回。\n决定并执行：桥务副官瓦恩。\n正本由瓦恩留存；誊副标来源、时刻及经手人。",
+      "core_evidence": true
+    },
+    {
+      "id": "D07",
+      "title": "六小时保障说明卡",
+      "body": "第三闸临闭保障卡\n对象：当班十三人；项目：气、水、灯。\n已验保障　11:40—17:40\n目标复开　15:40\n保障刻线以后须重核余量；刻线结束不等于供给同时归零，不能据此判死。\n清桥后仍须恢复独立支护；开闸与人员返回分别核实。",
+      "core_evidence": true
+    },
+    {
+      "id": "D08",
+      "title": "北棚临时安置回联",
+      "body": "盐闸北棚接收安排\n此次过桥人员按领队分四批入棚。伤员另由护送班送往临时医棚，仍计在原批人数内。\n具名返询半联：可向值守室核对领票经过，再由接收处安排床位。\n集体领取：由领队持整联到棚外接收桌，逐户报到，不再回桥头排队。\n工活登记在翌日晨间开桌。制皂、缝补、木工、炊事分别记手艺，不以领过救济抵扣工钱。\n住宿是本次转移接收，不等于永久房契。",
+      "core_evidence": false
+    },
+    {
+      "id": "D09",
+      "title": "四百人接收确认",
+      "body": "盐闸桥后接收确认\n事发当日十三时十分，四批人员合计四百人全部抵达接收侧。担架与襁褓幼儿均已计入，无重复。\n十三时二十五复核，清场已经完成，随后继续卸载及复位准备。\n本确认仅结清难民过桥事项，不结清第三维修工班的返回事项。\n接收经手：埃文·里德。桥头核回：值班领行与警戒班。",
+      "core_evidence": true
+    },
+    {
+      "id": "D10",
+      "title": "战损报修片",
+      "body": "事发当日十四时五十分　桥下初报\n十三时二十五清场后已开始卸载。新战损使东侧落梁压偏独立支护；锁座仍承桥基载荷，直接解锁会错压维修廊。\n现场：瓦恩与两名工兵，负责守锁座、检查及警戒，不计入请求调来的作业班。\n初报缺四名受训卸载工；支护岗位及人数待低堤勘看另核，护送另派。原卸载队已转伤员渡架。\n十五时四十补记：原定复开未成。桥面清空不等于已经可以解锁。",
+      "core_evidence": true
+    },
+    {
+      "id": "D11",
+      "title": "家属返询回条",
+      "blocks": [
+        {
+          "text": "返询人：朵娜·维尔。所询：莱斯·维尔，工单三—一七当班人员。\n复开未成；气水灯已验保障至事发当日十七时四十。当前去向待核，不据无应答作死亡或已安置结论。"
+        },
+        {
+          "text": "经手人说明：今晚能否返回尚不确定，后续回话记在本室；家属可来查阅时刻。",
+          "when": {
+            "eq": [
+              "family_reply",
+              "facts"
+            ]
+          }
+        },
+        {
+          "text": "经手人口头承诺：有新消息送往朵娜的摊位。此承诺不构成返回时限保证。",
+          "when": {
+            "eq": [
+              "family_reply",
+              "assure"
+            ]
+          }
+        },
+        {
+          "text": "工务转询号：三—一七—问。请工务在调工方面答复，并将答复回本值守室；家属不须重开一张同事项单。",
+          "when": {
+            "eq": [
+              "family_reply",
+              "office"
+            ]
+          }
+        },
+        {
+          "text": "尚未选定答复方式。此页为返询要项预览。",
+          "when": {
+            "eq": [
+              "family_reply",
+              "unset"
+            ]
+          }
+        }
+      ],
+      "core_evidence": false
+    },
+    {
+      "id": "D12",
+      "title": "未结劳酬暂付条",
+      "body": "战时未归工班劳酬暂付条\n已入闸并有当班工作记录、因公事未能按时出班者，家属可请求暂支本旬已做劳酬的一半。\n经手人应钩连入闸工单及家属关系核验，帐房记录为“劳酬暂付”，以后据实际工钱清算。\n无需死亡证明，不得以本项领款推定家属承认死亡或放弃追询。\n未钩连本条者，可随通常承包结算另行领取；等待时段不因此免除租金、欠款或其他费用。\n退回时须注明所缺项目，不能只写“待本人来领”。",
+      "core_evidence": false
+    },
+    {
+      "id": "D13",
+      "title": "朵娜的暂付回联",
+      "blocks": [
+        {
+          "text": "本页为可填写样张，尚未受理，不可凭预览领取钱款。",
+          "when": {
+            "eq": [
+              "aid_receipt",
+              false
+            ]
+          }
+        },
+        {
+          "text": "未结劳酬暂付受理回联　三—一七—付\n申请人：朵娜·维尔。工班人员：莱斯·维尔。\n事项：暂支本旬已做劳酬一半；不作抚恤，不作死亡认定。\n入闸工单三—一七已由本班核对。经手：埃文·里德。条款核对：赛琳·佩尔。\n请于翌日晨至帐房领取。退回须写明所缺项目，并回本室。\n领取联交申请人，本室保留受理摘记。",
+          "when": {
+            "eq": [
+              "aid_receipt",
+              true
+            ]
+          }
+        }
+      ],
+      "core_evidence": false
+    },
+    {
+      "id": "D14",
+      "title": "复开与合派勘路申请",
+      "blocks": [
+        {
+          "text": "事项：第三维修闸原定复开未成，请派足支护及护送，先合勘低堤，确认现场复位办法。\n前提：十三人当班入闸，至本件起草时未收到返回确认。原临闭保障将于十七时四十届满。\n申请不主张无支护强开，不主张以未训练人员代替工班。"
+        },
+        {
+          "text": "具名转呈本地河防指挥点。请明确下次复开尝试的调度负责人；如不调派，请在退回联记明决定与理由。\n请求人：埃文·里德。转呈核对：赛琳·佩尔。递送：诺尔·赛特。",
+          "when": {
+            "eq": [
+              "petition",
+              "signed"
+            ]
+          }
+        },
+        {
+          "text": "依原分工转工务请调、军方配护。值守室保留流水号三—一七—再请，结果回本室续记。\n转递经手：埃文·里德。递送：诺尔·赛特。",
+          "when": {
+            "eq": [
+              "petition",
+              "routine"
+            ]
+          }
+        },
+        {
+          "text": "转呈方式待经手人选定；本页当前为申请要项。",
+          "when": {
+            "eq": [
+              "petition",
+              "unset"
+            ]
+          }
+        }
+      ],
+      "core_evidence": true
+    },
+    {
+      "id": "D15",
+      "title": "两处调度答复",
+      "body": "工务答复要项\n原卸载队用于南侧伤员渡架。可在护送及工地承载确认后改派；请军方明确低堤通行掩护。\n军方答复要项\n低堤受战损波及。需工务提供可作业位置，才能确定驻护人数和停留时间。\n值守补记\n两份答复各有未满足条件。任一份的“已收”均不等于合派队伍已经获准或已经出发。请在实际出发及抵达时分别补记。",
+      "core_evidence": false
+    },
+    {
+      "id": "D16",
+      "title": "十七时二十五的回话",
+      "blocks": [
+        {
+          "text": "本地河防指挥点签收退回联\n收：事发当日十六时三十五。返：十七时二十分。\n低堤勘看补核：需四名受训卸载工，另加两名支护工，共六名作业人员；另配护送。初报的四人为卸载岗位数。瓦恩及现场两名工兵继续守锁座、检查和警戒，不抵这六人。\n伤员渡架未交付，不予立即抽回工务班。夜班继续勘路，复开请求未完成。\n本联只证明收件与答复，不证明人员获救或保证下一次行动时刻。\n值印桌签收押：河防当值收文。",
+          "when": {
+            "eq": [
+              "petition",
+              "signed"
+            ]
+          }
+        },
+        {
+          "text": "值守口头回话摘记\n工务称已收再请，续转军方配护。本室无指挥点书面签收退回联。\n外岗勘看补报：初报四人为卸载岗位；另需两人补支护，共须另调六名受训作业人员，护送另配。现场两名工兵守锁座、检查与警戒，不抵作业班。人手未到。\n埃文于十七时二十五收到上述口头回话。复开请求未完成。\n此页为所闻摘记，不冒充书面批示。",
+          "when": {
+            "eq": [
+              "petition",
+              "routine"
+            ]
+          }
+        }
+      ],
+      "core_evidence": true
+    },
+    {
+      "id": "D17",
+      "title": "内侧联络记录",
+      "body": "十一时三十八：临闭气、水、灯验收，两端应答齐。\n十一时四十：瓦恩执行临时关闭。\n十五时零五：内侧当班回复气水灯尚稳，问复开时刻。此为最后一次可靠工班应答。\n其后：铜声管进水，应答无法确认；外岗检查接头。未见返回登记。\n十七时四十：原验明保障时段届满。后续余量未知，人员去向未核。\n不得将通讯中断、未登记返回与已经死亡写成同一件事。",
+      "core_evidence": true
+    },
+    {
+      "id": "D18",
+      "title": "夜班交接",
+      "blocks": [
+        {
+          "text": "事发当日十九时交接\n交：埃文·里德。接：赛琳·佩尔。\n难民过桥：四百，已核完。\n第三维修工班：十三，未核返回；联络止于十五时零五，后声管故障。\n复开：未完成，原保障期已过。夜班接续追索。"
+        },
+        {
+          "text": "本班单列未结事项：复开失败及支护、护送未落实，不并入救援完成栏。",
+          "when": {
+            "eq": [
+              "exception_logged",
+              true
+            ]
+          }
+        },
+        {
+          "text": "本班总况：战损，作业延后。报修号三—一七—损；交班后须据号再查复开事项。",
+          "when": {
+            "eq": [
+              "exception_logged",
+              false
+            ]
+          }
+        },
+        {
+          "text": "具名合派申请退回联留本室。",
+          "when": {
+            "eq": [
+              "petition",
+              "signed"
+            ]
+          }
+        },
+        {
+          "text": "普通转递流水号三—一七—再请；书面退回联尚未取得。",
+          "when": {
+            "eq": [
+              "petition",
+              "routine"
+            ]
+          }
+        }
+      ],
+      "core_evidence": false
+    },
+    {
+      "id": "D19",
+      "title": "夜间勘路摘记",
+      "body": "事发夜间至翌日清晨\n20:10、23:20　检查外侧声管，未恢复可靠工班应答。\n午夜后　外岗与桥务沿低堤勘路，受水势、战损及支护缺口阻碍。\n翌日04:00　瓦恩与现场人员退回安全驻点，请求再次调配。\n未收到十三人返回确认。本簿只记外侧尝试，不掌握内侧位置。",
+      "core_evidence": true
+    },
+    {
+      "id": "D20",
+      "title": "第三维修闸永久军事封闭令",
+      "body": "河防军务署　本地指挥点　盐防—封七\n复桥纪四二二年春，事发翌日08:20签发\n已阅：十三人未归摘要、桥基战损及夜间勘路报告。\n北侧防线后撤，优先保全新渡线。第三维修闸及旧军路转永久军事封闭；取消原复开排班与主返回口通行，撤回低堤勘路，人员拨新渡线。\n加装锁件、封存操作权限，保留现有结构。未经另令，不因工班返回申请自行解封。\n本令与此前临令盐三—临一分别署令；人员事务转承包行及地方工务待核。\n执行：奥伦·凯斯，翌日09:10。\n签发：河防当值授权官署押；河防值印。\n正本入第三闸军务箱，公开副卷不抄军路图。",
+      "core_evidence": true
+    },
+    {
+      "id": "D21",
+      "title": "永久封闭执行回执",
+      "body": "盐防—封七执行回执\n签发：翌日八时二十分。送达本室：八时四十五分。\n执行：翌日九时十分。执行人：奥伦·凯斯。\n封闭对象：第三维修闸一处。加装锁件、封存操作权限，原闸柄及主体保留。\n人员栏：十三名当班工人未获返回确认。封闭完成不等于人员已获安置。\n随附：取消原复开及低堤勘路安排的要项。\n正本随永久令入闸军军务箱。经手摘录：埃文·里德。",
+      "core_evidence": true
+    },
+    {
+      "id": "D22",
+      "title": "递送见证",
+      "blocks": [
+        {
+          "text": "拟核实范围：诺尔亲手递送申请的时间、交接位置、他亲眼见到的签收或亲耳听到的口头收件。\n不得由递送人见证其未到场的施工，不得把收件写成获准救援。"
+        },
+        {
+          "text": "申请送至本地指挥点值印桌，取得签收退回联；诺尔核认送达与领回两项。",
+          "when": {
+            "eq": [
+              "petition",
+              "signed"
+            ]
+          }
+        },
+        {
+          "text": "申请送至工务窗口，对方口头称已收；诺尔仅核认本人递入及听到回话的经过，无指挥点书面签收在手。",
+          "when": {
+            "eq": [
+              "petition",
+              "routine"
+            ]
+          }
+        },
+        {
+          "text": "诺尔逐行核对，知悉本页可能随埃文陈述提交、在交家属的摘录中留存并接受问询，同意以上亲历范围。署名：诺尔·赛特。署于事发翌日。",
+          "when": {
+            "eq": [
+              "noel_consent",
+              true
+            ]
+          }
+        },
+        {
+          "text": "尚无诺尔署名同意。本页不可作为他的具名证词提交；埃文只能另述自己接收回话的部分。",
+          "when": {
+            "eq": [
+              "noel_consent",
+              false
+            ]
+          }
+        }
+      ],
+      "core_evidence": false
+    },
+    {
+      "id": "D23",
+      "title": "布包里的午饭便笺",
+      "body": "埃文：\n饭在里层。芙把装线头的小盒也塞进布包，说开铺以后她管这个。我替她收在家里了，没挤你的饭。\n北棚补帆的钱领到了。缝架还没付订钱，我午休来门口，问完话还得回去做活。\n若差事要变，交报告前就说。饭钱、住处、开铺的钱分开算，别全写成“以后再说”。\n莉娅",
+      "core_evidence": false
+    },
+    {
+      "id": "D24",
+      "title": "莱斯给朵娜的信",
+      "body": "朵娜：\n料仓问我肯不肯去。少两份高处工的钱，腰能歇一点。我还没答复，先把这张纸放在埃文那儿，免得回家又只顾修门。\n你总说想把摊租久一点。我算过，若我改去料仓，起先得少接几张大帆，油罐也先不买新的。你大概不会同意，所以我先写了。\n写到这里才觉得，我又把你的话替你说完了。你回我一张，或者晚上直接骂。我听。\n莱斯\n又：那口罐我来搬。别像上回那样自己抱着走，旧底松了。",
+      "core_evidence": false
+    },
+    {
+      "id": "D25",
+      "title": "私信签领与暂存回条",
+      "blocks": [
+        {
+          "text": "私信：莱斯·维尔指定交朵娜·维尔。事发当日十六时由埃文将密封信交本人；翌日下午由朵娜携来，明确允许埃文阅读。不得并作军务证物。"
+        },
+        {
+          "text": "本次出示后的去处尚待朵娜决定；信在本人手中，可自行带回，也可自愿再次暂存。此页不是扣押手续。",
+          "when": {
+            "eq": [
+              "letter_custody",
+              "pending"
+            ]
+          }
+        },
+        {
+          "text": "朵娜已自行拆阅并允许埃文阅读。本次出示结束，信与信封仍由本人带回；本室不另留副本。",
+          "when": {
+            "eq": [
+              "letter_custody",
+              "return"
+            ]
+          }
+        },
+        {
+          "text": "朵娜因摊位漏雨，自愿将已经领走的信再次暂存本室；本人折好装封并签领回条。随时可取，无须莱斯另签。本室只保管，不处置内容。",
+          "when": {
+            "eq": [
+              "letter_custody",
+              "archive"
+            ]
+          }
+        }
+      ],
+      "core_evidence": false
+    },
+    {
+      "id": "D26",
+      "title": "救援结报：依现行格式",
+      "body": "盐闸救援结报　事发第三日\n救援页：瓦恩临闭第三维修闸稳定承力，四百名难民全部过桥，伤员、幼儿均计入。接收记录附页。\n移交单三—一七—转：清桥后复位遭新战损，原定复开未成。十三名工人返回未核，转承包行及地方工务续查。\n军务项：翌日依盐防—封七永久封闭，执行人奥伦·凯斯，原令另存。\n以上分事项归卷。救援完成不替代工班待核状态。\n经手：埃文·里德。复核：赛琳·佩尔。",
+      "core_evidence": true
+    },
+    {
+      "id": "D27",
+      "title": "埃文的亲历陈述",
+      "body": "亲历陈述　埃文·里德，盐闸值守记录员\n事发当日，我登记第三维修工班入闸十三人。11:40，瓦恩为四百名难民过桥亲自临闭第三闸；气水灯已验保障至17:40，目标15:40复开。\n13:10，四百人实到，我参与核数。清桥卸载随后进行，14:50新战损损坏复位支护，目标复开未成。我经手调派请求并接收回话，书面签收与口头所闻依附件区分。\n15:05为最后可靠内侧应答，其后声管故障；17:40保障余量已未知。两者均不是死亡或已安置证明。\n翌日08:45另令送达，09:10奥伦·凯斯执行永久封闭。新令已知十三人未归，仍撤复开、返回口与勘路安排。临时与永久两令的目的、日期、署押及执行人须分别记录。\n我未见十三人后来的去处，不能证明生死。请保留未归待核，并明确由谁接续追询；不把封闭完成写成人员处置完成。\n本人愿核对经手部分。不代他人作证，不补造缺件；正本位置见附卷清单。\n埃文·里德　事发第三日",
+      "core_evidence": true
+    },
+    {
+      "id": "D28",
+      "title": "附卷清单",
+      "blocks": [
+        {
+          "text": "附卷以实际持有材料为限。工作摘录并非原令。军路图不在本清单。\n固定附一：值守基础摘录，载入闸人数、过桥人数、两次封闭登记时刻及最后可靠联络时刻。"
+        },
+        {
+          "text": "附：逐名点验并誊入的十三人本地姓名留底。",
+          "when": {
+            "eq": [
+              "roster_verified",
+              true
+            ]
+          }
+        },
+        {
+          "text": "缺：本地逐名留底。现有工单号三—一七及十三人总数，可据号向原工单核名。",
+          "when": {
+            "eq": [
+              "roster_verified",
+              false
+            ]
+          }
+        },
+        {
+          "text": "附：瓦恩署时临时令誊副，含保障与复开条件。",
+          "when": {
+            "eq": [
+              "copy_temp",
+              true
+            ]
+          }
+        },
+        {
+          "text": "缺：临时令完整誊副。流水簿留令号与时刻；正本由桥务副官瓦恩持有。",
+          "when": {
+            "eq": [
+              "copy_temp",
+              false
+            ]
+          }
+        },
+        {
+          "text": "附：永久令要项与执行回执的对应摘录。",
+          "when": {
+            "eq": [
+              "copy_chain",
+              true
+            ]
+          }
+        },
+        {
+          "text": "缺：永久令要项对应摘录。现有令号与执行时刻；正本存闸军军务箱，可另行调核。",
+          "when": {
+            "eq": [
+              "copy_chain",
+              false
+            ]
+          }
+        },
+        {
+          "text": "附：具名合派申请与本地指挥点签收退回联。",
+          "when": {
+            "eq": [
+              "petition",
+              "signed"
+            ]
+          }
+        },
+        {
+          "text": "附：普通转递流水号及经手人口头回话摘记。无本地指挥点书面退回联。",
+          "when": {
+            "eq": [
+              "petition",
+              "routine"
+            ]
+          }
+        },
+        {
+          "text": "附：诺尔·赛特自愿署名的递送见证，限其亲历范围。",
+          "when": {
+            "eq": [
+              "noel_consent",
+              true
+            ]
+          }
+        },
+        {
+          "text": "不附具名递送见证：未取得诺尔署名同意。",
+          "when": {
+            "eq": [
+              "noel_consent",
+              false
+            ]
+          }
+        },
+        {
+          "text": "附：未结劳酬暂付受理摘记；家属领取联在本人处。",
+          "when": {
+            "eq": [
+              "aid_receipt",
+              true
+            ]
+          }
+        },
+        {
+          "text": "人物私人信件不列为事件证物，不随本附卷公开。"
+        }
+      ],
+      "core_evidence": true
+    },
+    {
+      "id": "D29",
+      "title": "值守基础摘录",
+      "body": "埃文·里德工作摘录　事发第三日誊清\n十三名维修人员依工单三—一七入闸。\n事发当日十一时四十：瓦恩执行临时关闭；流水记目标复开十五时四十、保障末时十七时四十。\n十三时十分：四百名难民实到接收侧。\n十五时四十：原复开未成。报修及调度经过按现存附页或流水号分别查核。\n最后可靠内侧应答：十五时零五。后因声管故障未恢复确认。\n翌日九时十分：奥伦·凯斯执行后续永久军事封闭。正令与临时令分别存在，不是同一份签字。\n截至本件封卷，十三人的返回及后来去向未获确认。\n此为经手人整理所见记录，不冒充完整原卷，不含军事路线与任何内侧现状证明。",
+      "core_evidence": false
+    },
+    {
+      "id": "D30",
+      "title": "北棚接收结回",
+      "body": "北棚接收结回\n四批共四百人已依过桥簿接收，伤员在医棚，不重复占两处粮口。\n未携证户正按临时身验补记。具名返询联与领队集体联均有效。\n部分住户已登记炊事、制皂、木工及缝补工活。新开工活不代表原家产已获补偿。\n本结回只证明接收安排，不承担第三维修工班状态核验。\n第三日，北棚接收桌。",
+      "core_evidence": false
+    },
+    {
+      "id": "D31",
+      "title": "额外摘录去向",
+      "blocks": [
+        {
+          "text": "额外摘录只含经手人实际持有部分。正式正本、军务副卷和个人额外摘录必须分别登记。"
+        },
+        {
+          "text": "尚未选择额外摘录去向。",
+          "when": {
+            "eq": [
+              "custody",
+              "unset"
+            ]
+          }
+        },
+        {
+          "text": "不另留个人副本；工作摘录随选定报告的正式附卷归档。经手人领取应有的送交回条。",
+          "when": {
+            "eq": [
+              "custody",
+              "archive"
+            ]
+          }
+        },
+        {
+          "text": "额外摘录一套由埃文带回家中。莉娅已获知可能的问询、停差与官舍后果，明确同意共同保管。正卷仍按既定方式递交。",
+          "when": {
+            "eq": [
+              "custody",
+              "home"
+            ]
+          }
+        },
+        {
+          "text": "额外摘录一套交朵娜·维尔。已说明可能受军务问询、此件不保证工人返回；本人明确同意并签领取日期。正卷仍按既定方式递交。",
+          "when": {
+            "eq": [
+              "custody",
+              "family"
+            ]
+          }
+        }
+      ],
+      "core_evidence": false
+    },
+    {
+      "id": "D32",
+      "title": "盐闸救援告示",
+      "body": "盐闸告示\n本次桥线救援，共四百名难民经第三闸桥安全抵达接收侧。伤者已送医棚，其余人员分批安置北棚。\n感谢桥务、守军、工班、领行人与接收值守各处协力。请安置户凭回联补记手艺与寻亲事项，勿重返战区取物。\n四百人接收数字经桥头及接收侧复核。\n盐闸值守告示　事发第三日",
+      "core_evidence": false
+    },
+    {
+      "id": "D33",
+      "title": "具名陈述收文回条",
+      "blocks": [
+        {
+          "text": "收文：盐录—四二二—一九\n收到埃文·里德第三维修闸亲历陈述及所列附卷。家属可凭号补充返询地址，接收处须署名。"
+        },
+        {
+          "text": "办理类目：据临时、永久两令对应摘录及亲历递送材料，入复核附卷。仍须调取原件核押，不预先作责任裁断。",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "copy_temp",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "copy_chain",
+                  true
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "eq": [
+                      "petition",
+                      "signed"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      "noel_consent",
+                      true
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "text": "办理类目：个人亲历陈述。已列缺件，转请相关原卷保管处供核；在核前不得将个人摘记冒称已核事实。",
+          "when": {
+            "not": {
+              "all": [
+                {
+                  "eq": [
+                    "copy_temp",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "copy_chain",
+                    true
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "eq": [
+                        "petition",
+                        "signed"
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "noel_consent",
+                        true
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "text": "本回条只证明收件与处理类目，不证明已经救出、查见或确认任何未归人员。接收：河防文书复核桌。事发第三日。"
+        }
+      ],
+      "core_evidence": false
+    },
+    {
+      "id": "D34",
+      "title": "岗位与官舍通知",
+      "body": "埃文·里德：\n因本次陈述涉及本人经手记录，核查期间移出接令岗位，改派料库日工，按实际出勤计薪，原夜班补贴停发。\n现官舍随值守差配给，三十日内交还。可据家属人数领取搬迁期一份临时粮额，不抵租金。\n以上为当前岗位及住处安排，不等同对陈述真伪作出判定。对安排有异议，可凭本通知另行提出。\n盐闸军务办事处。事发第三日。",
+      "core_evidence": false
+    },
+    {
+      "id": "D35",
+      "title": "第三十五日：功绩结回",
+      "body": "救援结报已收，四百人接收数字沿用。埃文·里德仍按原班上值。\n工单三—一七人员待核事项已转承包行及地方工务。家属地址变更仍在值守室受理。\n截至本次结回，未新增第三维修工班返回确认。",
+      "core_evidence": false
+    },
+    {
+      "id": "D36",
+      "title": "第三十五日：陈述复函",
+      "blocks": [
+        {
+          "text": "盐录—四二二—一九复函"
+        },
+        {
+          "text": "核得两份关闭令为不同日期、不同署令与不同执行事项，不得将永久封闭合记为前令原定处置。原始军令仍分别保管。",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "copy_temp",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "copy_chain",
+                  true
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "eq": [
+                      "petition",
+                      "signed"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      "noel_consent",
+                      true
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "text": "现有亲历陈述留卷。已向正本保管处要求补核原令、递送与执行附件，尚不能按完整原卷结清。",
+          "when": {
+            "not": {
+              "all": [
+                {
+                  "eq": [
+                    "copy_temp",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "copy_chain",
+                    true
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "eq": [
+                        "petition",
+                        "signed"
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "noel_consent",
+                        true
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "text": "第三维修工班继续列未归、去向未核。后续追询转工务承接。收到的家属新地址应署接收人，不退作无主件。此函不提供工班现位置与生死认定。"
+        }
+      ],
+      "core_evidence": false
+    },
+    {
+      "id": "D37",
+      "title": "第三十五日：家属索取摘录",
+      "blocks": [
+        {
+          "text": "给埃文：\n西芙的姐姐想抄一份那几天的经过，问原定回来是什么时候，后来哪一道令不许从主口回来。她有些字不认得，想请你当面念。"
+        },
+        {
+          "text": "我告诉她，你还留着以前的记录，没有新消息。她说旧的也要。",
+          "when": {
+            "eq": [
+              "custody",
+              "home"
+            ]
+          }
+        },
+        {
+          "text": "我告诉她，我手里没有新消息，只有你以前写下的。她说这个也要。",
+          "when": {
+            "eq": [
+              "custody",
+              "family"
+            ]
+          }
+        },
+        {
+          "text": "请照你有的写，缺的仍列缺。也给个下值的时刻，她要做活，不能一整天等在门口。\n朵娜"
+        }
+      ],
+      "core_evidence": false
+    }
+  ],
+  "items": [
+    {
+      "id": "IT_DUTY",
+      "title": "交班簿",
+      "description": "杯底压住页角；打开后能看到赛琳留下的交接项目。",
+      "document_id": "D01"
+    },
+    {
+      "id": "IT_HOME_NOTE",
+      "title": "家里便笺",
+      "description": "折口里夹着面饼屑。莉娅让你给赛琳留一点。",
+      "document_id": "D02"
+    },
+    {
+      "id": "IT_CUP",
+      "title": "缺釉水杯",
+      "description": "杯柄边缘缺了一点釉。你一直握另一边。今天里面确实是水。"
+    },
+    {
+      "id": "IT_ROSTER",
+      "title": "十三人名册",
+      "description": "十二个签名和一枚拇指印，共十三人。阅读不自动生成私有副本。",
+      "document_id": "D03"
+    },
+    {
+      "id": "IT_TAGS",
+      "title": "入闸木牌",
+      "description": "木牌边缘被手磨圆。十三枚齐全，绳孔大小不一，其中一枚多钻了一个旧孔。"
+    },
+    {
+      "id": "IT_LETTER_SEALED",
+      "title": "莱斯留下的信",
+      "description": "信封写“给朵娜·维尔”。莱斯明示交本人，封口未启。此时只有信封可读。"
+    },
+    {
+      "id": "IT_CHAIR_SKETCH",
+      "title": "小椅子修理草图",
+      "description": "玛蕾画了横档，圈了两处钉孔。最底下写着：别再锯腿。"
+    },
+    {
+      "id": "IT_PASS_RULE",
+      "title": "临时通行页",
+      "description": "黄边磨起毛，是经常翻到的一页。",
+      "document_id": "D04"
+    },
+    {
+      "id": "IT_BATCHES",
+      "title": "四批核数单",
+      "description": "牌数与人数有两个格子。襁褓里的孩子同样计入人数。",
+      "document_id": "D05"
+    },
+    {
+      "id": "IT_TEMP_ORDER",
+      "title": "临时关闭令要项",
+      "description": "本阅读页重现你已看过的临时令；阅读回看不代表重新取得其原件或誊副。",
+      "document_id": "D06"
+    },
+    {
+      "id": "IT_SAFETY_CARD",
+      "title": "保障说明卡",
+      "description": "十七时四十是本次验明保障的末时，原定复开在更早处。",
+      "document_id": "D07"
+    },
+    {
+      "id": "IT_SETTLEMENT",
+      "title": "安置回联说明",
+      "description": "个别半联和领队整联都能办理接收；需要记清用哪一种。",
+      "document_id": "D08"
+    },
+    {
+      "id": "IT_RESCUE_ACK",
+      "title": "过桥确认",
+      "description": "四百，笔迹清楚，复核时刻在下方。",
+      "document_id": "D09"
+    },
+    {
+      "id": "IT_DAMAGE",
+      "title": "战损报修片",
+      "description": "字挤在一小块干纸上，说明哪些工作做过、哪些仍缺。",
+      "document_id": "D10"
+    },
+    {
+      "id": "IT_FAMILY_INQUIRY",
+      "title": "家属返询回条",
+      "description": "这张纸只承诺自己能说明的事实。",
+      "document_id": "D11"
+    },
+    {
+      "id": "IT_ADVANCE_RULE",
+      "title": "劳酬暂付条",
+      "description": "条文末尾特别区分暂付与抚恤。",
+      "document_id": "D12"
+    },
+    {
+      "id": "IT_PAY_RECEIPT",
+      "title": "暂付回联",
+      "description": "受理之前是样张；具名受理后才成为家属能用的回联。",
+      "document_id": "D13"
+    },
+    {
+      "id": "IT_PETITION",
+      "title": "复开申请",
+      "description": "缺的是一同到场的支护和护送，申请中两项都要写。",
+      "document_id": "D14"
+    },
+    {
+      "id": "IT_DIVISION_SLIPS",
+      "title": "调度答复",
+      "description": "两份答复分属不同职责，彼此等待对方先满足条件。",
+      "document_id": "D15"
+    },
+    {
+      "id": "IT_PETITION_REPLY",
+      "title": "回话记录",
+      "description": "书面签收和口头所闻有不同证据范围。",
+      "document_id": "D16"
+    },
+    {
+      "id": "IT_CONTACT_LOG",
+      "title": "联络记录",
+      "description": "最后可靠应答与保障到期分别记时，不能混写。",
+      "document_id": "D17"
+    },
+    {
+      "id": "IT_HANDOVER",
+      "title": "夜班交接",
+      "description": "名字、人数和未结项目随钥匙一起交给下一班。",
+      "document_id": "D18"
+    },
+    {
+      "id": "IT_NIGHT_LOG",
+      "title": "夜间勘路摘记",
+      "description": "只记外岗做过的尝试，不写他们没有看见的内侧。",
+      "document_id": "D19"
+    },
+    {
+      "id": "IT_PERM_ORDER",
+      "title": "永久封闭令",
+      "description": "新纸的签发日期是翌日。值印与前一份不同。",
+      "document_id": "D20"
+    },
+    {
+      "id": "IT_EXEC_ACK",
+      "title": "执行回执",
+      "description": "“封闭一处”写在原来可能混淆人数的格子里。",
+      "document_id": "D21"
+    },
+    {
+      "id": "IT_WITNESS",
+      "title": "递送见证",
+      "description": "诺尔只可能为自己看到、听到、送到的事情签名。",
+      "document_id": "D22"
+    },
+    {
+      "id": "IT_HOME_LUNCH",
+      "title": "午饭布包",
+      "description": "帆布补线很密；便笺把饭、差事和租金写在一张纸上。",
+      "document_id": "D23"
+    },
+    {
+      "id": "IT_LETTER_OPEN",
+      "title": "莱斯给朵娜的信",
+      "description": "朵娜将昨日已领走的信带来，先自行拆阅，再明确允许你看。本次出示不使私信成为军务证物。",
+      "document_id": "D24"
+    },
+    {
+      "id": "IT_PRIVATE_RECEIPT",
+      "title": "私信回条",
+      "description": "收件人决定带回或暂存；私物不并成军事证物。",
+      "document_id": "D25"
+    },
+    {
+      "id": "IT_REPORT_OFFICIAL",
+      "title": "分事项结报拟稿",
+      "description": "救援页与未归移交页分别归类。先读完再署名。",
+      "document_id": "D26"
+    },
+    {
+      "id": "IT_REPORT_TESTIMONY",
+      "title": "亲历陈述拟稿",
+      "description": "允许事实有限，必须说明所见与未知的界线。",
+      "document_id": "D27"
+    },
+    {
+      "id": "IT_PACKET_LIST",
+      "title": "本次附卷清单",
+      "description": "实际附上什么，缺什么，逐项写明。",
+      "document_id": "D28"
+    },
+    {
+      "id": "IT_BASE_EXTRACT",
+      "title": "值守基础摘录",
+      "description": "最少仍能保存自己经手的时刻和人数。它不是全部原卷。",
+      "document_id": "D29"
+    },
+    {
+      "id": "IT_SETTLEMENT_ACK",
+      "title": "北棚接收结回",
+      "description": "接收与工活还在进行。过桥并没有自动解决全部生计。",
+      "document_id": "D30"
+    },
+    {
+      "id": "IT_CUSTODY_NOTE",
+      "title": "额外摘录去向",
+      "description": "只改变额外摘录的去处，正本和已选报告不变。",
+      "document_id": "D31"
+    },
+    {
+      "id": "IT_PUBLIC_NOTICE",
+      "title": "救援告示",
+      "description": "四百人抵达的消息是真的。告示没有刊出全部未结工作。",
+      "document_id": "D32"
+    },
+    {
+      "id": "IT_RECEIPT_TESTIMONY",
+      "title": "陈述收文回条",
+      "description": "有收文号和接收人；没有工人已获救的印。",
+      "document_id": "D33"
+    },
+    {
+      "id": "IT_REASSIGNMENT",
+      "title": "岗位与官舍通知",
+      "description": "纸没有批评你的语气，只列下一旬怎样领钱、何时搬离。",
+      "document_id": "D34"
+    },
+    {
+      "id": "IT_DAY35_MERIT",
+      "title": "例行结回",
+      "description": "救援数字继续沿用，工班事项继续待核。",
+      "document_id": "D35"
+    },
+    {
+      "id": "IT_DAY35_TESTIMONY",
+      "title": "陈述复函",
+      "description": "实际证据决定这封回函能够确认到哪一步。",
+      "document_id": "D36"
+    },
+    {
+      "id": "IT_DAY35_COPY",
+      "title": "家属索取摘录",
+      "description": "要一份旧记录的人，并没有声称已经得到新消息。",
+      "document_id": "D37"
+    },
+    {
+      "id": "IT_CHAIR_FIXED",
+      "title": "修稳的小椅子",
+      "description": "你照草图补好横档。四条腿终于同时落地；那条被锯短的腿垫了一片木片。"
+    },
+    {
+      "id": "IT_FINAL_REPORT",
+      "title": "最终送交的报告",
+      "description": "按已经署定的方式显示本次报告；其他格式不冒充本次送交件。",
+      "document_routes": [
+        {
+          "when": {
+            "eq": [
+              "report_mode",
+              "official"
+            ]
+          },
+          "document_id": "D26"
+        },
+        {
+          "when": {
+            "eq": [
+              "report_mode",
+              "testimony"
+            ]
+          },
+          "document_id": "D27"
+        }
+      ]
+    }
+  ],
+  "ui_strings": {
+    "title": "断界：四百与十三",
+    "subtitle": "Fractured Realm: The Four Hundred and the Thirteen",
+    "main_menu": [
+      "开始值守",
+      "继续上次记录",
+      "设置",
+      "退出游戏"
+    ],
+    "pause": [
+      "继续值守",
+      "保存记录",
+      "读取记录",
+      "设置",
+      "返回标题"
+    ],
+    "settings": [
+      "文字速度",
+      "音乐音量",
+      "环境音量",
+      "音效音量",
+      "文字大小",
+      "返回"
+    ],
+    "new_game_confirmation": "重新开始将重置本次剧情进度。已看过的结局标记保留。",
+    "new_game_buttons": [
+      "重新开始",
+      "返回"
+    ],
+    "load_confirmation": "读取记录会回到保存时的剧情与选择。",
+    "load_buttons": [
+      "读取",
+      "返回"
+    ],
+    "exit_confirmation": "返回标题前，是否保存当前记录？",
+    "exit_buttons": [
+      "保存并返回",
+      "直接返回",
+      "继续值守"
+    ],
+    "inspect_prompt": "点击桌面物件查看。读完可随时返回；阅读不会推动故事时间。",
+    "read_gate_prompt": "先打开本页标出的文书，核对后即可继续。",
+    "document_close": "收起文书",
+    "document_previous": "上一页",
+    "document_next": "下一页",
+    "clue_title": "经手记录",
+    "save_success": "记录已保存。",
+    "save_failure": "未能保存，仍停留在当前页。请重试。",
+    "load_failure": "这份记录无法读取。请选择另一份记录。",
+    "no_continue": "暂无可继续的记录。",
+    "end_title": "本次值守结束。",
+    "end_buttons": [
+      "返回标题",
+      "回看本次记录"
+    ],
+    "review_close": "返回结束画面",
+    "testimony_no_file": "可递交本人亲历陈述；缺件将在附卷清单如实列明。",
+    "not_interactive_gate": "第三维修闸由现场桥务及闸卫操作。值守桌没有开闸机构。"
+  },
+  "audio_ids": [
+    "AMB_CROWD",
+    "AMB_CROWD_FADE",
+    "AMB_HAMMER_DISTANT",
+    "AMB_RAIN",
+    "AMB_ROOM",
+    "AMB_ROOM_AFTER_CROWD",
+    "AMB_WIND",
+    "MUS_AFTER",
+    "MUS_ARRIVAL",
+    "MUS_HOME",
+    "MUS_ROUTINE",
+    "SFX_BELL_SHORT",
+    "SFX_CHAIR",
+    "SFX_CHAIR_STEADY",
+    "SFX_CLOTH",
+    "SFX_CUP",
+    "SFX_DISTANT_IMPACT",
+    "SFX_DRAWER",
+    "SFX_ENVELOPE",
+    "SFX_GATE_TEMP",
+    "SFX_GLOVE",
+    "SFX_HELMET",
+    "SFX_KEY",
+    "SFX_KEY_FAR",
+    "SFX_LAMP_LIGHT",
+    "SFX_LEDGER",
+    "SFX_LOCK_IRON",
+    "SFX_PAPER",
+    "SFX_RUN",
+    "SFX_STAMP",
+    "SFX_STRING",
+    "SFX_WAX",
+    "SFX_WET_BOOT",
+    "SFX_WOOD_TAGS"
+  ],
+  "endings": [
+    {
+      "id": "merit",
+      "title": "功绩",
+      "condition": {
+        "all": [
+          {
+            "eq": [
+              "report_mode",
+              "official"
+            ]
+          },
+          {
+            "eq": [
+              "custody",
+              "archive"
+            ]
+          }
+        ]
+      },
+      "entry": "E_M01"
+    },
+    {
+      "id": "testimony",
+      "title": "证词",
+      "condition": {
+        "eq": [
+          "report_mode",
+          "testimony"
+        ]
+      },
+      "entry": "E_T01"
+    },
+    {
+      "id": "copy",
+      "title": "副本",
+      "condition": {
+        "all": [
+          {
+            "eq": [
+              "report_mode",
+              "official"
+            ]
+          },
+          {
+            "any": [
+              {
+                "eq": [
+                  "custody",
+                  "home"
+                ]
+              },
+              {
+                "eq": [
+                  "custody",
+                  "family"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "entry": "E_C01"
+    }
+  ],
+  "derived_conditions": {
+    "strong_case": {
+      "all": [
+        {
+          "eq": [
+            "copy_temp",
+            true
+          ]
+        },
+        {
+          "eq": [
+            "copy_chain",
+            true
+          ]
+        },
+        {
+          "any": [
+            {
+              "eq": [
+                "petition",
+                "signed"
+              ]
+            },
+            {
+              "eq": [
+                "noel_consent",
+                true
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "family_can_hold": {
+      "any": [
+        {
+          "eq": [
+            "family_reply",
+            "facts"
+          ]
+        },
+        {
+          "eq": [
+            "aid_receipt",
+            true
+          ]
+        }
+      ]
+    }
+  },
+  "source_boundary": "原版最高依据为用户上传《空屋祷文》叙事设计v1.1；本次另完整核阅V0.4开发报告与六份工程报告。D1/D2小时、行政链、埃文及十二名新增工人均为前传新增；v1.1的私信实物交付、工人小额私借及四/六人补勘口径为叙事修订，不改变原版历史。本IR不含作者层命运表。"
+}

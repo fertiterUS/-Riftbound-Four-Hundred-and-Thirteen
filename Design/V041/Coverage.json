@@ -1,0 +1,42 @@
+{
+  "revision": "StoryV1_1.v041-4-633c0a6384f2d899dae45e824c331a74f191a10d3db54eeeb482d9997520a8d0",
+  "sourceCues": 44,
+  "feedbackCues": 6,
+  "conditions": 133,
+  "responses": {
+    "facts": 64,
+    "assure": 64,
+    "office": 64
+  },
+  "sourceNodes": 35,
+  "nativeNodes": 1043,
+  "visitedNative": 1043,
+  "choices": 56,
+  "dialogueAndFeedback": 436,
+  "papers": 37,
+  "objects": 43,
+  "states": 99075,
+  "transitions": 99270,
+  "selfStates": 4,
+  "finals": 13312,
+  "paths": 26624,
+  "endings": {
+    "merit": 3072,
+    "testimony": 6656,
+    "copy": 3584
+  },
+  "strong": 1248,
+  "limited": 5408,
+  "blocks": 57,
+  "onlyAfterCommit": [
+    "D11_2",
+    "D11_3",
+    "D11_4",
+    "D13_2",
+    "D14_2",
+    "D14_3",
+    "D25_3",
+    "D25_4"
+  ],
+  "D28": 64
+}

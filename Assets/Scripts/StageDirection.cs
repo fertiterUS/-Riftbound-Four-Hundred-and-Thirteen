@@ -18,16 +18,66 @@ namespace Gatekeeper
         float intensity;
         bool showingPanel;
         #if UNITY_EDITOR || GK_ACCEPTANCE
-        readonly bool accelerated=Array.IndexOf(Environment.GetCommandLineArgs(),"-v04-test")>=0;
+        readonly bool accelerated=Array.IndexOf(Environment.GetCommandLineArgs(),"-v04-test")>=0 &&
+            Array.IndexOf(Environment.GetCommandLineArgs(),"-native-timing")<0;
         #endif
         Coroutine windowMotion;
         Vector2 restPoint;
-        #if UNITY_EDITOR || DEBUG
         bool skipRequested;
         bool FastForward => skipRequested;
-        #else
-        bool FastForward => false;
-        #endif
+        public bool LockInProgress { get; private set; }
+        int execution;
+        RectTransform timeStrip;
+        public void RequestSkip()
+        {
+            if((busy||LockInProgress) && !overlay.gameObject.activeSelf)skipRequested=true;
+        }
+
+        void CancelExecution()
+        {
+            execution++;
+            if(timeStrip)timeStrip.gameObject.SetActive(false);
+            LockInProgress=false;
+            skipRequested=false;
+            audioDesk.StopKnocks();
+        }
+
+        // The saved cursor is already L007. A restore rebuilds its caption, never this transient interval.
+        IEnumerator ExecutionBeat(int ticket)
+        {
+            SetActor("",0,0,0,0);
+            audioDesk.Music("",0);
+            if(!timeStrip)
+            {
+                timeStrip=Box(play,"Execution");
+                Fill(timeStrip,"Ground",145,46,715,65,A(ink,.85f));
+                Label(timeStrip,"Clock",story.Current.stamp,168,46,672,65,27,gold,TextAlignmentOptions.Left,4);
+                Btn(timeStrip,"Pause",labels.pause,1703,45,176,69,Pause,false,25,Mark.Pause);
+            }
+            timeStrip.SetAsLastSibling();
+            timeStrip.gameObject.SetActive(true);
+            // Present one cleared frame before submitting the sound, including on fast forward.
+            yield return null;
+            if(ticket!=execution)yield break;
+            float left=audioDesk.PlayKnocks();
+            LockInProgress=true;
+            busy=false;
+            bool held=false;
+            while(left>0)
+            {
+                yield return null;
+                if(ticket!=execution)yield break;
+                bool paused=overlay.gameObject.activeSelf;
+                if(held!=paused){held=paused;audioDesk.HoldKnocks(held);}
+                if(held)continue;
+                // F8 reveals the accessible caption early without issuing a second play.
+                if(FastForward)break;
+                left-=Mathf.Min(.1f,Time.unscaledDeltaTime);
+            }
+            timeStrip.gameObject.SetActive(false);
+            LockInProgress=false;
+            busy=true;
+        }
 
         void BuildSceneLayers()
         {
@@ -201,7 +251,7 @@ namespace Gatekeeper
                 yield return Panel(false,.15f);
             foreach(var e in story.Effects)
             {
-                if(FastForward)break;
+                if(FastForward && !Official)break;
                 switch(e.type)
                 {
                     case "background":SetArt(backdrop,e.asset);break;
@@ -221,7 +271,15 @@ namespace Gatekeeper
                     case "brightness":yield return Fade(night,night.color.a,1-e.amount,e.seconds);break;
                     case "light":yield return CueLight(e);break;
                     case "shake":yield return Shake(e.amount,e.seconds);break;
-                    case "sound":audioDesk.Play(e.asset);break;
+                    case "sound":
+                        if(Official && e.asset=="sfx_lock_iron")
+                        {
+                            int ticket=++execution;
+                            yield return ExecutionBeat(ticket);
+                            if(ticket!=execution)yield break;
+                        }
+                        else audioDesk.Play(e.asset);
+                        break;
                     case "music":audioDesk.Music(e.asset,e.seconds);break;
                     case "ambience":audioDesk.Ambience(e.asset);break;
                     case "clue":audioDesk.Play("clue");Notice("已获得线索    "+story.GetClue(e.asset).name);break;
@@ -234,9 +292,7 @@ namespace Gatekeeper
             if(curtain.color.a>.01f)yield return Fade(curtain,curtain.color.a,0,.25f);
             Prepare();
             if(!showingPanel)yield return Panel(true,restored?.12f:.23f);
-            #if UNITY_EDITOR || DEBUG
             if(skipRequested){ApplyState(story.State,0);skipRequested=false;}
-            #endif
             pageGroup.blocksRaycasts=true;
             busy=false;
             if(Official && story.Reading)Reader();
