@@ -1,9 +1,20 @@
-param([ValidateSet("Windows","Development")][string]$Build="Windows")
+param([ValidateSet("Windows","Development")][string]$Build="Windows",[switch]$ArtPreview,[switch]$FromZip)
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $exe=Join-Path $root "Builds/$Build/Gatekeeper.exe"
-$log=Join-Path $root "Builds/Verification/V041/Launch-$Build.log"
-$report=Join-Path $root "Builds/Verification/V041/Launch-$Build.txt"
+$label=$Build
+if($FromZip){
+    $label+='-Zip'
+    $dir=Join-Path $root ("Builds/Verification/V05A/Extracted-"+[guid]::NewGuid().ToString('N'))
+    [IO.Compression.ZipFile]::ExtractToDirectory((Join-Path $root "Builds/Riftbound-V0.5-A-$Build.zip"),$dir)
+    $copy=Join-Path $dir 'Gatekeeper.exe'
+    if((Get-FileHash -LiteralPath $copy).Hash -ne (Get-FileHash -LiteralPath $exe).Hash){throw 'Launcher ZIP mismatch'}
+    $exe=$copy
+}
+$mode=''
+if($ArtPreview){$label+='-Art'; $mode='-art-preview'}
+$log=Join-Path $root "Builds/Verification/V05A/Launch-$label.log"
+$report=Join-Path $root "Builds/Verification/V05A/Launch-$label.txt"
 if(-not ('CampaignLaunch' -as [type])){
  Add-Type @'
 using System;
@@ -28,7 +39,7 @@ public static class CampaignLaunch {
 }
 '@
 }
-$proc=Start-Process -FilePath $exe -WorkingDirectory (Split-Path -Parent $exe) -ArgumentList "-screen-fullscreen 0 -screen-width 1280 -screen-height 720 -logFile `"$log`"" -WindowStyle Hidden -PassThru
+$proc=Start-Process -FilePath $exe -WorkingDirectory (Split-Path -Parent $exe) -ArgumentList "-screen-fullscreen 0 -screen-width 1280 -screen-height 720 $mode -logFile `"$log`"" -WindowStyle Hidden -PassThru
 $game=(Get-Content -LiteralPath (Join-Path $root "Assets/StreamingAssets/campaign.json") -Raw -Encoding utf8 | ConvertFrom-Json).campaign.ui.title
 for($i=0;$i -lt 100 -and !$proc.HasExited;$i++){
     Start-Sleep -Milliseconds 350
@@ -39,4 +50,5 @@ $caption=[CampaignLaunch]::CheckAndClose($proc.Id,$true)
 if(!$proc.WaitForExit(30000)){throw "No close acknowledgement from $Build, process $($proc.Id)"}
 if($caption -ne $game -or $proc.ExitCode -ne 0){throw "Window failed: $caption ($($proc.ExitCode))"}
 if(Select-String -LiteralPath $log -Pattern 'Exception:|NullReference|Failed to load|was not found in the|Error loading|DllNotFound' -Quiet){throw "Error in $log"}
-"PASS $Build startup $caption Exit=$($proc.ExitCode) SHA256=$((Get-FileHash -LiteralPath $exe).Hash)" | Tee-Object -FilePath $report
+if([Diagnostics.FileVersionInfo]::GetVersionInfo($exe).ProductVersion -ne 'V0.5-A'){throw 'Launcher version mismatch'}
+"PASS $label startup $caption Exit=$($proc.ExitCode) SHA256=$((Get-FileHash -LiteralPath $exe).Hash)" | Tee-Object -FilePath $report

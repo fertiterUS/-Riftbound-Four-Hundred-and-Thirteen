@@ -1,0 +1,143 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using UnityEngine;
+
+namespace Gatekeeper
+{
+    // Only the presentation knows the new resource paths. Story IDs and serialized states remain v1.1.
+    public static class RoomArt
+    {
+        public const string Root = "RoomArt/";
+        public const float DeskEdge = 575;
+        public static readonly string[] People = { "", "por_celine", "por_mare", "por_noel", "por_risa", "por_dona", "por_olen" };
+        public enum Light { Morning, Overcast, Night, Epilogue }
+
+        public static Light Mood(string origin, float darkness)
+        {
+            if (origin == "E_M02" || origin == "E_T02" || origin == "E_C02" ||
+                origin == "END_FRAME" || origin == "END_SCREEN") return Light.Epilogue;
+            if (darkness >= .45f) return Light.Night;
+            return darkness >= .24f ? Light.Overcast : Light.Morning;
+        }
+
+        public static Vector4 Grade(Light mood, float darkness)
+        {
+            Vector4 grade = Vector4.zero;
+            grade[(int)mood] = 1;
+            // The slightly darker A2_01 keeps its existing change in cloud cover.
+            if (mood == Light.Morning)
+            {
+                grade.y = Mathf.InverseLerp(.04f, .27f, darkness);
+                grade.x = 1 - grade.y;
+            }
+            return grade;
+        }
+
+        public static string Replacement(string key)
+        {
+            if (key == "hall") return "Backgrounds/BG_ROOM";
+            if (key == "book" || key == "letter") return "Props/OBJ_" + key.ToUpperInvariant();
+            if (key != null && key.StartsWith("por_", StringComparison.Ordinal))
+                return "Portraits/" + key.ToUpperInvariant();
+            return null;
+        }
+
+        // Optional Windows review folder beside the EXE. Only read known image slots, once per launch.
+        static readonly Dictionary<string,Texture2D> overrides = new Dictionary<string,Texture2D>();
+        public static bool External(Texture texture) => texture && overrides.ContainsValue(texture as Texture2D);
+
+        static Texture2D LoosePng(string path)
+        {
+            string id=Path.GetFileName(path);
+            foreach(char c in id)
+                if(!(c>='A' && c<='Z' || c>='0' && c<='9' || c=='_'))return null;
+            if(path!="Props/"+id && path!="Portraits/"+id && path!="Backgrounds/BG_ROOM")return null;
+            string file=Path.Combine(Path.GetDirectoryName(Application.dataPath),Root,path+".png");
+            if(!File.Exists(file))return null;
+            Texture2D tex=null;
+            try
+            {
+                if(new FileInfo(file).Length>32*1024*1024)throw new InvalidDataException("32 MiB");
+                var bytes=File.ReadAllBytes(file);
+                int Size(int i) => (bytes[i]<<24)|(bytes[i+1]<<16)|(bytes[i+2]<<8)|bytes[i+3];
+                if(bytes.Length<33 || Size(0)!=unchecked((int)0x89504E47) || Size(4)!=0x0D0A1A0A ||
+                    Size(12)!=0x49484452)throw new InvalidDataException("PNG");
+                int w=Size(16), h=Size(20);
+                bool bg=path=="Backgrounds/BG_ROOM";
+                int max=bg?4096:2048;
+                if(w<=0 || h<=0 || w>max || h>max || bg && (w<1920 || 3*w!=8*h) ||
+                    !bg && bytes[25]!=6 || path.StartsWith("Portraits/") && w*4!=h*3)
+                    throw new InvalidDataException("Dimensions / RGBA");
+                tex=new Texture2D(2,2,TextureFormat.RGBA32,false,false);
+                if(!ImageConversion.LoadImage(tex,bytes,true))throw new InvalidDataException("Decode");
+                tex.name=id;
+                tex.filterMode=FilterMode.Bilinear;
+                tex.wrapMode=TextureWrapMode.Clamp;
+                return tex;
+            }
+            catch(Exception e)
+            {
+                if(tex)UnityEngine.Object.Destroy(tex);
+                Debug.LogWarning("RoomArt fallback "+id+" ("+e.Message+")");
+                return null;
+            }
+        }
+
+        static Texture2D Resolve(string path)
+        {
+            if(!Application.isEditor)
+            {
+                if(!overrides.TryGetValue(path,out var image))overrides[path]=image=LoosePng(path);
+                if(image)return image;
+            }
+            return Resources.Load<Texture2D>(Root+path);
+        }
+
+        public static Texture2D Lookup(string key, string item = null)
+        {
+            if (string.IsNullOrEmpty(key)) return null;
+            if (!string.IsNullOrEmpty(item))
+            {
+                var specific = Resolve("Props/" + item);
+                if (specific) return specific;
+            }
+            var path = Replacement(key);
+            var replacement = path == null ? null : Resolve(path);
+            return replacement ? replacement : Resources.Load<Texture2D>("Art/" + key);
+        }
+
+        // Derive dressing from the current visible page, never a second playback cursor.
+        // Decorative objects cannot publish documents or acquire click handlers.
+        static readonly string[] ledger = { "IT_DUTY" }, sealedLetter = { "IT_LETTER_SEALED" },
+            openLetter = { "IT_LETTER_OPEN" }, order = { "IT_PERM_ORDER" }, empty = Array.Empty<string>();
+        public static string[] Desk(StoryNode page)
+        {
+            if (page == null || page.type == "ending" || page.speaker == "黑屏字幕") return empty;
+            if (page.items?.Length > 0) return page.items;
+            switch (page.origin)
+            {
+                case "A1_01": return ledger;
+                case "A1_03": return page.id == "A1_03_store_F002" ? empty : sealedLetter;
+                case "A3_03":
+                    return page.id == "A3_03_L101" || page.id == "A3_03_L102" ? sealedLetter : ledger;
+                case "A3_05": return ledger;
+                case "A4_03":
+                    return page.id == "A4_03_L007" || page.id == "A4_03_L008" || page.id == "A4_03_L009"
+                        ? empty : order;
+                case "A4_06":
+                    switch (page.id)
+                    {
+                        case "A4_06_L005": case "A4_06_L006": case "A4_06_L007": case "A4_06_L008":
+                        case "A4_06_L009": case "A4_06_L010": case "A4_06_L011": case "A4_06_L012":
+                        case "A4_06_store_letter_F001": case "A4_06_store_letter_F002": case "A4_06_store_letter_F003":
+                            return openLetter;
+                        default: return empty;
+                    }
+                default: return empty;
+            }
+        }
+
+        public static float Center(int i, int count) => 960 + (i - (count - 1) * .5f) * 386;
+    }
+}

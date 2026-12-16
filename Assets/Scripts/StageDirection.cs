@@ -50,8 +50,7 @@ namespace Gatekeeper
             if(!timeStrip)
             {
                 timeStrip=Box(play,"Execution");
-                Fill(timeStrip,"Ground",145,46,715,65,A(ink,.85f));
-                Label(timeStrip,"Clock",story.Current.stamp,168,46,672,65,27,gold,TextAlignmentOptions.Left,4);
+                RoomClock(timeStrip,"Clock",story.Current.stamp);
                 Btn(timeStrip,"Pause",labels.pause,1703,45,176,69,Pause,false,25,Mark.Pause);
             }
             timeStrip.SetAsLastSibling();
@@ -87,7 +86,7 @@ namespace Gatekeeper
             restPoint=scenery.anchoredPosition;
             RectTransform Layer(string name)=>Box(scenery,name,0,0,1920,720);
             var backgrounds=Layer("Backdrops");
-            var weather=Layer("Atmosphere");
+            var weather=atmosphere=Layer("Atmosphere");
             var portraits=Layer("Portraits");
             foreground=Layer("Foreground");
             regions=Layer("Hotspots");
@@ -108,6 +107,7 @@ namespace Gatekeeper
             motes=Sign(weather,"Dust",Mark.Embers,16,0,1888,704,A(Hex("FFD290"),.58f));
             Sign(weather,"Vignette",Mark.Mist,0,588,1920,132,A(ink,.76f)).transform.SetAsLastSibling();
             actor=ArtBox(portraits,"Portrait",230,28,550,692,"figure");
+            partner=ArtBox(portraits,"PreviewPartner",0,0,402,536,null);
         }
 
         void BuildIntertitle()
@@ -129,6 +129,7 @@ namespace Gatekeeper
         {
             if(!play.gameObject.activeSelf)return;
             if((Time.frameCount&1)==0)motes.Refresh();
+            if(InRoom)return;
             if(intensity<=0)return;
             float pulse=.92f+.08f*Mathf.PerlinNoise(0,Time.unscaledTime*2.8f);
             glow.color=A(glow.color,intensity*pulse*.36f);
@@ -147,8 +148,15 @@ namespace Gatekeeper
             SetArt(backdrop,s?.background);
             SetArt(incoming,null);
             SetActor(s?.portrait,s?.x??0,s?.y??0,s?.width??0,s?.height??0);
-            night.color=A(night.color,s?.darkness??0);
-            SetLight(s?.glow??0,s?.lightX??0,s?.lightY??0,s?.lightW??0,s?.lightH??0);
+            if(Official)
+            {
+                SetRoomLight(s==null?new Vector4(1,0,0,0):PageLight,s?.glow??0,(s?.darkness??0)>.6f?1:0);
+            }
+            else
+            {
+                night.color=A(night.color,s?.darkness??0);
+                SetLight(s?.glow??0,s?.lightX??0,s?.lightY??0,s?.lightW??0,s?.lightH??0);
+            }
             audioDesk.Music(s?.music,mixTime);
             audioDesk.Ambience(s?.ambience);
             scenery.localScale=Vector3.one;
@@ -240,6 +248,7 @@ namespace Gatekeeper
 
         IEnumerator ShowPage(bool restored)
         {
+            if(Official)DressDesk(RoomArt.Desk(story.Current));
             bool prepared=false;
             void Prepare()
             {
@@ -268,8 +277,10 @@ namespace Gatekeeper
                         yield return Panel(e.value=="show",e.seconds);
                         break;
                     case "caption":yield return KeyText(e);break;
-                    case "brightness":yield return Fade(night,night.color.a,1-e.amount,e.seconds);break;
-                    case "light":yield return CueLight(e);break;
+                    case "brightness":
+                        yield return Official?ChangeRoomLight(e):Fade(night,night.color.a,1-e.amount,e.seconds);
+                        break;
+                    case "light":yield return Official?ChangeRoomLight(e):CueLight(e);break;
                     case "shake":yield return Shake(e.amount,e.seconds);break;
                     case "sound":
                         if(Official && e.asset=="sfx_lock_iron")

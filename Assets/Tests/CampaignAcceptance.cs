@@ -33,6 +33,8 @@ namespace Gatekeeper.Tests
             Check(stage.Find(menu+"SwitchStory").gameObject.activeSelf==Application.isEditor,"Test entry hidden in player");
             log.Add($"Screen {Screen.width} x {Screen.height}");
             yield return Shot("00-Menu");
+            yield return RoomPreviewCheck();
+            if(Flag("-art-only"))yield break;
             yield return Use(menu+"Settings");
             yield return Use(win+"Scale");
             yield return Use(win+"Apply");
@@ -76,6 +78,10 @@ namespace Gatekeeper.Tests
             for(int i=0;i<490;i++)
             {
                 var p=Story.Current;
+                CheckRoomPage(p);
+                if(p.id=="A1_01_menu"||p.id=="A4_06_L013"||p.id=="A3_05_menu")yield return Shot(p.id);
+                if(p.id=="A3_05_L008"||p.id=="A3_05_L009"||p.id=="E_T02_L001"||p.id=="E_M02_L001"||p.id=="E_C02_L001")
+                    yield return FullLine(p.id);
                 var actual=audio.Played.Skip(played).ToArray();
                 var cues=Story.Effects.Where(e=>e.type=="sound").ToArray();
                 Check(actual.SequenceEqual(cues.Select(e=>e.asset)),"Audio "+p.id+" "+string.Join(",",actual));
@@ -87,15 +93,15 @@ namespace Gatekeeper.Tests
                 if(p.id=="E_C01_L001")Check(actual.SequenceEqual(new[]{"sfx_string","sfx_paper"}),"Independent copy opening");
                 if(p.type=="ending")break;
                 if(p.id.StartsWith("A1_02_L10")){
-                    Check(portrait.texture.name=="por_mare" && p.speaker.Contains("门外"),"Workers offscreen "+p.id);
+                    Check(portrait.texture==RoomArt.Lookup("por_mare") && p.speaker.Contains("门外"),"Workers offscreen "+p.id);
                     if(p.id=="A1_02_L102")yield return FullLine("02-Workers");
                 }
                 if(p.id=="A3_03_L102"||p.id=="A4_06_L012")Check(Story.Latest("IT_LETTER_OPEN")<0&&Story.GetVar("letter_custody")=="pending","Sealed "+p.id);
                 if(p.id=="A4_06_L013")Check(Story.Latest("IT_LETTER_OPEN")>=0,"D24 authorized");
                 if(p.origin=="A4_03")
                 {
-                    if(p.id=="A4_03_L101"||p.id=="A4_03_L116")Check(portrait.enabled&&portrait.texture.name=="por_dona","Dona "+p.id);
-                    if(p.id=="A4_03_L114")Check(portrait.enabled&&portrait.texture.name=="por_olen","Olen");
+                    if(p.id=="A4_03_L101"||p.id=="A4_03_L116")Check(portrait.enabled&&portrait.texture==RoomArt.Lookup("por_dona"),"Dona "+p.id);
+                    if(p.id=="A4_03_L114")Check(portrait.enabled&&portrait.texture==RoomArt.Lookup("por_olen"),"Olen");
                     if(new[]{"A4_03_L102","A4_03_L103","A4_03_L104"}.Contains(p.id)){
                         Check(p.id=="A4_03_L"+(PathName=="merit"?"102":PathName=="testimony"?"103":"104"),"Reply "+p.id);
                         replies++; yield return FullLine("05-Reply");yield return Recover(p.id);
@@ -126,8 +132,8 @@ namespace Gatekeeper.Tests
                 if(p.id=="A4_06_L012")Check(Story.Latest("IT_LETTER_OPEN")==-1,"Sealed");
                 if(p.id=="A5_02_menu")
                 {
-                    Check(stage.Find(world+"Portraits/Portrait").GetComponent<RawImage>().texture.name==
-                        (strong?"por_risa":"por_celine"),"Conditional portrait");
+                    Check(stage.Find(world+"Portraits/Portrait").GetComponent<RawImage>().texture==
+                        RoomArt.Lookup(strong?"por_risa":"por_celine"),"Conditional portrait");
                     yield return Shot("08-Attachments");
                 }
                 if(p.id=="A3_02_menu"||p.id=="A5_03_menu")yield return Shot(p.id);
@@ -148,8 +154,8 @@ namespace Gatekeeper.Tests
                 foreach(string key in p.items??Array.Empty<string>())
                 {
                     if(!seen.Add(key) && Story.GateMet && key!="IT_WITNESS" && key!="IT_CUSTODY_NOTE")continue;
-                    Check(Find(desk+key).GetComponent<Button>().interactable,"Available "+key);
-                    yield return Use(desk+key);
+                    Check(Find(world+"Hotspots/"+key).GetComponent<Button>().interactable,"Available "+key);
+                    yield return Use(world+"Hotspots/"+key);
                     Check(Story.OpenEntry.item==key,"Opened "+key);
                     var pages=Story.Leaves(Story.OpenEntry);
                     if(key=="IT_REPORT_TESTIMONY"){

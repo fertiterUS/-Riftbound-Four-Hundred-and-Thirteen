@@ -20,13 +20,13 @@ namespace Gatekeeper
         float focus,pressure;
         CourtButton linked;
 
-        public static void Bind(Button b)
+        public static void Bind(Button b, Filigree externalTrim=null)
         {
             if(!b)return;
             b.transition=Selectable.Transition.None;
             if(!b.TryGetComponent<CourtButton>(out var fx))fx=b.gameObject.AddComponent<CourtButton>();
             fx.button=b;
-            fx.trim=b.GetComponent<Filigree>();
+            fx.trim=externalTrim ? externalTrim : b.GetComponent<Filigree>();
             if(!fx.trim)
             {
                 var edge=b.transform.Find("Edge")??b.transform.Find("Cross");

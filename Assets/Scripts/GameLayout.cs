@@ -173,6 +173,7 @@ namespace Gatekeeper
             MenuRow("Settings",labels.preferences,2,Settings);
             MenuRow("Credits",labels.team,3,Credits);
             MenuRow("Quit",labels.quit,4,AskQuit);
+            Btn(menu,"ArtPreview","美术预览    F6",1510,856,333,66,OpenArtPreview,false,25,Mark.Compass);
             versionLabel=Label(menu,"Version",labels.version,55,982,704,43,21,A(dim,.85f),TextAlignmentOptions.Center,7);
             storySwitchLabel=Btn(menu,"SwitchStory",labels.toSample,1510,944,333,66,SwitchStory,false,24,Mark.Book)
                 .transform.Find("Caption").GetComponent<TextMeshProUGUI>();

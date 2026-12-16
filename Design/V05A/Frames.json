@@ -1,0 +1,69 @@
+[
+  {
+    "route": "merit",
+    "resolution": "1280x720",
+    "viewport": "OK Viewport (0.00, 720.00, 0.00) to (1280.00, 240.00, 0.00)",
+    "top": 0,
+    "sceneHeight": 480,
+    "sampledLuma": {
+      "Art-03-Room": 24.62,
+      "Art-04-Room": 58.28,
+      "Art-01-Room": 56.84,
+      "Art-02-Room": 48.21,
+      "A3_05_L008": 21.15,
+      "A3_05_L009": 27.1
+    },
+    "files": {
+      "1280x720-01-Opening.png": "e1dea631b99f952d4fb21a348f33953a84972a982198655f638c52a2030aa379",
+      "1280x720-A3_05_L008.png": "1c5b9f4dbc38ace718ca0e00eae05f645e7a44215d9132d69af2cd290f448f04",
+      "1280x720-A3_05_L009.png": "edd608e04ff9cc81ac998631fbb3cca38d00cf0b4016b0a524c344e47470f90a",
+      "1280x720-E_M02_L001.png": "a08c55d3ac4f0a8d6a484ce90cb477e69e0c3b0e4833d8c96d05e1c80d91e215",
+      "1280x720-07-Clock.png": "b8823f5388f7c7dbbdff6e33b7c7f21f3891b56b4595582bec4836909d63f0bf"
+    }
+  },
+  {
+    "route": "testimony",
+    "resolution": "1920x1080",
+    "viewport": "OK Viewport (0.00, 1080.00, 0.00) to (1920.00, 360.00, 0.00)",
+    "top": 0,
+    "sceneHeight": 720,
+    "sampledLuma": {
+      "Art-03-Room": 24.6,
+      "Art-04-Room": 58.33,
+      "Art-01-Room": 56.9,
+      "Art-02-Room": 48.27,
+      "A3_05_L008": 21.47,
+      "A3_05_L009": 27.38
+    },
+    "files": {
+      "1920x1080-00-Menu.png": "a7bea3ea2566fa614442f8465ffe599ca1eeb17e2c86804daac8d84c373764c6",
+      "1920x1080-Art-01-Room.png": "03cd85b5e4caf76034f60b1b382268de5fd7eeefb7e45879cf1761cba10416a3",
+      "1920x1080-Art-02-Room.png": "8e71727436f53e4c903177c645ff6b52417fb3dc11ebece75cff3a7b93ab9975",
+      "1920x1080-Art-03-Room.png": "baf0892e700e0ebd4794b3472f74b83bd18e6f41fc7f1840ae28a79366b996d1",
+      "1920x1080-Art-04-Room.png": "c6ed0112f50083b554f59639a1dec0cec83248d449f7c4719e25bf5797ad090b",
+      "1920x1080-Art-07-Guides.png": "41ce51ff2febfb6eee1826a0974dca926bbebf363c24866c6777e30c2f1c8fca",
+      "1920x1080-08-Attachments.png": "6c65d1d7165135c2cff3e17ead59a9fbf871ff39c9fc917107a44ac063259e74"
+    }
+  },
+  {
+    "route": "copy",
+    "resolution": "1440x900",
+    "viewport": "OK Viewport (0.00, 855.00, 0.00) to (1440.00, 315.00, 0.00)",
+    "top": 45,
+    "sceneHeight": 540,
+    "sampledLuma": {
+      "Art-03-Room": 24.57,
+      "Art-04-Room": 58.12,
+      "Art-01-Room": 56.66,
+      "Art-02-Room": 48.07,
+      "A3_05_L008": 21.45,
+      "A3_05_L009": 27.36
+    },
+    "files": {
+      "1440x900-Art-06-Night.png": "4090e725ad003849f09bdc298c7e5f259dce66c610d4950dd0573f60591a1f54",
+      "1440x900-03-Orders.png": "f64c896d287a83be98df3cac85de01ab1d14b75aa3099b862f1907c863cc5385",
+      "1440x900-A3_02_menu.png": "5283423e5ed0620a32b4947bfc9a77a2bfb739ad7aabbe960f20b57852da5ea0",
+      "1440x900-E_C02_L001.png": "236aae12bef2a42488d69d20d5ca8fd6da6abfbff095ca587fb282ce8c0a60a2"
+    }
+  }
+]

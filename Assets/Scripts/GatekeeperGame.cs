@@ -94,6 +94,7 @@ namespace Gatekeeper
                 #if UNITY_EDITOR
                 if(!string.IsNullOrEmpty(preview))JumpForPreview(preview);
                 #endif
+                if(Array.IndexOf(Environment.GetCommandLineArgs(),"-art-preview")>=0)OpenArtPreview();
             }
             catch(Exception e)
             {
@@ -109,6 +110,8 @@ namespace Gatekeeper
             var nextStory=new NarrativeManager(json);
             var nextSaves=new SaveShelf(legacy ? SaveFolder(useSample) : Path.Combine(storage,"FourHundred","StoryV1_1"),json);
             story=nextStory;
+            BindRoom(Official);
+            menu.Find("ArtPreview").gameObject.SetActive(Official);
             saves=nextSaves;
             sample=useSample;
             versionLabel.text=sample?labels.sampleVersion:labels.version;
@@ -124,7 +127,7 @@ namespace Gatekeeper
             if(!legacyTest)
             {
                 storySwitchLabel.text=Official?"切换至五幕预览":sample?"切换至正式剧情":"切换至 V0.2 演出测试";
-                versionLabel.text=Official?"V0.4.1    ·    "+UI.title:sample?"V0.2    ·    演出测试":"V0.3-A    ·    五幕预览";
+                versionLabel.text=Official?labels.version:sample?"V0.2    ·    演出测试":"V0.3-A    ·    五幕预览";
             }
             #else
             storySwitchLabel.transform.parent.gameObject.SetActive(false);
@@ -293,22 +296,23 @@ namespace Gatekeeper
             play.gameObject.SetActive(true);
             pageGroup.blocksRaycasts=false;
             ClearRows(actions);
-            ClearRows(foreground);
+            if(!Official) ClearRows(foreground);
             ClearRows(regions);
             try { if(autosave)saves.Save(0,story.State); }
             catch(Exception e) { Notice(e.Message); }
             StartCoroutine(ShowPage(restored));
         }
 
-        static void SetArt(RawImage target,string name)
+        void SetArt(RawImage target,string name)
         {
-            target.texture=Art(name);
+            target.texture=InRoom?RoomArt.Lookup(name):Art(name);
             target.enabled=target.texture;
             target.color=Color.white;
         }
 
         void SetActor(string name,float x,float y,float w,float h)
         {
+            if(InRoom){Pose(actor,name,960);return;}
             SetArt(actor,name);
             if(actor.enabled) Place(actor.rectTransform,x,y,w,h);
         }
@@ -365,6 +369,7 @@ namespace Gatekeeper
         void Update()
         {
             if(!overlay)return;
+            if(TickArtPreview())return;
             if(Official && UnityEngine.InputSystem.Keyboard.current?.f8Key.wasPressedThisFrame==true)RequestSkip();
             TickAtmosphere();
             #if UNITY_EDITOR || DEBUG

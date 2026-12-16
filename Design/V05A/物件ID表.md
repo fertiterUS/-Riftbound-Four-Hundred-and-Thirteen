@@ -1,0 +1,49 @@
+# V0.5-A 桌面物件 ID
+
+在 RoomArt/Props 下使用表中的 PNG 文件名。专图缺失时先查类别图，再采用原占位。各行取自 V0.4.1 运行数据。表中仅列物件出现的可交互场段，条件和正文仍由原剧情管理。
+
+| 物件 | 专图文件名 | 类别图 | 场段 |
+| --- | --- | --- | --- |
+| 交班簿 | IT_DUTY.png | OBJ_BOOK.png | A1_01 |
+| 家里便笺 | IT_HOME_NOTE.png | OBJ_LETTER.png | A1_01、A1_04 |
+| 缺釉水杯 | IT_CUP.png | OBJ_LETTER.png | A1_01 |
+| 十三人名册 | IT_ROSTER.png | OBJ_BOOK.png | A1_02 |
+| 入闸木牌 | IT_TAGS.png | OBJ_LETTER.png | A1_02 |
+| 莱斯留下的信 | IT_LETTER_SEALED.png | OBJ_LETTER.png | A1_03 |
+| 小椅子修理草图 | IT_CHAIR_SKETCH.png | OBJ_LETTER.png | A1_03 |
+| 临时通行页 | IT_PASS_RULE.png | OBJ_BOOK.png | A1_04、A2_01 |
+| 四批核数单 | IT_BATCHES.png | OBJ_BOOK.png | A2_03 |
+| 临时关闭令要项 | IT_TEMP_ORDER.png | OBJ_BOOK.png | A2_02、A2_05、A4_01 |
+| 保障说明卡 | IT_SAFETY_CARD.png | OBJ_BOOK.png | A2_02、A3_01、A3_05 |
+| 安置回联说明 | IT_SETTLEMENT.png | OBJ_BOOK.png | A2_04 |
+| 过桥确认 | IT_RESCUE_ACK.png | OBJ_BOOK.png | A2_05、A3_01、A5_01 |
+| 战损报修片 | IT_DAMAGE.png | OBJ_BOOK.png | A3_01、A3_02 |
+| 家属返询回条 | IT_FAMILY_INQUIRY.png | OBJ_BOOK.png | A3_02 |
+| 劳酬暂付条 | IT_ADVANCE_RULE.png | OBJ_BOOK.png | A3_03 |
+| 暂付回联 | IT_PAY_RECEIPT.png | OBJ_BOOK.png | A3_03 |
+| 复开申请 | IT_PETITION.png | OBJ_BOOK.png | A3_04 |
+| 调度答复 | IT_DIVISION_SLIPS.png | OBJ_BOOK.png | A3_04、A4_02 |
+| 回话记录 | IT_PETITION_REPLY.png | OBJ_BOOK.png | A3_05 |
+| 联络记录 | IT_CONTACT_LOG.png | OBJ_BOOK.png | A3_05 |
+| 夜班交接 | IT_HANDOVER.png | OBJ_BOOK.png | A3_06 |
+| 夜间勘路摘记 | IT_NIGHT_LOG.png | OBJ_BOOK.png | A4_01 |
+| 永久封闭令 | IT_PERM_ORDER.png | OBJ_BOOK.png | A4_01、A4_02、A4_03 |
+| 执行回执 | IT_EXEC_ACK.png | OBJ_BOOK.png | A4_03 |
+| 递送见证 | IT_WITNESS.png | OBJ_BOOK.png | A4_04、A5_02 |
+| 午饭布包 | IT_HOME_LUNCH.png | OBJ_LETTER.png | A4_05 |
+| 莱斯给朵娜的信 | IT_LETTER_OPEN.png | OBJ_LETTER.png | A4_06 |
+| 私信回条 | IT_PRIVATE_RECEIPT.png | OBJ_LETTER.png | A4_06 |
+| 分事项结报拟稿 | IT_REPORT_OFFICIAL.png | OBJ_BOOK.png | A5_01、E_M01 |
+| 亲历陈述拟稿 | IT_REPORT_TESTIMONY.png | OBJ_BOOK.png | A5_01 |
+| 本次附卷清单 | IT_PACKET_LIST.png | OBJ_BOOK.png | A5_02、A5_03、A5_04、E_C01 |
+| 值守基础摘录 | IT_BASE_EXTRACT.png | OBJ_BOOK.png | A5_02、A5_03、E_C01、E_C02 |
+| 北棚接收结回 | IT_SETTLEMENT_ACK.png | OBJ_BOOK.png | A5_02 |
+| 额外摘录去向 | IT_CUSTODY_NOTE.png | OBJ_BOOK.png | A5_03、A5_04、E_C01 |
+| 救援告示 | IT_PUBLIC_NOTICE.png | OBJ_BOOK.png | E_M01 |
+| 陈述收文回条 | IT_RECEIPT_TESTIMONY.png | OBJ_BOOK.png | E_T01、E_T02 |
+| 岗位与官舍通知 | IT_REASSIGNMENT.png | OBJ_BOOK.png | E_T01 |
+| 例行结回 | IT_DAY35_MERIT.png | OBJ_BOOK.png | E_M02 |
+| 陈述复函 | IT_DAY35_TESTIMONY.png | OBJ_BOOK.png | E_T02 |
+| 家属索取摘录 | IT_DAY35_COPY.png | OBJ_BOOK.png | E_C02 |
+| 修稳的小椅子 | IT_CHAIR_FIXED.png | OBJ_LETTER.png | E_M02 |
+| 最终送交的报告 | IT_FINAL_REPORT.png | OBJ_LETTER.png | A5_04 |

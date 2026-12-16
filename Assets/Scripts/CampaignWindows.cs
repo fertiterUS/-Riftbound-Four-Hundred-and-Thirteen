@@ -23,12 +23,11 @@ namespace Gatekeeper
             var token=story.Epoch;
             noteCount.text=UI.clue_title+"  "+story.State.records.Count;
             bool selecting=p.type=="choice", credits=p.origin=="CREDITS", frame=p.origin=="END_FRAME";
+            // A document may be available on a dialogue page. Leave the scene clear for its raycast.
+            bool onDesk = p.items?.Length > 0;
+            Place(advanceTarget.rectTransform,0,onDesk?720:0,1920,onDesk?360:1080);
             bool cardPage=p.speaker=="黑屏字幕"||credits||frame;
-            if(!cardPage && p.type!="ending")
-            {
-                Fill(actions,"TimeGround",145,46,715,65,A(ink,.85f));
-                Label(actions,"Time",p.stamp,168,46,672,65,27,gold,TextAlignmentOptions.Left,4);
-            }
+            if(!cardPage && p.type!="ending")RoomClock(actions,"Time",p.stamp);
             if(cardPage)
             {
                 Fill(actions,"Black",0,0,1920,720,credits||p.speaker=="黑屏字幕"?Color.black:A(ink,.67f));
@@ -48,30 +47,13 @@ namespace Gatekeeper
                 page.Find("Notes").SetAsLastSibling();
             }
             if(p.type=="ending")return;
-            if(p.items!=null && p.items.Length>0)
+            if(onDesk)
             {
-                var keys=p.items;
-                int num=keys.Length;
-                float w=Mathf.Min(367,1660f/num-18);
-                float start=960-(w*num+18*(num-1))/2;
-                for(int i=0;i<num;i++)
-                {
-                    string key=keys[i];int index=story.Latest(key);
-                    var entry=story.State.records[index];
-                    var t=story.ObjectFor(key);
-                    bool mandatory=p.required!=null && p.required.Contains(entry.paper);
-                    var x=start+i*(w+18);
-                    var b=Btn(actions,key,"",x,553,w,125,()=>ReadAt(index,false,token),mandatory&&!entry.read);
-                    ArtBox(b.transform,"Seal",12,28,94,65,t.image);
-                    Label(b.transform,"Name",t.name,105,15,w-115,56,25,ivory,TextAlignmentOptions.Left);
-                    string mark=entry.read?"已阅":mandatory?"必读":"查阅";
-                    if(key=="IT_FINAL_REPORT")mark=story.GetVar("report_mode")=="official"?"救援结报":"亲历陈述";
-                    Label(b.transform,"State",mark,106,69,w-121,41,23,mandatory&&!entry.read?gold:dim,TextAlignmentOptions.Left);
-                }
+                for(int i=0;i<p.items.Length;i++)RoomItem(p.items[i],i,p.items.Length,token);
                 if(!story.GateMet)
                 {
-                    Fill(actions,"Need",516,477,888,57,A(ink,.92f));
-                    Label(actions,"Required",UI.read_gate_prompt,529,477,862,57,26,gold);
+                    Fill(actions,"Need",516,432,888,57,A(ink,.92f));
+                    Label(actions,"Required",UI.read_gate_prompt,529,432,862,57,26,gold);
                 }
             }
             if(!selecting)return;
@@ -105,6 +87,7 @@ namespace Gatekeeper
         void RefreshDesk()
         {
             ClearRows(actions);
+            ClearRows(regions);
             CampaignPage();
             UpdateHint();
         }

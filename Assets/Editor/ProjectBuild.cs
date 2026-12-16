@@ -71,7 +71,7 @@ namespace Gatekeeper.Editor
             var face=CreateTypeface();
             PlayerSettings.companyName="FracturedRealm";
             PlayerSettings.productName="Gatekeeper";
-            PlayerSettings.bundleVersion="0.4.1";
+            PlayerSettings.bundleVersion="0.5.0";
             PlayerSettings.defaultScreenWidth=1920; PlayerSettings.defaultScreenHeight=1080;
             PlayerSettings.defaultIsNativeResolution=false;
             PlayerSettings.resizableWindow=true;
@@ -138,6 +138,7 @@ namespace Gatekeeper.Editor
         static void Build(bool acceptance,bool development=false)
         {
             Validate();
+            RoomArtImporter.Validate();
             string folder=development?"Builds/Development":acceptance?"Builds/Checks":"Builds/Windows";
             Directory.CreateDirectory(folder);
             var options=new BuildPlayerOptions {
