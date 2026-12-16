@@ -1,24 +1,24 @@
-# Give this project's unsigned Unity launcher its own Explorer details while keeping Gatekeeper as the save identity.
+# Give the unsigned launcher the same Explorer metadata as the Unity product and window title.
 param([ValidateSet('Windows','Development')][string]$Build = 'Windows')
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $dir = Join-Path $root "Builds/$Build"
-$exe = Join-Path $dir 'Gatekeeper.exe'
-$ui = Get-Content -LiteralPath (Join-Path $dir 'Gatekeeper_Data/StreamingAssets/ui.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-$title = $ui.title + [char]0xff1a + $ui.subtitle
+. "$PSScriptRoot/WindowsProduct.ps1"
+$exe = Join-Path $dir $gameExe
+$ui = Get-Content -LiteralPath (Join-Path $dir "$gameData/StreamingAssets/ui.json") -Raw -Encoding UTF8 | ConvertFrom-Json
+$title = $ui.title
 $version = ($ui.version -split '\s+')[0]
-$english = $ui.english
+if($title -cne $gameTitle){throw 'Rebuild required for game title'}
 if ($version -notmatch '^V(\d+)\.(\d+)(?:\.(\d+))?(-[A-Z])?$') { throw 'Invalid UI version' }
 $numeric = "$($Matches[1]),$($Matches[2]),$([int]$Matches[3]),0"
 if ($version -eq 'V0.5-C') { $numeric = '0,5,2,0' }
-if (($title+$english) -match '["\\\r\n]') { throw 'Invalid title in ui.json' }
 $info = [Diagnostics.FileVersionInfo]::GetVersionInfo($exe)
-if ($info.ProductName -eq $title -and $info.FileDescription -eq $english -and $info.ProductVersion -eq $version) { return }
+if ($info.ProductName -ceq $title -and $info.FileDescription -ceq $title -and $info.ProductVersion -eq $version -and $info.OriginalFilename -ceq $gameExe) { return }
 $rc = Get-ChildItem -Path 'C:/Program Files (x86)/Windows Kits/10/bin/*/x64/rc.exe' | Sort-Object FullName -Descending | Select-Object -First 1
 if (!$rc) { throw 'Windows SDK resource compiler (rc.exe) not found' }
 $work = Join-Path $root "Library/WindowsVersion/$Build"
 [IO.Directory]::CreateDirectory($work) | Out-Null
-$copy = Join-Path $work 'Gatekeeper.exe'
+$copy = Join-Path $work $gameExe
 $source = Join-Path $work 'version.rc'
 $res = Join-Path $work 'version.res'
 @"
@@ -34,10 +34,10 @@ BEGIN
     BLOCK "040904B0"
     BEGIN
       VALUE "CompanyName", "FracturedRealm"
-      VALUE "FileDescription", "$english"
+      VALUE "FileDescription", "$title"
       VALUE "FileVersion", "$($numeric.Replace(',','.'))"
-      VALUE "InternalName", "Gatekeeper"
-      VALUE "OriginalFilename", "Gatekeeper.exe"
+      VALUE "InternalName", "$title"
+      VALUE "OriginalFilename", "$gameExe"
       VALUE "ProductName", "$title"
       VALUE "ProductVersion", "$version"
     END
@@ -78,6 +78,6 @@ try {
     if (![GatekeeperVersion]::EndUpdateResource($handle,!$ok) -or !$ok) { throw 'VERSIONINFO update failed' }
 }
 $readback = [Diagnostics.FileVersionInfo]::GetVersionInfo($copy)
-if ($readback.ProductName -ne $title -or $readback.FileDescription -ne $english -or $readback.ProductVersion -ne $version) { throw 'Launcher version mismatch' }
+if ($readback.ProductName -cne $title -or $readback.FileDescription -cne $title -or $readback.ProductVersion -ne $version -or $readback.OriginalFilename -cne $gameExe) { throw 'Launcher version mismatch' }
 [IO.File]::Replace($copy,$exe,(Join-Path $work 'UnityLauncher.exe'))
-Write-Output "PASS $Build/Gatekeeper.exe  $title  $version  $english"
+Write-Output "PASS $Build/$gameExe  $version"

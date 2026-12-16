@@ -5,7 +5,8 @@ param(
 )
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
-$exe=Join-Path $root 'Builds/Checks/Gatekeeper.exe'
+. "$PSScriptRoot/../WindowsProduct.ps1"
+$exe=Join-Path $root "Builds/Checks/$gameExe"
 $folder=Join-Path $root 'Builds/Verification/V041'
 $log=Join-Path $folder "$Route-$Width-$Height.log"
 $flags="-v04-test $Session -$Route"

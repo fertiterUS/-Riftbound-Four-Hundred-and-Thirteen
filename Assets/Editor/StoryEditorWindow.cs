@@ -38,7 +38,7 @@ namespace Gatekeeper.Editor
         public static void Open()
         {
             var view=GetWindow<StoryEditorWindow>();
-            view.titleContent=new GUIContent("断界：四百与十三 · 剧情编辑器");
+            view.titleContent=new GUIContent(PlayerSettings.productName+" · 剧情编辑器");
             view.Show();
         }
 
@@ -125,7 +125,11 @@ namespace Gatekeeper.Editor
             root.Clear();
             root.style.paddingTop=5;root.style.paddingBottom=5;root.style.paddingLeft=8;root.style.paddingRight=8;
             var bar=Row(root);
-            var title=Heading(bar,"断界：四百与十三  ·  "+FileName);title.style.flexGrow=1;
+            var title=Heading(bar,PlayerSettings.productName+"  ·  "+FileName);title.style.flexGrow=1;
+            title.style.minWidth=0;
+            title.style.overflow=Overflow.Hidden;
+            title.style.textOverflow=TextOverflow.Ellipsis;
+            title.tooltip=title.text;
             ActionButton(bar,sample?"切换至五幕":"切换至 V0.2",SwitchStory);
             previous=ActionButton(bar,"撤销",()=>Restore(undo,redo));
             forward=ActionButton(bar,"重做",()=>Restore(redo,undo));

@@ -1,18 +1,21 @@
 QA-Final.log  [RoomArt] Imports OK: 26 supplied. Room=BG_ROOM, fallback slots=33
 QA-Final.log  [V041] PASS anchors=44 restored=198 shortPapers=6 stage=4 sources=35 options=56 endings=3 files=37
-OldV041.log  [V04] PASS cold Windows recovery in new Editor process, feedback, receipt, D27 page 2, profile and new game
-OldV05A.log  [V04] PASS cold Windows recovery in new Editor process, feedback, receipt, D27 page 2, profile and new game
+BeforeRename.log  [V04] PASS cold Windows recovery in new Editor process, feedback, receipt, D27 page 2, profile and new game
 Cold-Windows.log  [V04] PASS cold Windows recovery in new Editor process, feedback, receipt, D27 page 2, profile and new game
+merit.txt  OK Unified title
+merit.txt  OK Menu credits title
+merit.txt  OK Credit text and music
+merit.txt  OK Original Windows save root
 CrossRevision.txt  PASS separate profiles and endings, settings inherited then updated, 9 old files unchanged.
 Overrides.txt  PASS live paper swap, seal and fallback UI, Windows BG_ROOM, POR_CELINE, IT_DUTY overrides, POR_NOEL aspect rejection, broken IT_LETTER_OPEN fallback. SHA256 08DE514B377F37E4D3369F2D238F304743262DB821D7BD0055144403F5321311
 PlayerAudit.txt  PASS 215 release files, 138 byte probes/file, 3 approved StreamingAssets, exact field checks
 Package-Windows.txt  PASS Verified SHA256 of all 215 files in the Windows ZIP.
 Package-Development.txt  PASS Verified SHA256 of all 353 files in the Development ZIP.
-Launch-Development-Distribution-Art.txt  PASS Development-Distribution-Art startup 断界：四百与十三 Exit=0 SHA256=EBBBE806B3A528185665F8C8827716E8D2710DD95577282202A2D34D7400ED96
-Launch-Development-Zip-Art.txt  PASS Development-Zip-Art startup 断界：四百与十三 Exit=0 SHA256=EBBBE806B3A528185665F8C8827716E8D2710DD95577282202A2D34D7400ED96
-Launch-Development.txt  PASS Development startup 断界：四百与十三 Exit=0 SHA256=EBBBE806B3A528185665F8C8827716E8D2710DD95577282202A2D34D7400ED96
-Launch-Windows-Distribution.txt  PASS Windows-Distribution startup 断界：四百与十三 Exit=0 SHA256=C4D8B3505C501899368C89322FFB97B358FF9ECB561311BA6FD5C954D1479A62
-Launch-Windows-Zip-Art.txt  PASS Windows-Zip-Art startup 断界：四百与十三 Exit=0 SHA256=C4D8B3505C501899368C89322FFB97B358FF9ECB561311BA6FD5C954D1479A62
-Launch-Windows.txt  PASS Windows startup 断界：四百与十三 Exit=0 SHA256=C4D8B3505C501899368C89322FFB97B358FF9ECB561311BA6FD5C954D1479A62
+Launch-Development-Distribution-Art.txt  PASS Development-Distribution-Art startup Worldsunder: Four Hundred and Thirteen Exit=0 SHA256=A598CADABB172FE2B71CD44523FD7C320B66360EC4230912EBC33844D6EC3067
+Launch-Development-Zip-Art.txt  PASS Development-Zip-Art startup Worldsunder: Four Hundred and Thirteen Exit=0 SHA256=A598CADABB172FE2B71CD44523FD7C320B66360EC4230912EBC33844D6EC3067
+Launch-Development.txt  PASS Development startup Worldsunder: Four Hundred and Thirteen Exit=0 SHA256=A598CADABB172FE2B71CD44523FD7C320B66360EC4230912EBC33844D6EC3067
+Launch-Windows-Distribution.txt  PASS Windows-Distribution startup Worldsunder: Four Hundred and Thirteen Exit=0 SHA256=D3B05CD9325292352F145FA7D8E5F4DE8F7F758ACED2D8AE1D165B0EE3254B74
+Launch-Windows-Zip-Art.txt  PASS Windows-Zip-Art startup Worldsunder: Four Hundred and Thirteen Exit=0 SHA256=D3B05CD9325292352F145FA7D8E5F4DE8F7F758ACED2D8AE1D165B0EE3254B74
+Launch-Windows.txt  PASS Windows startup Worldsunder: Four Hundred and Thirteen Exit=0 SHA256=D3B05CD9325292352F145FA7D8E5F4DE8F7F758ACED2D8AE1D165B0EE3254B74
 Launch-Windows.log  d3d12: failed to query info queue interface (0x80004002).
 Launch-Windows.log  GarbageCollector disposing of ComputeBuffer. Please use ComputeBuffer.Release() or .Dispose() to manually release the buffer.

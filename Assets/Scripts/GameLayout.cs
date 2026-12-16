@@ -10,7 +10,7 @@ namespace Gatekeeper
     [Serializable]
     public sealed class InterfaceText
     {
-        public string title, subtitle, english, version, cover, theme, start, resume, preferences, team, quit, credits;
+        public string title, version, cover, theme, start, resume, preferences, team, quit;
         public string sampleVersion, toSample, toFormal;
         public string narrator, notes, history, pause, auto, next, inspect, ending, returnMenu;
     }
@@ -159,13 +159,15 @@ namespace Gatekeeper
             embers=Sign(menu,"Sparks",Mark.Embers,710,100,1190,950,A(gold,.85f));
             Sign(menu,"Border",Mark.Frame,28,26,1864,1028,A(brass,.68f));
             Sign(menu,"Emblem",Mark.Crest,307,79,200,106,gold);
-            var title=Label(menu,"GameTitle",labels.title,75,170,664,182,156,ivory,TextAlignmentOptions.Center,14);
+            var words=(labels.title??Application.productName).Split(new[]{' '},2);
+            var title=Label(menu,"GameTitle",words[0],57,190,700,155,98,ivory,TextAlignmentOptions.Center,2);
+            title.textWrappingMode=TextWrappingModes.NoWrap;
             title.enableVertexGradient=true;
             title.colorGradient=new VertexGradient(Color.white,Color.white,Hex("B7945E"),Hex("B7945E"));
-            Label(menu,"Subtitle",labels.subtitle,237,354,340,65,47,gold,TextAlignmentOptions.Center,22);
-            Sign(menu,"West",Mark.Rule,112,375,126,24,brass);
-            Sign(menu,"East",Mark.Rule,576,375,126,24,brass);
-            Label(menu,"English",labels.english,58,423,698,38,21,dim,TextAlignmentOptions.Center,4);
+            Label(menu,"Subtitle",words.Length==2?words[1]:"",141,344,532,65,37,gold,TextAlignmentOptions.Center,3)
+                .textWrappingMode=TextWrappingModes.NoWrap;
+            Sign(menu,"West",Mark.Rule,56,365,80,24,brass);
+            Sign(menu,"East",Mark.Rule,678,365,80,24,brass);
             MenuRow("New",labels.start,0,NewRun);
             continueButton=MenuRow("Continue",labels.resume,1,Resume);
             archiveButton=Btn(menu,"Archive","读取存档",650,582,202,59,()=>Slots(false),false,24,Mark.Book);

@@ -33,7 +33,7 @@ namespace Gatekeeper
                 Fill(actions,"Black",0,0,1920,720,credits||p.speaker=="黑屏字幕"?Color.black:A(ink,.67f));
                 if(credits)
                 {
-                    Label(actions,"Roll",story.Campaign.credits,224,26,1472,661,32,Color.white);
+                    Label(actions,"Roll",DisplayCredits,224,26,1472,661,32,Color.white);
                 }
                 else
                 {

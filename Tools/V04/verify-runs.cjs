@@ -103,7 +103,8 @@ report.restore={cold,cross}
 for(const name of ['Checks','Windows','Development']){
  const record=name==='Checks'?editor:read('Candidate-'+name+'.log')
  report.builds[name]=record.match(/^\[Gatekeeper\] Succeeded size=\d+ errors=0 warnings=0.*/m)[0]
- const stream=path.join(root,'Builds',name,'Gatekeeper_Data/StreamingAssets/campaign.json')
+ const product=JSON.parse(fs.readFileSync(path.join(root,'Assets/StreamingAssets/ui.json'))).title.replace(': ',' - ')
+ const stream=path.join(root,'Builds',name,product+'_Data/StreamingAssets/campaign.json')
  assert.equal(sha(fs.readFileSync(stream)),report.sha256)
 }
 fs.writeFileSync(path.join(root,'Design/V05C/Runtime.json'),JSON.stringify(report,null,2)+'\n')

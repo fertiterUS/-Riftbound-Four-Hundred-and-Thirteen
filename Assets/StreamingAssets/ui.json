@@ -1,8 +1,6 @@
 {
-    "title": "断界",
-    "subtitle": "四百与十三",
-    "english": "Fractured Realm: The Four Hundred and the Thirteen",
-    "version": "V0.5-C    ·    断界：四百与十三",
+    "title": "Worldsunder: Four Hundred and Thirteen",
+    "version": "V0.5-C",
     "sampleVersion": "V0.5-C",
     "toSample": "切换",
     "toFormal": "返回",
@@ -13,7 +11,6 @@
     "preferences": "设置",
     "team": "制作人员",
     "quit": "退出游戏",
-    "credits": "断界：四百与十三\nFractured Realm: The Four Hundred and the Thirteen\n\n《断界》独立前传\n制作\n《断界》项目组\n\n叙事设计协作\nChatGPT\n\n游戏引擎\nUnity 2D\n\n感谢游玩\n本作人物与事件属于虚构世界。",
     "narrator": "旁白",
     "notes": "经手记录",
     "history": "对话历史",

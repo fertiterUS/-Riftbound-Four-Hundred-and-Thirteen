@@ -30,33 +30,23 @@ namespace Gatekeeper
         string SaveFolder(bool useSample)=>useSample?storage:Path.Combine(storage,"FourHundred");
         public string StoragePath => StoryFolder;
 
-        #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
-        // Only rename this player's window. Unity's product name also determines the old save path.
-        [System.Runtime.InteropServices.DllImport("user32.dll",CharSet=System.Runtime.InteropServices.CharSet.Unicode)]
-        static extern IntPtr FindWindowEx(IntPtr parent,IntPtr after,string className,string caption);
-        [System.Runtime.InteropServices.DllImport("user32.dll")]
-        static extern uint GetWindowThreadProcessId(IntPtr window,out uint pid);
-        [System.Runtime.InteropServices.DllImport("user32.dll",CharSet=System.Runtime.InteropServices.CharSet.Unicode)]
-        static extern bool SetWindowText(IntPtr window,string text);
-
-        void SetPlayerTitle()
+        // Windows stores saves under the original Unity product folder. Keep the old
+        // folder for both V01 and Workshop, without copying or migrating any saves.
+        internal static string DataRoot(string unityPath)
         {
-            using var process=System.Diagnostics.Process.GetCurrentProcess();
-            IntPtr window=IntPtr.Zero;
-            while((window=FindWindowEx(IntPtr.Zero,window,"UnityWndClass",null))!=IntPtr.Zero)
-            {
-                GetWindowThreadProcessId(window,out uint pid);
-                if(pid==process.Id) { SetWindowText(window,labels.title+"："+labels.subtitle); return; }
-            }
+            #if UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN
+            return Path.Combine(Directory.GetParent(unityPath).FullName,"Gatekeeper");
+            #else
+            return unityPath;
+            #endif
         }
-        #endif
 
         void Start()
         {
             Application.targetFrameRate=60;
-            storage=Path.Combine(Application.persistentDataPath,"V01");
+            storage=Path.Combine(DataRoot(Application.persistentDataPath),"V01");
             #if UNITY_EDITOR || DEBUG
-            storage=Path.Combine(Application.persistentDataPath,"Workshop");
+            storage=Path.Combine(DataRoot(Application.persistentDataPath),"Workshop");
             #endif
             #if UNITY_EDITOR
             string preview=UnityEditor.SessionState.GetString(PreviewNodeKey,"");
@@ -76,15 +66,12 @@ namespace Gatekeeper
             if(test>=0)
             {
                 Guid id=test+1<args.Length&&Guid.TryParse(args[test+1],out Guid supplied)?supplied:Guid.NewGuid();
-                storage=Path.Combine(Application.temporaryCachePath,"GatekeeperTests",id.ToString("N"));
+                storage=Path.Combine(DataRoot(Application.temporaryCachePath),"GatekeeperTests",id.ToString("N"));
             }
             #endif
             try
             {
                 Configure(stage,typeface,audioDesk);
-                #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
-                SetPlayerTitle();
-                #endif
                 SelectStory(sample);
                 ReadPreferences();
                 Home();
@@ -120,7 +107,6 @@ namespace Gatekeeper
             storySwitchLabel.transform.parent.gameObject.SetActive(legacyTest || Application.isEditor || Debug.isDebugBuild);
             if(legacy)
             {
-                labels.credits=labels.title+"："+labels.subtitle+"\n"+labels.english+"\n\n《断界》项目组";
                 labels.notes="线索记录";labels.theme="music";labels.ending="测试结局";labels.returnMenu="返回主菜单";
             }
             if(legacyTest)versionLabel.text=sample?"V0.2    ·    演出测试":"V0.3-A    ·    五幕预览";

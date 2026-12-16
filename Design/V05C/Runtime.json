@@ -38,7 +38,7 @@
         "credits",
         "finish_credits"
       ],
-      "checks": 4753,
+      "checks": 4763,
       "cues": [
         "A1_01_e6",
         "A1_02_e8",
@@ -92,7 +92,7 @@
         "END_FRAME_L001"
       ],
       "detail": "Play/merit.txt",
-      "sha256": "573d9daeebfba4ea1ef12997898e0cd4ad14d8214e7ce07fc0ff6cfd013a0969"
+      "sha256": "69d26f13c9b3dd117b98a6a7ef1715194b8d0e05f623c66cf4a61dfcf093d89a"
     },
     {
       "surface": "Play",
@@ -130,7 +130,7 @@
         "credits",
         "finish_credits"
       ],
-      "checks": 4569,
+      "checks": 4579,
       "cues": [
         "A1_01_e6",
         "A1_02_e8",
@@ -182,7 +182,7 @@
         "END_FRAME_L002"
       ],
       "detail": "Play/testimony.txt",
-      "sha256": "bbe655fcb6b96486d0eee5588dc885278f253c92e2137bdeb41216f605e30b76"
+      "sha256": "cd4e199b7d0d4f3c088b0dbeb5854ff0a3fe6aaf4c1bb064d1aef816f6217c3c"
     },
     {
       "surface": "Play",
@@ -220,7 +220,7 @@
         "credits",
         "finish_credits"
       ],
-      "checks": 4719,
+      "checks": 4729,
       "cues": [
         "A1_01_e6",
         "A1_02_e8",
@@ -274,7 +274,7 @@
         "END_FRAME_L003"
       ],
       "detail": "Play/copy.txt",
-      "sha256": "08d7e8f809a695494787eb6fe37f6549b61e653a85921f9432f84aad26d18888"
+      "sha256": "4377373810792e7decbdd37057d8981a67c271f9f15694dad3db1d38ec4bdd77"
     },
     {
       "surface": "Windows",
@@ -312,7 +312,7 @@
         "credits",
         "finish_credits"
       ],
-      "checks": 4755,
+      "checks": 4765,
       "cues": [
         "A1_01_e6",
         "A1_02_e8",
@@ -366,7 +366,7 @@
         "END_FRAME_L001"
       ],
       "detail": "Windows-merit/merit.txt",
-      "sha256": "5ae1888ebecf6c854c1ab84dbb4bd8d566e119ca9acfc2ea3ec717b722dbe758"
+      "sha256": "d2bc12a5e7803663fb7d338b33015b405f673bb6140cc0ef24463747e1ac8061"
     },
     {
       "surface": "Windows",
@@ -404,7 +404,7 @@
         "credits",
         "finish_credits"
       ],
-      "checks": 4571,
+      "checks": 4581,
       "cues": [
         "A1_01_e6",
         "A1_02_e8",
@@ -456,7 +456,7 @@
         "END_FRAME_L002"
       ],
       "detail": "Windows-testimony/testimony.txt",
-      "sha256": "0756199afd2500aa057c38b6d9afcde1c3d340e9ed166d0c41b9a729f7208032"
+      "sha256": "decfafb0648e25a84d412e43ea8658ce1624acc26ee1104ba211ca9e81c15529"
     },
     {
       "surface": "Windows",
@@ -494,7 +494,7 @@
         "credits",
         "finish_credits"
       ],
-      "checks": 4721,
+      "checks": 4731,
       "cues": [
         "A1_01_e6",
         "A1_02_e8",
@@ -548,7 +548,7 @@
         "END_FRAME_L003"
       ],
       "detail": "Windows-copy/copy.txt",
-      "sha256": "5a106bc8db9a71b3db55c35b96401d240be6299b283c4b1e0a4d91346f10932c"
+      "sha256": "ef48fa4fb2cf9aaa7d77f79d17d5436eae963524549e0bd268330e3eb0131a9e"
     }
   ],
   "coverage": {
@@ -557,14 +557,14 @@
   },
   "legacy": {
     "sample": 382,
-    "formal": 219,
+    "formal": 218,
     "save": 80,
     "load": 60
   },
   "builds": {
-    "Checks": "[Gatekeeper] Succeeded size=206599124 errors=0 warnings=0 time=00:00:13.2540788",
-    "Windows": "[Gatekeeper] Succeeded size=206589605 errors=0 warnings=0 time=00:00:34.9568206",
-    "Development": "[Gatekeeper] Succeeded size=285014171 errors=0 warnings=0 time=00:00:46.1780957"
+    "Checks": "[Gatekeeper] Succeeded size=206668266 errors=0 warnings=0 time=00:00:28.5963828",
+    "Windows": "[Gatekeeper] Succeeded size=206601043 errors=0 warnings=0 time=00:00:23.9201485",
+    "Development": "[Gatekeeper] Succeeded size=285025082 errors=0 warnings=0 time=00:00:28.3827661"
   },
   "editor": [
     "[Formal] Resource register matched 13 IDs.",
@@ -588,6 +588,6 @@
   ],
   "restore": {
     "cold": "[V04] PASS cold Windows recovery in new Editor process, feedback, receipt, D27 page 2, profile and new game",
-    "cross": "V04 merit [QA] PASS 2312 checks \nV041 copy [QA] PASS 4721 checks \nPASS separate profiles and endings, settings inherited then updated, 9 old files unchanged"
+    "cross": "V04 merit [QA] PASS 2312 checks \nV041 copy [QA] PASS 4731 checks \nPASS separate profiles and endings, settings inherited then updated, 9 old files unchanged"
   }
 }

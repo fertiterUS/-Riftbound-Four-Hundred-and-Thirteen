@@ -6,7 +6,8 @@ $out=Join-Path $root 'Distribution/V0.5-C'
 $stage=Join-Path $root ('Builds/Verification/V05C/Dist-'+[guid]::NewGuid().ToString('N'))
 [IO.Directory]::CreateDirectory($stage) | Out-Null
 [IO.Directory]::CreateDirectory($out) | Out-Null
-$prefix='Riftbound-V0.5-C'
+. "$PSScriptRoot/../WindowsProduct.ps1"
+$prefix=$gameArchive
 Copy-Item -LiteralPath (Join-Path $root "Builds/$prefix-Windows.zip") -Destination $stage
 $src=[IO.Compression.ZipFile]::OpenRead((Join-Path $root "Builds/$prefix-Development.zip"))
 $expected=@{}
@@ -17,7 +18,7 @@ try {
         try {
             foreach($entry in $src.Entries){
                 $name=$entry.FullName
-                if($name -match '\.pdb$' -or ($name.StartsWith('Gatekeeper_Data/') -ne ($part -eq 'Data'))){continue}
+                if($name -match '\.pdb$' -or ($name.StartsWith("$gameData/") -ne ($part -eq 'Data'))){continue}
                 $stream=$entry.Open()
                 try {
                     $target=$z.CreateEntry($name).Open()

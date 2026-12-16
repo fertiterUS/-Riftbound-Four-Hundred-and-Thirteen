@@ -1,7 +1,9 @@
 // The release tree must contain only the approved runtime projection, no source dossier or legacy JSON.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto')
 const root=path.resolve(__dirname,'../..'),sources=process.argv[2]||path.join(root,'Narrative')
-const release=path.join(root,'Builds/Windows'),stream=path.join(release,'Gatekeeper_Data/StreamingAssets')
+const title='Worldsunder: Four Hundred and Thirteen',product=title.replace(': ',' - ')
+const release=path.join(root,'Builds/Windows'),stream=path.join(release,product+'_Data/StreamingAssets')
+assert(fs.existsSync(path.join(release,product+'.exe')) && !fs.existsSync(path.join(release,'Gatekeeper.exe')))
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex'),readJson=p=>JSON.parse(fs.readFileSync(p,'utf8'))
 const locks=readJson(path.join(root,'Design/V041/Sources.lock.json'))
 const [book,ir]=Object.keys(locks).map(x=>{
@@ -23,9 +25,10 @@ for(const d of main.papers){exact(d,'id title blocks');for(const b of d.blocks)e
 for(const t of main.objects){exact(t,'id name description image routes');for(const r of t.routes)exact(r,'paper guard')}
 for(const e of main.endings)exact(e,'id title guard')
 const ui=readJson(path.join(stream,'ui.json'))
-exact(ui,'title subtitle english version sampleVersion toSample toFormal cover theme start resume preferences team quit credits narrator notes history pause auto next inspect ending returnMenu')
+exact(ui,'title version sampleVersion toSample toFormal cover theme start resume preferences team quit narrator notes history pause auto next inspect ending returnMenu')
 assert.equal(main.credits,ir.nodes.find(x=>x.id==='CREDITS').presentation[1].split('完整默认文字：\n')[1])
-assert.equal(ui.credits,main.credits)
+assert.equal(ui.title,title)
+assert(main.credits.startsWith(main.ui.title+'\n'+main.ui.subtitle+'\n\n'))
 const whitelist=new Set(['继续','14:50 支护架受损','15:40 原定复开时刻',main.credits,main.frame,...ir.endings.map(e=>'《'+e.title+'》'),...Object.values(ir.ui_strings).flat()])
 for(const n of ir.nodes){
  for(const l of n.dialogue.concat(...n.choices.map(c=>c.feedback)))whitelist.add(l.text)

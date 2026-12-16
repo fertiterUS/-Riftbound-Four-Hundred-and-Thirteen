@@ -1,6 +1,7 @@
 # Run the exact two acceptance players in sequence under a fresh temporary profile.
 param([Parameter(Mandatory)][string]$OldProject)
 $ErrorActionPreference='Stop'
+. "$PSScriptRoot/../WindowsProduct.ps1"
 $root=(Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).ProviderPath
 $old=(Resolve-Path -LiteralPath $OldProject).ProviderPath
 $id=[guid]::NewGuid().ToString('N')
@@ -11,14 +12,15 @@ function Invoke-IsolatedCheck([string]$source,[string]$version,[string]$route) {
     $box=Join-Path $work $version
     $folder=Join-Path $box 'Builds/Checks'
     $original=Join-Path $source 'Builds/Checks'
-    $file=Join-Path $original 'Gatekeeper.exe'
+    $product=if($version -eq 'V04'){'Gatekeeper'}else{$gameStem}
+    $file=Join-Path $original "$product.exe"
     if(!(Test-Path -LiteralPath $file -PathType Leaf)){throw 'No acceptance EXE'}
-    $runtime=Join-Path $original 'Gatekeeper_Data/StreamingAssets/campaign.json'
+    $runtime=Join-Path $original "${product}_Data/StreamingAssets/campaign.json"
     $design=Join-Path $source 'Assets/StreamingAssets/campaign.json'
     if((Get-FileHash -LiteralPath $runtime).Hash -ne (Get-FileHash -LiteralPath $design).Hash){throw 'Stale acceptance build'}
     New-Item -Path (Join-Path $box 'Builds') -ItemType Directory -Force | Out-Null
     Copy-Item -LiteralPath $original -Destination $folder -Recurse
-    $exe=Join-Path $folder 'Gatekeeper.exe'
+    $exe=Join-Path $folder "$product.exe"
     if((Get-FileHash -LiteralPath $exe).Hash -ne (Get-FileHash -LiteralPath $file).Hash){throw 'EXE mismatch'}
     $log=Join-Path $box 'test.log'
     $argLine="-screen-fullscreen 0 -screen-width 1920 -screen-height 1080 -force-d3d11 -offscreen-shots -v04-test $id -$route -logFile " + [char]34 + $log + [char]34

@@ -14,6 +14,9 @@ namespace Gatekeeper.Tests
     {
         string PathName=>Flag("-merit")?"merit":Flag("-copy")?"copy":"testimony";
         const string desk=ui+"ChoicesAndItems/";
+        const string ProductTitle="Worldsunder: Four Hundred and Thirteen";
+        string ExpectedCredits=>ProductTitle+Story.Campaign.credits.Substring(
+            Story.Campaign.credits.IndexOf("\n\n",StringComparison.Ordinal));
         IEnumerator Stable()
         {
             while(game.InTransition||game.LockInProgress)yield return null;
@@ -32,7 +35,19 @@ namespace Gatekeeper.Tests
             Check(!Find(menu+"Continue").GetComponent<Button>().interactable,"Empty shelf");
             Check(stage.Find(menu+"SwitchStory").gameObject.activeSelf==Application.isEditor,"Test entry hidden in player");
             log.Add($"Screen {Screen.width} x {Screen.height}");
+            var heading=Find(menu+"GameTitle").GetComponent<TMP_Text>();
+            var subtitle=Find(menu+"Subtitle").GetComponent<TMP_Text>();
+            Check(Application.productName==ProductTitle && heading.text+" "+subtitle.text==ProductTitle &&
+                heading.textInfo.lineCount==1 && subtitle.textInfo.lineCount==1 && !stage.Find(menu+"English"),"Unified title");
+            #if UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN
+            Check(GatekeeperGame.DataRoot(Application.persistentDataPath).EndsWith(
+                Path.Combine("FracturedRealm","Gatekeeper"),StringComparison.OrdinalIgnoreCase),"Original Windows save root");
+            #endif
             yield return Shot("00-Menu");
+            yield return Use(menu+"Credits");
+            Check(Find(win+"Credits").GetComponent<TMP_Text>().text==ExpectedCredits,"Menu credits title");
+            yield return Shot("00-Credits");
+            yield return Use(win+"Return");
             yield return RoomPreviewCheck();
             if(Flag("-art-only"))yield break;
             yield return Use(menu+"Settings");
@@ -127,7 +142,7 @@ namespace Gatekeeper.Tests
                    p.id=="A3_03_L102"||p.id=="A1_03_store_F002"||p.id=="A2_05_finish_rescue_F001"||
                    p.id=="E_M01_L004"||p.id=="A4_01_L003"||p.id=="A4_06_store_letter_F004"||p.id=="A4_06_return_letter_F001")yield return Recover(p.id);
                 if(p.origin=="END_FRAME")Check(!audio.MusicPlaying&&string.IsNullOrEmpty(Story.State.music),"Silent end frame");
-                if(p.origin=="CREDITS")Check(Story.State.music=="mus_after"&&Find(desk+"Roll").GetComponent<TMP_Text>().text==Story.Campaign.credits,"Credit text and music");
+                if(p.origin=="CREDITS")Check(Story.State.music=="mus_after"&&Find(desk+"Roll").GetComponent<TMP_Text>().text==ExpectedCredits,"Credit text and music");
                 Check(Story.State.endings.Count==0,"Before terminal "+Node);
                 if(p.id=="A4_01_L002")Check(Story.Latest("IT_PERM_ORDER")<0,"D19 first");
                 if(p.id=="A4_01_L003")Check(Story.State.read.Contains("D19"),"D19 read");

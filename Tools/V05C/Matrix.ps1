@@ -2,7 +2,8 @@
 param([ValidateRange(0,2)][int[]]$Rounds=@(0,1,2))
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
-$exe=Join-Path $root 'Builds/Checks/Gatekeeper.exe'
+. "$PSScriptRoot/../WindowsProduct.ps1"
+$exe=Join-Path $root "Builds/Checks/$gameExe"
 $logs=Join-Path $root 'Builds/Verification'
 $routes=@('merit','testimony','copy')
 $widths=1280,1920,1440

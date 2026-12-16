@@ -6,8 +6,9 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 $project = Split-Path -Parent $PSScriptRoot
 $builds = Join-Path $project 'Builds'
 $folder = Get-Item -LiteralPath (Join-Path $builds $Build)
-$data = Join-Path $folder.FullName 'Gatekeeper_Data'
-$exe = Get-Item -LiteralPath (Join-Path $folder.FullName 'Gatekeeper.exe')
+. "$PSScriptRoot/WindowsProduct.ps1"
+$data = Join-Path $folder.FullName $gameData
+$exe = Get-Item -LiteralPath (Join-Path $folder.FullName $gameExe)
 $assembly = Join-Path $data 'Managed/Assembly-CSharp.dll'
 $code = [Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes($assembly))
 if (!$code.Contains('GatekeeperGame') -or !$code.Contains('NarrativeManager')) {throw 'Missing runtime entry points'}
@@ -37,8 +38,8 @@ if (Test-Path -Path 'C:/Program Files (x86)/Windows Kits/10/bin/*/x64/rc.exe') {
 }
 $files = @(Get-ChildItem -LiteralPath $folder.FullName -Recurse -File |
     Where-Object {$_.FullName -notmatch '_BackUpThisFolder_ButDontShipItWithYourGame|_BurstDebugInformation_DoNotShip'})
-$final = Join-Path $builds "Riftbound-V0.5-C-$Build.zip"
-$pending = Join-Path $builds ("Gatekeeper-" + [guid]::NewGuid().ToString('N') + '.pending.zip')
+$final = Join-Path $builds "$gameArchive-$Build.zip"
+$pending = Join-Path $builds ($gameArchive+'-' + [guid]::NewGuid().ToString('N') + '.pending.zip')
 $zip = [IO.Compression.ZipFile]::Open($pending,[IO.Compression.ZipArchiveMode]::Create)
 try {
     foreach ($file in $files) {
@@ -48,7 +49,7 @@ try {
 } finally { $zip.Dispose() }
 $zip = [IO.Compression.ZipFile]::OpenRead($pending)
 try {
-    if (!$zip.GetEntry('Gatekeeper.exe') -or $zip.Entries.Count -ne $files.Count) {throw 'Archive incomplete'}
+    if (!$zip.GetEntry($gameExe) -or $zip.Entries.Count -ne $files.Count) {throw 'Archive incomplete'}
     foreach ($entry in $zip.Entries) {
         $stream = $entry.Open()
         try { $digest = (Get-FileHash -InputStream $stream -Algorithm SHA256).Hash }

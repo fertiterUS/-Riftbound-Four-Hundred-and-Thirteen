@@ -39,9 +39,8 @@ namespace Gatekeeper.Tests
         {
             yield return Ready();
             string LabelAt(string path)=>Find(path).GetComponent<TMP_Text>().text;
-            string title=LabelAt(menu+"GameTitle")+"："+LabelAt(menu+"Subtitle");
-            string english=LabelAt(menu+"English");
-            Check(title=="断界：四百与十三" && english=="Fractured Realm: The Four Hundred and the Thirteen","Both titles");
+            string title=LabelAt(menu+"GameTitle")+" "+LabelAt(menu+"Subtitle");
+            Check(title==ProductTitle,"Unified title");
             Check(LabelAt(menu+"Version").Contains("V0.3-A"),"Stage version");
             Check(!Find(menu+"Continue").GetComponent<Button>().interactable,"Fresh formal shelf");
             string formal=game.StoragePath, sampleRoot=Directory.GetParent(formal).FullName;
@@ -51,7 +50,7 @@ namespace Gatekeeper.Tests
             yield return Shot("F00-menu");
             yield return Tap(menu+"Credits");
             var credits=LabelAt(win+"Credits");
-            Check(credits.Contains(title) && credits.Contains(english),"Credits titles");
+            Check(credits.StartsWith(title+"\n"),"Credits title");
             yield return Shot("F00-credits");
             yield return Tap(win+"Return");
             yield return Tap(menu+"New");yield return Ready();

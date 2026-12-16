@@ -1,6 +1,8 @@
 # V0.5-C 构建与复验
 
-游玩或审图只需[下载相应构建](../../README.md)，双击 Gatekeeper.exe。以下步骤供开发复验使用。开发环境为 Windows x64、PowerShell 7、Node.js 24、Unity CLI 1.3.0、Unity 6000.7.0f1 及 Windows 构建模块和 Windows SDK。脚本默认从工程根目录运行。旧工程保持独立。
+游玩或审图只需[下载相应构建](../../README.md)，双击 Worldsunder - Four Hundred and Thirteen.exe。以下步骤供开发复验使用。开发环境为 Windows x64、PowerShell 7、Node.js 24、Unity CLI 1.3.0、Unity 6000.7.0f1 及 Windows 构建模块和 Windows SDK。脚本默认从工程根目录运行。旧工程保持独立。
+
+Windows 文件名以短横线替代冒号，界面名称由 `Assets/StreamingAssets/ui.json` 的 title 指定。ProjectBuild.Setup 同步 Unity 产品名并刷新场景。打包、启动与分发脚本共用 `Tools/WindowsProduct.ps1`。Windows 旧版存档目录与内部命名空间仍使用 Gatekeeper。
 
 ## 准备
 

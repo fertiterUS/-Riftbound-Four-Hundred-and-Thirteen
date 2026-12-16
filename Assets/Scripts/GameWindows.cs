@@ -55,12 +55,25 @@ namespace Gatekeeper
         }
         void AskQuit()=>Confirm(labels.quit,"确定退出游戏吗？",Quit,Close);
 
+        // Project only the heading. The author owns the rest of the credits and the source JSON.
+        string DisplayCredits
+        {
+            get
+            {
+                if(!Official)return labels.title+"\n\n《断界》项目组";
+                string source=story.Campaign.credits;
+                string heading=UI.title+"\n"+UI.subtitle;
+                return source.StartsWith(heading,StringComparison.Ordinal)
+                    ? labels.title+source.Substring(heading.Length) : source;
+            }
+        }
+
         void Credits()
         {
             if(Official)
             {
                 var w=Modal(labels.team,1250,995,Close);
-                Label(w,"Credits",story.Campaign.credits,75,141,1100,600,31,ivory);
+                Label(w,"Credits",DisplayCredits,75,141,1100,600,31,ivory);
                 string completed=string.Join("　",saves.Endings.ConvertAll(id=>
                     "《"+Array.Find(story.Campaign.endings,e=>id.EndsWith("_"+e.id,StringComparison.Ordinal)).title+"》"));
                 Label(w,"Progress","已完成   "+saves.Endings.Count+" / 3     "+completed,72,748,1106,76,29,gold);
@@ -68,7 +81,7 @@ namespace Gatekeeper
                 return;
             }
             var r=Modal(labels.team,1020,725,Close);
-            Label(r,"Credits",labels.credits,70,160,880,371,29,ivory);
+            Label(r,"Credits",DisplayCredits,70,160,880,371,29,ivory);
             Label(r,"Progress",sample?"已解锁测试结局   "+saves.Endings.Count:labels.version,100,545,820,52,24,gold);
             Btn(r,"Return","返回",355,607,310,70,Close);
         }

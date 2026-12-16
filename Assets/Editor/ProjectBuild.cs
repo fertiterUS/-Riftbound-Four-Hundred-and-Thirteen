@@ -70,7 +70,8 @@ namespace Gatekeeper.Editor
             AppCrest.Install();
             var face=CreateTypeface();
             PlayerSettings.companyName="FracturedRealm";
-            PlayerSettings.productName="Gatekeeper";
+            PlayerSettings.productName=JsonUtility.FromJson<InterfaceText>(
+                File.ReadAllText(Path.Combine(Application.streamingAssetsPath,"ui.json"))).title;
             PlayerSettings.bundleVersion="0.5.2";
             PlayerSettings.defaultScreenWidth=1920; PlayerSettings.defaultScreenHeight=1080;
             PlayerSettings.defaultIsNativeResolution=false;
@@ -110,6 +111,9 @@ namespace Gatekeeper.Editor
                 canvas.gameObject.AddComponent<GatekeeperGame>();
             }
             var game=canvas.GetComponent<GatekeeperGame>();
+            // Older scenes had a third line with a second name.
+            var oldTitle=canvas.transform.Find("Stage/TitleScreen/English");
+            if(oldTitle)UnityEngine.Object.DestroyImmediate(oldTitle.gameObject);
             game.Configure((RectTransform)canvas.transform.Find("Stage"),face,canvas.GetComponent<SoundDesk>());
             if(!EditorSceneManager.SaveScene(scene,Scene))throw new BuildFailedException("Scene save failed");
             EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene(Scene,true)};
@@ -139,11 +143,16 @@ namespace Gatekeeper.Editor
         {
             Validate();
             RoomArtImporter.Validate();
+            // Keep the colon in the public title. Windows file and directory names use a dash.
+            var product=PlayerSettings.productName.Replace(": "," - ");
+            var ui=JsonUtility.FromJson<InterfaceText>(File.ReadAllText(Path.Combine(Application.streamingAssetsPath,"ui.json")));
+            if(PlayerSettings.productName!=ui.title || product.IndexOfAny(Path.GetInvalidFileNameChars())>=0)
+                throw new BuildFailedException("Run ProjectBuild.Setup to sync the Windows product name with ui.json.");
             string folder=development?"Builds/Development":acceptance?"Builds/Checks":"Builds/Windows";
             Directory.CreateDirectory(folder);
             var options=new BuildPlayerOptions {
                 scenes=new[]{Scene}, target=BuildTarget.StandaloneWindows64,
-                locationPathName=folder+"/Gatekeeper.exe",
+                locationPathName=Path.Combine(folder,product+".exe"),
                 options=BuildOptions.StrictMode|(development?BuildOptions.Development:BuildOptions.None),
                 extraScriptingDefines=acceptance?new[]{"GK_ACCEPTANCE"}:Array.Empty<string>()
             };
@@ -155,11 +164,11 @@ namespace Gatekeeper.Editor
             if(s.result!=BuildResult.Succeeded||s.totalErrors!=0)throw new BuildFailedException(s.result.ToString());
             if(!acceptance && !development)
             {
-                string stream=Path.Combine(folder,"Gatekeeper_Data","StreamingAssets");
+                string stream=Path.Combine(folder,product+"_Data","StreamingAssets");
                 string excluded=Path.Combine("Builds","Verification","V041","Legacy",Guid.NewGuid().ToString("N"));
                 Directory.CreateDirectory(excluded);
                 // Move only this build's compiler side directory, never an earlier release.
-                var debugPath=Path.GetFullPath(Path.Combine(folder,"Gatekeeper_BackUpThisFolder_ButDontShipItWithYourGame"));
+                var debugPath=Path.GetFullPath(Path.Combine(folder,product+"_BackUpThisFolder_ButDontShipItWithYourGame"));
                 var verifyPath=Path.GetFullPath(Path.Combine(excluded,"Compilation"));
                 string basePath=Path.GetFullPath("Builds")+Path.DirectorySeparatorChar;
                 if(!debugPath.StartsWith(basePath) || !verifyPath.StartsWith(basePath))throw new BuildFailedException("Build path");

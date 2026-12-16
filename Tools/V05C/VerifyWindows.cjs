@@ -31,7 +31,8 @@ for (const [si,size] of sizes.entries()){
   const log=read(si===ri?path.join(verify,'V041',route+'-'+width+'-'+height+'.log'):path.join(dir,'Windows.log'))
   const checks=Number(report.match(/^PASS (\d+) checks/m)?.[1])
   assert(checks>4000 && report.includes('Screen '+width+' x '+height) && log.includes('[QA] PASS '+checks+' checks'),dir)
-  for(const assertion of ['End '+route, 'Art catalogue 43','Art preview preserves story and files','Preview leaves variables',
+  for(const assertion of ['Unified title','Menu credits title','Original Windows save root','Credit text and music',
+     'End '+route, 'Art catalogue 43','Art preview preserves story and files','Preview leaves variables',
      'Proof next 2','Clear margins D27 1','D24 authorized','Stored packet','Order withheld before title',
      'Open letter gate A4_06_L012','Open letter gate A4_06_L013','Epilogue table E_'+['M','T','C'][ri]+'02'])
     assert(report.includes('OK '+assertion),assertion+' in '+dir)
@@ -55,7 +56,7 @@ for (const [si,size] of sizes.entries()){
   }
   const files=fs.readdirSync(dir).filter(f=>f.endsWith('.png'))
   for(const file of files)verifyPng(fs.readFileSync(path.join(dir,file)),width,height)
-  if(si===ri)for(const name of wanted[si]){
+  if(si===ri)for(const name of [...wanted[si],'00-Menu','00-Credits','11-Credits']){
     const file=name+'.png',final=size+'-'+file
     const original=fs.readFileSync(path.join(dir,file))
     fs.writeFileSync(path.join(dest,final),original)
