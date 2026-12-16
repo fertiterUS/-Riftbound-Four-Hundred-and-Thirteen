@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Gatekeeper
 {
     // Only the presentation knows the new resource paths. Story IDs and serialized states remain v1.1.
-    public static class RoomArt
+    public static partial class RoomArt
     {
         public const string Root = "RoomArt/";
         public const float DeskEdge = 575;
@@ -43,16 +43,25 @@ namespace Gatekeeper
             return null;
         }
 
-        // Optional Windows review folder beside the EXE. Only read known image slots, once per launch.
+        // Review images are read on demand and can be refreshed from the title's preview.
         static readonly Dictionary<string,Texture2D> overrides = new Dictionary<string,Texture2D>();
+        static readonly HashSet<string> rejected = new HashSet<string>();
         public static bool External(Texture texture) => texture && overrides.ContainsValue(texture as Texture2D);
+
+        public static void Reload()
+        {
+            foreach (var tex in overrides.Values)
+                if (tex) UnityEngine.Object.Destroy(tex);
+            overrides.Clear();
+            rejected.Clear();
+        }
 
         static Texture2D LoosePng(string path)
         {
             string id=Path.GetFileName(path);
             foreach(char c in id)
                 if(!(c>='A' && c<='Z' || c>='0' && c<='9' || c=='_'))return null;
-            if(path!="Props/"+id && path!="Portraits/"+id && path!="Backgrounds/BG_ROOM")return null;
+            if(path!="Props/"+id && path!="Portraits/"+id && path!="Backgrounds/BG_ROOM" && path!="Documents/"+id)return null;
             string file=Path.Combine(Path.GetDirectoryName(Application.dataPath),Root,path+".png");
             if(!File.Exists(file))return null;
             Texture2D tex=null;
@@ -67,7 +76,8 @@ namespace Gatekeeper
                 bool bg=path=="Backgrounds/BG_ROOM";
                 int max=bg?4096:2048;
                 if(w<=0 || h<=0 || w>max || h>max || bg && (w<1920 || 3*w!=8*h) ||
-                    !bg && bytes[25]!=6 || path.StartsWith("Portraits/") && w*4!=h*3)
+                    !bg && (bytes[25]!=6 || bytes[24]!=8) || path.StartsWith("Portraits/") && w*4!=h*3 ||
+                    path.StartsWith("Documents/") && !DocumentRatio(id,w,h))
                     throw new InvalidDataException("Dimensions / RGBA");
                 tex=new Texture2D(2,2,TextureFormat.RGBA32,false,false);
                 if(!ImageConversion.LoadImage(tex,bytes,true))throw new InvalidDataException("Decode");
@@ -79,6 +89,7 @@ namespace Gatekeeper
             catch(Exception e)
             {
                 if(tex)UnityEngine.Object.Destroy(tex);
+                rejected.Add(id);
                 Debug.LogWarning("RoomArt fallback "+id+" ("+e.Message+")");
                 return null;
             }
@@ -101,6 +112,12 @@ namespace Gatekeeper
             {
                 var specific = Resolve("Props/" + item);
                 if (specific) return specific;
+                var shared = Shared(item);
+                if (shared != null)
+                {
+                    var generic=Resolve("Props/" + shared);
+                    if (generic) return generic;
+                }
             }
             var path = Replacement(key);
             var replacement = path == null ? null : Resolve(path);
@@ -110,7 +127,10 @@ namespace Gatekeeper
         // Derive dressing from the current visible page, never a second playback cursor.
         // Decorative objects cannot publish documents or acquire click handlers.
         static readonly string[] ledger = { "IT_DUTY" }, sealedLetter = { "IT_LETTER_SEALED" },
-            openLetter = { "IT_LETTER_OPEN" }, order = { "IT_PERM_ORDER" }, empty = Array.Empty<string>();
+            openLetter = { "IT_LETTER_OPEN" }, order = { "IT_PERM_ORDER" }, empty = Array.Empty<string>(),
+            lunch = { "IT_HOME_LUNCH" }, sketch = { "IT_LETTER_SEALED","IT_CHAIR_SKETCH" },
+            packet = { "IT_FINAL_REPORT","IT_PACKET_LIST" }, fixedChair = { "IT_CHAIR_FIXED" },
+            reply = { "IT_DAY35_TESTIMONY" }, extract = { "IT_BASE_EXTRACT" };
         public static string[] Desk(StoryNode page)
         {
             if (page == null || page.type == "ending" || page.speaker == "黑屏字幕") return empty;
@@ -118,13 +138,27 @@ namespace Gatekeeper
             switch (page.origin)
             {
                 case "A1_01": return ledger;
-                case "A1_03": return page.id == "A1_03_store_F002" ? empty : sealedLetter;
+                case "A1_03":
+                    if(page.id=="A1_03_store_F002") return empty;
+                    return page.id=="A1_03_L008" || page.id=="A1_03_L009" || page.id=="A1_03_L010" ? sketch : sealedLetter;
                 case "A3_03":
                     return page.id == "A3_03_L101" || page.id == "A3_03_L102" ? sealedLetter : ledger;
                 case "A3_05": return ledger;
+                case "A4_01":
+                    return string.CompareOrdinal(page.id,"A4_01_L004")>=0 && page.id.StartsWith("A4_01_L",StringComparison.Ordinal)
+                        ? order : empty;
                 case "A4_03":
+                    if(page.id.StartsWith("A4_03_archive_execution_",StringComparison.Ordinal))return ledger;
+                    if(page.id.StartsWith("A4_03_copy_execution_",StringComparison.Ordinal))return extract;
                     return page.id == "A4_03_L007" || page.id == "A4_03_L008" || page.id == "A4_03_L009"
                         ? empty : order;
+                case "A4_05": return page.id.EndsWith("_F004",StringComparison.Ordinal) ? empty : lunch;
+                case "A5_04": return page.id.StartsWith("A5_04_L",StringComparison.Ordinal) ? packet : empty;
+                case "E_M02": return fixedChair;
+                case "E_T02": return reply;
+                case "E_C02":
+                    return page.id.StartsWith("E_C02_L",StringComparison.Ordinal) && string.CompareOrdinal(page.id,"E_C02_L003")>=0
+                        ? extract : empty;
                 case "A4_06":
                     switch (page.id)
                     {

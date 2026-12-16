@@ -10,6 +10,7 @@ $version = ($ui.version -split '\s+')[0]
 $english = $ui.english
 if ($version -notmatch '^V(\d+)\.(\d+)(?:\.(\d+))?(-[A-Z])?$') { throw 'Invalid UI version' }
 $numeric = "$($Matches[1]),$($Matches[2]),$([int]$Matches[3]),0"
+if ($version -eq 'V0.5-C') { $numeric = '0,5,2,0' }
 if (($title+$english) -match '["\\\r\n]') { throw 'Invalid title in ui.json' }
 $info = [Diagnostics.FileVersionInfo]::GetVersionInfo($exe)
 if ($info.ProductName -eq $title -and $info.FileDescription -eq $english -and $info.ProductVersion -eq $version) { return }

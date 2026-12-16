@@ -37,7 +37,7 @@ if (Test-Path -Path 'C:/Program Files (x86)/Windows Kits/10/bin/*/x64/rc.exe') {
 }
 $files = @(Get-ChildItem -LiteralPath $folder.FullName -Recurse -File |
     Where-Object {$_.FullName -notmatch '_BackUpThisFolder_ButDontShipItWithYourGame|_BurstDebugInformation_DoNotShip'})
-$final = Join-Path $builds "Riftbound-V0.5-A-$Build.zip"
+$final = Join-Path $builds "Riftbound-V0.5-C-$Build.zip"
 $pending = Join-Path $builds ("Gatekeeper-" + [guid]::NewGuid().ToString('N') + '.pending.zip')
 $zip = [IO.Compression.ZipFile]::Open($pending,[IO.Compression.ZipArchiveMode]::Create)
 try {

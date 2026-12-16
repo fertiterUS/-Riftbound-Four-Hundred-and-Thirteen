@@ -40,6 +40,8 @@ namespace Gatekeeper
         void OnDestroy()
         {
             foreach (var material in roomMaterials) if (material) Destroy(material);
+            foreach (var material in comparisons) if (material) Destroy(material);
+            RoomArt.Reload();
         }
 
         void SetRoomLight(Vector4 weights, float lamp, float shade)
@@ -99,10 +101,12 @@ namespace Gatekeeper
             {
                 string key = keys[i];
                 var tex = RoomArt.Lookup(story.ObjectFor(key).image, key);
-                float scale = Mathf.Min(230f / tex.width, 111f / tex.height);
+                bool upright = key=="IT_CUP" || key=="IT_CHAIR_FIXED" || key=="IT_HOME_LUNCH";
+                float scale = Mathf.Min(240f / tex.width, (upright ? 116f : 109f) / tex.height);
                 float w = tex.width * scale, h = tex.height * scale;
                 var slot = Box(foreground, key, RoomArt.Center(i, keys.Length)-144, 564, 288, 156);
-                Sign(slot,"Shadow",Mark.Glow,148-w*.64f,130-h*.84f,w*1.36f,h*.92f,A(Color.black,.88f));
+                float depth=upright ? h*.27f : h*.85f;
+                Sign(slot,"Shadow",Mark.Glow,148-w*.64f,137-depth,w*1.36f,depth+4,A(Color.black,.91f));
                 var img = ArtBox(slot,"Object",144-w*.5f,128-h,w,h,null);
                 img.texture = tex;
                 if(tex.name=="book" || tex.name=="letter")img.color=Hex("C1C4C6");

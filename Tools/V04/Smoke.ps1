@@ -1,20 +1,24 @@
-param([ValidateSet("Windows","Development")][string]$Build="Windows",[switch]$ArtPreview,[switch]$FromZip)
+param([ValidateSet("Windows","Development")][string]$Build="Windows",[switch]$ArtPreview,[switch]$FromZip,[switch]$FromDistribution)
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $exe=Join-Path $root "Builds/$Build/Gatekeeper.exe"
 $label=$Build
-if($FromZip){
-    $label+='-Zip'
-    $dir=Join-Path $root ("Builds/Verification/V05A/Extracted-"+[guid]::NewGuid().ToString('N'))
-    [IO.Compression.ZipFile]::ExtractToDirectory((Join-Path $root "Builds/Riftbound-V0.5-A-$Build.zip"),$dir)
+if($FromZip -or $FromDistribution){
+    $label+=if($FromDistribution){'-Distribution'}else{'-Zip'}
+    $dir=Join-Path $root ("Builds/Verification/V05C/Extracted-"+[guid]::NewGuid().ToString('N'))
+    $folder=if($FromDistribution){'Distribution/V0.5-C'}else{'Builds'}
+    $parts=if($FromDistribution -and $Build -eq 'Development'){'Development-Engine','Development-Data'}else{$Build}
+    foreach($part in $parts){
+        [IO.Compression.ZipFile]::ExtractToDirectory((Join-Path $root "$folder/Riftbound-V0.5-C-$part.zip"),$dir)
+    }
     $copy=Join-Path $dir 'Gatekeeper.exe'
     if((Get-FileHash -LiteralPath $copy).Hash -ne (Get-FileHash -LiteralPath $exe).Hash){throw 'Launcher ZIP mismatch'}
     $exe=$copy
 }
 $mode=''
 if($ArtPreview){$label+='-Art'; $mode='-art-preview'}
-$log=Join-Path $root "Builds/Verification/V05A/Launch-$label.log"
-$report=Join-Path $root "Builds/Verification/V05A/Launch-$label.txt"
+$log=Join-Path $root "Builds/Verification/V05C/Launch-$label.log"
+$report=Join-Path $root "Builds/Verification/V05C/Launch-$label.txt"
 if(-not ('CampaignLaunch' -as [type])){
  Add-Type @'
 using System;
@@ -50,5 +54,5 @@ $caption=[CampaignLaunch]::CheckAndClose($proc.Id,$true)
 if(!$proc.WaitForExit(30000)){throw "No close acknowledgement from $Build, process $($proc.Id)"}
 if($caption -ne $game -or $proc.ExitCode -ne 0){throw "Window failed: $caption ($($proc.ExitCode))"}
 if(Select-String -LiteralPath $log -Pattern 'Exception:|NullReference|Failed to load|was not found in the|Error loading|DllNotFound' -Quiet){throw "Error in $log"}
-if([Diagnostics.FileVersionInfo]::GetVersionInfo($exe).ProductVersion -ne 'V0.5-A'){throw 'Launcher version mismatch'}
+if([Diagnostics.FileVersionInfo]::GetVersionInfo($exe).ProductVersion -ne 'V0.5-C'){throw 'Launcher version mismatch'}
 "PASS $label startup $caption Exit=$($proc.ExitCode) SHA256=$((Get-FileHash -LiteralPath $exe).Hash)" | Tee-Object -FilePath $report

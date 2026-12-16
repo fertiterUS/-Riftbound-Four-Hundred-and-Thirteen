@@ -93,7 +93,7 @@ if(extra){
  assert.deepEqual(ids,report.tests.find(t=>t.surface==='Windows'&&t.route==='merit').cues)
 }
 for(const key of ['sample','formal','save','load'])report.legacy[key]=+read(key+'-1280-720.log').match(/\[QA\] PASS (\d+) checks/)[1]
-const editor=read(process.argv[2]||'../V05A/QA3.log')
+const editor=read(process.argv[2]||'../V05C/QA-Final.log')
 report.editor=editor.split('\n').filter(l=>/^\[(V041|Checks|Formal)\] /.test(l))
 assert(editor.includes('PASS anchors=44') && editor.includes('sources=35 options=56 endings=3 files=37'))
 const cold=read('Cold-Windows.log').match(/\[V04\] PASS cold Windows recovery.*/)[0]
@@ -106,5 +106,5 @@ for(const name of ['Checks','Windows','Development']){
  const stream=path.join(root,'Builds',name,'Gatekeeper_Data/StreamingAssets/campaign.json')
  assert.equal(sha(fs.readFileSync(stream)),report.sha256)
 }
-fs.writeFileSync(path.join(root,'Design/V05A/Runtime.json'),JSON.stringify(report,null,2)+'\n')
+fs.writeFileSync(path.join(root,'Design/V05C/Runtime.json'),JSON.stringify(report,null,2)+'\n')
 console.log('PASS',report.coverage,report.tests.map(t=>t.checks),report.legacy)

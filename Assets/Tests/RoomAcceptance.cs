@@ -80,6 +80,8 @@ namespace Gatekeeper.Tests
             yield return Shot("Art-06-Night");
             yield return Use(controls+"Empty");
             Check(!one.enabled&&!two.enabled&&stage.Find(world+"Foreground").childCount==0,"Empty reset");
+            yield return Use(controls+"Light0");
+            yield return ReviewArt();
             yield return Use(controls+"Return");
             Check(Find(menu+"New") && state==Story.State && Snapshot().SequenceEqual(files) &&
                   !stage.Find("Narrative/ArtGuides").gameObject.activeSelf,"Art preview preserves story and files");
@@ -106,6 +108,11 @@ namespace Gatekeeper.Tests
                 var prop=Surface("Foreground/"+item+"/Object");
                 var button=hits.Find(item).GetComponent<Button>();
                 var label=stage.Find(desk+item+"Label");
+                var zone=(RectTransform)button.transform;
+                var bounds=new Vector3[4];
+                prop.rectTransform.GetWorldCorners(bounds);
+                Check(bounds.All(c=>zone.rect.Contains(zone.InverseTransformPoint(c))) &&
+                      Mathf.Abs(zone.anchoredPosition.x-((RectTransform)label).anchoredPosition.x)<.01f,"Aligned zone "+item);
                 Check(prop.enabled && !prop.raycastTarget && prop.texture==RoomArt.Lookup(Story.ObjectFor(item).image,item) &&
                       button.targetGraphic.transform.parent==label && button.GetComponent<Image>().color.a==0 &&
                       label.GetComponentsInChildren<Graphic>().All(g=>!g.raycastTarget),"Separated art, label and hit "+item);
@@ -116,6 +123,12 @@ namespace Gatekeeper.Tests
                 Check(props.childCount==0,"Cleared "+Node);
             if(page.id=="A4_06_L012" || page.id=="A4_06_L013")
                 Check(props.Find("IT_LETTER_OPEN") && hits.childCount==(page.id=="A4_06_L013"?1:0),"Open letter gate "+Node);
+            if(page.id=="A4_01_L003")Check(!props.Find("IT_PERM_ORDER"),"Order withheld before title");
+            if(page.id.StartsWith("A5_04_seal_"))Check(props.childCount==0,"Stored packet");
+            if(page.origin!="E_M02")Check(!props.Find("IT_CHAIR_FIXED"),"No early repaired chair "+Node);
+            if(page.id=="E_M02_menu" || page.id=="E_T02_menu" || page.id=="E_C02_menu")
+                Check(props.childCount==2 && props.Find(page.origin=="E_M02"?"IT_CHAIR_FIXED":page.origin=="E_T02"?
+                    "IT_RECEIPT_TESTIMONY":"IT_BASE_EXTRACT"),"Epilogue table "+page.origin);
             if(page.id=="A3_05_L008"||page.id=="A3_05_L009")
                 Check(Mathf.Abs(background.material.GetFloat("_Lamp")-(page.id=="A3_05_L008"?.07f:.55f))<.001f,"Night light "+Node);
             if(page.origin=="E_M02"||page.origin=="E_T02"||page.origin=="E_C02")

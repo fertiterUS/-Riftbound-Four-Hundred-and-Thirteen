@@ -4,6 +4,7 @@ Design/V04/*.json text eol=lf
 Design/V04/Archived/*.json -text
 Design/V041/*.json text eol=lf
 Design/V05A/*.json text eol=lf
+Design/V05C/*.json text eol=lf
 Narrative/* -text
 Assets/StreamingAssets/FONT-LICENSE.txt -text
 *.zip binary

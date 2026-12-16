@@ -1,22 +1,27 @@
 # Riftbound · 断界：四百与十三
 
-V0.5-A 是基于 V0.4.1 的值守室美术接入分支。沿用叙事 v1.1 的五幕、调查、文书和三个结局。BG_ROOM 使用提供的值守室原图。人物与缺少专图的物件继续使用占位图。
+V0.5-C 候选版在 V0.5-A 值守室中加入调查物件、无字底纸和两种印记。沿用五幕叙事 v1.1，六名人物仍用占位立绘。已经跳过 V0.5-B 人物美术。
 
 ## 直接游玩
 
-**[下载 V0.5-A Windows 玩家版 ZIP](Distribution/V0.5-A/Riftbound-V0.5-A-Windows.zip)**　·　[SHA-256](Distribution/V0.5-A/SHA256SUMS.txt)　·　[保留的 V0.4.1 构建](https://github.com/fertiterUS/-Riftbound-Four-Hundred-and-Thirteen/tree/builds/v0.4.1)
+**[下载 V0.5-C Windows 玩家版 ZIP](Distribution/V0.5-C/Riftbound-V0.5-C-Windows.zip)**　·　[SHA-256](Distribution/V0.5-C/SHA256SUMS.txt)　·　[保留的 V0.5-A 构建](Distribution/V0.5-A/Riftbound-V0.5-A-Windows.zip)
 
-下载 ZIP 并完整解压，双击 **Gatekeeper.exe**。保持程序和同目录的 DLL、Gatekeeper_Data、MonoBleedingEdge 在一起。本机构建的两个入口分别在 `Builds/Windows` 和 `Builds/Development`，仓库随附玩家 ZIP。
+下载玩家 ZIP 并完整解压，双击 **Gatekeeper.exe**。保持程序和同目录的 DLL、Gatekeeper_Data、MonoBleedingEdge 在一起。本机构建的两个入口分别在 `Builds/Windows` 和 `Builds/Development`。
+
+**开发版**请将 [Engine](Distribution/V0.5-C/Riftbound-V0.5-C-Development-Engine.zip) 和 [Data](Distribution/V0.5-C/Riftbound-V0.5-C-Development-Data.zip) 两个 ZIP 的内容解压到同一个空文件夹，确认 `Gatekeeper.exe` 和 `Gatekeeper_Data` 并排后双击启动。仓库版保留 F2 工具，调试符号仅在本机完整开发包内保留。
 
 - 在标题选择 **美术预览** 或按 **F6**。按 **1–4** 切换晨间、阴天、夜间和尾声。可选人物组合、桌面组合和构图线。按 **Esc** 或 **F6** 退出预览。
-- 可在程序旁的 `RoomArt` 目录放入同 ID 的 PNG，重启即可试图。详见[美术资源规范](Design/V05A/美术资源规范.md)和[物件 ID 表](Design/V05A/物件ID表.md)。
+- 选择“道具图录”，翻看 43 个物件，点单件可对照晨间、阴天和夜间。选择“文书样张”可切换底纸、印记、字号和页码。只显示独立排版示例。
+- 在程序旁的 `RoomArt/Props` 或 `RoomArt/Documents` 放入同 ID 的 PNG，在美术预览按 **F5** 重载。详见[道具与文书绑定表](Design/V05C/道具与文书绑定表.md)和[文书美术规范](Design/V05C/文书美术规范.md)。
 - 点击对白区域显示全文或继续。必须阅读的文书会标注，收起后返回当前剧情页。
-- 暂停菜单支持保存和读取。**与 V0.4.1 共用存档**，新游戏会按原规则写入自动档。美术预览不推进剧情。V0.4 的独立存档仍需使用 V0.4 打开。
+- 暂停菜单支持保存和读取。**与 V0.5-A、V0.4.1 共用存档**，新游戏会按原规则写入自动档。美术预览不推进剧情。V0.4 的独立存档仍需使用 V0.4 打开。
 - F8 提前完成当前演出。开发版可用 F2 打开调试工具。
 
-![值守室晨间](Design/V05A/Screens/1920x1080-Art-01-Room.png)
+![道具图录](Design/V05C/Screens/1920x1080-Props-1.png)
 
-[开发报告](V0.5-A_开发报告.md) · [场景分层](Design/V05A/场景分层说明.md) · [运行截图](Design/V05A/Screens) · [构建与复验](Tools/V05A/README.md)
+[V0.5-C 开发报告](V0.5-C_开发报告.md) · [素材生成提示词](Design/V05C/素材生成提示词.md) · [运行截图，含剧透](Design/V05C/Screens) · [构建与复验](Tools/V05C/README.md)
+
+[V0.5-A 开发报告](V0.5-A_开发报告.md) · [原场景分层](Design/V05A/场景分层说明.md) · [保留的 V0.4.1 构建](https://github.com/fertiterUS/-Riftbound-Four-Hundred-and-Thirteen/tree/builds/v0.4.1)
 
 ## 工程与记录
 

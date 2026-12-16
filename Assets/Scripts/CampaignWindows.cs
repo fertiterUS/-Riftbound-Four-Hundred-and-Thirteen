@@ -140,24 +140,8 @@ namespace Gatekeeper
             {
                 if(EditReader(t=>t.Turn(k,token))){audioDesk.Play("page");Reader();}
             }
-            var r=Modal(story.DocumentName(e),1510,980,Shut);
             string version=story.IsPast(e)?"历史快照":e.result?"提交结果":e.item=="IT_FINAL_REPORT"?"送交件":"经手记录";
-            if(e.paper=="D06"||e.paper=="D20")
-            {
-                var stamp=e.paper=="D06"?"桥务":"河防";
-                Sign(r,"Stamp",e.paper=="D06"?Mark.Frame:Mark.Compass,88,128,86,70,brass);
-                Label(r,"StampName",stamp,94,142,74,39,22,gold);
-            }
-            Label(r,"Version",e.stamp+"      ·      "+version,110,138,1290,54,26,dim);
-            Fill(r,"Sheet",102,205,1306,541,Hex("E2D5B8"));
-            Fill(r,"Margin",140,219,2,510,Hex("A87358"));
-            var body=Label(r,"Body",sheets[leaf],178,228,1184,497,preferences.large?34:30,Hex("28221E"),TextAlignmentOptions.TopLeft);
-            body.textWrappingMode=TextWrappingModes.NoWrap;
-            if(leaf>0)Btn(r,"Prev",UI.document_previous,110,774,205,70,()=>Leaf(leaf-1),false,26);
-            if(leaf+1<sheets.Length)Btn(r,"Next",UI.document_next,1195,774,205,70,()=>Leaf(leaf+1),false,26);
-            Label(r,"Position",(leaf+1)+"    /    "+sheets.Length,590,762,330,73,27,gold);
-            Btn(r,"Save",UI.pause[1],426,856,301,78,()=>Slots(true),false,27);
-            Btn(r,"ClosePaper",UI.document_close,783,856,301,78,Shut,true,27);
+            DisplayDocument(e,sheets[leaf],leaf,sheets.Length,version,Shut,Leaf);
         }
 
         int[] RecordOrder()

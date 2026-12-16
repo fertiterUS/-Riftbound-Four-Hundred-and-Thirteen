@@ -71,7 +71,7 @@ namespace Gatekeeper.Editor
             var face=CreateTypeface();
             PlayerSettings.companyName="FracturedRealm";
             PlayerSettings.productName="Gatekeeper";
-            PlayerSettings.bundleVersion="0.5.0";
+            PlayerSettings.bundleVersion="0.5.2";
             PlayerSettings.defaultScreenWidth=1920; PlayerSettings.defaultScreenHeight=1080;
             PlayerSettings.defaultIsNativeResolution=false;
             PlayerSettings.resizableWindow=true;

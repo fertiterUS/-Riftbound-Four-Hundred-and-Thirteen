@@ -31,9 +31,9 @@ namespace Gatekeeper
             Fill(r,"Ground",0,0,1920,360,ink);
             Fill(r,"Rule",0,0,1920,2,brass);
             Sign(r,"Inset",Mark.Frame,30,17,1860,318,A(brass,.56f));
-            Sign(r,"Crest",Mark.Crest,89,58,90,50,gold).rectTransform.localScale=Vector3.one*.8f;
-            Label(r,"Title","值守室",231,46,188,70,41,ivory,TextAlignmentOptions.Left,10);
-            Label(r,"Mode","美术预览",425,54,196,58,24,gold,TextAlignmentOptions.Left,8);
+            Label(r,"Title","值守室",85,46,167,70,40,ivory,TextAlignmentOptions.Left,8);
+            Btn(r,"Props","道具图录",255,52,149,62,()=>ShowProof(1),false,26);
+            Btn(r,"Papers","文书样张",421,52,150,62,()=>ShowProof(3),false,26);
             for(int i=0;i<4;i++)
             {
                 int selected=i;
@@ -52,7 +52,8 @@ namespace Gatekeeper
                 readouts[i]=Label(r,"Value"+i,"",x+206,168,256,65,31,ivory);
                 Btn(r,"Next"+i,">",x+462,168,74,65,()=>Cycle(index,1),false,29);
             }
-            artSource=Label(r,"Source","",96,256,1190,48,22,dim,TextAlignmentOptions.Left,2);
+            artSource=Label(r,"Source","",96,256,955,48,22,dim,TextAlignmentOptions.Left,2);
+            Btn(r,"Reload","重载素材  F5",1060,254,210,53,ReloadProof,false,23);
             guides=Box(play,"ArtGuides",0,0,1920,720);
             Fill(guides,"Desk",0,RoomArt.DeskEdge-1,1920,2,A(gold,.92f));
             Fill(guides,"Center",959,0,2,720,A(ivory,.64f));
@@ -103,6 +104,7 @@ namespace Gatekeeper
 
         void RenderPreview()
         {
+            if(proofMode!=0){ShowProof(proofMode);return;}
             bool pair=primaryPerson!=0 && secondPerson!=0;
             Pose(actor,RoomArt.People[primaryPerson],pair?676:960);
             Pose(partner,RoomArt.People[secondPerson],pair?1244:960);
@@ -130,13 +132,14 @@ namespace Gatekeeper
                 placeholder|=prop.texture.name=="book" || prop.texture.name=="letter";
                 external|=RoomArt.External(prop.texture);
             }
-            artSource.text=source+"    "+bg.width+" × "+bg.height+"     /     场景   1920 × 720     /     1–4 切换光照"+
-                (external?"     /     外置素材":"")+(placeholder?"     /     含占位素材":"");
+            artSource.text=source+"  "+bg.width+"×"+bg.height+"   /   场景 1920×720   /   1–4 光照"+
+                (external?"   /   外置素材":"")+(placeholder?"   /   含占位素材":"");
         }
 
         void LeavePreview()
         {
             previewingArt=false;
+            CloseProof();
             guides.gameObject.SetActive(false);
             previewPanel.gameObject.SetActive(false);
             partner.enabled=false;
@@ -160,7 +163,8 @@ namespace Gatekeeper
             TickAtmosphere();
             if(k==null)return true;
             if(k.escapeKey.wasPressedThisFrame || k.f6Key.wasPressedThisFrame)LeavePreview();
-            else for(int i=0;i<4;i++)
+            else if(k.f5Key.wasPressedThisFrame)ReloadProof();
+            else if(proofMode!=3)for(int i=0;i<4;i++)
                 if(k[(Key)((int)Key.Digit1+i)].wasPressedThisFrame){weatherIndex=i;RenderPreview();break;}
             return true;
         }

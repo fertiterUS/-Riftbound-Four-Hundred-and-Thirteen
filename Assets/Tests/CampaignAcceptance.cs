@@ -79,6 +79,9 @@ namespace Gatekeeper.Tests
             {
                 var p=Story.Current;
                 CheckRoomPage(p);
+                if(p.id=="A1_02_menu" || p.id=="A1_03_menu" || p.id=="A3_01_menu" || p.id=="A4_01_menu" || p.id=="A4_05_menu" ||
+                   p.id=="A4_06_menu" || p.id=="E_M02_menu" || p.id=="E_T02_menu" || p.id=="E_C02_menu" ||
+                   p.id=="A5_01_menu" || p.id=="A5_04_menu")yield return Shot(p.id);
                 if(p.id=="A1_01_menu"||p.id=="A4_06_L013"||p.id=="A3_05_menu")yield return Shot(p.id);
                 if(p.id=="A3_05_L008"||p.id=="A3_05_L009"||p.id=="E_T02_L001"||p.id=="E_M02_L001"||p.id=="E_C02_L001")
                     yield return FullLine(p.id);
@@ -158,16 +161,22 @@ namespace Gatekeeper.Tests
                     yield return Use(world+"Hotspots/"+key);
                     Check(Story.OpenEntry.item==key,"Opened "+key);
                     var pages=Story.Leaves(Story.OpenEntry);
+                    CheckDocumentPage();
+                    if(new[]{"IT_CUP","IT_TAGS","IT_LETTER_SEALED","IT_CHAIR_SKETCH","IT_CHAIR_FIXED","IT_LETTER_OPEN",
+                             "IT_TEMP_ORDER","IT_PERM_ORDER","IT_HOME_LUNCH","IT_SETTLEMENT","IT_EXEC_ACK","IT_ROSTER",
+                             "IT_PAY_RECEIPT","IT_REPORT_TESTIMONY","IT_PRIVATE_RECEIPT"}.Contains(key))yield return Shot("View-"+key);
                     if(key=="IT_REPORT_TESTIMONY"){
                         Check(pages.Length>1,"Long document");
-                        yield return Use(win+"Next");yield return Shot("06-Long");
+                        yield return Use(win+"Next");CheckDocumentPage();yield return Shot("06-Long");
                         yield return Use(win+"Save");yield return Use(win+"Slot2");
                         Check(Story.State.leaf==1,"Saved exact leaf");
                         yield return Use(win+"ClosePaper");
                         yield return Use(ui+"Pause");yield return Use(win+"Load");yield return Use(win+"Slot2");yield return Use(win+"Confirm");
                         Check(Story.Reading&&Story.State.leaf==1&&Story.OpenEntry.paper=="D27","Restore reader");
+                        CheckDocumentPage();
                     }
-                    while(Story.State.leaf+1<pages.Length)yield return Use(win+"Next");
+                    while(Story.State.leaf+1<pages.Length){yield return Use(win+"Next");CheckDocumentPage();}
+                    if(key=="IT_LETTER_OPEN")yield return Shot("Private-Last");
                     if(new[]{"D06","D07","D19","D20","D26","D27"}.Contains(Story.OpenEntry.paper)){
                         Check(Story.State.leaf==pages.Length-1,"Last leaf "+Story.OpenEntry.paper);
                         yield return Shot("Last-"+Story.OpenEntry.paper);

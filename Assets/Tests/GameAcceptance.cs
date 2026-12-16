@@ -43,6 +43,8 @@ namespace Gatekeeper.Tests
                 Directory.GetParent(Application.dataPath).Parent.Parent.FullName;
             folder=Path.Combine(root,"Builds","Verification","V03A",Application.isEditor?"EditorRun":"PlayerRun");
             if(Flag("-v04-test"))folder=Path.Combine(root,"Builds","Verification","V041",Application.isEditor?"Play":"Windows-"+PathName);
+            if(!Application.isEditor && Flag("-v04-test") && Flag("-doc-matrix"))
+                folder=Path.Combine(root,"Builds","Verification","V05C","Matrix",Screen.width+"x"+Screen.height,PathName);
             Directory.CreateDirectory(folder);
             Application.logMessageReceived+=OnLog;
             StartCoroutine(Run());
