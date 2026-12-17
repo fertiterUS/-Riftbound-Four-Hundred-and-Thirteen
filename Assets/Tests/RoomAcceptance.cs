@@ -117,14 +117,14 @@ namespace Gatekeeper.Tests
                       button.targetGraphic.transform.parent==label && button.GetComponent<Image>().color.a==0 &&
                       label.GetComponentsInChildren<Graphic>().All(g=>!g.raycastTarget),"Separated art, label and hit "+item);
             }
-            if(page.id=="A1_03_L007"||page.id=="A3_03_L102")
+            if(page.id=="A1_03_L007"||page.id=="A4_06_L019")
                 Check(props.Find("IT_LETTER_SEALED") && hits.childCount==0,"Sealed decoration");
-            if(page.id=="A1_03_store_F002" || page.id=="A4_03_L007" || page.id=="A4_06_return_letter_F001" || page.id=="A4_06_store_letter_F004")
+            if(page.id=="A1_03_store_F001" || page.id=="A4_03_L007" || page.id=="A4_06_return_letter_F001" || page.id=="A4_06_store_letter_F004")
                 Check(props.childCount==0,"Cleared "+Node);
-            if(page.id=="A4_06_L012" || page.id=="A4_06_L013")
-                Check(props.Find("IT_LETTER_OPEN") && hits.childCount==(page.id=="A4_06_L013"?1:0),"Open letter gate "+Node);
-            if(page.id=="A4_01_L003")Check(!props.Find("IT_PERM_ORDER"),"Order withheld before title");
-            if(page.id.StartsWith("A5_04_seal_"))Check(props.childCount==0,"Stored packet");
+            if(page.id=="A4_06_L023" || page.id=="A4_06_L024")
+                Check(props.Find("IT_LETTER_OPEN") && hits.childCount==(page.id=="A4_06_L024"?1:0),"Open letter gate "+Node);
+            if(page.id=="A4_01_L004")Check(!props.Find("IT_PERM_ORDER"),"Order withheld before title");
+            if(page.id=="E_M01_L001" || page.id=="E_T01_L001" || page.id=="E_T01_L002" || page.id=="E_C01_L001")Check(props.childCount==0,"Stored packet");
             if(page.origin!="E_M02")Check(!props.Find("IT_CHAIR_FIXED"),"No early repaired chair "+Node);
             if(page.id=="E_M02_menu" || page.id=="E_T02_menu" || page.id=="E_C02_menu")
                 Check(props.childCount==2 && props.Find(page.origin=="E_M02"?"IT_CHAIR_FIXED":page.origin=="E_T02"?

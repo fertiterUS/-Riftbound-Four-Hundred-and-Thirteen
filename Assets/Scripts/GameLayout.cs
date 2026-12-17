@@ -200,7 +200,7 @@ namespace Gatekeeper
             Btn(page,"History",labels.history,117,971,202,62,History,false,25,Mark.Book);
             var autoBtn=Btn(page,"Auto",labels.auto,340,971,214,62,ToggleAuto,false,25);
             mode=autoBtn.transform.Find("Caption").GetComponent<TextMeshProUGUI>();
-            var notes=Btn(page,"Notes",labels.notes,1455,45,228,69,Clues,false,26,Mark.Book);
+            var notes=Btn(page,"Notes",labels.notes,1350,45,333,69,Clues,false,26,Mark.Book);
             noteCount=notes.transform.Find("Caption").GetComponent<TextMeshProUGUI>();
             Btn(page,"Pause",labels.pause,1703,45,176,69,Pause,false,25,Mark.Pause);
             actions=Box(page,"ChoicesAndItems");

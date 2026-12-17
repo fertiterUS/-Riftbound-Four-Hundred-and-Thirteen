@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Gatekeeper
 {
-    // Only the presentation knows the new resource paths. Story IDs and serialized states remain v1.1.
+    // Only the presentation knows the new resource paths. Desk props follow the visible page and never change the story state.
     public static partial class RoomArt
     {
         public const string Root = "RoomArt/";
@@ -129,7 +129,7 @@ namespace Gatekeeper
         static readonly string[] ledger = { "IT_DUTY" }, sealedLetter = { "IT_LETTER_SEALED" },
             openLetter = { "IT_LETTER_OPEN" }, order = { "IT_PERM_ORDER" }, empty = Array.Empty<string>(),
             lunch = { "IT_HOME_LUNCH" }, sketch = { "IT_LETTER_SEALED","IT_CHAIR_SKETCH" },
-            packet = { "IT_FINAL_REPORT","IT_PACKET_LIST" }, fixedChair = { "IT_CHAIR_FIXED" },
+            rollCall = { "IT_DUTY", "IT_TAGS" }, packet = { "IT_FINAL_REPORT","IT_PACKET_LIST" }, fixedChair = { "IT_CHAIR_FIXED" },
             reply = { "IT_DAY35_TESTIMONY" }, extract = { "IT_BASE_EXTRACT" };
         public static string[] Desk(StoryNode page)
         {
@@ -139,13 +139,12 @@ namespace Gatekeeper
             {
                 case "A1_01": return ledger;
                 case "A1_03":
-                    if(page.id=="A1_03_store_F002") return empty;
-                    return page.id=="A1_03_L008" || page.id=="A1_03_L009" || page.id=="A1_03_L010" ? sketch : sealedLetter;
-                case "A3_03":
-                    return page.id == "A3_03_L101" || page.id == "A3_03_L102" ? sealedLetter : ledger;
+                    if(page.id=="A1_03_store_F001")return empty;
+                    return string.CompareOrdinal(page.id,"A1_03_L013")>=0 ? sketch : sealedLetter;
+                case "A3_03": return ledger;
                 case "A3_05": return ledger;
                 case "A4_01":
-                    return string.CompareOrdinal(page.id,"A4_01_L004")>=0 && page.id.StartsWith("A4_01_L",StringComparison.Ordinal)
+                    return string.CompareOrdinal(page.id,"A4_01_L005")>=0 && page.id.StartsWith("A4_01_L",StringComparison.Ordinal)
                         ? order : empty;
                 case "A4_03":
                     if(page.id.StartsWith("A4_03_archive_execution_",StringComparison.Ordinal))return ledger;
@@ -159,11 +158,16 @@ namespace Gatekeeper
                 case "E_C02":
                     return page.id.StartsWith("E_C02_L",StringComparison.Ordinal) && string.CompareOrdinal(page.id,"E_C02_L003")>=0
                         ? extract : empty;
+                case "END_FRAME": return rollCall;
                 case "A4_06":
+                    if(page.id.StartsWith("A4_06_L",StringComparison.Ordinal))
+                    {
+                        if(string.CompareOrdinal(page.id,"A4_06_L020")>=0)return openLetter;
+                        if(string.CompareOrdinal(page.id,"A4_06_L017")>=0)return sealedLetter;
+                        return empty;
+                    }
                     switch (page.id)
                     {
-                        case "A4_06_L005": case "A4_06_L006": case "A4_06_L007": case "A4_06_L008":
-                        case "A4_06_L009": case "A4_06_L010": case "A4_06_L011": case "A4_06_L012":
                         case "A4_06_store_letter_F001": case "A4_06_store_letter_F002": case "A4_06_store_letter_F003":
                             return openLetter;
                         default: return empty;

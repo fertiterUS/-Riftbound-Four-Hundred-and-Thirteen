@@ -1,7 +1,7 @@
 {
     "title": "Worldsunder: Four Hundred and Thirteen",
-    "version": "V0.5-C",
-    "sampleVersion": "V0.5-C",
+    "version": "V0.6.0",
+    "sampleVersion": "V0.6.0",
     "toSample": "切换",
     "toFormal": "返回",
     "cover": "menu",
@@ -12,12 +12,12 @@
     "team": "制作人员",
     "quit": "退出游戏",
     "narrator": "旁白",
-    "notes": "经手记录",
+    "notes": "手里的记录",
     "history": "对话历史",
     "pause": "暂停菜单",
     "auto": "自动播放",
     "next": "点击继续",
     "inspect": "确认调查",
-    "ending": "本次值守结束。",
+    "ending": "这班到这儿。",
     "returnMenu": "返回标题"
 }

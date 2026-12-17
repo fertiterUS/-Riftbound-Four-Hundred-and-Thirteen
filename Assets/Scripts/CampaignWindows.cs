@@ -17,6 +17,9 @@ namespace Gatekeeper
             Btn(r,"Cancel",buttons[1],512,304,318,80,no);
         }
 
+        static bool IsCard(StoryNode page) =>
+            page.speaker=="黑屏字幕" || page.origin=="CREDITS" || page.origin=="END_FRAME";
+
         void CampaignPage()
         {
             var p=story.Current;
@@ -26,23 +29,28 @@ namespace Gatekeeper
             // A document may be available on a dialogue page. Leave the scene clear for its raycast.
             bool onDesk = p.items?.Length > 0;
             Place(advanceTarget.rectTransform,0,onDesk?720:0,1920,onDesk?360:1080);
-            bool cardPage=p.speaker=="黑屏字幕"||credits||frame;
+            bool cardPage=IsCard(p);
             if(!cardPage && p.type!="ending")RoomClock(actions,"Time",p.stamp);
             if(cardPage)
             {
-                Fill(actions,"Black",0,0,1920,720,credits||p.speaker=="黑屏字幕"?Color.black:A(ink,.67f));
+                Fill(actions,"Black",0,0,1920,1080,frame?A(ink,.54f):Color.black);
                 if(credits)
                 {
-                    Label(actions,"Roll",DisplayCredits,224,26,1472,661,32,Color.white);
+                    Label(actions,"Roll",DisplayCredits,224,119,1472,661,32,Color.white);
                 }
                 else
                 {
-                    Sign(actions,"Rule",Mark.Rule,590,186,740,20,brass);
-                    Label(actions,"Card",frame?story.Campaign.frame:p.text,145,235,1630,189,47,ivory);
-                    if(frame)Label(actions,"Outcome",selecting?story.State.history.Last().text:p.text,435,483,1050,83,41,gold);
+                    Sign(actions,"Rule",Mark.Rule,590,220,740,20,brass);
+                    // The roll call, the missing workers and the ending name are three separate beats.
+                    bool outcome=frame && (selecting || p.speaker=="系统");
+                    var message=frame && p.id!="END_FRAME_L004"?story.Campaign.frame:p.text;
+                    Label(actions,"Card",message,145,frame?271:394,1630,189,47,ivory,frame?TextAlignmentOptions.Top:TextAlignmentOptions.Center);
+                    if(outcome)Label(actions,"Outcome","《"+story.Campaign.endings.Single(e=>e.id==story.GetVar("ending_id")).title+"》",435,458,1050,83,41,gold);
                     if(!selecting){line.gameObject.SetActive(false);count=0;letters=0;}
                 }
-                // Keep pause and records above the opaque card.
+                // Keep the navigation hints visible while leaving the middle of the desk clear.
+                hint.transform.SetAsLastSibling();
+                indicator.transform.SetAsLastSibling();
                 page.Find("Pause").SetAsLastSibling();
                 page.Find("Notes").SetAsLastSibling();
             }
@@ -65,7 +73,7 @@ namespace Gatekeeper
             if(p.origin=="A5_04")
             {
                 string where=story.GetVar("custody");
-                tip=(story.GetVar("report_mode")=="official"?"救援结报":"亲历陈述")+"　·　附卷清单　·　"+
+                tip=(story.GetVar("report_mode")=="official"?"分开交":"写在一起")+"　·　附卷清单　·　"+
                     (where=="family"?"家属保管":where=="home"?"家中保管":"随卷封存");
             }
             Label(actions,"Prompt",tip,520,753,1250,65,25,dim,TextAlignmentOptions.Right);

@@ -2,7 +2,7 @@
 'use strict'
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto')
 const root=path.resolve(__dirname,'../..'),read=p=>JSON.parse(fs.readFileSync(p,'utf8'))
-const design=path.join(root,'Design/V041')
+const design=path.join(root,'Design/Evan')
 const json=path.join(root,'Assets/StreamingAssets/campaign.json')
 const data=read(json),meta=data.campaign,idx=a=>Object.fromEntries(a.map(x=>[x.id,x]))
 const lock=read(path.join(design,'Sources.lock.json'))
@@ -11,10 +11,10 @@ const ir=read(path.join(process.argv[2]||path.join(root,'Narrative'),Object.keys
 const graph=idx(data.nodes),N=idx(ir.nodes),I=idx(ir.items),D=idx(ir.documents),objects=idx(meta.objects),papers=idx(meta.papers)
 const map=read(path.join(design,'Mapping.json'))
 assert.equal(map.revision,meta.version)
-assert.equal(map.predicates.length,133)
+assert.equal(map.predicates.length,135)
 assert.equal(Object.keys(map.native).length,data.nodes.length)
-assert.equal(map.events.length,44)
-assert.equal(map.events.filter(e=>e.choice).length,6)
+assert.equal(map.events.length,41)
+assert.equal(map.events.filter(e=>e.choice).length,0)
 for(const p of data.nodes)assert.equal(map.native[p.id],p.origin)
 const responses={facts:0,assure:0,office:0}
 for(const n of ir.nodes){
@@ -118,8 +118,8 @@ function run(id,s,origin,feedback=false){
   if(p.type==='set')s[p.key]=typed(p.key,p.value)
   if(p.items)for(const k of p.items)available.add(paper(k,s,false))
   for(const d of p.required||[]){assert(available.has(d));if(!gates.includes(d))gates.push(d)}
-  if(id==='A4_01_L002')assert(available.has('D19')&&!available.has('D20'))
-  if(id==='A4_01_L003')assert(gates.includes('D19'))
+  if(id==='A4_01_L004')assert(available.has('D19')&&!available.has('D20'))
+  if(id==='A4_01_L005')assert(gates.includes('D19'))
   if(p.type==='dialogue'){lines.add(id);shown.push(id)}
   if(['choice','ending'].includes(p.type))break
   id=p.type==='condition'&&!test(p.guard,s)?p.otherwise:p.next
@@ -127,12 +127,18 @@ function run(id,s,origin,feedback=false){
  assert(budget>0)
  const expected=N[origin].audio.cues.flatMap((c,i)=>c.line_id?shown.includes(c.line_id)?[i]:[]:feedback?[]:[i])
  assert.deepEqual(cues,expected)
- if(origin==='A4_03'&&!feedback){
-  const found=shown.filter(k=>/^A4_03_L10[234]$/.test(k))
-  assert.deepEqual(found,['A4_03_'+({facts:'L102',assure:'L103',office:'L104'})[s.family_reply]])
+ if(origin==='A1_02'&&!feedback){
+  assert.equal(snap.A1_02_L008,'por_noel')
+  for(const id of ['A1_02_L009','A1_02_L010','A1_02_L011'])assert.equal(snap[id],'por_mare')
+ }
+ if(origin==='A3_06'&&!feedback){
+  const found=shown.filter(k=>/^A3_06_L00[6789]$/.test(k))
+  assert.deepEqual(found,({facts:['A3_06_L008'],assure:['A3_06_L006','A3_06_L007'],office:['A3_06_L009']})[s.family_reply])
   responses[s.family_reply]++
-  assert.deepEqual(shown.slice(-6),['L115','L007','L008','L009','L116','L010'].map(x=>'A4_03_'+x))
-  for(const [k,v] of Object.entries({L101:'por_dona',L114:'por_olen',L115:'por_olen',L007:'',L008:'',L009:'',L116:'por_dona'}))assert.equal(snap[origin+'_'+k],v)
+ }
+ if(origin==='A4_03'&&!feedback){
+  assert.deepEqual(shown.slice(-5),['L006','L007','L008','L009','L010'].map(x=>'A4_03_'+x))
+  for(const [k,v] of Object.entries({L005:'por_noel',L006:'por_olen',L007:'',L008:'',L009:'',L010:''}))assert.equal(snap[origin+'_'+k],v)
  }
  if(!feedback&&['END_FRAME','CREDITS','END_SCREEN'].includes(origin))assert.equal(music,origin==='CREDITS'?'mus_after':'')
  return {to:id,shown,gates}
@@ -153,13 +159,13 @@ function dfs(k,s){
   assert.equal(page.text,src.dialogue[0].text);lines.add(shown[0])
   endings[s.ending_id]++
   if(s.ending_id==='testimony'&&has(ir.derived_conditions.strong_case,s))strong++
-  walked.set(name,1);return 1
+  const leaf={merit:0,copy:0,testimony:0};leaf[s.ending_id]=1;walked.set(name,leaf);return leaf
  }
  assert.deepEqual(shown,res.shown)
  const visible=page.options.filter(c=>test(c.guard,s))
  const allowed=src.choices.filter(c=>has(c.when,s))
  assert(visible.length);assert.deepEqual(visible.map(c=>c.id),allowed.map(c=>c.id))
- let paths=0
+ const counts={merit:0,copy:0,testimony:0}
  for(const [i,c] of visible.entries()){
   const o=allowed[i],after={...s}
   opts.add(o.id);transitions++
@@ -170,18 +176,20 @@ function dfs(k,s){
    assert.equal(o.id,'count_399');assert.equal(fb.to,page.id);assert.deepEqual(after,s);loops++;continue
   }
   assert.equal(fb.to,o.target)
-  paths+=dfs(fb.to,after)
+  const child=dfs(fb.to,after)
+  for(const key of Object.keys(counts))counts[key]+=child[key]
  }
- assert(paths>0)
- walked.set(name,paths)
- return paths
+ assert(Object.values(counts).some(n=>n>0))
+ walked.set(name,counts)
+ return counts
 }
-const paths=dfs(data.start,init)
+const pathsByEnding=dfs(data.start,init),paths=Object.values(pathsByEnding).reduce((a,b)=>a+b)
+assert.deepEqual(pathsByEnding,{merit:6144,copy:7168,testimony:13312})
 assert.deepEqual(responses,{facts:64,assure:64,office:64})
 assert.equal(variants.size,64)
-const report={revision:meta.version,sourceCues:map.events.length,feedbackCues:map.events.filter(e=>e.choice).length,conditions:map.predicates.length,responses,sourceNodes:sources.size,nativeNodes:data.nodes.length,visitedNative:native.size,choices:opts.size,dialogueAndFeedback:lines.size,papers:docs.size,objects:items.size,states:walked.size,transitions,selfStates:loops,finals:Object.values(endings).reduce((a,b)=>a+b),paths,endings,strong,limited:endings.testimony-strong,blocks:block.size,onlyAfterCommit:[...block].filter(x=>!initial.has(x)).sort(),D28:variants.size}
+const report={revision:meta.version,sourceCues:map.events.length,feedbackCues:map.events.filter(e=>e.choice).length,conditions:map.predicates.length,responses,sourceNodes:sources.size,nativeNodes:data.nodes.length,visitedNative:native.size,choices:opts.size,dialogueAndFeedback:lines.size,papers:docs.size,objects:items.size,states:walked.size,transitions,selfStates:loops,finals:Object.values(endings).reduce((a,b)=>a+b),paths,pathsByEnding,endings,strong,limited:endings.testimony-strong,blocks:block.size,onlyAfterCommit:[...block].filter(x=>!initial.has(x)).sort(),D28:variants.size}
 console.log(report)
-assert.deepEqual([sources.size,opts.size,lines.size,docs.size,items.size,walked.size,transitions,loops,paths,report.finals,strong,block.size,initial.size],[35,56,436,37,43,99075,99270,4,26624,13312,1248,57,49])
+assert.deepEqual([sources.size,opts.size,lines.size,docs.size,items.size,walked.size,transitions,loops,paths,report.finals,strong,block.size,initial.size],[35,56,541,37,43,99075,99270,4,26624,13312,1248,57,49])
 assert.deepEqual(endings,{merit:3072,testimony:6656,copy:3584})
 assert.equal(native.size,data.nodes.length)
 fs.writeFileSync(path.join(design,'Coverage.json'),JSON.stringify(report,null,2)+'\n')

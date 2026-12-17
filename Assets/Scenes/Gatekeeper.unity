@@ -813,8 +813,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 114, y: -34.5}
-  m_SizeDelta: {x: 228, y: 69}
+  m_AnchoredPosition: {x: 166.5, y: -34.5}
+  m_SizeDelta: {x: 333, y: 69}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &193491612
 MonoBehaviour:
@@ -1743,8 +1743,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1569, y: -79.5}
-  m_SizeDelta: {x: 228, y: 69}
+  m_AnchoredPosition: {x: 1516.5, y: -79.5}
+  m_SizeDelta: {x: 333, y: 69}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &322933541
 MonoBehaviour:
@@ -2450,7 +2450,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: V0.5-C
+  m_text: V0.6.0
   m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: 709d27229f4c7a343b9bcde899d89b0d, type: 2}
   m_sharedMaterial: {fileID: 8919886472078617057, guid: 709d27229f4c7a343b9bcde899d89b0d, type: 2}
@@ -7553,8 +7553,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 114, y: -34.5}
-  m_SizeDelta: {x: 228, y: 69}
+  m_AnchoredPosition: {x: 166.5, y: -34.5}
+  m_SizeDelta: {x: 333, y: 69}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1520490592
 MonoBehaviour:
@@ -9636,8 +9636,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 132.5, y: -34.5}
-  m_SizeDelta: {x: 167, y: 69}
+  m_AnchoredPosition: {x: 185, y: -34.5}
+  m_SizeDelta: {x: 272, y: 69}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1982328385
 MonoBehaviour:
@@ -9659,7 +9659,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u7ECF\u624B\u8BB0\u5F55"
+  m_text: "\u624B\u91CC\u7684\u8BB0\u5F55"
   m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: 709d27229f4c7a343b9bcde899d89b0d, type: 2}
   m_sharedMaterial: {fileID: 8919886472078617057, guid: 709d27229f4c7a343b9bcde899d89b0d, type: 2}

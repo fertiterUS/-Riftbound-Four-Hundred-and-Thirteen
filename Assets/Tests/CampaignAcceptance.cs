@@ -31,7 +31,7 @@ namespace Gatekeeper.Tests
         IEnumerator CampaignWalk()
         {
             yield return Stable();
-            Check(Story.Campaign.stage==4 && game.StoragePath.EndsWith("StoryV1_1"),"Isolated shelf");
+            Check(Story.Campaign.stage==4 && game.StoragePath.EndsWith("Evan1R") && Story.Campaign.version.StartsWith("Evan.1R-4-"),"Isolated shelf");
             Check(!Find(menu+"Continue").GetComponent<Button>().interactable,"Empty shelf");
             Check(stage.Find(menu+"SwitchStory").gameObject.activeSelf==Application.isEditor,"Test entry hidden in player");
             log.Add($"Screen {Screen.width} x {Screen.height}");
@@ -43,6 +43,8 @@ namespace Gatekeeper.Tests
             Check(GatekeeperGame.DataRoot(Application.persistentDataPath).EndsWith(
                 Path.Combine("FracturedRealm","Gatekeeper"),StringComparison.OrdinalIgnoreCase),"Original Windows save root");
             #endif
+            Check(Find(menu+"Episode").GetComponent<TMP_Text>().text=="断界：四百与十三　·　埃文篇" &&
+                Find(menu+"Version").GetComponent<TMP_Text>().text=="V0.6.0","Evan menu");
             yield return Shot("00-Menu");
             yield return Use(menu+"Credits");
             Check(Find(win+"Credits").GetComponent<TMP_Text>().text==ExpectedCredits,"Menu credits title");
@@ -54,14 +56,22 @@ namespace Gatekeeper.Tests
             yield return Use(win+"Scale");
             yield return Use(win+"Apply");
             yield return Use(menu+"New");
-            Check(Node=="A1_01_L001","Start from title");
+            Check(Node=="A1_01_L001"&&Story.Current.text=="复桥纪四二二年春。维斯塔王国，盐闸。","Evan opening");
             yield return Use(ui+"Advance");
             yield return Shot("01-Opening");
-            bool strong=PathName!="testimony";
+            bool home=Flag("-evan-home"), family=Flag("-evan-family");
+            bool strong=PathName!="testimony" || family;
             var select=new HashSet<string>((strong?
                 "names copy_order named_contact separate_failure tell_facts advance_pay signed_petition ask_record copy_execution invite_signature share_risk store_letter official_report":
                 "tokens log_order group_contact general_delay promise_notice regular_pay routine_petition ask_duty archive_execution protect_anonymity keep_home_clear return_letter testimony_report").Split(' '));
-            select.Add(PathName=="merit"?"archive_official":PathName=="testimony"?"archive_testimony":"family_official");
+            string holder=PathName=="merit"?"archive_official":PathName=="copy"?
+                (home?"home_official":"family_official"):(home?"home_testimony":family?"family_testimony":"archive_testimony");
+            if(home){select.Remove("keep_home_clear");select.Add("share_risk");}
+            if(family && PathName=="testimony"){
+                select.Remove("tell_facts");select.Add("promise_notice");
+                select.Remove("official_report");select.Add("testimony_report");
+            }
+            select.Add(holder);
             if(PathName=="copy"){select.Remove("tell_facts");select.Add("refer_written");}
             var seen=new HashSet<string>();int retry=0;
             var audio=game.GetComponent<SoundDesk>();
@@ -90,43 +100,49 @@ namespace Gatekeeper.Tests
                 Check(Node==id && Story.Effects.Count==0 && audio.Played.Count==count && Story.State.once.SequenceEqual(once) &&
                     Story.State.commits.SequenceEqual(receipts),"Restore no replay "+id);
             }
-            for(int i=0;i<490;i++)
+            for(int i=0;i<620;i++)
             {
                 var p=Story.Current;
                 CheckRoomPage(p);
                 if(p.id=="A1_02_menu" || p.id=="A1_03_menu" || p.id=="A3_01_menu" || p.id=="A4_01_menu" || p.id=="A4_05_menu" ||
                    p.id=="A4_06_menu" || p.id=="E_M02_menu" || p.id=="E_T02_menu" || p.id=="E_C02_menu" ||
                    p.id=="A5_01_menu" || p.id=="A5_04_menu")yield return Shot(p.id);
-                if(p.id=="A1_01_menu"||p.id=="A4_06_L013"||p.id=="A3_05_menu")yield return Shot(p.id);
+                if(p.id=="A1_01_menu"||p.id=="A4_06_L024"||p.id=="A3_05_menu")yield return Shot(p.id);
                 if(p.id=="A3_05_L008"||p.id=="A3_05_L009"||p.id=="E_T02_L001"||p.id=="E_M02_L001"||p.id=="E_C02_L001")
                     yield return FullLine(p.id);
                 var actual=audio.Played.Skip(played).ToArray();
                 var cues=Story.Effects.Where(e=>e.type=="sound").ToArray();
                 Check(actual.SequenceEqual(cues.Select(e=>e.asset)),"Audio "+p.id+" "+string.Join(",",actual));
                 allCueIds.AddRange(cues.Select(e=>e.id));played=audio.Played.Count;
-                if(p.id.StartsWith("A5_04_seal_") && p.id.EndsWith("_F101")){
-                    Check(p.feedback=="seal_"+PathName && actual.SequenceEqual(new[]{"sfx_string"}),"Seal only "+p.id);
+                if(p.id=="A5_04_L001"){
+                    Check(Story.GetVar("ending_id")==PathName && actual.SequenceEqual(new[]{"sfx_string"}),"Seal only "+p.id);
                     sealedGroup++;
                 }
                 if(p.id=="E_C01_L001")Check(actual.SequenceEqual(new[]{"sfx_string","sfx_paper"}),"Independent copy opening");
                 if(p.type=="ending")break;
-                if(p.id.StartsWith("A1_02_L10")){
+                if(p.id=="A1_02_L009")Check(portrait.texture==RoomArt.Lookup("por_mare"),"Mare marking roster");
+                if(p.id=="A1_02_L001" || p.id=="A1_02_L004" || p.id=="A1_02_L011"){
                     Check(portrait.texture==RoomArt.Lookup("por_mare") && p.speaker.Contains("门外"),"Workers offscreen "+p.id);
-                    if(p.id=="A1_02_L102")yield return FullLine("02-Workers");
+                    if(p.id=="A1_02_L011")yield return FullLine("02-Workers");
                 }
-                if(p.id=="A3_03_L102"||p.id=="A4_06_L012")Check(Story.Latest("IT_LETTER_OPEN")<0&&Story.GetVar("letter_custody")=="pending","Sealed "+p.id);
-                if(p.id=="A4_06_L013")Check(Story.Latest("IT_LETTER_OPEN")>=0,"D24 authorized");
+                if(p.id=="A4_01_L001")Check(stage.Find(ui+"Dialogue").gameObject.activeSelf &&
+                    stage.Find(ui+"Speaker").gameObject.activeSelf,"Dialogue after night card");
+                if(p.id=="A3_03_L008"||p.id=="A4_06_L023")Check(Story.Latest("IT_LETTER_OPEN")<0&&Story.GetVar("letter_custody")=="pending","Sealed "+p.id);
+                if(p.id=="A4_06_L024")Check(Story.Latest("IT_LETTER_OPEN")>=0,"D24 authorized");
+                if(p.id=="A4_06_L013"){
+                    Check(portrait.enabled && portrait.texture==RoomArt.Lookup("por_dona") && Story.Latest("IT_LETTER_OPEN")<0,"Dona");
+                    yield return FullLine("09-Dona");
+                }
+                if(new[]{"A3_06_L006","A3_06_L008","A3_06_L009"}.Contains(p.id)){
+                    Check(p.id=="A3_06_L00"+(PathName=="merit"?"8":PathName=="testimony"?"6":"9"),"Reply "+p.id);
+                    replies++; yield return FullLine("05-Reply");yield return Recover(p.id);
+                }
                 if(p.origin=="A4_03")
                 {
-                    if(p.id=="A4_03_L101"||p.id=="A4_03_L116")Check(portrait.enabled&&portrait.texture==RoomArt.Lookup("por_dona"),"Dona "+p.id);
-                    if(p.id=="A4_03_L114")Check(portrait.enabled&&portrait.texture==RoomArt.Lookup("por_olen"),"Olen");
-                    if(new[]{"A4_03_L102","A4_03_L103","A4_03_L104"}.Contains(p.id)){
-                        Check(p.id=="A4_03_L"+(PathName=="merit"?"102":PathName=="testimony"?"103":"104"),"Reply "+p.id);
-                        replies++; yield return FullLine("05-Reply");yield return Recover(p.id);
-                    }
-                    if(new[]{"A4_03_L115","A4_03_L007","A4_03_L008","A4_03_L009"}.Contains(p.id)){
+                    if(p.id=="A4_03_L006")Check(portrait.enabled&&portrait.texture==RoomArt.Lookup("por_olen"),"Olen");
+                    if(new[]{"A4_03_L006","A4_03_L007","A4_03_L008","A4_03_L009"}.Contains(p.id)){
                         beat.Add(p.id);
-                        Check(p.id=="A4_03_L115"||(!portrait.enabled && Story.Latest("IT_EXEC_ACK")<0 && p.stamp.Contains("09:10")),"Before records "+p.id);
+                        Check(p.id=="A4_03_L006"||(!portrait.enabled && Story.Latest("IT_EXEC_ACK")<0 && p.stamp.Contains("09:10")),"Before records "+p.id);
                     }
                     if(p.id=="A4_03_L007"){
                         if(PathName=="merit"){
@@ -138,16 +154,16 @@ namespace Gatekeeper.Tests
                         yield return FullLine("07-Clock");
                     }
                 }
-                if(p.id=="A5_01_L101"||p.id=="A4_03_L007"||p.id=="A4_03_L115"||p.id.EndsWith("_F101")||
-                   p.id=="A3_03_L102"||p.id=="A1_03_store_F002"||p.id=="A2_05_finish_rescue_F001"||
-                   p.id=="E_M01_L004"||p.id=="A4_01_L003"||p.id=="A4_06_store_letter_F004"||p.id=="A4_06_return_letter_F001")yield return Recover(p.id);
+                if(p.id=="A5_01_L001"||p.id=="A4_03_L007"||p.id=="A4_03_L006"||p.id=="A5_04_L001"||
+                   p.id=="A3_03_L008"||p.id=="A1_03_store_F001"||p.id=="A2_05_finish_rescue_F001"||
+                   p.id=="E_M01_L004"||p.id=="A4_01_L005"||p.id=="A4_06_store_letter_F004"||p.id=="A4_06_return_letter_F001")yield return Recover(p.id);
                 if(p.origin=="END_FRAME")Check(!audio.MusicPlaying&&string.IsNullOrEmpty(Story.State.music),"Silent end frame");
                 if(p.origin=="CREDITS")Check(Story.State.music=="mus_after"&&Find(desk+"Roll").GetComponent<TMP_Text>().text==ExpectedCredits,"Credit text and music");
                 Check(Story.State.endings.Count==0,"Before terminal "+Node);
-                if(p.id=="A4_01_L002")Check(Story.Latest("IT_PERM_ORDER")<0,"D19 first");
-                if(p.id=="A4_01_L003")Check(Story.State.read.Contains("D19"),"D19 read");
+                if(p.id=="A4_01_L004")Check(Story.Latest("IT_PERM_ORDER")<0,"D19 first");
+                if(p.id=="A4_01_L005")Check(Story.State.read.Contains("D19"),"D19 read");
                 if(p.id=="A4_03_L007")Check(!stage.Find(world+"Portraits/Portrait").GetComponent<RawImage>().enabled,"Actor left");
-                if(p.id=="A4_06_L012")Check(Story.Latest("IT_LETTER_OPEN")==-1,"Sealed");
+                if(p.id=="A4_06_L023")Check(Story.Latest("IT_LETTER_OPEN")==-1,"Sealed");
                 if(p.id=="A5_02_menu")
                 {
                     Check(stage.Find(world+"Portraits/Portrait").GetComponent<RawImage>().texture==
@@ -208,17 +224,24 @@ namespace Gatekeeper.Tests
                     if(p.origin=="END_FRAME"){
                         yield return Recover(p.id);
                         Check(!audio.MusicPlaying,"Silent frame restored");
-                        yield return Shot("10-Frame");
+                        Check(!stage.Find(ui+"Dialogue").gameObject.activeSelf && !stage.Find(ui+"Speaker").gameObject.activeSelf &&
+                            stage.Find(world+"Foreground/IT_DUTY") && stage.Find(world+"Foreground/IT_TAGS") &&
+                            stage.Find(world+"Hotspots").childCount==0,"Last roll call");
+                        bool first=p.id=="END_FRAME_L004", outcome=p.speaker=="系统";
+                        Check(Find(desk+"Card").GetComponent<TMP_Text>().text==(first?p.text:Story.Campaign.frame) &&
+                            (stage.Find(desk+"Outcome")!=null)==outcome,"Epilogue sequence "+p.id);
+                        if(outcome)Check(Find(desk+"Outcome").GetComponent<TMP_Text>().text=="《"+p.text+"》","Epilogue title");
+                        yield return Shot(outcome?"10-Frame":first?"10-400":"10-13");
                     }
-                    if(p.id=="A4_03_L115"&&PathName=="merit"){
+                    if(p.id=="A4_03_L006"&&PathName=="merit"){
                         yield return Use(ui+"Auto");
                         while(Node==p.id)yield return null;
                     }else{
-                        if(p.id=="A4_03_L115"&&PathName=="testimony")audio.Mix(0,0,0,0);
+                        if(p.id=="A4_03_L006"&&PathName=="testimony")audio.Mix(0,0,0,0);
                         yield return Tap(ui+"Advance");
                         if(Node==p.id)yield return Tap(ui+"Advance");
                     }
-                    if(p.id=="A4_03_L115"){
+                    if(p.id=="A4_03_L006"){
                         while(game.InTransition)yield return null;
                         Check(game.LockInProgress && !portrait.enabled && !stage.Find("Narrative/Page").gameObject.activeSelf &&
                             Find("Narrative/Execution/Clock").GetComponent<TMP_Text>().text.Contains("09:10") &&
@@ -268,9 +291,11 @@ namespace Gatekeeper.Tests
                 yield return Stable();
                 if(o.id!="count_399")Check(Story.State.commits.Count(k=>k==o.id)==1,"One receipt "+o.id);
             }
-            Check(replies==1&&beat.SequenceEqual(new[]{"A4_03_L115","A4_03_L007","A4_03_L008","A4_03_L009"}),"Execution sequence");
+            Check(replies==1&&beat.SequenceEqual(new[]{"A4_03_L006","A4_03_L007","A4_03_L008","A4_03_L009"}),"Execution sequence");
             Check(allCueIds.Distinct().Count()==allCueIds.Count && sealedGroup==1 && audio.Played.Count(x=>x=="sfx_string")== (PathName=="copy"?2:1) &&
                 audio.Played.Count(x=>x=="sfx_lock_iron")==1,"Single tie and knock group");
+            Check(Story.State.commits.Contains(holder) && select.All(Story.State.commits.Contains),"Chosen custody "+holder);
+            Check(retry==3 && !Story.State.commits.Contains("count_399") && Story.State.commits.Contains("count_400"),"Corrected count");
             log.Add("CUES "+string.Join(" ",allCueIds));
             Check(Story.Current.type=="ending"&&Story.Current.value==PathName&&Story.State.endings.Count==1,"End "+PathName);
             yield return Shot("12-End");

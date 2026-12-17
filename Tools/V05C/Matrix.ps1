@@ -19,6 +19,8 @@ foreach($round in $Rounds) {
         $log=Join-Path $logs "V041/$route-$w-$h.log"
         $folder=Join-Path $logs "V041/Windows-$route"
         $flags="-screen-fullscreen 0 -screen-width $w -screen-height $h -force-d3d11 -v04-test $id -$route -offscreen-shots"
+        if($round -eq 1 -and $route -in @('testimony','copy')){$flags+=' -evan-home'}
+        if($round -eq 2 -and $route -eq 'testimony'){$flags+=' -evan-family'}
         if ($round -ne 0) {
             $folder=Join-Path $logs "V05C/Matrix/${w}x$h/$route"
             [IO.Directory]::CreateDirectory($folder) | Out-Null

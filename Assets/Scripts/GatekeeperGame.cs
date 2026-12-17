@@ -20,7 +20,9 @@ namespace Gatekeeper
         bool sample, legacy, legacyTest;
         bool Official => story?.Campaign != null;
         CampaignUI UI => story.Campaign.ui;
-        string StoryFolder => legacy ? SaveFolder(sample) : Path.Combine(storage,"FourHundred","StoryV1_1");
+        public const string EvanShelf = "Evan1R";
+        string CampaignFolder => Path.Combine(storage,"FourHundred",EvanShelf);
+        string StoryFolder => legacy ? SaveFolder(sample) : CampaignFolder;
         public const string FormalFile="formal.json", SampleFile="story.json";
         #if UNITY_EDITOR
         public const string PreviewNodeKey="Gatekeeper.PreviewNode", PreviewSampleKey="Gatekeeper.PreviewSample";
@@ -95,7 +97,7 @@ namespace Gatekeeper
         {
             var json=File.ReadAllText(Path.Combine(Application.streamingAssetsPath,legacy?(useSample?SampleFile:FormalFile):"campaign.json"));
             var nextStory=new NarrativeManager(json);
-            var nextSaves=new SaveShelf(legacy ? SaveFolder(useSample) : Path.Combine(storage,"FourHundred","StoryV1_1"),json);
+            var nextSaves=new SaveShelf(legacy ? SaveFolder(useSample) : CampaignFolder,json);
             story=nextStory;
             BindRoom(Official);
             menu.Find("ArtPreview").gameObject.SetActive(Official);
@@ -118,6 +120,7 @@ namespace Gatekeeper
             #else
             storySwitchLabel.transform.parent.gameObject.SetActive(false);
             #endif
+            Label(menu,"Episode",Official?UI.title+"　·　埃文篇":"",57,411,700,52,28,ivory,TextAlignmentOptions.Center,5);
             menu.Find("New/Text").GetComponent<TextMeshProUGUI>().text=Official?UI.main_menu[0]:labels.start;
             menu.Find("Continue/Text").GetComponent<TextMeshProUGUI>().text=Official?UI.main_menu[1]:labels.resume;
             menu.Find("Archive/Caption").GetComponent<TextMeshProUGUI>().text=Official?UI.pause[2]:"读取存档";
@@ -308,6 +311,13 @@ namespace Gatekeeper
             var n=story.Current;
             if(n.pauseAuto || n.type=="ending")autoplay=false;
             page.gameObject.SetActive(true);
+            // Restoring a slot, switching stories and normal advance all rebuild the same chrome.
+            bool card=Official && IsCard(n);
+            page.Find("Dialogue").gameObject.SetActive(!card);
+            page.Find("SpeakerGem").gameObject.SetActive(!card);
+            speaker.gameObject.SetActive(!card);
+            page.Find("Auto").gameObject.SetActive(!card);
+            page.Find("History").gameObject.SetActive(!card);
             advanceTarget.raycastTarget=n.type=="dialogue";
             speaker.text=string.IsNullOrEmpty(n.speaker)?labels.narrator:n.speaker;
             noteCount.text=labels.notes+"  "+story.State.clues.Count;

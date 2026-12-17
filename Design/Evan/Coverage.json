@@ -1,0 +1,47 @@
+{
+  "revision": "Evan.1R-4-f8d85938e7727cb848bad04a0ce6ace8b9f000949b38cf11ad64b76e14efb91c",
+  "sourceCues": 41,
+  "feedbackCues": 0,
+  "conditions": 135,
+  "responses": {
+    "facts": 64,
+    "assure": 64,
+    "office": 64
+  },
+  "sourceNodes": 35,
+  "nativeNodes": 1180,
+  "visitedNative": 1180,
+  "choices": 56,
+  "dialogueAndFeedback": 541,
+  "papers": 37,
+  "objects": 43,
+  "states": 99075,
+  "transitions": 99270,
+  "selfStates": 4,
+  "finals": 13312,
+  "paths": 26624,
+  "pathsByEnding": {
+    "merit": 6144,
+    "copy": 7168,
+    "testimony": 13312
+  },
+  "endings": {
+    "merit": 3072,
+    "testimony": 6656,
+    "copy": 3584
+  },
+  "strong": 1248,
+  "limited": 5408,
+  "blocks": 57,
+  "onlyAfterCommit": [
+    "D11_2",
+    "D11_3",
+    "D11_4",
+    "D13_2",
+    "D14_2",
+    "D14_3",
+    "D25_3",
+    "D25_4"
+  ],
+  "D28": 64
+}

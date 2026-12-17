@@ -2,11 +2,11 @@
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $root=(Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
-$out=Join-Path $root 'Distribution/V0.5-C'
+. "$PSScriptRoot/../WindowsProduct.ps1"
+$out=Join-Path $root "Distribution/$($gameInfo.version)"
 $stage=Join-Path $root ('Builds/Verification/V05C/Dist-'+[guid]::NewGuid().ToString('N'))
 [IO.Directory]::CreateDirectory($stage) | Out-Null
 [IO.Directory]::CreateDirectory($out) | Out-Null
-. "$PSScriptRoot/../WindowsProduct.ps1"
 $prefix=$gameArchive
 Copy-Item -LiteralPath (Join-Path $root "Builds/$prefix-Windows.zip") -Destination $stage
 $src=[IO.Compression.ZipFile]::OpenRead((Join-Path $root "Builds/$prefix-Development.zip"))

@@ -1,0 +1,3 @@
+a5c16e75101a336be7abdbe406b34e5c0d312db2b932e349db17ea9e5477f9f3  Worldsunder-Four-Hundred-and-Thirteen-V0.6.0-Development-Data.zip
+f6981de5dcf4c478a24a26015c075b9daca9594d472b8b3aabfe10c1267cc700  Worldsunder-Four-Hundred-and-Thirteen-V0.6.0-Development-Engine.zip
+bfed2c54ca09d2974a2d658925397353d4749f4f2fe23c4925fe914d6b9e700b  Worldsunder-Four-Hundred-and-Thirteen-V0.6.0-Windows.zip

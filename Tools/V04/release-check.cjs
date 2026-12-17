@@ -5,7 +5,7 @@ const title='Worldsunder: Four Hundred and Thirteen',product=title.replace(': ',
 const release=path.join(root,'Builds/Windows'),stream=path.join(release,product+'_Data/StreamingAssets')
 assert(fs.existsSync(path.join(release,product+'.exe')) && !fs.existsSync(path.join(release,'Gatekeeper.exe')))
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex'),readJson=p=>JSON.parse(fs.readFileSync(p,'utf8'))
-const locks=readJson(path.join(root,'Design/V041/Sources.lock.json'))
+const locks=readJson(path.join(root,'Design/Evan/Sources.lock.json'))
 const [book,ir]=Object.keys(locks).map(x=>{
  const bytes=fs.readFileSync(path.join(sources,x))
  assert.equal(locks[x],sha(bytes))
@@ -15,6 +15,9 @@ assert.deepEqual(fs.readdirSync(stream).sort(),['FONT-LICENSE.txt','campaign.jso
 for(const name of fs.readdirSync(stream))assert.equal(sha(fs.readFileSync(path.join(stream,name))),sha(fs.readFileSync(path.join(root,'Assets/StreamingAssets',name))))
 const compiled=readJson(path.join(stream,'campaign.json')),main=compiled.campaign
 assert.equal(main.stage,4)
+assert.equal(main.version,'Evan.1R-4-'+Object.values(locks)[1])
+assert.equal(main.frame,ir.nodes.find(n=>n.id==='END_FRAME').dialogue.filter(l=>!l.when).map(l=>l.text).join('\n'))
+assert.equal(sha(fs.readFileSync(path.join(stream,'campaign.json'))),sha(fs.readFileSync(path.join(root,'Builds/Checks',product+'_Data/StreamingAssets/campaign.json'))))
 function exact(t,keys){for(const k of Object.keys(t))assert(keys.split(' ').includes(k),'unexpected field '+k)}
 exact(compiled,'start nodes items clues campaign')
 assert.equal(compiled.items.length+compiled.clues.length,0)
@@ -28,6 +31,7 @@ const ui=readJson(path.join(stream,'ui.json'))
 exact(ui,'title version sampleVersion toSample toFormal cover theme start resume preferences team quit narrator notes history pause auto next inspect ending returnMenu')
 assert.equal(main.credits,ir.nodes.find(x=>x.id==='CREDITS').presentation[1].split('完整默认文字：\n')[1])
 assert.equal(ui.title,title)
+assert.equal(ui.version,'V0.6.0')
 assert(main.credits.startsWith(main.ui.title+'\n'+main.ui.subtitle+'\n\n'))
 const whitelist=new Set(['继续','14:50 支护架受损','15:40 原定复开时刻',main.credits,main.frame,...ir.endings.map(e=>'《'+e.title+'》'),...Object.values(ir.ui_strings).flat()])
 for(const n of ir.nodes){
@@ -40,7 +44,7 @@ for(const p of compiled.nodes){
  for(const o of p.options||[]){exact(o,'id text guard next');assert(whitelist.has(o.text))}
 }
 // Full UTF-8 and UTF-16 probes from the actual private source, not a blacklist of ambiguous in-story words.
-const protectedText=book.split(/\r?\n/).slice(465,530).filter(l=>l.length>25)
+const protectedText=book.split(/\r?\n/).slice(0,34).filter(l=>l.length>25)
 const probes=['AUTHOR_ONLY','design_note','source_boundary','compatibility_note','portrait_rule','断界_四百与十三_叙事中间数据','剧情导入技术审查报告',
  ...protectedText.map(x=>x.slice(-25)),...ir.nodes.map(n=>n.design_note).filter(x=>x&&x.length>10)]
 const needles=probes.flatMap(p=>[Buffer.from(p),Buffer.from(p,'utf16le')])
@@ -53,6 +57,6 @@ for(const rel of fs.readdirSync(release,{recursive:true})){
  hashes.push(sha(bytes)+'  '+rel)
  for(const needle of needles)assert(!bytes.includes(needle),'Forbidden content in '+rel)
 }
-const list=path.join(root,'Builds/Verification/V041/Player.sha256')
+const list=path.join(root,'Builds/Verification/Evan/Player.sha256')
 fs.writeFileSync(list,hashes.sort().join('\n')+'\n')
 console.log('PASS',hashes.length,'release files,',needles.length,'byte probes/file, 3 approved StreamingAssets, exact field checks')

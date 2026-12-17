@@ -1,11 +1,13 @@
 // Run from the candidate root. No source or old release file is ever a write target.
 'use strict'
 const fs=require('node:fs'), path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict')
-const root=path.resolve(__dirname,'../..'), out=path.join(root,'Design/V041'),include=path.join(root,'Assets/StreamingAssets')
+const root=path.resolve(__dirname,'../..'), out=path.join(root,'Design/Evan'),include=path.join(root,'Assets/StreamingAssets')
 const SHA=b=>crypto.createHash('sha256').update(b).digest('hex')
-const {sources:locks,validate}=require('./source-check.cjs')
+const locks={
+ '埃文篇-重构稿/02-断界·四百与十三-完整剧本.md':'16556f1450e0898348d89a7fd03190f313bc4332ecfd976f10216b732da01639',
+ '埃文篇-重构稿/04-断界·四百与十三-剧情数据.json':'f8d85938e7727cb848bad04a0ce6ace8b9f000949b38cf11ad64b76e14efb91c'
+}
 const stage=Number(process.argv[2]||4),source=process.argv[3]||path.join(root,'Narrative')
-validate(source)
 assert([1,2,3,4].includes(stage))
 const [book,raw]=Object.entries(locks).map(([file,hash])=>{
  const data=fs.readFileSync(path.join(source,file))
@@ -17,7 +19,7 @@ const by=a=>{const m=Object.fromEntries(a.map(x=>[x.id,x]));assert.equal(Object.
 const N=by(ir.nodes),I=by(ir.items),D=by(ir.documents),lines=ir.nodes.flatMap(n=>n.dialogue.concat(...n.choices.map(c=>c.feedback)))
 const choices=ir.nodes.flatMap(n=>n.choices)
 by(lines);by(choices)
-assert.deepEqual([N,choices,lines,D,I,V,U,ir.audio_ids,ir.endings].map(a=>Object.keys(a).length),[35,56,436,37,43,14,26,34,3])
+assert.deepEqual([N,choices,lines,D,I,V,U,ir.audio_ids,ir.endings].map(a=>Object.keys(a).length),[35,56,541,37,43,14,26,34,3])
 const definitions=Object.entries(V).map(([key,d])=>{
  assert(['bool','enum'].includes(d.type)&&/^[a-z_]+$/.test(key))
  return {key,kind:d.type,initial:value(key,d.default),domain:d.type==='bool'?['0','1']:d.values.map(v=>value(key,v))}
@@ -44,7 +46,7 @@ function inspect(x,key=''){
   else inspect(v,key?key+'.'+k:k)
  }
 }
-inspect(ir);assert.equal(predicates.length,133)
+inspect(ir);assert.equal(predicates.length,135)
 for(const bad of [{eq:['copy_temp',1]},{eq:['report_mode','none']},{eq:['foo',false]},{all:[]},{xor:[]},{not:null}])assert.throws(()=>expr(bad))
 for(const n of ir.nodes){
  assert(n.required_reads.every(d=>n.inspectables.some(i=>I[i].document_id===d)))
@@ -60,23 +62,28 @@ for(const k of Object.values(actors))art[k]=k.toLowerCase()
 for(const [k,v] of Object.entries(art))bindings[k]={resourceId:k,file:'Art/'+v+'.png'}
 for(const k of ir.audio_ids)bindings[k]={resourceId:k.replace('MUS_','BGM_'),file:'Audio/'+k.toLowerCase()+'.wav'}
 const lights={L_DAY:[.96,.16],L_OVERCAST:[.73,.12],L_NIGHT:[.48,.48],L_DIM:[.38,.17],L_NONE:[1,0]}
-const credits=N.CREDITS.presentation[1].split('完整默认文字：\n')[1],frame=N.END_FRAME.presentation[1].slice(5).split('／')
+const credits=N.CREDITS.presentation[1].split('完整默认文字：\n')[1],frame=N.END_FRAME.dialogue.filter(l=>!l.when).map(l=>l.text)
 assert(credits.startsWith(U.title)&&credits.endsWith('本作人物与事件属于虚构世界。'))
-assert.deepEqual(frame,['四百人已经抵达。','十三人仍无返回确认。'])
+assert.deepEqual(frame,['过桥的四百个人，那天下午就点齐了。','三十五天过去了，那十三个人，家里还在等。'])
+assert.equal(ir.version,'埃文篇·重构稿 1.0R')
+assert.equal(N.A4_06.dialogue.find(l=>l.id==='A4_06_L024').speaker,'文件提示')
+assert.equal(N.A4_01.dialogue.find(l=>l.id==='A4_01_L005').text.startsWith('八点四十五'),true)
 const papers=ir.documents.map(d=>({id:d.id,title:d.title,blocks:(d.blocks||[{text:d.body}]).map((b,i)=>({text:b.text,guard:guard(b.when),id:d.id+'_'+(i+1)}))}))
 const objects=ir.items.map(it=>({id:it.id,name:it.title,description:it.description,image:!it.document_id||['D02','D23','D24','D25'].includes(it.document_id)?'letter':'book',
  routes:(it.document_routes||(it.document_id?[it]:[])).map(r=>({paper:r.document_id,guard:guard(r.when)}))}))
 const nodes=[],mapping={},reverse={},events=[],results={A3_02:'IT_FAMILY_INQUIRY',A3_03:'IT_PAY_RECEIPT',A3_04:'IT_PETITION',A4_06:'IT_PRIVATE_RECEIPT'}
-const campaign={version:'StoryV1_1.v041-'+stage+'-'+SHA(raw),stage,definitions,papers,objects,
+const campaign={version:'Evan.1R-'+stage+'-'+SHA(raw),stage,definitions,papers,objects,
  endings:ir.endings.map(e=>({id:e.id,title:e.title,guard:expr(e.condition)})),ui:U,credits,frame:frame.join('\n')}
 const data={start:'P00',nodes,items:[],clues:[],campaign}
 const audio=k=>k?k.toLowerCase():''
 // Source order is authoritative. Build linked lists from the tail without sorting IDs.
 function clock(n,line){
  const id=n.id
+ if(id==='A2_02')return line && line.startsWith('A2_02_L') && line<'A2_02_L007'?'D1 11:36':'D1 11:40'
  if(id==='A4_03')return n.dialogue.slice(0,n.dialogue.findIndex(l=>l.id==='A4_03_L007')).some(l=>l.id===line)?'D2 09:00':'D2 09:10'
- if(id==='A3_05')return n.dialogue.slice(0,n.dialogue.findIndex(l=>l.id==='A3_05_L007')).some(l=>l.id===line)?'D1 17:25':'D1 17:40'
- if(id==='A4_01')return ['A4_01_L001','A4_01_L002'].includes(line)?'D2 08:35':'D2 08:45'
+ if(id==='A3_01')return line && line<'A3_01_L009' && line.startsWith('A3_01_L')?'D1 14:50':'D1 15:40'
+ if(id==='A3_05')return line && line<'A3_05_L008' && line.startsWith('A3_05_L')?'D1 17:25':'D1 17:40'
+ if(id==='A4_01')return ['A4_01_L001','A4_01_L002','A4_01_L003','A4_01_L004'].includes(line)?'D2 08:35':'D2 08:45'
  return n.time
 }
 for(const n of chapters){
@@ -99,15 +106,18 @@ for(const n of chapters){
   let target=end
   for(const l of ls.slice().reverse()){
    const batch=[]
-   if(l.id==='A4_03_L007')batch.push(portrait(null))
-   if(l.id==='A3_01_L008')batch.push(event('caption',{text:'15:40 原定复开时刻',seconds:1.65}))
+   if(l.id==='A1_02_L009')batch.push(portrait('POR_MARE'))
+   if(l.id==='E_M02_L005'||l.id==='E_C01_L011')batch.push(portrait('POR_DONA'))
+   if(l.id==='A4_03_L007'||l.id==='E_M01_L009')batch.push(portrait(null))
+   if(l.id==='A4_01_L005')batch.push(portrait('POR_OLEN'))
+   if(l.id==='A3_01_L009')batch.push(event('caption',{text:'15:40 原定复开时刻',seconds:1.65}))
    if(l.id==='A3_05_L009')batch.push(event('light',{x:300,y:170,width:1280,height:550,amount:.55,seconds:.28}))
    if(actors[l.speaker]&&id!=='A2_02'&&id!=='A5_02')batch.push(portrait(actors[l.speaker]))
    batch.push(...cues(l.id))
-   const gate=l.id==='A4_01_L002'
+   const gate=l.id==='A4_01_L004'
    batch.push({id:l.id,type:'dialogue',speaker:l.speaker,text:l.text,feedback,
-      stamp:clock(n,l.id),pauseAuto:l.id==='A3_05_L007'||id==='END_FRAME',...(gate?{items:['IT_NIGHT_LOG'],required:['D19'],pauseAuto:true}:{}),
-      ...(l.id==='A4_06_L013'?{items:['IT_LETTER_OPEN'],pauseAuto:true}:{})})
+      stamp:clock(n,l.id),pauseAuto:l.id==='A3_05_L008'||id==='END_FRAME',...(gate?{items:['IT_NIGHT_LOG'],required:['D19'],pauseAuto:true}:{}),
+      ...(l.id==='A4_06_L024'?{items:['IT_LETTER_OPEN'],pauseAuto:true}:{})})
    if(l.when)batch.unshift(event('condition',{guard:expr(l.when),otherwise:target}))
    m.lines[l.id]=l.id;target=chain(batch,target)
   }
@@ -131,7 +141,7 @@ for(const n of chapters){
   if(results[id])target=chain([event('jump',{publish:results[id],stamp:n.time})],target)
   target=rows(c.feedback,target,c.id)
   const changes=Object.entries(c.effects).map(([key,v])=>event('set',{key,value:value(key,v)}))
-  // Feedback owns its own before_line cues, including all three alternative ties.
+  // A retry returns to the existing count sheet without replaying its entrance.
   target=chain(changes,target)
   options.push({id:c.id,text:c.label,guard:guard(c.when),next:target})
   m.options[c.id]={page:choiceId,next:target,target:c.target,feedback:c.feedback.map(f=>f.id)}
@@ -147,7 +157,7 @@ for(const n of chapters){
   if(id==='A3_01')first.push(event('caption',{text:'14:50 支护架受损',seconds:1.65}))
   if(/^E_.01$/.test(id))first.push(event('caption',{text:'《'+ir.endings.find(e=>e.entry===id).title+'》',seconds:2}))
   first.push(...cues('in'))
-  if(!st.conditional_portrait&&id!=='END_FRAME')first.push(portrait(st.portrait_id))
+  if(!st.conditional_portrait&&id!=='END_FRAME')first.push(portrait(id==='A4_01'?'POR_CELINE':id==='E_M02'?null:st.portrait_id))
  }
  let target=rows(n.dialogue,choiceId)
  if(st.conditional_portrait){
@@ -165,9 +175,9 @@ for(const n of nodes){
  if(n.asset)assert(Object.values(bindings).some(b=>b.file.endsWith('/'+n.asset+(b.file.startsWith('Art/')?'.png':'.wav'))),n.asset)
 }
 if(stage===4){
- assert.equal(events.length,44)
- assert.equal(new Set(events.map(e=>e.id+'/'+e.index)).size,44)
- assert.equal(events.filter(e=>e.choice).length,6)
+ assert.equal(events.length,41)
+ assert.equal(new Set(events.map(e=>e.id+'/'+e.index)).size,41)
+ assert.equal(events.filter(e=>e.choice).length,0)
  assert.equal(Object.keys(actors).length,6)
  for(const e of events){
    const c=N[e.id].audio.cues[e.index]
