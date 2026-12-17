@@ -13,7 +13,7 @@ node Tools/V04/audit.cjs
 2. 仅构造运行 DTO。普通对白和反馈原 ID 直接成为稳定页，选择连到原生 set、condition、sound、portrait 等事件。名册和文书按当前授权展开，历史只保留已形成版本的块 ID。菜单、终端、片尾有独立的允许字段。作者字段、原始设计说明和映射表不进入 StreamingAssets。
 3. 生成 Assets/StreamingAssets/campaign.json 和 Design/V041 下的 Mapping.json、Resources.json、Changes.json、Sources.lock.json。原工程及旧 formal.json 均不是输出目标。正式文件为 stage 4。参数 1、2、3 会在当前副本生成阶段性数据用于隔离测试，带临时终点，不可打包。不要在交付副本上运行中间阶段。
 4. [audit.cjs](audit.cjs) 独立运行源条件树与原生图，对照显示顺序、选择集、反馈、变量、文书块、阅读顺序、结果、结局及归并计数，写入 [Coverage.json](../../Design/V041/Coverage.json)。它不启动 Unity。
-5. 临时立绘和音频已随工程提供。仅重制临时资源时执行 `& ./Tools/V04/Portraits.ps1` 或给转换命令追加 `--audio`。这两种操作会重新生成对应占位文件。精制资源接入后不要执行占位生成。
+5. 请保留现有立绘与音频。V0.6.1 已禁用占位生成选项 `--audio`。音频记录见 [第三方音频清单](../../Design/AudioV061/THIRD-PARTY-AUDIO.txt)。
 
 ## 编译、测试和打包
 

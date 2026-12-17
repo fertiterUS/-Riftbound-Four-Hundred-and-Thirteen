@@ -72,7 +72,7 @@ namespace Gatekeeper.Editor
             PlayerSettings.companyName="FracturedRealm";
             PlayerSettings.productName=JsonUtility.FromJson<InterfaceText>(
                 File.ReadAllText(Path.Combine(Application.streamingAssetsPath,"ui.json"))).title;
-            PlayerSettings.bundleVersion="0.6.0";
+            PlayerSettings.bundleVersion="0.6.1";
             PlayerSettings.defaultScreenWidth=1920; PlayerSettings.defaultScreenHeight=1080;
             PlayerSettings.defaultIsNativeResolution=false;
             PlayerSettings.resizableWindow=true;
@@ -162,6 +162,7 @@ namespace Gatekeeper.Editor
             var s=report.summary;
             Debug.Log($"[Gatekeeper] {s.result} size={s.totalSize} errors={s.totalErrors} warnings={s.totalWarnings} time={s.totalTime}");
             if(s.result!=BuildResult.Succeeded||s.totalErrors!=0)throw new BuildFailedException(s.result.ToString());
+            File.Copy("Design/AudioV061/THIRD-PARTY-AUDIO.txt", Path.Combine(folder, "THIRD-PARTY-AUDIO.txt"), true);
             if(!acceptance && !development)
             {
                 string stream=Path.Combine(folder,product+"_Data","StreamingAssets");

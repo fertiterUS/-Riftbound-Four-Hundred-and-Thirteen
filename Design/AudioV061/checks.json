@@ -1,0 +1,30 @@
+{
+  "baseline": "70d3147c77791ecd29e3774cae356047a0793470",
+  "unchangedAssetsOutsideAudioAndVersionFiles": 310,
+  "preservedAudioGuids": 40,
+  "unchangedLegacy": 4,
+  "campaign": "fe55e6d83582bb5c6f60a4237662bc426292bbaa9c14ae2b9c5aa6fcb9f2893e",
+  "SoundDesk": "7b25936550128e6899379ac941b548472f604d399a8611eb3f64988104c196f6",
+  "matrix": [
+    "merit 1280 x 720 exit=0 PASS 5571 checks ",
+    "testimony 1920 x 1080 exit=0 PASS 5424 checks ",
+    "copy 1440 x 900 exit=0 PASS 5590 checks ",
+    "merit 1920 x 1080 exit=0 PASS 5571 checks ",
+    "testimony 1440 x 900 exit=0 PASS 5446 checks ",
+    "copy 1280 x 720 exit=0 PASS 5560 checks ",
+    "merit 1440 x 900 exit=0 PASS 5571 checks ",
+    "testimony 1280 x 720 exit=0 PASS 5620 checks ",
+    "copy 1920 x 1080 exit=0 PASS 5590 checks"
+  ],
+  "startup": [
+    "PASS Development-Distribution startup Worldsunder: Four Hundred and Thirteen Exit=0 SHA256=76A54380527AF0F653BA912DE081E2181A6CBE318D6E087138202B4F40060B7F",
+    "PASS Development startup Worldsunder: Four Hundred and Thirteen Exit=0 SHA256=76A54380527AF0F653BA912DE081E2181A6CBE318D6E087138202B4F40060B7F",
+    "PASS Windows-Distribution startup Worldsunder: Four Hundred and Thirteen Exit=0 SHA256=A8B79C6FD60147B572BC8D5E19CB1A56CA41F700A718286A5798EA544EE4CCD2",
+    "PASS Windows startup Worldsunder: Four Hundred and Thirteen Exit=0 SHA256=A8B79C6FD60147B572BC8D5E19CB1A56CA41F700A718286A5798EA544EE4CCD2"
+  ],
+  "builds": [
+    "[Gatekeeper] Succeeded size=217217385 errors=0 warnings=0 time=00:00:31.7929214",
+    "[Gatekeeper] Succeeded size=217147090 errors=0 warnings=0 time=00:00:20.0801579",
+    "[Gatekeeper] Succeeded size=295580061 errors=0 warnings=0 time=00:00:31.7341908"
+  ]
+}

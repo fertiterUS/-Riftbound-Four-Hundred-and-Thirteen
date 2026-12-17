@@ -2450,7 +2450,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: V0.6.0
+  m_text: V0.6.1
   m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: 709d27229f4c7a343b9bcde899d89b0d, type: 2}
   m_sharedMaterial: {fileID: 8919886472078617057, guid: 709d27229f4c7a343b9bcde899d89b0d, type: 2}

@@ -1,0 +1,3824 @@
+{
+  "核查日期": "2026-12-16",
+  "版本": "V0.6.1 · 埃文篇 · Evan.1R-4",
+  "状态": "在用 36 键已按确认的首选组合替换。旧版独用 4 键保持兼容。未选素材未入包。",
+  "注意": "原始规格来自作品页，取得版本为 Freesound 公开 HQ MP3。UTC 时间见 sources.json。CC0 为发布者对来源的声明，不是对全部权利链的独立担保。",
+  "来源": [
+    {
+      "编号": "F137711",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "ROPE_GOES_TIGHT.WAV",
+      "作者或上传账户": "dansotak",
+      "规格或定位": "WAV · 0:19.925 · 48 kHz · 24 bit · 双",
+      "作品或清单": "https://freesound.org/people/dansotak/sounds/137711/",
+      "下载入口": "https://cdn.freesound.org/previews/137/137711_2507354-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "sfx_string"
+      ],
+      "初审备注": "绳索拉紧，录制设备未标。选无绳鞭声的纤维段。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:21:16.5253259Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/137711.html",
+        "sha256": "27e70ef4643a8d65922e2bc2ea8ac2338b60eb3c154aef075cb53715b565f75b",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/137711.mp3",
+      "原件SHA256": "061831420016afc712c4d1702a2a2bf27324b20e594f1ea104a69573cafc1d76",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "sfx_string",
+          "summary": "束绳抽紧",
+          "reference": "masters.json#sfx_string"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/sfx_string.wav",
+          "sha256": "e851a7a875a6736ab22782876648999126368d8aa41adc2c6f6a242aa91588c7"
+        }
+      ],
+      "署名正文": "ROPE_GOES_TIGHT.WAV / dansotak / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F159109",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Cello Play C - 02.wav",
+      "作者或上传账户": "cms4f",
+      "规格或定位": "WAV · 0:30.199 · 44.1 kHz · 24 bit · 双",
+      "作品或清单": "https://freesound.org/people/cms4f/sounds/159109/",
+      "下载入口": "https://cdn.freesound.org/previews/159/159109_2018306-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "mus_arrival",
+        "mus_after"
+      ],
+      "初审备注": "大提琴 C 音即兴录音。挑稳弓，排除独特旋律引用。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:22:18.4881574Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/159109.html",
+        "sha256": "544e4e4246623b3af8adc08de82947126b9ee6da293846836302377d0caf2dd8",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/159109.mp3",
+      "原件SHA256": "677b769455ebb25402ac965dc86ec2423dcf7c2eef2cc7bfd891026aae9aa9d3",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "mus_arrival",
+          "summary": "来客。以门外拨弦的短句应答低弓，回到悬置的五度。",
+          "reference": "masters.json#mus_arrival"
+        },
+        {
+          "key": "mus_after",
+          "summary": "余音。弓弦重述空五度，最后的 E 音接回下一轮的 D。",
+          "reference": "masters.json#mus_after"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/mus_arrival.wav",
+          "sha256": "0d81d815bc0840e23ee107aa2fd5ef363e00f4043d0464ab7ddba103e77dbf4b"
+        },
+        {
+          "file": "Assets/Resources/Audio/mus_after.wav",
+          "sha256": "523a00803b300d71554e05af306e51dd17f9359f746b9b18faa40e1f25b2cf99"
+        }
+      ],
+      "署名正文": "Cello Play C - 02.wav / cms4f / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F164806",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Page turns and book close/open",
+      "作者或上传账户": "exterminat",
+      "规格或定位": "WAV · 0:26.989 · 44.1 kHz · 16 bit · 双",
+      "作品或清单": "https://freesound.org/people/exterminat/sounds/164806/",
+      "下载入口": "https://freesound.org/people/exterminat/sounds/164806/",
+      "取得方式": "登录免费账号后从单条作品页下载原件",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "sfx_paper",
+        "page",
+        "sfx_ledger"
+      ],
+      "初审备注": "旧书实翻与开合，避开连续急翻，备选。",
+      "状态": "备选或旧版参考，未采用、未入包",
+      "确认人": null,
+      "确认日期": null,
+      "下载人": null,
+      "下载日期": null,
+      "下载时许可版本": null,
+      "下载时许可快照与作品页存证": null,
+      "原件相对路径": null,
+      "原件SHA256": null,
+      "第三方权利排查": null,
+      "许可复核人": null,
+      "改编与裁切记录": [],
+      "成品及SHA256": [],
+      "署名正文": null,
+      "随包署名位置": null,
+      "发行版本": null
+    },
+    {
+      "编号": "F167917",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Hard steel chain plate drop",
+      "作者或上传账户": "ani_music",
+      "规格或定位": "WAV · 0:03.278 · 44.1 kHz · 32 bit · 双",
+      "作品或清单": "https://freesound.org/people/ani_music/sounds/167917/",
+      "下载入口": "https://cdn.freesound.org/previews/167/167917_3008343-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "sfx_gate_temp"
+      ],
+      "初审备注": "带混响的链、金属落响，声源制作细节待核，限尾部一击。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:19:01.4072673Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/167917.html",
+        "sha256": "01bca3e51855113bc5d02a10f44672bac35bf9fa43e6be9963ce2bf8f9a66ef4",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/167917.mp3",
+      "原件SHA256": "a791f153d2f974496816c811271e8980efc8f4ecf31b884b1d2d763481346b8d",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "sfx_gate_temp",
+          "summary": "链条收紧后落座",
+          "reference": "masters.json#sfx_gate_temp"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/sfx_gate_temp.wav",
+          "sha256": "a3ad676cae62501daa4686200d243d8a1301de09c587341f0f755ebcc8bfc382"
+        }
+      ],
+      "署名正文": "Hard steel chain plate drop / ani_music / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F205624",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Hurdy Gurdy Textures 01",
+      "作者或上传账户": "missionariojose",
+      "规格或定位": "WAV · 3:36.876 · 88.2 kHz · 24 bit · 单",
+      "作品或清单": "https://freesound.org/people/missionariojose/sounds/205624/",
+      "下载入口": "https://cdn.freesound.org/previews/205/205624_191172-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "mus_routine",
+        "mus_after",
+        "music"
+      ],
+      "初审备注": "直接录制的轮擦弦琴自由演奏，含调音杂声，须选同音高的稳定部分。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:23:36.7252274Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/205624.html",
+        "sha256": "12fa335df29bd7940d0735eb089ef9c02ecdb66670e99378c3de231235c045ee",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/205624.mp3",
+      "原件SHA256": "4a90f02e25b123ce39e06ba5c7c1c265e5986f06c9a7e9988fd099e415c7fc4c",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "mus_routine",
+          "summary": "值守。轮擦弦托住低声部，竖琴以 D、A 和高一层的回句记拍。",
+          "reference": "masters.json#mus_routine"
+        },
+        {
+          "key": "mus_after",
+          "summary": "余音。弓弦重述空五度，最后的 E 音接回下一轮的 D。",
+          "reference": "masters.json#mus_after"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/mus_routine.wav",
+          "sha256": "c634f79a9fe17f407cd3c56d450402d810c55daea34b16213110b36166f1ad28"
+        },
+        {
+          "file": "Assets/Resources/Audio/mus_after.wav",
+          "sha256": "523a00803b300d71554e05af306e51dd17f9359f746b9b18faa40e1f25b2cf99"
+        }
+      ],
+      "署名正文": "Hurdy Gurdy Textures 01 / missionariojose / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F245919",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Wooden blocks falling.wav",
+      "作者或上传账户": "sophiehall3535",
+      "规格或定位": "WAV · 0:00.735 · 48 kHz · 24 bit · 双",
+      "作品或清单": "https://freesound.org/people/sophiehall3535/sounds/245919/",
+      "下载入口": "https://cdn.freesound.org/previews/245/245919_4361022-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "sfx_wood_tags",
+        "sfx_chair_steady"
+      ],
+      "初审备注": "Rode NT1-A 录木块碰落，削厚重低频模拟轻木片。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:19:54.3769600Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/245919.html",
+        "sha256": "a46b200b8447214cf836985151c63e3b4aff635687362d99538a8ba91328775f",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/245919.mp3",
+      "原件SHA256": "dbb9a28d50a4808fce3f9e58ae1b9e071a726de473e708df6ece08cbbf518bcf",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "sfx_wood_tags",
+          "summary": "薄木片散落",
+          "reference": "masters.json#sfx_wood_tags"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/sfx_wood_tags.wav",
+          "sha256": "0b9a8f3c41135478a1f319d7466b65b85c833eeb8f55efaa570dc5196052ed21"
+        }
+      ],
+      "署名正文": "Wooden blocks falling.wav / sophiehall3535 / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F273117",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "paving_18c_trekkingboots_run.wav",
+      "作者或上传账户": "sturmankin",
+      "规格或定位": "WAV · 0:26.482 · 48 kHz · 16 bit · 单",
+      "作品或清单": "https://freesound.org/people/sturmankin/sounds/273117/",
+      "下载入口": "https://cdn.freesound.org/previews/273/273117_4181170-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "sfx_run"
+      ],
+      "初审备注": "靴子在石板上奔跑，Zoom H2 室内拟音，检鞋底与室内反射。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:19:21.3573146Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/273117.html",
+        "sha256": "1a714ee658a023da5c3ec19ebd99d6e17e06783a30b9f43dde63b97b6535ec90",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/273117.mp3",
+      "原件SHA256": "c8476f786ceb0d121a34dacdde26ce070e98385e0dd8a24bdda6df3ba4d9a4e5",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "sfx_run",
+          "summary": "靴底石上奔跑，早段压低",
+          "reference": "masters.json#sfx_run"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/sfx_run.wav",
+          "sha256": "632e1f5a700379e3e2a2b4f8fe21588f9eb6b57386ad26c1dc33e0b1a22ea241"
+        }
+      ],
+      "署名正文": "paving_18c_trekkingboots_run.wav / sturmankin / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F321889",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Hammer and anvil",
+      "作者或上传账户": "Duasun",
+      "规格或定位": "WAV · 0:25.578 · 96 kHz · 16 bit · 双",
+      "作品或清单": "https://freesound.org/people/Duasun/sounds/321889/",
+      "下载入口": "https://cdn.freesound.org/previews/321/321889_5503971-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "sfx_lock_iron"
+      ],
+      "初审备注": "多次铁砧敲击立体声，可分离不同击次。严控第二击尾音。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:18:53.8059518Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/321889.html",
+        "sha256": "1bbb485c0f25559e888c75d9cbdc15e3577851d4f640b4591b1147214e7dcddd",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/321889.mp3",
+      "原件SHA256": "f665894920533539551683ab82b51fd5d92ede34c0dec97bc2cf23ad1ee2a345",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "sfx_lock_iron",
+          "summary": "三次铁件实击，末击叠加短颤音，静段置于第二和第三击之间",
+          "reference": "masters.json#sfx_lock_iron"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/sfx_lock_iron.wav",
+          "sha256": "55e50eb5e19a065a08cb6c201acc2d8492f97eb46036dbf7b39b710a2efc1c1c"
+        }
+      ],
+      "署名正文": "Hammer and anvil / Duasun / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F342546",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Ice cracking",
+      "作者或上传账户": "timbreknight",
+      "规格或定位": "WAV · 0:07.637 · 48 kHz · 24 bit · 双",
+      "作品或清单": "https://freesound.org/people/timbreknight/sounds/342546/",
+      "下载入口": "https://cdn.freesound.org/previews/342/342546_3562222-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "sfx_wax"
+      ],
+      "初审备注": "碎冰实录拟音，仅取短细裂，若像玻璃则弃用。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:19:26.7026156Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/342546.html",
+        "sha256": "778acb7f64b721a5461e16638783e5eb443e945792c324f71d18a1445f21ab9a",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/342546.mp3",
+      "原件SHA256": "b0fc5db758c884ed597de16c9c9093d3d91741dc02891f0f02ec0485861e8546",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "sfx_wax",
+          "summary": "碎裂和印面脱离的复合拟音",
+          "reference": "masters.json#sfx_wax"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/sfx_wax.wav",
+          "sha256": "748f19feca7e43bb3842f897c6a76970cc97da71aeeaafd2ec557138f8316a74"
+        }
+      ],
+      "署名正文": "Ice cracking / timbreknight / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F362622",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Stamp",
+      "作者或上传账户": "kermite607",
+      "规格或定位": "WAV · 0:00.641 · 48 kHz · 16 bit · 双",
+      "作品或清单": "https://freesound.org/people/kermite607/sounds/362622/",
+      "下载入口": "https://cdn.freesound.org/previews/362/362622_3165091-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "sfx_stamp"
+      ],
+      "初审备注": "Tascam 立体声录落印，排查自动回弹机件声。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:19:59.3611170Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/362622.html",
+        "sha256": "33c38f20ab46a634fc49f14f8234d6c31b1d3972e083474c58fb839e1f238c13",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/362622.mp3",
+      "原件SHA256": "31583ce19caf4f595b54565343d6267a5a311d736653bc25a9fe32c750305e58",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "sfx_stamp",
+          "summary": "截下印章第一下接触",
+          "reference": "masters.json#sfx_stamp"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/sfx_stamp.wav",
+          "sha256": "d56a073aeb77b04f8e8a79bb55e3e79de64f837de299427390e2965bd2acbf52"
+        }
+      ],
+      "署名正文": "Stamp / kermite607 / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F365037",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Match Strike",
+      "作者或上传账户": "dpusetic",
+      "规格或定位": "WAV · 0:01.712 · 48 kHz · 24 bit · 双",
+      "作品或清单": "https://freesound.org/people/dpusetic/sounds/365037/",
+      "下载入口": "https://cdn.freesound.org/previews/365/365037_4993372-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "sfx_lamp_light"
+      ],
+      "初审备注": "火柴点燃实录，只取短促引燃段，避免时代错位。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:19:11.4499332Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/365037.html",
+        "sha256": "b90dbf523221adb144943aeaf2a98f96017962e5bf20f3467bb4b25dafd0365f",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/365037.mp3",
+      "原件SHA256": "0f4e12a84a6a36532b982940a8a9a075ad96397bdedf4ddcfd2685948efd4e7a",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "sfx_lamp_light",
+          "summary": "火苗擦过灯芯，略去火柴盒声",
+          "reference": "masters.json#sfx_lamp_light"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/sfx_lamp_light.wav",
+          "sha256": "2b89132374beb2084abc85827292a4897cdbcab198542c7d4c880cdd171bb744"
+        }
+      ],
+      "署名正文": "Match Strike / dpusetic / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F365423",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Harpe Celtique.wav",
+      "作者或上传账户": "tarane468",
+      "规格或定位": "WAV · 0:17.914 · 44.1 kHz · 16 bit · 单",
+      "作品或清单": "https://freesound.org/people/tarane468/sounds/365423/",
+      "下载入口": "https://cdn.freesound.org/previews/365/365423_5876986-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "mus_routine",
+        "mus_home",
+        "echo",
+        "clue"
+      ],
+      "初审备注": "作者自制竖琴四音样本，实奏方式未明。须核采样权与音高。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:22:31.9727970Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/365423.html",
+        "sha256": "93fd2e30acea9cef64d27201532de63d1ddfe717cb25c131c205d5bf4a0a26c9",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/365423.mp3",
+      "原件SHA256": "4fc1deaf17f25a02d0e3c207acda202058249f59626d1a64964951eb1bf51ecc",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "mus_routine",
+          "summary": "值守。轮擦弦托住低声部，竖琴以 D、A 和高一层的回句记拍。",
+          "reference": "masters.json#mus_routine"
+        },
+        {
+          "key": "mus_home",
+          "summary": "室内。延长两个拨弦音之间的空隙，另一侧以细弱弦鸣作答。",
+          "reference": "masters.json#mus_home"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/mus_routine.wav",
+          "sha256": "c634f79a9fe17f407cd3c56d450402d810c55daea34b16213110b36166f1ad28"
+        },
+        {
+          "file": "Assets/Resources/Audio/mus_home.wav",
+          "sha256": "9342cbce6b5cdb063af4233d8050a56ba14202609c197ab5e6b1ccf605d7d99f"
+        }
+      ],
+      "署名正文": "Harpe Celtique.wav / tarane468 / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F376809",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "MUDDY AND WET FOOTSTEPS.wav",
+      "作者或上传账户": "Alex_hears_things",
+      "规格或定位": "WAV · 0:46.117 · 96 kHz · 24 bit · 双",
+      "作品或清单": "https://freesound.org/people/Alex_hears_things/sounds/376809/",
+      "下载入口": "https://cdn.freesound.org/previews/376/376809_2309965-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "sfx_wet_boot"
+      ],
+      "初审备注": "湿石、泥地、水洼脚步，96 kHz 录制后处理，优先湿石段。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:20:35.3046425Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/376809.html",
+        "sha256": "1648d79046e8b025a9f791af432b1b4e46222e95227946841aed3a6631593ab8",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/376809.mp3",
+      "原件SHA256": "5ac20ef5051c76800d3ee8cf3b2c7335a9486e515b848f5aab97c2f48abb4fe3",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "sfx_wet_boot",
+          "summary": "雨靴踏过湿地",
+          "reference": "masters.json#sfx_wet_boot"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/sfx_wet_boot.wav",
+          "sha256": "d2727b17808a9aa7cadab27f93e3af72c44d9926f527f212424c3eaef236a21b"
+        }
+      ],
+      "署名正文": "MUDDY AND WET FOOTSTEPS.wav / Alex_hears_things / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F383157",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Wooden drawer in old kitchen cabinet opening and closing",
+      "作者或上传账户": "Davor",
+      "规格或定位": "WAV · 0:05.796 · 48 kHz · 24 bit · 双",
+      "作品或清单": "https://freesound.org/people/Davor/sounds/383157/",
+      "下载入口": "https://cdn.freesound.org/previews/383/383157_7094269-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "sfx_drawer"
+      ],
+      "初审备注": "旧橱柜木抽屉，Zoom H1，检查滑动和末端限位声。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:19:57.2890910Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/383157.html",
+        "sha256": "27738854df02a0cfee701aecae1d60f546d85edc6b8f66dad06986ee219fc1bd",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/383157.mp3",
+      "原件SHA256": "d24a994dfcf2e98a0242357d8218b0cf0087239d901147684948b94adc172e2a",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "sfx_drawer",
+          "summary": "抽屉短行程",
+          "reference": "masters.json#sfx_drawer"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/sfx_drawer.wav",
+          "sha256": "cc8b77f58b726f0647f013b2761db1f8e9a784ce734531a94fca23ad42b870a8"
+        }
+      ],
+      "署名正文": "Wooden drawer in old kitchen cabinet opening and closing / Davor / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F386130",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Anvil - Lokomo 125 kg - Hammer on 6mm steel 1 time short",
+      "作者或上传账户": "ldezem",
+      "规格或定位": "WAV · 0:00.750 · 96 kHz · 24 bit · 双",
+      "作品或清单": "https://freesound.org/people/ldezem/sounds/386130/",
+      "下载入口": "https://cdn.freesound.org/previews/386/386130_1655965-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "sfx_lock_iron"
+      ],
+      "初审备注": "钢板短击实录，96 kHz，作近处主击。先核瞬态和残响。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:18:44.8046034Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/386130.html",
+        "sha256": "742abe0932753ae7eac891a914baf6aa3e02e0a7165435eefc71a1d0851a7beb",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/386130.mp3",
+      "原件SHA256": "f77fdd783ca2a37b27c44c748784ab21a2687e3ae80667d50e85a1e67cd41650",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "sfx_lock_iron",
+          "summary": "三次铁件实击，末击叠加短颤音，静段置于第二和第三击之间",
+          "reference": "masters.json#sfx_lock_iron"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/sfx_lock_iron.wav",
+          "sha256": "55e50eb5e19a065a08cb6c201acc2d8492f97eb46036dbf7b39b710a2efc1c1c"
+        }
+      ],
+      "署名正文": "Anvil - Lokomo 125 kg - Hammer on 6mm steel 1 time short / ldezem / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F410560",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Metal warehouse door opened with chains.wav",
+      "作者或上传账户": "MichelleGrobler",
+      "规格或定位": "WAV · 0:07.514 · 96 kHz · 24 bit · 双",
+      "作品或清单": "https://freesound.org/people/MichelleGrobler/sounds/410560/",
+      "下载入口": "https://cdn.freesound.org/previews/410/410560_7122722-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "sfx_gate_temp"
+      ],
+      "初审备注": "Zoom H6 录大门开启，只用链条摩擦，不沿用开门动作。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:18:59.1266134Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/410560.html",
+        "sha256": "a7bce1b8a59592edd5e54e0c0fd01bf1cb4fb7493d869388ac471b1ef042df02",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/410560.mp3",
+      "原件SHA256": "3ea5ffe19bf265fad219e6d0a30d70a1656d20a09a43f8c10650048d55f2b1eb",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "sfx_gate_temp",
+          "summary": "链条收紧后落座",
+          "reference": "masters.json#sfx_gate_temp"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/sfx_gate_temp.wav",
+          "sha256": "a3ad676cae62501daa4686200d243d8a1301de09c587341f0f755ebcc8bfc382"
+        }
+      ],
+      "署名正文": "Metal warehouse door opened with chains.wav / MichelleGrobler / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F415389",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Harp Melody 1.wav",
+      "作者或上传账户": "luckylittleraven",
+      "规格或定位": "WAV · 0:26.749 · 44.1 kHz · 16 bit · 双",
+      "作品或清单": "https://freesound.org/people/luckylittleraven/sounds/415389/",
+      "下载入口": "https://cdn.freesound.org/previews/415/415389_2112203-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "mus_home"
+      ],
+      "初审备注": "作者亲奏 Swar SanGam 的拨弦片段。按音符重编，避免地域旋律过强。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:22:08.8998128Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/415389.html",
+        "sha256": "d2c53ccb5e3617abe5e9b7289b4c4bc06f99d639183c05173803a0cc1f7eaeba",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/415389.mp3",
+      "原件SHA256": "6ec98c0166c22dd8ce8e740767f8fa1b66c7051aa3200d16c24a6a29f37732c1",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "mus_home",
+          "summary": "室内。延长两个拨弦音之间的空隙，另一侧以细弱弦鸣作答。",
+          "reference": "masters.json#mus_home"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/mus_home.wav",
+          "sha256": "9342cbce6b5cdb063af4233d8050a56ba14202609c197ab5e6b1ccf605d7d99f"
+        }
+      ],
+      "署名正文": "Harp Melody 1.wav / luckylittleraven / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F415394",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Harp Melody 9.wav",
+      "作者或上传账户": "luckylittleraven",
+      "规格或定位": "WAV · 0:27.533 · 44.1 kHz · 16 bit · 双",
+      "作品或清单": "https://freesound.org/people/luckylittleraven/sounds/415394/",
+      "下载入口": "https://cdn.freesound.org/previews/415/415394_2112203-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "mus_arrival"
+      ],
+      "初审备注": "作者亲奏的另一段 Swar SanGam。先核调性，避免整段照搬。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:22:27.2837376Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/415394.html",
+        "sha256": "827dc16e1b93f8212a6e74ae986952db54143449d0284cd17f208f1ae2704acf",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/415394.mp3",
+      "原件SHA256": "abd55bf127821cc1abcfdf280420a8e3e591e89fd6496009301625df9615450f",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "mus_arrival",
+          "summary": "来客。以门外拨弦的短句应答低弓，回到悬置的五度。",
+          "reference": "masters.json#mus_arrival"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/mus_arrival.wav",
+          "sha256": "0d81d815bc0840e23ee107aa2fd5ef363e00f4043d0464ab7ddba103e77dbf4b"
+        }
+      ],
+      "署名正文": "Harp Melody 9.wav / luckylittleraven / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F465558",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "cello drone.wav",
+      "作者或上传账户": "carrieedick",
+      "规格或定位": "WAV · 1:08.230 · 44.1 kHz · 32 bit · 双",
+      "作品或清单": "https://freesound.org/people/carrieedick/sounds/465558/",
+      "下载入口": "https://freesound.org/people/carrieedick/sounds/465558/",
+      "取得方式": "登录免费账号后从单条作品页下载原件",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "echo"
+      ],
+      "初审备注": "作者编辑过的大提琴持续音，采样来源待核，旧测试备用。",
+      "状态": "备选或旧版参考，未采用、未入包",
+      "确认人": null,
+      "确认日期": null,
+      "下载人": null,
+      "下载日期": null,
+      "下载时许可版本": null,
+      "下载时许可快照与作品页存证": null,
+      "原件相对路径": null,
+      "原件SHA256": null,
+      "第三方权利排查": null,
+      "许可复核人": null,
+      "改编与裁切记录": [],
+      "成品及SHA256": [],
+      "署名正文": null,
+      "随包署名位置": null,
+      "发行版本": null
+    },
+    {
+      "编号": "F465687",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "FOLEY_Wooden chair adjustments_1.wav",
+      "作者或上传账户": "WilliamJMeyer",
+      "规格或定位": "WAV · 0:29.333 · 48 kHz · 16 bit · 双",
+      "作品或清单": "https://freesound.org/people/WilliamJMeyer/sounds/465687/",
+      "下载入口": "https://cdn.freesound.org/previews/465/465687_8769399-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "sfx_chair_steady"
+      ],
+      "初审备注": "Zoom H4n Pro 录木椅轻动，取稳落段，避吱响。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:22:06.9025692Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/465687.html",
+        "sha256": "b4696118fd6ad8e7e136e86fa384a99dfb0cf74c25c2f7e3444873bc400eb729",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/465687.mp3",
+      "原件SHA256": "bf335a9b13d4970d4dbe85498be18cd2df1b910ad871bb07c7f669f367c164f3",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "sfx_chair_steady",
+          "summary": "稳固短触，无拉椅长鸣",
+          "reference": "masters.json#sfx_chair_steady"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/sfx_chair_steady.wav",
+          "sha256": "02f6e21489210a251d3a720de8b7444602d3f9c7c0b2e9e1ed003a27dd50afca"
+        }
+      ],
+      "署名正文": "FOLEY_Wooden chair adjustments_1.wav / WilliamJMeyer / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F468035",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "papers pen in cup ripping open envelope sliding paper back into envelope.wav",
+      "作者或上传账户": "buzzatsea",
+      "规格或定位": "WAV · 2:05.385 · 44.1 kHz · 32 bit · 单",
+      "作品或清单": "https://freesound.org/people/buzzatsea/sounds/468035/",
+      "下载入口": "https://cdn.freesound.org/previews/468/468035_3298379-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "sfx_envelope"
+      ],
+      "初审备注": "信封多动作实录，取后段纸张放回袋内，剔除笔筒和撕纸。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:21:56.5374913Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/468035.html",
+        "sha256": "009300e2d1425801eb127fc8dc481ae4e71025f901a2df098806a1d4a30788a0",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/468035.mp3",
+      "原件SHA256": "b22e5810e4726f1c44e4618563b08d6f375df03ac287dcdf5632a8abbc319426",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "sfx_envelope",
+          "summary": "纸页进入袋内，给印声留空间",
+          "reference": "masters.json#sfx_envelope"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/sfx_envelope.wav",
+          "sha256": "1986e89be91f3df35d3708f9736f4070c11c628b531b3257b73fd29dd70eab6d"
+        }
+      ],
+      "署名正文": "papers pen in cup ripping open envelope sliding paper back into envelope.wav / buzzatsea / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F478743",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Book Manipulations - Page turns, open, close",
+      "作者或上传账户": "timothyd4y",
+      "规格或定位": "WAV · 0:26.389 · 48 kHz · 24 bit · 单",
+      "作品或清单": "https://freesound.org/people/timothyd4y/sounds/478743/",
+      "下载入口": "https://cdn.freesound.org/previews/478/478743_288104-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "sfx_ledger"
+      ],
+      "初审备注": "厚书近录，取书脊、封面及少量翻页。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:20:23.3612294Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/478743.html",
+        "sha256": "3e64bf2f8b1ad2f4df7b1fe1e9691cdf94127a770cd05799ea96b7e7e270d152",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/478743.mp3",
+      "原件SHA256": "1b46781fb7629b0e788c8f9adaa1dec742636fd641f5795b72c9a9fffccd2db9",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "sfx_ledger",
+          "summary": "书封与厚页两个动作",
+          "reference": "masters.json#sfx_ledger"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/sfx_ledger.wav",
+          "sha256": "da6c41ccceaf20f4307a1037f432875f53afa0b69810b7d8a79f851230887afc"
+        }
+      ],
+      "署名正文": "Book Manipulations - Page turns, open, close / timothyd4y / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F481075",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Foley - Cotton clothes rustling - Fabric movement sound.wav",
+      "作者或上传账户": "khenshom",
+      "规格或定位": "WAV · 0:38.452 · 48 kHz · 32 bit · 双",
+      "作品或清单": "https://freesound.org/people/khenshom/sounds/481075/",
+      "下载入口": "https://cdn.freesound.org/previews/481/481075_6652872-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "sfx_cloth"
+      ],
+      "初审备注": "吊杆麦录棉布运动，取无扣件的折擦段。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:21:09.5892837Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/481075.html",
+        "sha256": "1f8ac20b5754ffcc4fda95dbd8870701416027f3469b1507958069ea4938dbfc",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/481075.mp3",
+      "原件SHA256": "9b7e5537e661d7a561fc462d9363febd8b68956ae1b252af8b672953468b66e1",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "sfx_cloth",
+          "summary": "布料折擦",
+          "reference": "masters.json#sfx_cloth"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/sfx_cloth.wav",
+          "sha256": "60d8ff1c9687e32c8559d2bd4d549013aaf2b39ca199cec33ce50336434d100b"
+        }
+      ],
+      "署名正文": "Foley - Cotton clothes rustling - Fabric movement sound.wav / khenshom / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F495644",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "mug_wood2.wav",
+      "作者或上传账户": "robbeman",
+      "规格或定位": "WAV · 0:00.192 · 44.1 kHz · 32 bit · 双",
+      "作品或清单": "https://freesound.org/people/robbeman/sounds/495644/",
+      "下载入口": "https://freesound.org/people/robbeman/sounds/495644/",
+      "取得方式": "登录免费账号后从单条作品页下载原件",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "sfx_cup"
+      ],
+      "初审备注": "杯落木面极短声，避免与界面触木混淆。",
+      "状态": "备选或旧版参考，未采用、未入包",
+      "确认人": null,
+      "确认日期": null,
+      "下载人": null,
+      "下载日期": null,
+      "下载时许可版本": null,
+      "下载时许可快照与作品页存证": null,
+      "原件相对路径": null,
+      "原件SHA256": null,
+      "第三方权利排查": null,
+      "许可复核人": null,
+      "改编与裁切记录": [],
+      "成品及SHA256": [],
+      "署名正文": null,
+      "随包署名位置": null,
+      "发行版本": null
+    },
+    {
+      "编号": "F506266",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Medieval Lute Chords",
+      "作者或上传账户": "f-r-a-g-i-l-e",
+      "规格或定位": "MP3 · 0:14.459 · 44.1 kHz · 双",
+      "作品或清单": "https://freesound.org/people/f-r-a-g-i-l-e/sounds/506266/",
+      "下载入口": "https://freesound.org/people/f-r-a-g-i-l-e/sounds/506266/",
+      "取得方式": "登录免费账号后从单条作品页下载原件",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "music"
+      ],
+      "初审备注": "短鲁特琴和弦动机，MP3，实奏方式未明。只作旧测试参考。",
+      "状态": "备选或旧版参考，未采用、未入包",
+      "确认人": null,
+      "确认日期": null,
+      "下载人": null,
+      "下载日期": null,
+      "下载时许可版本": null,
+      "下载时许可快照与作品页存证": null,
+      "原件相对路径": null,
+      "原件SHA256": null,
+      "第三方权利排查": null,
+      "许可复核人": null,
+      "改编与裁切记录": [],
+      "成品及SHA256": [],
+      "署名正文": null,
+      "随包署名位置": null,
+      "发行版本": null
+    },
+    {
+      "编号": "F521590",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Hiking Boot Footsteps on Stone",
+      "作者或上传账户": "Fission9",
+      "规格或定位": "WAV · 0:03.549 · 48 kHz · 24 bit · 单",
+      "作品或清单": "https://freesound.org/people/Fission9/sounds/521590/",
+      "下载入口": "https://cdn.freesound.org/previews/521/521590_9395330-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "sfx_run",
+        "sfx_wet_boot",
+        "amb_crowd"
+      ],
+      "初审备注": "六次石上靴步，Zoom H4n Pro，拆步后安排远近。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:23:33.5413398Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/521590.html",
+        "sha256": "c01ce5b43123048341d98acf1f76ba745e00f1188e758e06311cc3a008f35f57",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/521590.mp3",
+      "原件SHA256": "62a89ab50b329495d917a553846795f967c76391aaed5a28419781adcd41efdf",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "amb_crowd",
+          "summary": "两层人群与稀疏靴步，去除清晰语音频段",
+          "reference": "masters.json#amb_crowd"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/amb_crowd.wav",
+          "sha256": "08a909f47f4e9ef45cd05da1a51b132720a0a9e45f89cd2f5600f5bbbe9a25c8"
+        }
+      ],
+      "署名正文": "Hiking Boot Footsteps on Stone / Fission9 / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F540139",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Hitting nails with Hammer.wav",
+      "作者或上传账户": "aidansamuel",
+      "规格或定位": "WAV · 0:04.087 · 48 kHz · 24 bit · 双",
+      "作品或清单": "https://freesound.org/people/aidansamuel/sounds/540139/",
+      "下载入口": "https://cdn.freesound.org/previews/540/540139_10965608-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "amb_hammer_distant"
+      ],
+      "初审备注": "工坊钉木录音，已轻压缩。拆散原节奏，避免听成三击。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:23:38.6298989Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/540139.html",
+        "sha256": "6eb018ac1dee265750faa3afef1aaf4e16d7c13078f6df1787fd358fffc2bbf7",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/540139.mp3",
+      "原件SHA256": "cfd7aa4f269c46dd38020ea501beac4524aac0e739bba15cd72199436a453230",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "amb_hammer_distant",
+          "summary": "木料远响，隔墙短反射，单击与双击相间",
+          "reference": "masters.json#amb_hammer_distant"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/amb_hammer_distant.wav",
+          "sha256": "fb50228831f109fac5ac49525433db9080850cea180a174fe1bd37b84715f9aa"
+        }
+      ],
+      "署名正文": "Hitting nails with Hammer.wav / aidansamuel / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F550862",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "paper movement and sliding - semi-rigid paper and normal paper.wav",
+      "作者或上传账户": "DrDufus",
+      "规格或定位": "WAV · 0:34.238 · 48 kHz · 24 bit · 单",
+      "作品或清单": "https://freesound.org/people/DrDufus/sounds/550862/",
+      "下载入口": "https://cdn.freesound.org/previews/550/550862_4474247-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "sfx_paper",
+        "sfx_envelope"
+      ],
+      "初审备注": "厚薄两种纸在桌面移动，选半硬纸的短滑声。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:19:39.5356717Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/550862.html",
+        "sha256": "b7aaa5a188f0da87e18443870089e68b065eafec8a6fef8127a2dac20cb3bbef",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/550862.mp3",
+      "原件SHA256": "400fcc48029367faea633894b60e7a11f8e8e4bc2aad37d9fb116a7d5d0c85e1",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "sfx_paper",
+          "summary": "纸页平移，起音给同帧事件让位",
+          "reference": "masters.json#sfx_paper"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/sfx_paper.wav",
+          "sha256": "32c17e677efb8c5b70725e4a72b1b27a0371f3afaeb0cc28439fe3b94405b55a"
+        }
+      ],
+      "署名正文": "paper movement and sliding - semi-rigid paper and normal paper.wav / DrDufus / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F557380",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "AMB_Wind_Howling_empty Church close to window_48kHz.wav",
+      "作者或上传账户": "Tonmeister88",
+      "规格或定位": "WAV · 1:48.337 · 48 kHz · 24 bit · 双",
+      "作品或清单": "https://freesound.org/people/Tonmeister88/sounds/557380/",
+      "下载入口": "https://cdn.freesound.org/previews/557/557380_8698364-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "amb_wind",
+        "wind"
+      ],
+      "初审备注": "空教堂窗边的冬风，选无尖啸的片段，消除过长堂音。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:24:06.8737156Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/557380.html",
+        "sha256": "751e3415dd2537131d67220665a13770fbf84605957b123cb82e7c9392e49215",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/557380.mp3",
+      "原件SHA256": "8aad49440625739951134dde337cb6103d551f841b396a010280f03bcd9e2055",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "amb_wind",
+          "summary": "关窗听风，截去低频震动与高啸",
+          "reference": "masters.json#amb_wind"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/amb_wind.wav",
+          "sha256": "f1ddc9cd1cc9149351756505522d5a5fa1f3d3c06a95da31d40240853f70acdd"
+        }
+      ],
+      "署名正文": "AMB_Wind_Howling_empty Church close to window_48kHz.wav / Tonmeister88 / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F567861",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Finger - slide - wood - tap.wav",
+      "作者或上传账户": "ValentinPetiteau",
+      "规格或定位": "WAV · 0:13.065 · 48 kHz · 24 bit · 双",
+      "作品或清单": "https://freesound.org/people/ValentinPetiteau/sounds/567861/",
+      "下载入口": "https://cdn.freesound.org/previews/567/567861_10443988-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "click",
+        "sfx_wood_tags",
+        "sfx_glove",
+        "sfx_helmet",
+        "sfx_chair_steady",
+        "clue"
+      ],
+      "初审备注": "Zoom 录指腹触木带滑动，作近场支撑层。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:20:54.5897871Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/567861.html",
+        "sha256": "ce23b1b89f2ec93332a1c40198f0dc464d89b5b865c51856b650600721ed8e7b",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/567861.mp3",
+      "原件SHA256": "a344be61ba0f3c451015fb5b895d266e0300ad4b6158b2dcdc3887bb8d6fdf2d",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "sfx_glove",
+          "summary": "皮革与木面",
+          "reference": "masters.json#sfx_glove"
+        },
+        {
+          "key": "sfx_helmet",
+          "summary": "空腔钝放与木面",
+          "reference": "masters.json#sfx_helmet"
+        },
+        {
+          "key": "sfx_chair_steady",
+          "summary": "稳固短触，无拉椅长鸣",
+          "reference": "masters.json#sfx_chair_steady"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/sfx_glove.wav",
+          "sha256": "db813efdf47947382981b27c5f5378ebd835a8c916508130bd9a6a5eccb57956"
+        },
+        {
+          "file": "Assets/Resources/Audio/sfx_helmet.wav",
+          "sha256": "909e32d088bf9e18a914f89f36fecba674270dfa11e675afccf432cd887c5cea"
+        },
+        {
+          "file": "Assets/Resources/Audio/sfx_chair_steady.wav",
+          "sha256": "02f6e21489210a251d3a720de8b7444602d3f9c7c0b2e9e1ed003a27dd50afca"
+        }
+      ],
+      "署名正文": "Finger - slide - wood - tap.wav / ValentinPetiteau / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F574101",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Keys jingle lock old foley 190309.flac",
+      "作者或上传账户": "TRP",
+      "规格或定位": "FLAC · 0:31.821 · 48 kHz · 24 bit · 双",
+      "作品或清单": "https://freesound.org/people/TRP/sounds/574101/",
+      "下载入口": "https://cdn.freesound.org/previews/574/574101_97550-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "sfx_key",
+        "sfx_key_far"
+      ],
+      "初审备注": "Sony M10 录一串旧钥匙，近远各取一段。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:20:47.6679653Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/574101.html",
+        "sha256": "7eff2dffabbb24cf72ea1c917ef21cee49ac9428009cbe43a0c05f4c6680370d",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/574101.mp3",
+      "原件SHA256": "793e9bcf4dfe082b5163ea01696a35bb7734dc1c3e30de098a7f38c7b85b2e8d",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "sfx_key",
+          "summary": "旧钥匙近景",
+          "reference": "masters.json#sfx_key"
+        },
+        {
+          "key": "sfx_key_far",
+          "summary": "另取同串钥匙，减少直达高频",
+          "reference": "masters.json#sfx_key_far"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/sfx_key.wav",
+          "sha256": "64e9d7fbf1b2bc3c4455cc82b428801a8327c62f536dbf667a79aea584630f90"
+        },
+        {
+          "file": "Assets/Resources/Audio/sfx_key_far.wav",
+          "sha256": "c64ffe704122c574ec0811466a716a97d72c49659dc9e19e51b54eaf32bc581d"
+        }
+      ],
+      "署名正文": "Keys jingle lock old foley 190309.flac / TRP / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F585641",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Whistling Wind in Window 3 RX.wav",
+      "作者或上传账户": "greysound",
+      "规格或定位": "WAV · 9:10.361 · 48 kHz · 24 bit · 双",
+      "作品或清单": "https://freesound.org/people/greysound/sounds/585641/",
+      "下载入口": "https://freesound.org/people/greysound/sounds/585641/",
+      "取得方式": "登录免费账号后从单条作品页下载原件",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "amb_wind",
+        "wind"
+      ],
+      "初审备注": "Zoom H1n 录窗缝风，作者清理过碰撞，筛低哨音段。",
+      "状态": "备选或旧版参考，未采用、未入包",
+      "确认人": null,
+      "确认日期": null,
+      "下载人": null,
+      "下载日期": null,
+      "下载时许可版本": null,
+      "下载时许可快照与作品页存证": null,
+      "原件相对路径": null,
+      "原件SHA256": null,
+      "第三方权利排查": null,
+      "许可复核人": null,
+      "改编与裁切记录": [],
+      "成品及SHA256": [],
+      "署名正文": null,
+      "随包署名位置": null,
+      "发行版本": null
+    },
+    {
+      "编号": "F634135",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Thump Putting Metal Bowl on Soft Surface",
+      "作者或上传账户": "Erbsland-Music",
+      "规格或定位": "WAV · 0:10.883 · 96 kHz · 24 bit · 双",
+      "作品或清单": "https://freesound.org/people/Erbsland-Music/sounds/634135/",
+      "下载入口": "https://cdn.freesound.org/previews/634/634135_522747-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "sfx_helmet"
+      ],
+      "初审备注": "Zoom H6 录钝放金属器皿，用作空腔拟音，不能听成餐具。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:20:58.6929013Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/634135.html",
+        "sha256": "a522521952b63f90230d88fb8834b0cfe9bba327720067e2a750dfed3e38566f",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/634135.mp3",
+      "原件SHA256": "79cd89fb351c43a9087e14759b7a60426b55c4a31e1eab3123d574b0de2f299f",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "sfx_helmet",
+          "summary": "空腔钝放与木面",
+          "reference": "masters.json#sfx_helmet"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/sfx_helmet.wav",
+          "sha256": "909e32d088bf9e18a914f89f36fecba674270dfa11e675afccf432cd887c5cea"
+        }
+      ],
+      "署名正文": "Thump Putting Metal Bowl on Soft Surface / Erbsland-Music / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F648960",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Handheld Bell",
+      "作者或上传账户": "IENBA",
+      "规格或定位": "WAV · 0:01.517 · 48 kHz · 24 bit · 双",
+      "作品或清单": "https://freesound.org/people/IENBA/sounds/648960/",
+      "下载入口": "https://cdn.freesound.org/previews/648/648960_9616576-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "sfx_bell_short"
+      ],
+      "初审备注": "金属手铃实录后升调，注意学生工作坊作者信息及音高。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:19:23.8193167Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/648960.html",
+        "sha256": "fb9f036ce953bec4b79b5ad69756becc10b1b5b8506135475c55e6d53484bbe0",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/648960.mp3",
+      "原件SHA256": "0fbb19c6a34c4ab135b277a441d355e75de9ec67cba3dc00f57b88c765a05245",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "sfx_bell_short",
+          "summary": "钟体移低，给第一步留空",
+          "reference": "masters.json#sfx_bell_short"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/sfx_bell_short.wav",
+          "sha256": "06c7775af24edd7d7833730b92fddf82b97399dd4b7ba814185e1a0c2c9468d6"
+        }
+      ],
+      "署名正文": "Handheld Bell / IENBA / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F677152",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Chair Creak.wav",
+      "作者或上传账户": "Specttrix",
+      "规格或定位": "WAV · 0:14.037 · 48 kHz · 32 bit · 双",
+      "作品或清单": "https://freesound.org/people/Specttrix/sounds/677152/",
+      "下载入口": "https://freesound.org/people/Specttrix/sounds/677152/",
+      "取得方式": "登录免费账号后从单条作品页下载原件",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "sfx_chair"
+      ],
+      "初审备注": "木椅吱响，限拉动摩擦的细小纹理。",
+      "状态": "备选或旧版参考，未采用、未入包",
+      "确认人": null,
+      "确认日期": null,
+      "下载人": null,
+      "下载日期": null,
+      "下载时许可版本": null,
+      "下载时许可快照与作品页存证": null,
+      "原件相对路径": null,
+      "原件SHA256": null,
+      "第三方权利排查": null,
+      "许可复核人": null,
+      "改编与裁切记录": [],
+      "成品及SHA256": [],
+      "署名正文": null,
+      "随包署名位置": null,
+      "发行版本": null
+    },
+    {
+      "编号": "F704770",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Leather Gloves Clench Fist",
+      "作者或上传账户": "Err0rC0de",
+      "规格或定位": "WAV · 0:01.484 · 44.1 kHz · 16 bit · 单",
+      "作品或清单": "https://freesound.org/people/Err0rC0de/sounds/704770/",
+      "下载入口": "https://cdn.freesound.org/previews/704/704770_6012783-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "sfx_glove"
+      ],
+      "初审备注": "皮手套握拳，取材料摩擦，排除过紧弹声。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:20:49.6158145Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/704770.html",
+        "sha256": "c289d91b6598a48ab37e6de0ec3598acdd1dfb231bbb2f5ba46ded0d897454ad",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/704770.mp3",
+      "原件SHA256": "7517e1fb0e664665208eb082c696b9531459a096f98ae47680c28e6e57c69820",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "sfx_glove",
+          "summary": "皮革与木面",
+          "reference": "masters.json#sfx_glove"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/sfx_glove.wav",
+          "sha256": "db813efdf47947382981b27c5f5378ebd835a8c916508130bd9a6a5eccb57956"
+        }
+      ],
+      "署名正文": "Leather Gloves Clench Fist / Err0rC0de / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F722897",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Lyre harp single note",
+      "作者或上传账户": "Biggertigger2006",
+      "规格或定位": "WAV · 0:00.512 · 48 kHz · 32 bit · 双",
+      "作品或清单": "https://freesound.org/people/Biggertigger2006/sounds/722897/",
+      "下载入口": "https://freesound.org/people/Biggertigger2006/sounds/722897/",
+      "取得方式": "登录免费账号后从单条作品页下载原件",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "clue"
+      ],
+      "初审备注": "里拉琴单音，录制方式待核。验余响，排除提示器音色。",
+      "状态": "备选或旧版参考，未采用、未入包",
+      "确认人": null,
+      "确认日期": null,
+      "下载人": null,
+      "下载日期": null,
+      "下载时许可版本": null,
+      "下载时许可快照与作品页存证": null,
+      "原件相对路径": null,
+      "原件SHA256": null,
+      "第三方权利排查": null,
+      "许可复核人": null,
+      "改编与裁切记录": [],
+      "成品及SHA256": [],
+      "署名正文": null,
+      "随包署名位置": null,
+      "发行版本": null
+    },
+    {
+      "编号": "F744447",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Soft Room Tone",
+      "作者或上传账户": "callmethefoo",
+      "规格或定位": "WAV · 1:37.239 · 48 kHz · 32 bit · 双",
+      "作品或清单": "https://freesound.org/people/callmethefoo/sounds/744447/",
+      "下载入口": "https://cdn.freesound.org/previews/744/744447_14793871-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "amb_room",
+        "amb_crowd_fade",
+        "amb_room_after_crowd",
+        "amb_hammer_distant"
+      ],
+      "初审备注": "木屋内 Zoom H5 立体声静场，查低频嗡声和接缝。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:22:36.8694465Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/744447.html",
+        "sha256": "f50433cbb33141b4683f3fa7d6ed5341017d9e511e9dadd9692ac7cc2a3f9b5a",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/744447.mp3",
+      "原件SHA256": "0c0e38e634bae6e954c2cc451d331800cfb0b3c97cef5276d596f3e2aca9e1ec",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "amb_room",
+          "summary": "木屋气息，五秒等功率交叠",
+          "reference": "masters.json#amb_room"
+        },
+        {
+          "key": "amb_crowd_fade",
+          "summary": "稳定循环的远处残声，保留房间底噪",
+          "reference": "masters.json#amb_crowd_fade"
+        },
+        {
+          "key": "amb_room_after_crowd",
+          "summary": "稳定循环的远处残声，保留房间底噪",
+          "reference": "masters.json#amb_room_after_crowd"
+        },
+        {
+          "key": "amb_hammer_distant",
+          "summary": "木料远响，隔墙短反射，单击与双击相间",
+          "reference": "masters.json#amb_hammer_distant"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/amb_room.wav",
+          "sha256": "0b7872e100ae855ea4668981ec884a0832b660e26279be7876a390b4ca6618a1"
+        },
+        {
+          "file": "Assets/Resources/Audio/amb_crowd_fade.wav",
+          "sha256": "f3776eb00d4662492f6f31c0d851340dfc371d00b57fdb118eace82e5c84d5db"
+        },
+        {
+          "file": "Assets/Resources/Audio/amb_room_after_crowd.wav",
+          "sha256": "c419ac29a41c70a37608ff093275d4ba8175a0656467bc9cba7d94013e9608ac"
+        },
+        {
+          "file": "Assets/Resources/Audio/amb_hammer_distant.wav",
+          "sha256": "fb50228831f109fac5ac49525433db9080850cea180a174fe1bd37b84715f9aa"
+        }
+      ],
+      "署名正文": "Soft Room Tone / callmethefoo / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F749880",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Page turned",
+      "作者或上传账户": "Beussa",
+      "规格或定位": "WAV · 0:00.678 · 44.1 kHz · 32 bit · 双",
+      "作品或清单": "https://freesound.org/people/Beussa/sounds/749880/",
+      "下载入口": "https://cdn.freesound.org/previews/749/749880_6525386-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "page"
+      ],
+      "初审备注": "录纸页翻动制作，选无双击的一次折落。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:19:45.3230473Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/749880.html",
+        "sha256": "6af6e8eb14695807cb9dd91151e21953aa055d03529708b9c7dad3310cf512ce",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/749880.mp3",
+      "原件SHA256": "4b38b5c58abb206d5b86b9d5b6a3acde8eea90c288ef194b4a67503fe659b4a9",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "page",
+          "summary": "单页翻落",
+          "reference": "masters.json#page"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/page.wav",
+          "sha256": "b8f62f1a568aac8b7cdd8b1c51b1c718895dca5dd2abd14574d9fc65c66c32cf"
+        }
+      ],
+      "署名正文": "Page turned / Beussa / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F759526",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Wax seal",
+      "作者或上传账户": "Cerise_Virtuelle",
+      "规格或定位": "WAV · 0:01.311 · 48 kHz · 16 bit · 单",
+      "作品或清单": "https://freesound.org/people/Cerise_Virtuelle/sounds/759526/",
+      "下载入口": "https://cdn.freesound.org/previews/759/759526_16331384-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "sfx_wax",
+        "sfx_stamp"
+      ],
+      "初审备注": "金属冲头压黏土模拟蜡封，非真实碎蜡。取揭起质感。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:19:28.7518961Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/759526.html",
+        "sha256": "08fd4531a56b77de56274f90959fe1308f261a6ac11d43dfbf81a1b4b7ad346e",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/759526.mp3",
+      "原件SHA256": "14430f5a6c31df7576f84d1117bab57bd4b047cf164601c94770949f81e3c3b3",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "sfx_wax",
+          "summary": "碎裂和印面脱离的复合拟音",
+          "reference": "masters.json#sfx_wax"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/sfx_wax.wav",
+          "sha256": "748f19feca7e43bb3842f897c6a76970cc97da71aeeaafd2ec557138f8316a74"
+        }
+      ],
+      "署名正文": "Wax seal / Cerise_Virtuelle / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F766658",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "murmuring",
+      "作者或上传账户": "blaastaal",
+      "规格或定位": "WAV · 2:34.129 · 44.1 kHz · 16 bit · 双",
+      "作品或清单": "https://freesound.org/people/blaastaal/sounds/766658/",
+      "下载入口": "https://cdn.freesound.org/previews/766/766658_3324065-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "amb_crowd",
+        "amb_crowd_fade",
+        "amb_room_after_crowd"
+      ],
+      "初审备注": "作者标为低声人群，设备未述。逐段排除可辨语言、第三方音乐和广播。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:23:31.1394671Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/766658.html",
+        "sha256": "486cc4e6382aa421a3a90e9a0594e17ac2f1714f1362a461b9f9d1f2faeded4a",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/766658.mp3",
+      "原件SHA256": "1cae8b4eb2a96479e0ff448dc899bfc204ef3f7aa4aef66e051649c2b5cd411c",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "amb_crowd",
+          "summary": "两层人群与稀疏靴步，去除清晰语音频段",
+          "reference": "masters.json#amb_crowd"
+        },
+        {
+          "key": "amb_crowd_fade",
+          "summary": "稳定循环的远处残声，保留房间底噪",
+          "reference": "masters.json#amb_crowd_fade"
+        },
+        {
+          "key": "amb_room_after_crowd",
+          "summary": "稳定循环的远处残声，保留房间底噪",
+          "reference": "masters.json#amb_room_after_crowd"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/amb_crowd.wav",
+          "sha256": "08a909f47f4e9ef45cd05da1a51b132720a0a9e45f89cd2f5600f5bbbe9a25c8"
+        },
+        {
+          "file": "Assets/Resources/Audio/amb_crowd_fade.wav",
+          "sha256": "f3776eb00d4662492f6f31c0d851340dfc371d00b57fdb118eace82e5c84d5db"
+        },
+        {
+          "file": "Assets/Resources/Audio/amb_room_after_crowd.wav",
+          "sha256": "c419ac29a41c70a37608ff093275d4ba8175a0656467bc9cba7d94013e9608ac"
+        }
+      ],
+      "署名正文": "murmuring / blaastaal / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F784152",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Metal Plate Hit 1",
+      "作者或上传账户": "loganzsound",
+      "规格或定位": "WAV · 0:01.065 · 96 kHz · 24 bit · 单",
+      "作品或清单": "https://freesound.org/people/loganzsound/sounds/784152/",
+      "下载入口": "https://freesound.org/people/loganzsound/sounds/784152/",
+      "取得方式": "登录免费账号后从单条作品页下载原件",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "sfx_lock_iron",
+        "sfx_helmet"
+      ],
+      "初审备注": "厚金属板单击，用于第三击质感对照，不增加第四击。",
+      "状态": "备选或旧版参考，未采用、未入包",
+      "确认人": null,
+      "确认日期": null,
+      "下载人": null,
+      "下载日期": null,
+      "下载时许可版本": null,
+      "下载时许可快照与作品页存证": null,
+      "原件相对路径": null,
+      "原件SHA256": null,
+      "第三方权利排查": null,
+      "许可复核人": null,
+      "改编与裁切记录": [],
+      "成品及SHA256": [],
+      "署名正文": null,
+      "随包署名位置": null,
+      "发行版本": null
+    },
+    {
+      "编号": "F784217",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Chair Scoots (on wood floor)",
+      "作者或上传账户": "OverlookHotelRecords",
+      "规格或定位": "WAV · 0:45.887 · 48 kHz · 24 bit · 双",
+      "作品或清单": "https://freesound.org/people/OverlookHotelRecords/sounds/784217/",
+      "下载入口": "https://cdn.freesound.org/previews/784/784217_4709749-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "sfx_chair"
+      ],
+      "初审备注": "Zoom H6 录木椅擦木地板，筛一次短拖。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:20:14.2782490Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/784217.html",
+        "sha256": "fa38278bd1efe9c5785bf6e14ab1a577d5d8c6900fb2d373d97936d1f43a65c7",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/784217.mp3",
+      "原件SHA256": "58533b44ee208cc9a7d376f775fb89f61c8fd73540b1a20e8b8f7ef50fbea95b",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "sfx_chair",
+          "summary": "木椅脚短拖",
+          "reference": "masters.json#sfx_chair"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/sfx_chair.wav",
+          "sha256": "ece508187a00632dc70aee49b2ddfdd222fdccd7bfe183ab08a3aea99ba65106"
+        }
+      ],
+      "署名正文": "Chair Scoots (on wood floor) / OverlookHotelRecords / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F831981",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Fingers Hitting the Wood Table Top #003",
+      "作者或上传账户": "bassimat",
+      "规格或定位": "WAV · 0:08.307 · 48 kHz · 32 bit · 单",
+      "作品或清单": "https://freesound.org/people/bassimat/sounds/831981/",
+      "下载入口": "https://cdn.freesound.org/previews/831/831981_15636277-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "click"
+      ],
+      "初审备注": "木桌指叩，Tascam X6，选最轻单击。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:19:43.3028191Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/831981.html",
+        "sha256": "6d738e2ae1ca24afea83e6a99edcb74cd254caf906f603ce31811b8fc53425c2",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/831981.mp3",
+      "原件SHA256": "d45bc0c455223f021239ad9d738cf3f95eaf7f5247fd8eb531567a4e7e6db254",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "click",
+          "summary": "指尖短触",
+          "reference": "masters.json#click"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/click.wav",
+          "sha256": "b73adba8277cdb9955cb75df5f2a206eef76e6e7a400ed62f87395233cf08fa7"
+        }
+      ],
+      "署名正文": "Fingers Hitting the Wood Table Top #003 / bassimat / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F834339",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Outdoors Walla",
+      "作者或上传账户": "IENBA",
+      "规格或定位": "WAV · 0:40.000 · 44.1 kHz · 16 bit · 双",
+      "作品或清单": "https://freesound.org/people/IENBA/sounds/834339/",
+      "下载入口": "https://freesound.org/people/IENBA/sounds/834339/",
+      "取得方式": "登录免费账号后从单条作品页下载原件",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "amb_room_after_crowd"
+      ],
+      "初审备注": "户外西语人群，有笑声，限无词远景，勿固定周期重复笑声。",
+      "状态": "备选或旧版参考，未采用、未入包",
+      "确认人": null,
+      "确认日期": null,
+      "下载人": null,
+      "下载日期": null,
+      "下载时许可版本": null,
+      "下载时许可快照与作品页存证": null,
+      "原件相对路径": null,
+      "原件SHA256": null,
+      "第三方权利排查": null,
+      "许可复核人": null,
+      "改编与裁切记录": [],
+      "成品及SHA256": [],
+      "署名正文": null,
+      "随包署名位置": null,
+      "发行版本": null
+    },
+    {
+      "编号": "F839346",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Mug On Table: Setting Down and Picking Up",
+      "作者或上传账户": "haus.the.child",
+      "规格或定位": "WAV · 0:19.365 · 44.1 kHz · 16 bit · 单",
+      "作品或清单": "https://freesound.org/people/haus.the.child/sounds/839346/",
+      "下载入口": "https://cdn.freesound.org/previews/839/839346_16563371-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "sfx_cup"
+      ],
+      "初审备注": "作者录陶杯与木桌，截放下而非拿起。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:19:52.2556870Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/839346.html",
+        "sha256": "356084919aefa7ed8259fcda89bc899fdd407bff464265e31d41f16c5f816b61",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/839346.mp3",
+      "原件SHA256": "79b146a10c1138860b31850456fd0e12cc2b608c5e6c8f3d7fa79fd1d04f35b7",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "sfx_cup",
+          "summary": "杯底接木",
+          "reference": "masters.json#sfx_cup"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/sfx_cup.wav",
+          "sha256": "193766852a829e8588c6a3160c3c00a34843f554dd050fdd544a8cef9e308424"
+        }
+      ],
+      "署名正文": "Mug On Table: Setting Down and Picking Up / haus.the.child / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F845591",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Stereo Interior Rain on Window (loopable)",
+      "作者或上传账户": "AderuMoro",
+      "规格或定位": "WAV · 4:46.677 · 48 kHz · 24 bit · 双",
+      "作品或清单": "https://freesound.org/people/AderuMoro/sounds/845591/",
+      "下载入口": "https://cdn.freesound.org/previews/845/845591_1118942-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "amb_rain"
+      ],
+      "初审备注": "室内双麦录窗雨，含檐槽声。作者标循环，仍要复听拼接。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:25:34.0072838Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/845591.html",
+        "sha256": "0b54ad0346e51cf1e4fd2af5dd3f809c5a0e1b8297623345cec501d8c10f6308",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/845591.mp3",
+      "原件SHA256": "e709dafda03eab8970772bc3388ffb499e215ce604f6c345f0ca03e74f01c26e",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "amb_rain",
+          "summary": "檐雨，七秒衔接，刻意不加雷声",
+          "reference": "masters.json#amb_rain"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/amb_rain.wav",
+          "sha256": "eb52ffe422f53a41ddafb341487daa423366771889ec2fe075c480bd66f1bd95"
+        }
+      ],
+      "署名正文": "Stereo Interior Rain on Window (loopable) / AderuMoro / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F857862",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "wood plank impact ground hits forest bouncing",
+      "作者或上传账户": "unfa",
+      "规格或定位": "FLAC · 0:22.382 · 48 kHz · 24 bit · 单",
+      "作品或清单": "https://freesound.org/people/unfa/sounds/857862/",
+      "下载入口": "https://cdn.freesound.org/previews/857/857862_1038806-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "sfx_distant_impact"
+      ],
+      "初审备注": "实录木板多次落地，FLAC 单声道，选不同力度两次。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:19:09.4616019Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/857862.html",
+        "sha256": "cf721b1ab5075fa47adb619a4e3c929ea248de0b25491adaefc963f8659fcc1d",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/857862.mp3",
+      "原件SHA256": "82da24e72f69421a5795f2cb1e545acf270cab6e18bb8e1811ef379bd8c29d23",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "sfx_distant_impact",
+          "summary": "木梁落地两次，第二次弱约三分贝",
+          "reference": "masters.json#sfx_distant_impact"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/sfx_distant_impact.wav",
+          "sha256": "2602a45ef94f8ed1e879f6b9899892c602745d41d696386431a39b0f6e9a3965"
+        }
+      ],
+      "署名正文": "wood plank impact ground hits forest bouncing / unfa / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "F867051",
+      "平台": "Freesound",
+      "原始标题或包内文件名": "Medium Crowd Walla",
+      "作者或上传账户": "IENBA",
+      "规格或定位": "WAV · 0:21.032 · 48 kHz · 24 bit · 双",
+      "作品或清单": "https://freesound.org/people/IENBA/sounds/867051/",
+      "下载入口": "https://cdn.freesound.org/previews/867/867051_9616576-hq.mp3",
+      "取得方式": "作品页公开的高质量 MP3。页面所列无损原件需账户登录。",
+      "许可": "CC0 1.0",
+      "许可页": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "许可摘要": "可免费商用、改编与再分发。无强制署名，建议留作者记录。",
+      "限制": "核实上传者权利及声音中的第三方音乐、可识别人声。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Freesound 作品页标示 Creative Commons 0 和商用许可",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "amb_crowd"
+      ],
+      "初审备注": "Zoom H4n 的西语人群，限不可辨词句的远景，排除可识别个体。",
+      "状态": "已取用并收录成品",
+      "确认人": "项目方",
+      "确认日期": "2026-12-16",
+      "下载人": "Codex",
+      "下载日期": "2026-12-17T01:22:44.5672385Z",
+      "下载时许可版本": "CC0 1.0",
+      "下载时许可快照与作品页存证": {
+        "page": "Source/867051.html",
+        "sha256": "39928e52c72d8d058d5d75b769befe92d0f46ab9c78faa08ab7e761cc4846053",
+        "license": "Source/cc0.html"
+      },
+      "原件相对路径": "Source/867051.mp3",
+      "原件SHA256": "371718412fe1430d643168b109e5d65e13b73bac96df1c455367f225c8f6d82c",
+      "第三方权利排查": "作品页许可已核对。对实际剪用的成品做过抽听，未独立核实作者的完整权利链。",
+      "许可复核人": "Codex · 页面标记复核",
+      "改编与裁切记录": [
+        {
+          "key": "amb_crowd",
+          "summary": "两层人群与稀疏靴步，去除清晰语音频段",
+          "reference": "masters.json#amb_crowd"
+        }
+      ],
+      "成品及SHA256": [
+        {
+          "file": "Assets/Resources/Audio/amb_crowd.wav",
+          "sha256": "08a909f47f4e9ef45cd05da1a51b132720a0a9e45f89cd2f5600f5bbbe9a25c8"
+        }
+      ],
+      "署名正文": "Medium Crowd Walla / IENBA / CC0 1.0",
+      "随包署名位置": "THIRD-PARTY-AUDIO.txt",
+      "发行版本": "V0.6.1"
+    },
+    {
+      "编号": "KM1",
+      "平台": "Incompetech",
+      "原始标题或包内文件名": "Teller of the Tales",
+      "作者或上传账户": "Kevin MacLeod (incompetech.com)",
+      "规格或定位": "MP3 · 3:32 · USUAN1400020",
+      "作品或清单": "https://incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1400020",
+      "下载入口": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Teller%20of%20the%20Tales.mp3",
+      "取得方式": "作品页试听或打开官方 MP3 地址",
+      "许可": "CC BY 4.0",
+      "许可页": "https://creativecommons.org/licenses/by/4.0/",
+      "许可摘要": "可免费商用与改编，必须署名、链接许可并标明改动。",
+      "限制": "保留所列作者、标题、来源和声明等信息，不暗示背书，不增加限制其许可权利的条款或技术措施。",
+      "需署名": true,
+      "核查日": "2026-12-16",
+      "初审依据": "官网曲目 ISRC 与署名信息、免费许可页、MP3 HEAD 200",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "mus_routine"
+      ],
+      "初审备注": "鲁特琴与吉他二重奏，试作日常主题。核旋律抢读和回环。",
+      "状态": "备选或旧版参考，未采用、未入包",
+      "确认人": null,
+      "确认日期": null,
+      "下载人": null,
+      "下载日期": null,
+      "下载时许可版本": null,
+      "下载时许可快照与作品页存证": null,
+      "原件相对路径": null,
+      "原件SHA256": null,
+      "第三方权利排查": null,
+      "许可复核人": null,
+      "改编与裁切记录": [],
+      "成品及SHA256": [],
+      "署名正文": null,
+      "随包署名位置": null,
+      "发行版本": null
+    },
+    {
+      "编号": "KM2",
+      "平台": "Incompetech",
+      "原始标题或包内文件名": "Errigal",
+      "作者或上传账户": "Kevin MacLeod (incompetech.com)",
+      "规格或定位": "MP3 · 2:14 · USUAN1100239",
+      "作品或清单": "https://incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1100239",
+      "下载入口": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Errigal.mp3",
+      "取得方式": "作品页试听或打开官方 MP3 地址",
+      "许可": "CC BY 4.0",
+      "许可页": "https://creativecommons.org/licenses/by/4.0/",
+      "许可摘要": "可免费商用与改编，必须署名、链接许可并标明改动。",
+      "限制": "保留所列作者、标题、来源和声明等信息，不暗示背书，不增加限制其许可权利的条款或技术措施。",
+      "需署名": true,
+      "核查日": "2026-12-16",
+      "初审依据": "官网曲目 ISRC 与署名信息、免费许可页、MP3 HEAD 200",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "mus_arrival"
+      ],
+      "初审备注": "击弦琴与持续低音，选轻柔段，避强主旋律。",
+      "状态": "备选或旧版参考，未采用、未入包",
+      "确认人": null,
+      "确认日期": null,
+      "下载人": null,
+      "下载日期": null,
+      "下载时许可版本": null,
+      "下载时许可快照与作品页存证": null,
+      "原件相对路径": null,
+      "原件SHA256": null,
+      "第三方权利排查": null,
+      "许可复核人": null,
+      "改编与裁切记录": [],
+      "成品及SHA256": [],
+      "署名正文": null,
+      "随包署名位置": null,
+      "发行版本": null
+    },
+    {
+      "编号": "KM3",
+      "平台": "Incompetech",
+      "原始标题或包内文件名": "Angevin",
+      "作者或上传账户": "Kevin MacLeod (incompetech.com)",
+      "规格或定位": "MP3 · 4:40 · USUAN1200110",
+      "作品或清单": "https://incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1200110",
+      "下载入口": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Angevin.mp3",
+      "取得方式": "作品页试听或打开官方 MP3 地址",
+      "许可": "CC BY 4.0",
+      "许可页": "https://creativecommons.org/licenses/by/4.0/",
+      "许可摘要": "可免费商用与改编，必须署名、链接许可并标明改动。",
+      "限制": "保留所列作者、标题、来源和声明等信息，不暗示背书，不增加限制其许可权利的条款或技术措施。",
+      "需署名": true,
+      "核查日": "2026-12-16",
+      "初审依据": "官网曲目 ISRC 与署名信息、免费许可页、MP3 HEAD 200",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "mus_home"
+      ],
+      "初审备注": "慢速复兴风格，含合唱与打击。只考虑轻薄段，过于庄重则弃。",
+      "状态": "备选或旧版参考，未采用、未入包",
+      "确认人": null,
+      "确认日期": null,
+      "下载人": null,
+      "下载日期": null,
+      "下载时许可版本": null,
+      "下载时许可快照与作品页存证": null,
+      "原件相对路径": null,
+      "原件SHA256": null,
+      "第三方权利排查": null,
+      "许可复核人": null,
+      "改编与裁切记录": [],
+      "成品及SHA256": [],
+      "署名正文": null,
+      "随包署名位置": null,
+      "发行版本": null
+    },
+    {
+      "编号": "KM4",
+      "平台": "Incompetech",
+      "原始标题或包内文件名": "Lost Time",
+      "作者或上传账户": "Kevin MacLeod (incompetech.com)",
+      "规格或定位": "MP3 · 3:47 · USUAN1500032",
+      "作品或清单": "https://incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1500032",
+      "下载入口": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Lost%20Time.mp3",
+      "取得方式": "作品页试听或打开官方 MP3 地址",
+      "许可": "CC BY 4.0",
+      "许可页": "https://creativecommons.org/licenses/by/4.0/",
+      "许可摘要": "可免费商用与改编，必须署名、链接许可并标明改动。",
+      "限制": "保留所列作者、标题、来源和声明等信息，不暗示背书，不增加限制其许可权利的条款或技术措施。",
+      "需署名": true,
+      "核查日": "2026-12-16",
+      "初审依据": "官网曲目 ISRC 与署名信息、免费许可页、MP3 HEAD 200",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "mus_after"
+      ],
+      "初审备注": "低弦乐，筛平静段，避免替结局宣判悲喜。",
+      "状态": "备选或旧版参考，未采用、未入包",
+      "确认人": null,
+      "确认日期": null,
+      "下载人": null,
+      "下载日期": null,
+      "下载时许可版本": null,
+      "下载时许可快照与作品页存证": null,
+      "原件相对路径": null,
+      "原件SHA256": null,
+      "第三方权利排查": null,
+      "许可复核人": null,
+      "改编与裁切记录": [],
+      "成品及SHA256": [],
+      "署名正文": null,
+      "随包署名位置": null,
+      "发行版本": null
+    },
+    {
+      "编号": "KM5",
+      "平台": "Incompetech",
+      "原始标题或包内文件名": "Pippin the Hunchback",
+      "作者或上传账户": "Kevin MacLeod (incompetech.com)",
+      "规格或定位": "MP3 · 3:13 · USUAN1400005",
+      "作品或清单": "https://incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1400005",
+      "下载入口": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Pippin%20the%20Hunchback.mp3",
+      "取得方式": "作品页试听或打开官方 MP3 地址",
+      "许可": "CC BY 4.0",
+      "许可页": "https://creativecommons.org/licenses/by/4.0/",
+      "许可摘要": "可免费商用与改编，必须署名、链接许可并标明改动。",
+      "限制": "保留所列作者、标题、来源和声明等信息，不暗示背书，不增加限制其许可权利的条款或技术措施。",
+      "需署名": true,
+      "核查日": "2026-12-16",
+      "初审依据": "官网曲目 ISRC 与署名信息、免费许可页、MP3 HEAD 200",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "music"
+      ],
+      "初审备注": "作者标注可循环，节奏较快，只供旧主题比选。",
+      "状态": "备选或旧版参考，未采用、未入包",
+      "确认人": null,
+      "确认日期": null,
+      "下载人": null,
+      "下载日期": null,
+      "下载时许可版本": null,
+      "下载时许可快照与作品页存证": null,
+      "原件相对路径": null,
+      "原件SHA256": null,
+      "第三方权利排查": null,
+      "许可复核人": null,
+      "改编与裁切记录": [],
+      "成品及SHA256": [],
+      "署名正文": null,
+      "随包署名位置": null,
+      "发行版本": null
+    },
+    {
+      "编号": "KM6",
+      "平台": "Incompetech",
+      "原始标题或包内文件名": "Celtic Impulse",
+      "作者或上传账户": "Kevin MacLeod (incompetech.com)",
+      "规格或定位": "MP3 · 2:38 · USUAN1100297",
+      "作品或清单": "https://www.incompetech.com/music/royalty-free/index.html?isrc=USUAN1100297",
+      "下载入口": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Celtic%20Impulse.mp3",
+      "取得方式": "作品页试听或打开官方 MP3 地址",
+      "许可": "CC BY 4.0",
+      "许可页": "https://creativecommons.org/licenses/by/4.0/",
+      "许可摘要": "可免费商用与改编，必须署名、链接许可并标明改动。",
+      "限制": "保留所列作者、标题、来源和声明等信息，不暗示背书，不增加限制其许可权利的条款或技术措施。",
+      "需署名": true,
+      "核查日": "2026-12-16",
+      "初审依据": "官网曲目 ISRC 与署名信息、免费许可页、MP3 HEAD 200",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "echo"
+      ],
+      "初审备注": "D 多利亚调式，适于旧测试换色，注意节奏密度。",
+      "状态": "备选或旧版参考，未采用、未入包",
+      "确认人": null,
+      "确认日期": null,
+      "下载人": null,
+      "下载日期": null,
+      "下载时许可版本": null,
+      "下载时许可快照与作品页存证": null,
+      "原件相对路径": null,
+      "原件SHA256": null,
+      "第三方权利排查": null,
+      "许可复核人": null,
+      "改编与裁切记录": [],
+      "成品及SHA256": [],
+      "署名正文": null,
+      "随包署名位置": null,
+      "发行版本": null
+    },
+    {
+      "编号": "PX1",
+      "平台": "Pixabay",
+      "原始标题或包内文件名": "Page Flip",
+      "作者或上传账户": "SoundReality",
+      "规格或定位": "MP3 · 0:06",
+      "作品或清单": "https://pixabay.com/sound-effects/film-special-effects-page-flip-179664/",
+      "下载入口": "https://pixabay.com/sound-effects/film-special-effects-page-flip-179664/",
+      "取得方式": "作品页 Free download，按站点提示操作",
+      "许可": "Pixabay Content License",
+      "许可页": "https://pixabay.com/service/terms/",
+      "许可摘要": "允许免费商用及改编，不强制署名。",
+      "限制": "仅作游戏创作的一部分。禁止原样独立分发或销售，轻度裁切、滤镜不足以解除限制。排查商标和个人权利。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Pixabay 作品页标示 Content License，已核网站条款",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "page"
+      ],
+      "初审备注": "文书翻页备选。录制方式未核，排查多重翻页与数码处理。",
+      "状态": "备选或旧版参考，未采用、未入包",
+      "确认人": null,
+      "确认日期": null,
+      "下载人": null,
+      "下载日期": null,
+      "下载时许可版本": null,
+      "下载时许可快照与作品页存证": null,
+      "原件相对路径": null,
+      "原件SHA256": null,
+      "第三方权利排查": null,
+      "许可复核人": null,
+      "改编与裁切记录": [],
+      "成品及SHA256": [],
+      "署名正文": null,
+      "随包署名位置": null,
+      "发行版本": null
+    },
+    {
+      "编号": "PX2",
+      "平台": "Pixabay",
+      "原始标题或包内文件名": "Rain (on the window)",
+      "作者或上传账户": "DonRain",
+      "规格或定位": "MP3 · 15:00",
+      "作品或清单": "https://pixabay.com/sound-effects/nature-rain-on-the-window-114709/",
+      "下载入口": "https://pixabay.com/sound-effects/nature-rain-on-the-window-114709/",
+      "取得方式": "作品页 Free download，按站点提示操作",
+      "许可": "Pixabay Content License",
+      "许可页": "https://pixabay.com/service/terms/",
+      "许可摘要": "允许免费商用及改编，不强制署名。",
+      "限制": "仅作游戏创作的一部分。禁止原样独立分发或销售，轻度裁切、滤镜不足以解除限制。排查商标和个人权利。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "Pixabay 作品页标示 Content License，已核网站条款",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "amb_rain"
+      ],
+      "初审备注": "长窗雨备选。实录方式未核，排查雷声和接缝。",
+      "状态": "备选或旧版参考，未采用、未入包",
+      "确认人": null,
+      "确认日期": null,
+      "下载人": null,
+      "下载日期": null,
+      "下载时许可版本": null,
+      "下载时许可快照与作品页存证": null,
+      "原件相对路径": null,
+      "原件SHA256": null,
+      "第三方权利排查": null,
+      "许可复核人": null,
+      "改编与裁切记录": [],
+      "成品及SHA256": [],
+      "署名正文": null,
+      "随包署名位置": null,
+      "发行版本": null
+    },
+    {
+      "编号": "S10",
+      "平台": "Sonniss",
+      "原始标题或包内文件名": "PAPRMisc_Antique Books Flicking Through Pages 11_344 Audio_Antiques - Books.wav",
+      "作者或上传账户": "344 Audio",
+      "规格或定位": "GDC 2026 · 第 10 行 · Antique Books",
+      "作品或清单": "https://docs.google.com/spreadsheets/d/1MkoGwA6FfgNXhye9wLnY0gNLvjEp4H2iYXM1YxMI6Qs/edit#range=A10:D10",
+      "下载入口": "https://gdc.sonniss.com/",
+      "取得方式": "从 GDC 2026 下载包取得，按官方表行号、完整文件名定位",
+      "许可": "Sonniss GDC v2.0",
+      "许可页": "https://sonniss.com/gdc-bundle-license/",
+      "许可摘要": "下载日条款适用。允许免费商用、修改和同步到游戏，免署名。",
+      "限制": "按核查日的 v2.0，禁止作为音效素材再分发，包含修改版。只在同项目团队范围内共享，不用于 AI 开发、训练或增强。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "2026 GDC 官方清单与下载页，授权版本以实际下载日为准",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "sfx_ledger"
+      ],
+      "初审备注": "古书连翻。取厚页质感，勿整串照用。",
+      "状态": "备选或旧版参考，未采用、未入包",
+      "确认人": null,
+      "确认日期": null,
+      "下载人": null,
+      "下载日期": null,
+      "下载时许可版本": null,
+      "下载时许可快照与作品页存证": null,
+      "原件相对路径": null,
+      "原件SHA256": null,
+      "第三方权利排查": null,
+      "许可复核人": null,
+      "改编与裁切记录": [],
+      "成品及SHA256": [],
+      "署名正文": null,
+      "随包署名位置": null,
+      "发行版本": null
+    },
+    {
+      "编号": "S11",
+      "平台": "Sonniss",
+      "原始标题或包内文件名": "PAPRMisc_Antique Books Slow Page Turns 6_344 Audio_Antiques - Books.wav",
+      "作者或上传账户": "344 Audio",
+      "规格或定位": "GDC 2026 · 第 11 行 · Antique Books",
+      "作品或清单": "https://docs.google.com/spreadsheets/d/1MkoGwA6FfgNXhye9wLnY0gNLvjEp4H2iYXM1YxMI6Qs/edit#range=A11:D11",
+      "下载入口": "https://gdc.sonniss.com/",
+      "取得方式": "从 GDC 2026 下载包取得，按官方表行号、完整文件名定位",
+      "许可": "Sonniss GDC v2.0",
+      "许可页": "https://sonniss.com/gdc-bundle-license/",
+      "许可摘要": "下载日条款适用。允许免费商用、修改和同步到游戏，免署名。",
+      "限制": "按核查日的 v2.0，禁止作为音效素材再分发，包含修改版。只在同项目团队范围内共享，不用于 AI 开发、训练或增强。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "2026 GDC 官方清单与下载页，授权版本以实际下载日为准",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "sfx_paper",
+        "page"
+      ],
+      "初审备注": "古书慢翻。取一页，和递纸分开。",
+      "状态": "备选或旧版参考，未采用、未入包",
+      "确认人": null,
+      "确认日期": null,
+      "下载人": null,
+      "下载日期": null,
+      "下载时许可版本": null,
+      "下载时许可快照与作品页存证": null,
+      "原件相对路径": null,
+      "原件SHA256": null,
+      "第三方权利排查": null,
+      "许可复核人": null,
+      "改编与裁切记录": [],
+      "成品及SHA256": [],
+      "署名正文": null,
+      "随包署名位置": null,
+      "发行版本": null
+    },
+    {
+      "编号": "S20",
+      "平台": "Sonniss",
+      "原始标题或包内文件名": "METLMvmt_ Tinkering Antique Lock_344 Audio_Antique Small Metals.wav",
+      "作者或上传账户": "344 Audio",
+      "规格或定位": "GDC 2026 · 第 20 行 · Antique Small Metals",
+      "作品或清单": "https://docs.google.com/spreadsheets/d/1MkoGwA6FfgNXhye9wLnY0gNLvjEp4H2iYXM1YxMI6Qs/edit#range=A20:D20",
+      "下载入口": "https://gdc.sonniss.com/",
+      "取得方式": "从 GDC 2026 下载包取得，按官方表行号、完整文件名定位",
+      "许可": "Sonniss GDC v2.0",
+      "许可页": "https://sonniss.com/gdc-bundle-license/",
+      "许可摘要": "下载日条款适用。允许免费商用、修改和同步到游戏，免署名。",
+      "限制": "按核查日的 v2.0，禁止作为音效素材再分发，包含修改版。只在同项目团队范围内共享，不用于 AI 开发、训练或增强。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "2026 GDC 官方清单与下载页，授权版本以实际下载日为准",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "sfx_key",
+        "sfx_key_far"
+      ],
+      "初审备注": "摆弄古锁。只取松动小金属的擦碰，不能暗示开锁。",
+      "状态": "备选或旧版参考，未采用、未入包",
+      "确认人": null,
+      "确认日期": null,
+      "下载人": null,
+      "下载日期": null,
+      "下载时许可版本": null,
+      "下载时许可快照与作品页存证": null,
+      "原件相对路径": null,
+      "原件SHA256": null,
+      "第三方权利排查": null,
+      "许可复核人": null,
+      "改编与裁切记录": [],
+      "成品及SHA256": [],
+      "署名正文": null,
+      "随包署名位置": null,
+      "发行版本": null
+    },
+    {
+      "编号": "S77",
+      "平台": "Sonniss",
+      "原始标题或包内文件名": "METLImpt_Metal Bangs, Metal Hits, Banging On Doors_344 Audio_Haunting Ambiences Vol 3.wav",
+      "作者或上传账户": "344 Audio",
+      "规格或定位": "GDC 2026 · 第 77 行 · Haunting Ambiences Vol. 3",
+      "作品或清单": "https://docs.google.com/spreadsheets/d/1MkoGwA6FfgNXhye9wLnY0gNLvjEp4H2iYXM1YxMI6Qs/edit#range=A77:D77",
+      "下载入口": "https://gdc.sonniss.com/",
+      "取得方式": "从 GDC 2026 下载包取得，按官方表行号、完整文件名定位",
+      "许可": "Sonniss GDC v2.0",
+      "许可页": "https://sonniss.com/gdc-bundle-license/",
+      "许可摘要": "下载日条款适用。允许免费商用、修改和同步到游戏，免署名。",
+      "限制": "按核查日的 v2.0，禁止作为音效素材再分发，包含修改版。只在同项目团队范围内共享，不用于 AI 开发、训练或增强。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "2026 GDC 官方清单与下载页，授权版本以实际下载日为准",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "sfx_lock_iron"
+      ],
+      "初审备注": "门上金属敲击。截单击，仅作实录不足时的对照。",
+      "状态": "备选或旧版参考，未采用、未入包",
+      "确认人": null,
+      "确认日期": null,
+      "下载人": null,
+      "下载日期": null,
+      "下载时许可版本": null,
+      "下载时许可快照与作品页存证": null,
+      "原件相对路径": null,
+      "原件SHA256": null,
+      "第三方权利排查": null,
+      "许可复核人": null,
+      "改编与裁切记录": [],
+      "成品及SHA256": [],
+      "署名正文": null,
+      "随包署名位置": null,
+      "发行版本": null
+    },
+    {
+      "编号": "S78",
+      "平台": "Sonniss",
+      "原始标题或包内文件名": "WOODImpt_Wooden Hit, Dark, Heavy Hit, Vampire's Prison_344 Audio_Haunting Ambiences Vol 3.wav",
+      "作者或上传账户": "344 Audio",
+      "规格或定位": "GDC 2026 · 第 78 行 · Haunting Ambiences Vol. 3",
+      "作品或清单": "https://docs.google.com/spreadsheets/d/1MkoGwA6FfgNXhye9wLnY0gNLvjEp4H2iYXM1YxMI6Qs/edit#range=A78:D78",
+      "下载入口": "https://gdc.sonniss.com/",
+      "取得方式": "从 GDC 2026 下载包取得，按官方表行号、完整文件名定位",
+      "许可": "Sonniss GDC v2.0",
+      "许可页": "https://sonniss.com/gdc-bundle-license/",
+      "许可摘要": "下载日条款适用。允许免费商用、修改和同步到游戏，免署名。",
+      "限制": "按核查日的 v2.0，禁止作为音效素材再分发，包含修改版。只在同项目团队范围内共享，不用于 AI 开发、训练或增强。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "2026 GDC 官方清单与下载页，授权版本以实际下载日为准",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "sfx_gate_temp",
+        "sfx_distant_impact"
+      ],
+      "初审备注": "设计过的沉木撞击，限低层，避免恐怖尾响。",
+      "状态": "备选或旧版参考，未采用、未入包",
+      "确认人": null,
+      "确认日期": null,
+      "下载人": null,
+      "下载日期": null,
+      "下载时许可版本": null,
+      "下载时许可快照与作品页存证": null,
+      "原件相对路径": null,
+      "原件SHA256": null,
+      "第三方权利排查": null,
+      "许可复核人": null,
+      "改编与裁切记录": [],
+      "成品及SHA256": [],
+      "署名正文": null,
+      "随包署名位置": null,
+      "发行版本": null
+    },
+    {
+      "编号": "S79",
+      "平台": "Sonniss",
+      "原始标题或包内文件名": "FIRECrkl_Fire Crackling, Popping, Witch's Cauldron_344 Audio_Haunting Ambiences Vol 5.wav",
+      "作者或上传账户": "344 Audio",
+      "规格或定位": "GDC 2026 · 第 79 行 · Haunting Ambiences Vol. 5",
+      "作品或清单": "https://docs.google.com/spreadsheets/d/1MkoGwA6FfgNXhye9wLnY0gNLvjEp4H2iYXM1YxMI6Qs/edit#range=A79:D79",
+      "下载入口": "https://gdc.sonniss.com/",
+      "取得方式": "从 GDC 2026 下载包取得，按官方表行号、完整文件名定位",
+      "许可": "Sonniss GDC v2.0",
+      "许可页": "https://sonniss.com/gdc-bundle-license/",
+      "许可摘要": "下载日条款适用。允许免费商用、修改和同步到游戏，免署名。",
+      "限制": "按核查日的 v2.0，禁止作为音效素材再分发，包含修改版。只在同项目团队范围内共享，不用于 AI 开发、训练或增强。",
+      "需署名": false,
+      "核查日": "2026-12-16",
+      "初审依据": "2026 GDC 官方清单与下载页，授权版本以实际下载日为准",
+      "费用": "免费路径，未交易",
+      "候选用途": [
+        "sfx_lamp_light"
+      ],
+      "初审备注": "火焰细响，选无魔幻质感的短段，避开爆音。",
+      "状态": "备选或旧版参考，未采用、未入包",
+      "确认人": null,
+      "确认日期": null,
+      "下载人": null,
+      "下载日期": null,
+      "下载时许可版本": null,
+      "下载时许可快照与作品页存证": null,
+      "原件相对路径": null,
+      "原件SHA256": null,
+      "第三方权利排查": null,
+      "许可复核人": null,
+      "改编与裁切记录": [],
+      "成品及SHA256": [],
+      "署名正文": null,
+      "随包署名位置": null,
+      "发行版本": null
+    }
+  ],
+  "绑定": [
+    {
+      "资源": "sfx_lock_iron",
+      "文件": "Assets/Resources/Audio/sfx_lock_iron.wav",
+      "分组": "剧情拟音",
+      "优先级": "P0",
+      "建议组合": [
+        "F386130",
+        "F321889"
+      ],
+      "备选": [
+        "F784152",
+        "S77"
+      ],
+      "最终确认": [
+        "F386130",
+        "F321889"
+      ],
+      "人工结论": "采用首选组合",
+      "备注": "三次铁件实击，末击叠加短颤音，静段置于第二和第三击之间"
+    },
+    {
+      "资源": "sfx_gate_temp",
+      "文件": "Assets/Resources/Audio/sfx_gate_temp.wav",
+      "分组": "剧情拟音",
+      "优先级": "P0",
+      "建议组合": [
+        "F410560",
+        "F167917"
+      ],
+      "备选": [
+        "S78"
+      ],
+      "最终确认": [
+        "F410560",
+        "F167917"
+      ],
+      "人工结论": "采用首选组合",
+      "备注": "链条收紧后落座"
+    },
+    {
+      "资源": "sfx_distant_impact",
+      "文件": "Assets/Resources/Audio/sfx_distant_impact.wav",
+      "分组": "剧情拟音",
+      "优先级": "P0",
+      "建议组合": [
+        "F857862"
+      ],
+      "备选": [
+        "S78"
+      ],
+      "最终确认": [
+        "F857862"
+      ],
+      "人工结论": "采用首选组合",
+      "备注": "木梁落地两次，第二次弱约三分贝"
+    },
+    {
+      "资源": "sfx_lamp_light",
+      "文件": "Assets/Resources/Audio/sfx_lamp_light.wav",
+      "分组": "剧情拟音",
+      "优先级": "P0",
+      "建议组合": [
+        "F365037"
+      ],
+      "备选": [
+        "S79"
+      ],
+      "最终确认": [
+        "F365037"
+      ],
+      "人工结论": "采用首选组合",
+      "备注": "火苗擦过灯芯，略去火柴盒声"
+    },
+    {
+      "资源": "sfx_run",
+      "文件": "Assets/Resources/Audio/sfx_run.wav",
+      "分组": "剧情拟音",
+      "优先级": "P0",
+      "建议组合": [
+        "F273117"
+      ],
+      "备选": [
+        "F521590"
+      ],
+      "最终确认": [
+        "F273117"
+      ],
+      "人工结论": "采用首选组合",
+      "备注": "靴底石上奔跑，早段压低"
+    },
+    {
+      "资源": "sfx_bell_short",
+      "文件": "Assets/Resources/Audio/sfx_bell_short.wav",
+      "分组": "剧情拟音",
+      "优先级": "P0",
+      "建议组合": [
+        "F648960"
+      ],
+      "备选": [],
+      "最终确认": [
+        "F648960"
+      ],
+      "人工结论": "采用首选组合",
+      "备注": "钟体移低，给第一步留空"
+    },
+    {
+      "资源": "sfx_wax",
+      "文件": "Assets/Resources/Audio/sfx_wax.wav",
+      "分组": "剧情拟音",
+      "优先级": "P0",
+      "建议组合": [
+        "F342546",
+        "F759526"
+      ],
+      "备选": [],
+      "最终确认": [
+        "F342546",
+        "F759526"
+      ],
+      "人工结论": "采用首选组合",
+      "备注": "碎裂和印面脱离的复合拟音"
+    },
+    {
+      "资源": "sfx_paper",
+      "文件": "Assets/Resources/Audio/sfx_paper.wav",
+      "分组": "剧情拟音",
+      "优先级": "P0",
+      "建议组合": [
+        "F550862"
+      ],
+      "备选": [
+        "F164806",
+        "S11"
+      ],
+      "最终确认": [
+        "F550862"
+      ],
+      "人工结论": "采用首选组合",
+      "备注": "纸页平移，起音给同帧事件让位"
+    },
+    {
+      "资源": "click",
+      "文件": "Assets/Resources/Audio/click.wav",
+      "分组": "界面",
+      "优先级": "P0",
+      "建议组合": [
+        "F831981"
+      ],
+      "备选": [
+        "F567861"
+      ],
+      "最终确认": [
+        "F831981"
+      ],
+      "人工结论": "采用首选组合",
+      "备注": "指尖短触"
+    },
+    {
+      "资源": "page",
+      "文件": "Assets/Resources/Audio/page.wav",
+      "分组": "界面",
+      "优先级": "P0",
+      "建议组合": [
+        "F749880"
+      ],
+      "备选": [
+        "F164806",
+        "S11",
+        "PX1"
+      ],
+      "最终确认": [
+        "F749880"
+      ],
+      "人工结论": "采用首选组合",
+      "备注": "单页翻落"
+    },
+    {
+      "资源": "sfx_cup",
+      "文件": "Assets/Resources/Audio/sfx_cup.wav",
+      "分组": "剧情拟音",
+      "优先级": "P1",
+      "建议组合": [
+        "F839346"
+      ],
+      "备选": [
+        "F495644"
+      ],
+      "最终确认": [
+        "F839346"
+      ],
+      "人工结论": "采用首选组合",
+      "备注": "杯底接木"
+    },
+    {
+      "资源": "sfx_wood_tags",
+      "文件": "Assets/Resources/Audio/sfx_wood_tags.wav",
+      "分组": "剧情拟音",
+      "优先级": "P1",
+      "建议组合": [
+        "F245919"
+      ],
+      "备选": [
+        "F567861"
+      ],
+      "最终确认": [
+        "F245919"
+      ],
+      "人工结论": "采用首选组合",
+      "备注": "薄木片散落"
+    },
+    {
+      "资源": "sfx_drawer",
+      "文件": "Assets/Resources/Audio/sfx_drawer.wav",
+      "分组": "剧情拟音",
+      "优先级": "P1",
+      "建议组合": [
+        "F383157"
+      ],
+      "备选": [],
+      "最终确认": [
+        "F383157"
+      ],
+      "人工结论": "采用首选组合",
+      "备注": "抽屉短行程"
+    },
+    {
+      "资源": "sfx_stamp",
+      "文件": "Assets/Resources/Audio/sfx_stamp.wav",
+      "分组": "剧情拟音",
+      "优先级": "P1",
+      "建议组合": [
+        "F362622"
+      ],
+      "备选": [
+        "F759526"
+      ],
+      "最终确认": [
+        "F362622"
+      ],
+      "人工结论": "采用首选组合",
+      "备注": "截下印章第一下接触"
+    },
+    {
+      "资源": "sfx_chair",
+      "文件": "Assets/Resources/Audio/sfx_chair.wav",
+      "分组": "剧情拟音",
+      "优先级": "P1",
+      "建议组合": [
+        "F784217"
+      ],
+      "备选": [
+        "F677152"
+      ],
+      "最终确认": [
+        "F784217"
+      ],
+      "人工结论": "采用首选组合",
+      "备注": "木椅脚短拖"
+    },
+    {
+      "资源": "sfx_ledger",
+      "文件": "Assets/Resources/Audio/sfx_ledger.wav",
+      "分组": "剧情拟音",
+      "优先级": "P1",
+      "建议组合": [
+        "F478743"
+      ],
+      "备选": [
+        "F164806",
+        "S10"
+      ],
+      "最终确认": [
+        "F478743"
+      ],
+      "人工结论": "采用首选组合",
+      "备注": "书封与厚页两个动作"
+    },
+    {
+      "资源": "sfx_wet_boot",
+      "文件": "Assets/Resources/Audio/sfx_wet_boot.wav",
+      "分组": "剧情拟音",
+      "优先级": "P1",
+      "建议组合": [
+        "F376809"
+      ],
+      "备选": [
+        "F521590"
+      ],
+      "最终确认": [
+        "F376809"
+      ],
+      "人工结论": "采用首选组合",
+      "备注": "雨靴踏过湿地"
+    },
+    {
+      "资源": "sfx_key",
+      "文件": "Assets/Resources/Audio/sfx_key.wav",
+      "分组": "剧情拟音",
+      "优先级": "P1",
+      "建议组合": [
+        "F574101"
+      ],
+      "备选": [
+        "S20"
+      ],
+      "最终确认": [
+        "F574101"
+      ],
+      "人工结论": "采用首选组合",
+      "备注": "旧钥匙近景"
+    },
+    {
+      "资源": "sfx_glove",
+      "文件": "Assets/Resources/Audio/sfx_glove.wav",
+      "分组": "剧情拟音",
+      "优先级": "P1",
+      "建议组合": [
+        "F704770",
+        "F567861"
+      ],
+      "备选": [],
+      "最终确认": [
+        "F704770",
+        "F567861"
+      ],
+      "人工结论": "采用首选组合",
+      "备注": "皮革与木面"
+    },
+    {
+      "资源": "sfx_helmet",
+      "文件": "Assets/Resources/Audio/sfx_helmet.wav",
+      "分组": "剧情拟音",
+      "优先级": "P1",
+      "建议组合": [
+        "F634135",
+        "F567861"
+      ],
+      "备选": [
+        "F784152"
+      ],
+      "最终确认": [
+        "F634135",
+        "F567861"
+      ],
+      "人工结论": "采用首选组合",
+      "备注": "空腔钝放与木面"
+    },
+    {
+      "资源": "sfx_cloth",
+      "文件": "Assets/Resources/Audio/sfx_cloth.wav",
+      "分组": "剧情拟音",
+      "优先级": "P1",
+      "建议组合": [
+        "F481075"
+      ],
+      "备选": [],
+      "最终确认": [
+        "F481075"
+      ],
+      "人工结论": "采用首选组合",
+      "备注": "布料折擦"
+    },
+    {
+      "资源": "sfx_string",
+      "文件": "Assets/Resources/Audio/sfx_string.wav",
+      "分组": "剧情拟音",
+      "优先级": "P1",
+      "建议组合": [
+        "F137711"
+      ],
+      "备选": [],
+      "最终确认": [
+        "F137711"
+      ],
+      "人工结论": "采用首选组合",
+      "备注": "束绳抽紧"
+    },
+    {
+      "资源": "sfx_envelope",
+      "文件": "Assets/Resources/Audio/sfx_envelope.wav",
+      "分组": "剧情拟音",
+      "优先级": "P1",
+      "建议组合": [
+        "F468035"
+      ],
+      "备选": [
+        "F550862"
+      ],
+      "最终确认": [
+        "F468035"
+      ],
+      "人工结论": "采用首选组合",
+      "备注": "纸页进入袋内，给印声留空间"
+    },
+    {
+      "资源": "sfx_chair_steady",
+      "文件": "Assets/Resources/Audio/sfx_chair_steady.wav",
+      "分组": "剧情拟音",
+      "优先级": "P1",
+      "建议组合": [
+        "F465687",
+        "F567861"
+      ],
+      "备选": [
+        "F245919"
+      ],
+      "最终确认": [
+        "F465687",
+        "F567861"
+      ],
+      "人工结论": "采用首选组合",
+      "备注": "稳固短触，无拉椅长鸣"
+    },
+    {
+      "资源": "sfx_key_far",
+      "文件": "Assets/Resources/Audio/sfx_key_far.wav",
+      "分组": "剧情拟音",
+      "优先级": "P1",
+      "建议组合": [
+        "F574101"
+      ],
+      "备选": [
+        "S20"
+      ],
+      "最终确认": [
+        "F574101"
+      ],
+      "人工结论": "采用首选组合",
+      "备注": "另取同串钥匙，减少直达高频"
+    },
+    {
+      "资源": "amb_room",
+      "文件": "Assets/Resources/Audio/amb_room.wav",
+      "分组": "环境",
+      "优先级": "P0",
+      "建议组合": [
+        "F744447"
+      ],
+      "备选": [],
+      "最终确认": [
+        "F744447"
+      ],
+      "人工结论": "采用首选组合",
+      "备注": "木屋气息，五秒等功率交叠"
+    },
+    {
+      "资源": "amb_crowd",
+      "文件": "Assets/Resources/Audio/amb_crowd.wav",
+      "分组": "环境",
+      "优先级": "P0",
+      "建议组合": [
+        "F867051",
+        "F766658",
+        "F521590"
+      ],
+      "备选": [],
+      "最终确认": [
+        "F867051",
+        "F766658",
+        "F521590"
+      ],
+      "人工结论": "采用首选组合",
+      "备注": "两层人群与稀疏靴步，去除清晰语音频段"
+    },
+    {
+      "资源": "amb_crowd_fade",
+      "文件": "Assets/Resources/Audio/amb_crowd_fade.wav",
+      "分组": "环境",
+      "优先级": "P0",
+      "建议组合": [
+        "F766658",
+        "F744447"
+      ],
+      "备选": [],
+      "最终确认": [
+        "F766658",
+        "F744447"
+      ],
+      "人工结论": "采用首选组合",
+      "备注": "稳定循环的远处残声，保留房间底噪"
+    },
+    {
+      "资源": "amb_room_after_crowd",
+      "文件": "Assets/Resources/Audio/amb_room_after_crowd.wav",
+      "分组": "环境",
+      "优先级": "P0",
+      "建议组合": [
+        "F744447",
+        "F766658"
+      ],
+      "备选": [
+        "F834339"
+      ],
+      "最终确认": [
+        "F744447",
+        "F766658"
+      ],
+      "人工结论": "采用首选组合",
+      "备注": "稳定循环的远处残声，保留房间底噪"
+    },
+    {
+      "资源": "amb_wind",
+      "文件": "Assets/Resources/Audio/amb_wind.wav",
+      "分组": "环境",
+      "优先级": "P0",
+      "建议组合": [
+        "F557380"
+      ],
+      "备选": [
+        "F585641"
+      ],
+      "最终确认": [
+        "F557380"
+      ],
+      "人工结论": "采用首选组合",
+      "备注": "关窗听风，截去低频震动与高啸"
+    },
+    {
+      "资源": "amb_rain",
+      "文件": "Assets/Resources/Audio/amb_rain.wav",
+      "分组": "环境",
+      "优先级": "P0",
+      "建议组合": [
+        "F845591"
+      ],
+      "备选": [
+        "PX2"
+      ],
+      "最终确认": [
+        "F845591"
+      ],
+      "人工结论": "采用首选组合",
+      "备注": "檐雨，七秒衔接，刻意不加雷声"
+    },
+    {
+      "资源": "amb_hammer_distant",
+      "文件": "Assets/Resources/Audio/amb_hammer_distant.wav",
+      "分组": "环境",
+      "优先级": "P0",
+      "建议组合": [
+        "F744447",
+        "F540139"
+      ],
+      "备选": [],
+      "最终确认": [
+        "F744447",
+        "F540139"
+      ],
+      "人工结论": "采用首选组合",
+      "备注": "木料远响，隔墙短反射，单击与双击相间"
+    },
+    {
+      "资源": "mus_routine",
+      "文件": "Assets/Resources/Audio/mus_routine.wav",
+      "分组": "配乐",
+      "优先级": "P1",
+      "建议组合": [
+        "F205624",
+        "F365423"
+      ],
+      "备选": [
+        "KM1"
+      ],
+      "最终确认": [
+        "F205624",
+        "F365423"
+      ],
+      "人工结论": "采用首选组合",
+      "备注": "值守。轮擦弦托住低声部，竖琴以 D、A 和高一层的回句记拍。"
+    },
+    {
+      "资源": "mus_arrival",
+      "文件": "Assets/Resources/Audio/mus_arrival.wav",
+      "分组": "配乐",
+      "优先级": "P1",
+      "建议组合": [
+        "F415394",
+        "F159109"
+      ],
+      "备选": [
+        "KM2"
+      ],
+      "最终确认": [
+        "F415394",
+        "F159109"
+      ],
+      "人工结论": "采用首选组合",
+      "备注": "来客。以门外拨弦的短句应答低弓，回到悬置的五度。"
+    },
+    {
+      "资源": "mus_home",
+      "文件": "Assets/Resources/Audio/mus_home.wav",
+      "分组": "配乐",
+      "优先级": "P1",
+      "建议组合": [
+        "F365423",
+        "F415389"
+      ],
+      "备选": [
+        "KM3"
+      ],
+      "最终确认": [
+        "F365423",
+        "F415389"
+      ],
+      "人工结论": "采用首选组合",
+      "备注": "室内。延长两个拨弦音之间的空隙，另一侧以细弱弦鸣作答。"
+    },
+    {
+      "资源": "mus_after",
+      "文件": "Assets/Resources/Audio/mus_after.wav",
+      "分组": "配乐",
+      "优先级": "P0",
+      "建议组合": [
+        "F159109",
+        "F205624"
+      ],
+      "备选": [
+        "KM4"
+      ],
+      "最终确认": [
+        "F159109",
+        "F205624"
+      ],
+      "人工结论": "采用首选组合",
+      "备注": "余音。弓弦重述空五度，最后的 E 音接回下一轮的 D。"
+    },
+    {
+      "资源": "music",
+      "文件": "Assets/Resources/Audio/music.wav",
+      "分组": "旧版",
+      "优先级": "保留",
+      "建议组合": [
+        "F506266",
+        "F205624"
+      ],
+      "备选": [
+        "KM5"
+      ],
+      "最终确认": [],
+      "人工结论": "保留原声",
+      "备注": "旧版独用，不在埃文篇调用。"
+    },
+    {
+      "资源": "echo",
+      "文件": "Assets/Resources/Audio/echo.wav",
+      "分组": "旧版",
+      "优先级": "保留",
+      "建议组合": [
+        "F465558",
+        "F365423"
+      ],
+      "备选": [
+        "KM6"
+      ],
+      "最终确认": [],
+      "人工结论": "保留原声",
+      "备注": "旧版独用，不在埃文篇调用。"
+    },
+    {
+      "资源": "wind",
+      "文件": "Assets/Resources/Audio/wind.wav",
+      "分组": "旧版",
+      "优先级": "保留",
+      "建议组合": [
+        "F585641"
+      ],
+      "备选": [
+        "F557380"
+      ],
+      "最终确认": [],
+      "人工结论": "保留原声",
+      "备注": "旧版独用，不在埃文篇调用。"
+    },
+    {
+      "资源": "clue",
+      "文件": "Assets/Resources/Audio/clue.wav",
+      "分组": "旧版",
+      "优先级": "保留",
+      "建议组合": [
+        "F722897",
+        "F567861"
+      ],
+      "备选": [
+        "F365423"
+      ],
+      "最终确认": [],
+      "人工结论": "保留原声",
+      "备注": "旧版独用，不在埃文篇调用。"
+    }
+  ],
+  "许可页存证SHA256": "377a0571c14fea4b79e2f483897f7ebc7811c8274f0ac5c5687fb4aae3dba291"
+}

@@ -1,0 +1,192 @@
+{
+  "A2_01": {
+    "clips": [
+      "sfx_run",
+      "sfx_bell_short"
+    ],
+    "ms": [
+      0,
+      0
+    ],
+    "previous": [
+      -0.94,
+      -4.82
+    ]
+  },
+  "A3_01": {
+    "clips": [
+      "sfx_distant_impact",
+      "sfx_paper"
+    ],
+    "ms": [
+      0,
+      0
+    ],
+    "previous": [
+      -10.77,
+      -14.64
+    ]
+  },
+  "A4_01": {
+    "clips": [
+      "sfx_wax",
+      "sfx_paper"
+    ],
+    "ms": [
+      0,
+      0
+    ],
+    "previous": [
+      -2.15,
+      -6.03
+    ]
+  },
+  "E_M01": {
+    "clips": [
+      "sfx_stamp",
+      "sfx_envelope"
+    ],
+    "ms": [
+      0,
+      0
+    ],
+    "previous": [
+      -5.19,
+      -9.07
+    ]
+  },
+  "E_T02": {
+    "clips": [
+      "sfx_paper",
+      "sfx_key_far"
+    ],
+    "ms": [
+      0,
+      0
+    ],
+    "previous": [
+      -11.11,
+      -14.99
+    ]
+  },
+  "E_C01": {
+    "clips": [
+      "sfx_string",
+      "sfx_paper"
+    ],
+    "ms": [
+      0,
+      0
+    ],
+    "previous": [
+      -8.43,
+      -12.3
+    ]
+  },
+  "E_C02": {
+    "clips": [
+      "sfx_cloth",
+      "sfx_paper"
+    ],
+    "ms": [
+      0,
+      0
+    ],
+    "previous": [
+      -9.33,
+      -13.2
+    ]
+  },
+  "翻页": {
+    "clips": [
+      "click",
+      "page"
+    ],
+    "ms": [
+      0,
+      0
+    ],
+    "previous": [
+      -6.61,
+      -10.49
+    ]
+  },
+  "连按": {
+    "clips": [
+      "click",
+      "click",
+      "click",
+      "click"
+    ],
+    "ms": [
+      0,
+      125,
+      250,
+      375
+    ],
+    "previous": [
+      -6.61,
+      -10.48
+    ]
+  },
+  "人群+冲门": {
+    "clips": [
+      "amb_crowd",
+      "sfx_run",
+      "sfx_bell_short"
+    ],
+    "ms": [
+      0,
+      0,
+      0
+    ],
+    "previous": [
+      -0.94,
+      -4.82
+    ]
+  },
+  "风+远响": {
+    "clips": [
+      "amb_wind",
+      "sfx_distant_impact",
+      "sfx_paper"
+    ],
+    "ms": [
+      0,
+      1650,
+      1650
+    ],
+    "previous": [
+      -10.53,
+      -14.45
+    ]
+  },
+  "雨+湿靴": {
+    "clips": [
+      "amb_rain",
+      "sfx_wet_boot"
+    ],
+    "ms": [
+      0,
+      0
+    ],
+    "previous": [
+      -4.09,
+      -8.03
+    ]
+  },
+  "雨+钥匙": {
+    "clips": [
+      "amb_rain",
+      "sfx_key"
+    ],
+    "ms": [
+      0,
+      2000
+    ],
+    "previous": [
+      -6.42,
+      -10.54
+    ]
+  }
+}

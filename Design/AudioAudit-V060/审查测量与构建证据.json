@@ -1,0 +1,3310 @@
+{
+  "date": "2026-12-16",
+  "fingerprint": "a45671289d78dc09980b76852181e2767a58a1c0ea7ff9ea7f907d8550dd3a82",
+  "scanned": 1321,
+  "files": 40,
+  "bytes": 15548864,
+  "seconds": 238.08,
+  "stats": {
+    "amb_crowd": {
+      "id": "amb_crowd",
+      "file": "Assets/Resources/Audio/amb_crowd.wav",
+      "sha256": "673135bbaa64b3e1a1f37d2a9429009273ff43cc8f2cd80f1c419d0c6fa7cc32",
+      "guid": "6bd72fbdae8e49844873810e6083adf2",
+      "bytes": 352844,
+      "group": "AMB",
+      "channels": 1,
+      "hz": 22050,
+      "bits": 16,
+      "seconds": 8,
+      "pk": -16.21,
+      "rms": -28.22,
+      "w50": -24.78,
+      "gain": 0.52,
+      "defaultPeak": -21.89,
+      "defaultRMS": -33.9,
+      "clip": 0,
+      "loop": true,
+      "block": {
+        "channels": 1,
+        "hz": 22050,
+        "bits": 16,
+        "duration": 8,
+        "load": 0,
+        "compression": 1,
+        "offset": 1317536,
+        "size": 49280,
+        "fsbMode": 15,
+        "block": "39fc88d23cd6da0ad38435234d5befa76f113e9dde6ed6b44cc63df89a40c9ba"
+      },
+      "seam": {
+        "stepLSB": 0,
+        "first100": -40.94,
+        "last100": -44.08,
+        "edgeVsAll": -14.01,
+        "deltaHalf": 0.4
+      },
+      "resourceId": "AMB_CROWD"
+    },
+    "amb_crowd_fade": {
+      "id": "amb_crowd_fade",
+      "file": "Assets/Resources/Audio/amb_crowd_fade.wav",
+      "sha256": "53ec5a1cefb89cc1c5e3eb12b08a00a824195730953caed1d074797140970e72",
+      "guid": "467e4590149c24945a1d96a55ef465c3",
+      "bytes": 352844,
+      "group": "AMB",
+      "channels": 1,
+      "hz": 22050,
+      "bits": 16,
+      "seconds": 8,
+      "pk": -17.01,
+      "rms": -32.88,
+      "w50": -26.91,
+      "gain": 0.52,
+      "defaultPeak": -22.69,
+      "defaultRMS": -38.56,
+      "clip": 0,
+      "loop": true,
+      "block": {
+        "channels": 1,
+        "hz": 22050,
+        "bits": 16,
+        "duration": 8,
+        "load": 0,
+        "compression": 1,
+        "offset": 746720,
+        "size": 48576,
+        "fsbMode": 15,
+        "block": "349fc279a17f9d56c571380384154d622eef4c748b52147658423fbc4692e075"
+      },
+      "seam": {
+        "stepLSB": 0,
+        "first100": -43.35,
+        "last100": -63.39,
+        "edgeVsAll": -13.44,
+        "deltaHalf": -7.02
+      },
+      "resourceId": "AMB_CROWD_FADE"
+    },
+    "amb_hammer_distant": {
+      "id": "amb_hammer_distant",
+      "file": "Assets/Resources/Audio/amb_hammer_distant.wav",
+      "sha256": "8c715a5354aa36c1b2b32b199a092c49f5544ed201ffbe993634be71a608726a",
+      "guid": "3575e08ba5a57de45bb31dacd1d49409",
+      "bytes": 352844,
+      "group": "AMB",
+      "channels": 1,
+      "hz": 22050,
+      "bits": 16,
+      "seconds": 8,
+      "pk": -18.28,
+      "rms": -37.98,
+      "w50": -23.8,
+      "gain": 0.52,
+      "defaultPeak": -23.96,
+      "defaultRMS": -43.66,
+      "clip": 0,
+      "loop": true,
+      "block": {
+        "channels": 1,
+        "hz": 22050,
+        "bits": 16,
+        "duration": 8,
+        "load": 0,
+        "compression": 1,
+        "offset": 689536,
+        "size": 47296,
+        "fsbMode": 15,
+        "block": "f75c5dab97bc8d20fa1eb76c22346e09cf75139eedda4e3e354fb50fb3ad08ab"
+      },
+      "seam": {
+        "stepLSB": 0,
+        "first100": -42.77,
+        "last100": -64.87,
+        "edgeVsAll": -7.77,
+        "deltaHalf": -0.05
+      },
+      "resourceId": "AMB_HAMMER_DISTANT"
+    },
+    "amb_rain": {
+      "id": "amb_rain",
+      "file": "Assets/Resources/Audio/amb_rain.wav",
+      "sha256": "e259579bd4b8863a2c60a322f39c2774f853314a86ad0f15d251e573ff9bcdd5",
+      "guid": "a76f1101b92be8f4695ed07eaedc8f6e",
+      "bytes": 352844,
+      "group": "AMB",
+      "channels": 1,
+      "hz": 22050,
+      "bits": 16,
+      "seconds": 8,
+      "pk": -10.08,
+      "rms": -28.36,
+      "w50": -26.71,
+      "gain": 0.52,
+      "defaultPeak": -15.76,
+      "defaultRMS": -34.04,
+      "clip": 0,
+      "loop": true,
+      "block": {
+        "channels": 1,
+        "hz": 22050,
+        "bits": 16,
+        "duration": 8,
+        "load": 0,
+        "compression": 1,
+        "offset": 2086912,
+        "size": 53216,
+        "fsbMode": 15,
+        "block": "5b46a03b9e9a01cfd8db739834769e458563479c6a289c46d091dfbde45294af"
+      },
+      "seam": {
+        "stepLSB": 0,
+        "first100": -41.89,
+        "last100": -43.53,
+        "edgeVsAll": -14.28,
+        "deltaHalf": -0.06
+      },
+      "resourceId": "AMB_RAIN"
+    },
+    "amb_room": {
+      "id": "amb_room",
+      "file": "Assets/Resources/Audio/amb_room.wav",
+      "sha256": "d4f62340ef475cdfbeef777d7e47ed03a7ffa8c59d9aca04b63a11bf8c050729",
+      "guid": "6421d3e271fc6dd4b9acc9ae68ca8516",
+      "bytes": 352844,
+      "group": "AMB",
+      "channels": 1,
+      "hz": 22050,
+      "bits": 16,
+      "seconds": 8,
+      "pk": -38.05,
+      "rms": -49.83,
+      "w50": -45.24,
+      "gain": 0.52,
+      "defaultPeak": -43.73,
+      "defaultRMS": -55.51,
+      "clip": 0,
+      "loop": true,
+      "block": {
+        "channels": 1,
+        "hz": 22050,
+        "bits": 16,
+        "duration": 8,
+        "load": 0,
+        "compression": 1,
+        "offset": 1256192,
+        "size": 46592,
+        "fsbMode": 15,
+        "block": "7b82257e03e064cde7981a026e496842f4c0e18f9af70812391d1b534750fc3e"
+      },
+      "seam": {
+        "stepLSB": 0,
+        "first100": -66.18,
+        "last100": -64.82,
+        "edgeVsAll": -15.61,
+        "deltaHalf": 0.02
+      },
+      "resourceId": "AMB_ROOM"
+    },
+    "amb_room_after_crowd": {
+      "id": "amb_room_after_crowd",
+      "file": "Assets/Resources/Audio/amb_room_after_crowd.wav",
+      "sha256": "54fcc63d4474f7a95614707a12a063aa709e179b16dff30955431718173248c3",
+      "guid": "e4d6ec16f68bdd14983ddf93ccf4d9e0",
+      "bytes": 352844,
+      "group": "AMB",
+      "channels": 1,
+      "hz": 22050,
+      "bits": 16,
+      "seconds": 8,
+      "pk": -26.62,
+      "rms": -39.21,
+      "w50": -35.78,
+      "gain": 0.52,
+      "defaultPeak": -32.3,
+      "defaultRMS": -44.89,
+      "clip": 0,
+      "loop": true,
+      "block": {
+        "channels": 1,
+        "hz": 22050,
+        "bits": 16,
+        "duration": 8,
+        "load": 0,
+        "compression": 1,
+        "offset": 2223968,
+        "size": 48256,
+        "fsbMode": 15,
+        "block": "c72c3baa8ece88c6c26f0128859cf1bb881109e894fbba8b129f472641a30257"
+      },
+      "seam": {
+        "stepLSB": 0,
+        "first100": -53.66,
+        "last100": -55.11,
+        "edgeVsAll": -15.12,
+        "deltaHalf": 0.13
+      },
+      "resourceId": "AMB_ROOM_AFTER_CROWD"
+    },
+    "amb_wind": {
+      "id": "amb_wind",
+      "file": "Assets/Resources/Audio/amb_wind.wav",
+      "sha256": "685afda8d22f7d44c67cdda9c4225a2f031268df19b57c4caa6326077a39e944",
+      "guid": "0f079aef2e9c6844c8a363b14ce1a9b5",
+      "bytes": 352844,
+      "group": "AMB",
+      "channels": 1,
+      "hz": 22050,
+      "bits": 16,
+      "seconds": 8,
+      "pk": -20.35,
+      "rms": -34.63,
+      "w50": -28.15,
+      "gain": 0.52,
+      "defaultPeak": -26.03,
+      "defaultRMS": -40.31,
+      "clip": 0,
+      "loop": true,
+      "block": {
+        "channels": 1,
+        "hz": 22050,
+        "bits": 16,
+        "duration": 8,
+        "load": 0,
+        "compression": 1,
+        "offset": 18144,
+        "size": 47648,
+        "fsbMode": 15,
+        "block": "12586df55a4fb8cd5474c2aa32005816bc3909a0b5fe1e6d0024d115ef76cdaf"
+      },
+      "seam": {
+        "stepLSB": 0,
+        "first100": -47,
+        "last100": -50.4,
+        "edgeVsAll": -13.74,
+        "deltaHalf": 0.27
+      },
+      "resourceId": "AMB_WIND"
+    },
+    "click": {
+      "id": "click",
+      "file": "Assets/Resources/Audio/click.wav",
+      "sha256": "b03a2bfffd3ea6070dc79dd29cfda204cecf9932860af276dd851f7e18a9211c",
+      "guid": "871197cabd7cdfc498f6ddd387f720ad",
+      "bytes": 22124,
+      "group": "FX",
+      "channels": 2,
+      "hz": 24000,
+      "bits": 16,
+      "seconds": 0.23,
+      "pk": -6.71,
+      "rms": -26.94,
+      "w50": -20.33,
+      "gain": 0.64,
+      "defaultPeak": -10.59,
+      "defaultRMS": -30.81,
+      "clip": 0,
+      "loop": false,
+      "block": {
+        "channels": 2,
+        "hz": 24000,
+        "bits": 16,
+        "duration": 0.23,
+        "load": 0,
+        "compression": 1,
+        "offset": 1379456,
+        "size": 2592,
+        "fsbMode": 15,
+        "block": "9399b879a55d8daa811584427b8f48cfc11ab04d76059e22c237e2f1f77c4e3b"
+      }
+    },
+    "clue": {
+      "id": "clue",
+      "file": "Assets/Resources/Audio/clue.wav",
+      "sha256": "2684f620dbff00fa06971cc84030f364313c279e50ccc938850962f78dd3a696",
+      "guid": "8f4aa75dc3740ea4eb5193cd6f246120",
+      "bytes": 225644,
+      "group": "FX",
+      "channels": 2,
+      "hz": 24000,
+      "bits": 16,
+      "seconds": 2.35,
+      "pk": -5.48,
+      "rms": -19.83,
+      "w50": -12.67,
+      "gain": 0.64,
+      "defaultPeak": -9.36,
+      "defaultRMS": -23.7,
+      "clip": 0,
+      "loop": false,
+      "block": {
+        "channels": 2,
+        "hz": 24000,
+        "bits": 16,
+        "duration": 2.35,
+        "load": 0,
+        "compression": 1,
+        "offset": 1382048,
+        "size": 29216,
+        "fsbMode": 15,
+        "block": "b560018100f0b3ebe2f4a199d4a1603e2c53991c8dcd00df91fc08aaf387b0ae"
+      }
+    },
+    "echo": {
+      "id": "echo",
+      "file": "Assets/Resources/Audio/echo.wav",
+      "sha256": "c474b66449ce768ff4762bd34dc1f6d87f6b348d4cd6e7b3e92974293491ccea",
+      "guid": "a2ac3280ed2c91b48aacb3de0f9ffb72",
+      "bytes": 3840044,
+      "group": "BGM",
+      "channels": 2,
+      "hz": 24000,
+      "bits": 16,
+      "seconds": 40,
+      "pk": -5.41,
+      "rms": -19.83,
+      "w50": -14.69,
+      "gain": 0.448,
+      "defaultPeak": -12.38,
+      "defaultRMS": -26.8,
+      "clip": 0,
+      "loop": true,
+      "block": {
+        "channels": 2,
+        "hz": 24000,
+        "bits": 16,
+        "duration": 40,
+        "load": 0,
+        "compression": 1,
+        "offset": 1419968,
+        "size": 666944,
+        "fsbMode": 15,
+        "block": "0499800b6c7fe2c6efec299bc09fa53da2d154838bf956b1e5f62bf81ac42dac"
+      },
+      "seam": {
+        "stepLSB": 338,
+        "first100": -16.04,
+        "last100": -22.76,
+        "edgeVsAll": 1.61,
+        "deltaHalf": 0.36
+      }
+    },
+    "mus_after": {
+      "id": "mus_after",
+      "file": "Assets/Resources/Audio/mus_after.wav",
+      "sha256": "b1630538c7bd200d3081adb12253dcfe6d0d71dd28b1b543dd19336e72e4a847",
+      "guid": "ab281ec390f8dde4fb0bf6d974e6084e",
+      "bytes": 705644,
+      "group": "BGM",
+      "channels": 1,
+      "hz": 22050,
+      "bits": 16,
+      "seconds": 16,
+      "pk": -9.94,
+      "rms": -20.79,
+      "w50": -17.32,
+      "gain": 0.448,
+      "defaultPeak": -16.92,
+      "defaultRMS": -27.76,
+      "clip": 0,
+      "loop": true,
+      "block": {
+        "channels": 1,
+        "hz": 22050,
+        "bits": 16,
+        "duration": 16,
+        "load": 0,
+        "compression": 1,
+        "offset": 2140128,
+        "size": 28448,
+        "fsbMode": 15,
+        "block": "dae8be7e513a15c6bcd6a78487711f52cbf90f5c43f4f125f994f42bda24de38"
+      },
+      "seam": {
+        "stepLSB": 0,
+        "first100": -33.23,
+        "last100": -39.1,
+        "edgeVsAll": -14.45,
+        "deltaHalf": 0.13
+      },
+      "resourceId": "BGM_AFTER"
+    },
+    "mus_arrival": {
+      "id": "mus_arrival",
+      "file": "Assets/Resources/Audio/mus_arrival.wav",
+      "sha256": "890f8f5c4879ae584591f8f472926009e7270aadfc1f8474c7ccb3ed6e02f8bd",
+      "guid": "4fb5dbfe1a06bc640a8c6bd8dbf2b7ac",
+      "bytes": 705644,
+      "group": "BGM",
+      "channels": 1,
+      "hz": 22050,
+      "bits": 16,
+      "seconds": 16,
+      "pk": -9.94,
+      "rms": -20.78,
+      "w50": -17.29,
+      "gain": 0.448,
+      "defaultPeak": -16.92,
+      "defaultRMS": -27.75,
+      "clip": 0,
+      "loop": true,
+      "block": {
+        "channels": 1,
+        "hz": 22050,
+        "bits": 16,
+        "duration": 16,
+        "load": 0,
+        "compression": 1,
+        "offset": 1200128,
+        "size": 27648,
+        "fsbMode": 15,
+        "block": "31b621510d4d6a9c3cb33b1c3c92e796075e8b4e69cb6e00956e6d694dc1b83d"
+      },
+      "seam": {
+        "stepLSB": 0,
+        "first100": -33.55,
+        "last100": -39.45,
+        "edgeVsAll": -14.79,
+        "deltaHalf": 0.1
+      },
+      "resourceId": "BGM_ARRIVAL"
+    },
+    "mus_home": {
+      "id": "mus_home",
+      "file": "Assets/Resources/Audio/mus_home.wav",
+      "sha256": "d0119bfc0f3911bbab83af58e32f1b7f22bd456e3cb185b3191124893952520f",
+      "guid": "5f6a54c616d2d7748908e1a9d8b494a1",
+      "bytes": 705644,
+      "group": "BGM",
+      "channels": 1,
+      "hz": 22050,
+      "bits": 16,
+      "seconds": 16,
+      "pk": -10.05,
+      "rms": -20.76,
+      "w50": -17.29,
+      "gain": 0.448,
+      "defaultPeak": -17.02,
+      "defaultRMS": -27.74,
+      "clip": 0,
+      "loop": true,
+      "block": {
+        "channels": 1,
+        "hz": 22050,
+        "bits": 16,
+        "duration": 16,
+        "load": 0,
+        "compression": 1,
+        "offset": 1227776,
+        "size": 28416,
+        "fsbMode": 15,
+        "block": "ee700230ddd2e2153a491370eaba3a4c3b6dfe777b8f73d10ef40efb3ed88e11"
+      },
+      "seam": {
+        "stepLSB": 0,
+        "first100": -33.35,
+        "last100": -39.28,
+        "edgeVsAll": -14.61,
+        "deltaHalf": 0.07
+      },
+      "resourceId": "BGM_HOME"
+    },
+    "mus_routine": {
+      "id": "mus_routine",
+      "file": "Assets/Resources/Audio/mus_routine.wav",
+      "sha256": "7daef679c86e5d5d27ee8de3a1ea15d7e9fa867263b9d2d2e5301747e847a2ed",
+      "guid": "df44822907b11244586e4135a17e02f4",
+      "bytes": 705644,
+      "group": "BGM",
+      "channels": 1,
+      "hz": 22050,
+      "bits": 16,
+      "seconds": 16,
+      "pk": -10.25,
+      "rms": -20.77,
+      "w50": -17.38,
+      "gain": 0.448,
+      "defaultPeak": -17.23,
+      "defaultRMS": -27.75,
+      "clip": 0,
+      "loop": true,
+      "block": {
+        "channels": 1,
+        "hz": 22050,
+        "bits": 16,
+        "duration": 16,
+        "load": 0,
+        "compression": 1,
+        "offset": 2191392,
+        "size": 29856,
+        "fsbMode": 15,
+        "block": "e8d28f17233e4133fdfe4f81aca1965bb77a0ff2256011145f927e8cce33f7b0"
+      },
+      "seam": {
+        "stepLSB": 0,
+        "first100": -33.41,
+        "last100": -39.03,
+        "edgeVsAll": -14.6,
+        "deltaHalf": 0.09
+      },
+      "resourceId": "BGM_ROUTINE"
+    },
+    "music": {
+      "id": "music",
+      "file": "Assets/Resources/Audio/music.wav",
+      "sha256": "408e89447161ae4e192ae00f3b11d7b7e42efdb0a9ac3f0de8a8951f11020c8a",
+      "guid": "1033541c8b03d944bb9aa30098dae09f",
+      "bytes": 3456044,
+      "group": "BGM",
+      "channels": 2,
+      "hz": 24000,
+      "bits": 16,
+      "seconds": 36,
+      "pk": -5.46,
+      "rms": -19.83,
+      "w50": -13.79,
+      "gain": 0.448,
+      "defaultPeak": -12.43,
+      "defaultRMS": -26.8,
+      "clip": 0,
+      "loop": true,
+      "block": {
+        "channels": 2,
+        "hz": 24000,
+        "bits": 16,
+        "duration": 36,
+        "load": 0,
+        "compression": 1,
+        "offset": 65792,
+        "size": 607136,
+        "fsbMode": 15,
+        "block": "2466c35d49051af68b3c7c9f8ba2eb6e1ce5ec28d1a4ca2de012e158792b539c"
+      },
+      "seam": {
+        "stepLSB": 277,
+        "first100": -22.17,
+        "last100": -23,
+        "edgeVsAll": -2.74,
+        "deltaHalf": 0.03
+      }
+    },
+    "page": {
+      "id": "page",
+      "file": "Assets/Resources/Audio/page.wav",
+      "sha256": "9cd8d03139e98d87ec845cd3055f968f84251301b1754e388e4de1dbc05207cb",
+      "guid": "1d8f90151d113854db691caff81f3cdd",
+      "bytes": 65324,
+      "group": "FX",
+      "channels": 2,
+      "hz": 24000,
+      "bits": 16,
+      "seconds": 0.68,
+      "pk": -8.17,
+      "rms": -24.73,
+      "w50": -20.4,
+      "gain": 0.64,
+      "defaultPeak": -12.04,
+      "defaultRMS": -28.61,
+      "clip": 0,
+      "loop": false,
+      "block": {
+        "channels": 2,
+        "hz": 24000,
+        "bits": 16,
+        "duration": 0.68,
+        "load": 0,
+        "compression": 1,
+        "offset": 672928,
+        "size": 12192,
+        "fsbMode": 15,
+        "block": "347a3f96a3c3d9fb0f6b7b0e2eb38f11d9769289a1f3a66715790acee8eeae79"
+      }
+    },
+    "sfx_bell_short": {
+      "id": "sfx_bell_short",
+      "file": "Assets/Resources/Audio/sfx_bell_short.wav",
+      "sha256": "62824e7407144e39794747329bbec118d9bc3627c63f3a95e3c098c1363bc850",
+      "guid": "04de62dd9f9e2464abc180a2e823e89e",
+      "bytes": 58256,
+      "group": "FX",
+      "channels": 1,
+      "hz": 22050,
+      "bits": 16,
+      "seconds": 1.32,
+      "pk": -6.43,
+      "rms": -25.53,
+      "w50": -15.03,
+      "gain": 0.64,
+      "defaultPeak": -10.3,
+      "defaultRMS": -29.41,
+      "clip": 0,
+      "loop": false,
+      "block": {
+        "channels": 1,
+        "hz": 22050,
+        "bits": 16,
+        "duration": 1.32,
+        "load": 0,
+        "compression": 1,
+        "offset": 0,
+        "size": 3616,
+        "fsbMode": 15,
+        "block": "d750f964cde69c258cee19af42f486887bdba3d85d5c3212c8f57d585b1cebe1"
+      },
+      "resourceId": "SFX_BELL_SHORT"
+    },
+    "sfx_chair": {
+      "id": "sfx_chair",
+      "file": "Assets/Resources/Audio/sfx_chair.wav",
+      "sha256": "03c3c34fd03173bc2c853dfab8230385e7b5e2239c05f4b9a6d561bb6332bc7a",
+      "guid": "bb76486eb8b11644b8d6b93ae01b29f2",
+      "bytes": 36646,
+      "group": "FX",
+      "channels": 1,
+      "hz": 22050,
+      "bits": 16,
+      "seconds": 0.82998,
+      "pk": -6.31,
+      "rms": -26.25,
+      "w50": -15.51,
+      "gain": 0.64,
+      "defaultPeak": -10.19,
+      "defaultRMS": -30.13,
+      "clip": 0,
+      "loop": false,
+      "block": {
+        "channels": 1,
+        "hz": 22050,
+        "bits": 16,
+        "duration": 0.82998,
+        "load": 0,
+        "compression": 1,
+        "offset": 2173120,
+        "size": 4384,
+        "fsbMode": 15,
+        "block": "078f221fe31d5e85afdd8100d9f2dadcb29cfb480cf00b271f4b6dff01c7bd32"
+      },
+      "resourceId": "SFX_CHAIR"
+    },
+    "sfx_chair_steady": {
+      "id": "sfx_chair_steady",
+      "file": "Assets/Resources/Audio/sfx_chair_steady.wav",
+      "sha256": "c10c43f446e78c119e7a549171798ce87a7d43e6561c824002ffde656c6742b3",
+      "guid": "f1ca8d61848a4a24a8d8c8eb3b2e1666",
+      "bytes": 36646,
+      "group": "FX",
+      "channels": 1,
+      "hz": 22050,
+      "bits": 16,
+      "seconds": 0.82998,
+      "pk": -6.1,
+      "rms": -26.06,
+      "w50": -15.4,
+      "gain": 0.64,
+      "defaultPeak": -9.98,
+      "defaultRMS": -29.94,
+      "clip": 0,
+      "loop": false,
+      "block": {
+        "channels": 1,
+        "hz": 22050,
+        "bits": 16,
+        "duration": 0.82998,
+        "load": 0,
+        "compression": 1,
+        "offset": 2272224,
+        "size": 4416,
+        "fsbMode": 15,
+        "block": "92c9d0f8437b878d732d2c08099fd440bab4f607384cb137b247fc3ec77f21f1"
+      },
+      "resourceId": "SFX_CHAIR_STEADY"
+    },
+    "sfx_cloth": {
+      "id": "sfx_cloth",
+      "file": "Assets/Resources/Audio/sfx_cloth.wav",
+      "sha256": "36b8aa6085dbff523cb5d613093c3cebecc6ab6395d54321cd29b8c503b4c3a4",
+      "guid": "7408a2dc6e2344f40b0314a74780ab48",
+      "bytes": 34000,
+      "group": "FX",
+      "channels": 1,
+      "hz": 22050,
+      "bits": 16,
+      "seconds": 0.76998,
+      "pk": -11.83,
+      "rms": -27.53,
+      "w50": -21.17,
+      "gain": 0.64,
+      "defaultPeak": -15.7,
+      "defaultRMS": -31.4,
+      "clip": 0,
+      "loop": false,
+      "block": {
+        "channels": 1,
+        "hz": 22050,
+        "bits": 16,
+        "duration": 0.76998,
+        "load": 0,
+        "compression": 1,
+        "offset": 1369536,
+        "size": 4416,
+        "fsbMode": 15,
+        "block": "7506a78ef83444b619574bc663895c891a36353acc2229ae1b5dd28f7363ab47"
+      },
+      "resourceId": "SFX_CLOTH"
+    },
+    "sfx_cup": {
+      "id": "sfx_cup",
+      "file": "Assets/Resources/Audio/sfx_cup.wav",
+      "sha256": "c82576f46635aa1089b89db9add333d46140504eac7ff675f79e75d59811daa4",
+      "guid": "e137a6039b88efc40b68c5e901594f54",
+      "bytes": 34000,
+      "group": "FX",
+      "channels": 1,
+      "hz": 22050,
+      "bits": 16,
+      "seconds": 0.76998,
+      "pk": -6.67,
+      "rms": -28.26,
+      "w50": -16.9,
+      "gain": 0.64,
+      "defaultPeak": -10.55,
+      "defaultRMS": -32.14,
+      "clip": 0,
+      "loop": false,
+      "block": {
+        "channels": 1,
+        "hz": 22050,
+        "bits": 16,
+        "duration": 0.76998,
+        "load": 0,
+        "compression": 1,
+        "offset": 2221248,
+        "size": 2720,
+        "fsbMode": 15,
+        "block": "1cac4a1922d8b0419dceeea9df9c7e666bace12244b44211e6b3c654768d1048"
+      },
+      "resourceId": "SFX_CUP"
+    },
+    "sfx_distant_impact": {
+      "id": "sfx_distant_impact",
+      "file": "Assets/Resources/Audio/sfx_distant_impact.wav",
+      "sha256": "d0026d35d8067c142649a013f6b762629c00c7c39a599a14014314e67a7727e8",
+      "guid": "d456c31927627f14abdd93976bcf4711",
+      "bytes": 36646,
+      "group": "FX",
+      "channels": 1,
+      "hz": 22050,
+      "bits": 16,
+      "seconds": 0.82998,
+      "pk": -13.92,
+      "rms": -34.09,
+      "w50": -23.39,
+      "gain": 0.64,
+      "defaultPeak": -17.79,
+      "defaultRMS": -37.97,
+      "clip": 0,
+      "loop": false,
+      "block": {
+        "channels": 1,
+        "hz": 22050,
+        "bits": 16,
+        "duration": 0.82998,
+        "load": 0,
+        "compression": 1,
+        "offset": 2187296,
+        "size": 4096,
+        "fsbMode": 15,
+        "block": "a068f24d871f1db69be63f6375ed9f7234e0690d4cab8ccd1a8ed44871da2806"
+      },
+      "resourceId": "SFX_DISTANT_IMPACT"
+    },
+    "sfx_drawer": {
+      "id": "sfx_drawer",
+      "file": "Assets/Resources/Audio/sfx_drawer.wav",
+      "sha256": "3ee13b01a2bcce27bdf23c2bff9a13548e3e98fdca7cb7be9aa9604278a6400b",
+      "guid": "3d73409afdc86f7458396312cea41f02",
+      "bytes": 36646,
+      "group": "FX",
+      "channels": 1,
+      "hz": 22050,
+      "bits": 16,
+      "seconds": 0.82998,
+      "pk": -5.37,
+      "rms": -22.81,
+      "w50": -14.85,
+      "gain": 0.64,
+      "defaultPeak": -9.25,
+      "defaultRMS": -26.68,
+      "clip": 0,
+      "loop": false,
+      "block": {
+        "channels": 1,
+        "hz": 22050,
+        "bits": 16,
+        "duration": 0.82998,
+        "load": 0,
+        "compression": 1,
+        "offset": 736832,
+        "size": 5536,
+        "fsbMode": 15,
+        "block": "9ad593e190aa3211af087cc8fb944b5fa289715fa660d5a39fa49d0070cb55bd"
+      },
+      "resourceId": "SFX_DRAWER"
+    },
+    "sfx_envelope": {
+      "id": "sfx_envelope",
+      "file": "Assets/Resources/Audio/sfx_envelope.wav",
+      "sha256": "3576efca04b92178e808acf18f83e07ae5fdbae7c49c7c2925e355e222260fdd",
+      "guid": "3dc0466ef40edc74ebaf2e1146a3e83f",
+      "bytes": 34000,
+      "group": "FX",
+      "channels": 1,
+      "hz": 22050,
+      "bits": 16,
+      "seconds": 0.76998,
+      "pk": -11.08,
+      "rms": -27.63,
+      "w50": -21.21,
+      "gain": 0.64,
+      "defaultPeak": -14.96,
+      "defaultRMS": -31.51,
+      "clip": 0,
+      "loop": false,
+      "block": {
+        "channels": 1,
+        "hz": 22050,
+        "bits": 16,
+        "duration": 0.76998,
+        "load": 0,
+        "compression": 1,
+        "offset": 742368,
+        "size": 4352,
+        "fsbMode": 15,
+        "block": "f191e06db419394e6257ddd20a042dd9ddf963582b6943c7afef824f4a0aaa9a"
+      },
+      "resourceId": "SFX_ENVELOPE"
+    },
+    "sfx_gate_temp": {
+      "id": "sfx_gate_temp",
+      "file": "Assets/Resources/Audio/sfx_gate_temp.wav",
+      "sha256": "4b1ad68f296d68bd4d52969fb19e9a40feea363206c918c429b9a3830033e290",
+      "guid": "a26d200cd2d754248a11070f4038e2db",
+      "bytes": 36646,
+      "group": "FX",
+      "channels": 1,
+      "hz": 22050,
+      "bits": 16,
+      "seconds": 0.82998,
+      "pk": -6.81,
+      "rms": -26.37,
+      "w50": -15.85,
+      "gain": 0.64,
+      "defaultPeak": -10.69,
+      "defaultRMS": -30.24,
+      "clip": 0,
+      "loop": false,
+      "block": {
+        "channels": 1,
+        "hz": 22050,
+        "bits": 16,
+        "duration": 0.82998,
+        "load": 0,
+        "compression": 1,
+        "offset": 1415616,
+        "size": 4352,
+        "fsbMode": 15,
+        "block": "e98f97a930d3151ee0ec6291f7dbc6c4d7d02c2ff415e2fc2f7139e4708bf78d"
+      },
+      "resourceId": "SFX_GATE_TEMP"
+    },
+    "sfx_glove": {
+      "id": "sfx_glove",
+      "file": "Assets/Resources/Audio/sfx_glove.wav",
+      "sha256": "09b6d1cf8fb32947fa8b51bd29ca2cfccbf0767d53bea95a53d658bb5ab3e540",
+      "guid": "2ac4c8520ed530a4da413de850307872",
+      "bytes": 34000,
+      "group": "FX",
+      "channels": 1,
+      "hz": 22050,
+      "bits": 16,
+      "seconds": 0.76998,
+      "pk": -12.27,
+      "rms": -27.66,
+      "w50": -20.95,
+      "gain": 0.64,
+      "defaultPeak": -16.15,
+      "defaultRMS": -31.54,
+      "clip": 0,
+      "loop": false,
+      "block": {
+        "channels": 1,
+        "hz": 22050,
+        "bits": 16,
+        "duration": 0.76998,
+        "load": 0,
+        "compression": 1,
+        "offset": 685120,
+        "size": 4416,
+        "fsbMode": 15,
+        "block": "8603607dec7fb371f68eb4779542b76c8daa6f43540b01d4abc409c1587febd9"
+      },
+      "resourceId": "SFX_GLOVE"
+    },
+    "sfx_helmet": {
+      "id": "sfx_helmet",
+      "file": "Assets/Resources/Audio/sfx_helmet.wav",
+      "sha256": "181df96f578536c5848d795de7084e6183fcf6e75439d36b444c35f0c57e600e",
+      "guid": "d38d88889b22bcd41b90caf88883ce81",
+      "bytes": 58256,
+      "group": "FX",
+      "channels": 1,
+      "hz": 22050,
+      "bits": 16,
+      "seconds": 1.32,
+      "pk": -5.52,
+      "rms": -25.55,
+      "w50": -15.04,
+      "gain": 0.64,
+      "defaultPeak": -9.4,
+      "defaultRMS": -29.42,
+      "clip": 0,
+      "loop": false,
+      "block": {
+        "channels": 1,
+        "hz": 22050,
+        "bits": 16,
+        "duration": 1.32,
+        "load": 0,
+        "compression": 1,
+        "offset": 2182784,
+        "size": 4512,
+        "fsbMode": 15,
+        "block": "ec2e16e97f697722d9ee4129a46acbd8587758cf394489d4ad7033cfad8b7281"
+      },
+      "resourceId": "SFX_HELMET"
+    },
+    "sfx_key": {
+      "id": "sfx_key",
+      "file": "Assets/Resources/Audio/sfx_key.wav",
+      "sha256": "6ed24a9b5dcf16edaa2b82496e8e64b930efe1f6dbe885537d891f039fe47f00",
+      "guid": "b4a706ace61e86741bd0b49e65121e1a",
+      "bytes": 58256,
+      "group": "FX",
+      "channels": 1,
+      "hz": 22050,
+      "bits": 16,
+      "seconds": 1.32,
+      "pk": -7.37,
+      "rms": -25.69,
+      "w50": -15.43,
+      "gain": 0.64,
+      "defaultPeak": -11.25,
+      "defaultRMS": -29.56,
+      "clip": 0,
+      "loop": false,
+      "block": {
+        "channels": 1,
+        "hz": 22050,
+        "bits": 16,
+        "duration": 1.32,
+        "load": 0,
+        "compression": 1,
+        "offset": 2168576,
+        "size": 4544,
+        "fsbMode": 15,
+        "block": "11e9983d3b946b1697c0b8bf310c8670b5ea74f302151412b0eba68e246608d6"
+      },
+      "resourceId": "SFX_KEY"
+    },
+    "sfx_key_far": {
+      "id": "sfx_key_far",
+      "file": "Assets/Resources/Audio/sfx_key_far.wav",
+      "sha256": "8e8abc7ae0d267276ed17eebaa00da2c7af336a8061a5b2cacb0aa8bb3cc7d7d",
+      "guid": "4ce798911a7117e4a9ad9c4168e8a1db",
+      "bytes": 58256,
+      "group": "FX",
+      "channels": 1,
+      "hz": 22050,
+      "bits": 16,
+      "seconds": 1.32,
+      "pk": -12.46,
+      "rms": -33.81,
+      "w50": -23.23,
+      "gain": 0.64,
+      "defaultPeak": -16.34,
+      "defaultRMS": -37.68,
+      "clip": 0,
+      "loop": false,
+      "block": {
+        "channels": 1,
+        "hz": 22050,
+        "bits": 16,
+        "duration": 1.32,
+        "load": 0,
+        "compression": 1,
+        "offset": 795296,
+        "size": 4704,
+        "fsbMode": 15,
+        "block": "a31f2ad0a8ab60a6c7c9c860538e5d4f5baafc08383993a3e8b23f831a7961d5"
+      },
+      "resourceId": "SFX_KEY_FAR"
+    },
+    "sfx_lamp_light": {
+      "id": "sfx_lamp_light",
+      "file": "Assets/Resources/Audio/sfx_lamp_light.wav",
+      "sha256": "32f5ea4196d985ed8c81bc1abdfce2b081c502668af468f9006b65b40de6ae02",
+      "guid": "7323e365c75e82545b58fca7d0fabaa1",
+      "bytes": 34000,
+      "group": "FX",
+      "channels": 1,
+      "hz": 22050,
+      "bits": 16,
+      "seconds": 0.76998,
+      "pk": -6.05,
+      "rms": -28.21,
+      "w50": -16.93,
+      "gain": 0.64,
+      "defaultPeak": -9.93,
+      "defaultRMS": -32.08,
+      "clip": 0,
+      "loop": false,
+      "block": {
+        "channels": 1,
+        "hz": 22050,
+        "bits": 16,
+        "duration": 0.76998,
+        "load": 0,
+        "compression": 1,
+        "offset": 1366816,
+        "size": 2720,
+        "fsbMode": 15,
+        "block": "c69ed7355400441aabab08a7d9f2089d554ef05f75f6e1aa5c3151c40f40cf69"
+      },
+      "resourceId": "SFX_LAMP_LIGHT"
+    },
+    "sfx_ledger": {
+      "id": "sfx_ledger",
+      "file": "Assets/Resources/Audio/sfx_ledger.wav",
+      "sha256": "1b64a7412a33c8fd96e7baefa0c019712823ed6cd7abf898da37c9657076665f",
+      "guid": "04e019b657c37ce4fb716cb4a4d791ed",
+      "bytes": 34000,
+      "group": "FX",
+      "channels": 1,
+      "hz": 22050,
+      "bits": 16,
+      "seconds": 0.76998,
+      "pk": -11.96,
+      "rms": -27.74,
+      "w50": -20.86,
+      "gain": 0.64,
+      "defaultPeak": -15.84,
+      "defaultRMS": -31.62,
+      "clip": 0,
+      "loop": false,
+      "block": {
+        "channels": 1,
+        "hz": 22050,
+        "bits": 16,
+        "duration": 0.76998,
+        "load": 0,
+        "compression": 1,
+        "offset": 3616,
+        "size": 4640,
+        "fsbMode": 15,
+        "block": "902fcdd1893fe87278d71c2d2142f572c0100e0ad5590f643f50be6a2217f3f5"
+      },
+      "resourceId": "SFX_LEDGER"
+    },
+    "sfx_lock_iron": {
+      "id": "sfx_lock_iron",
+      "file": "Assets/Resources/Audio/sfx_lock_iron.wav",
+      "sha256": "f64a9522ce278904af2018f7a70758da12930046911a186191a54c5936ac6412",
+      "guid": "cf8ebe9986a4f4649a9d51592e37b791",
+      "bytes": 58256,
+      "group": "FX",
+      "channels": 1,
+      "hz": 22050,
+      "bits": 16,
+      "seconds": 1.32,
+      "pk": -5.47,
+      "rms": -20.09,
+      "w50": -13.72,
+      "gain": 0.64,
+      "defaultPeak": -9.35,
+      "defaultRMS": -23.96,
+      "clip": 0,
+      "loop": false,
+      "block": {
+        "channels": 1,
+        "hz": 22050,
+        "bits": 16,
+        "duration": 1.32,
+        "load": 0,
+        "compression": 1,
+        "offset": 2177504,
+        "size": 5280,
+        "fsbMode": 15,
+        "block": "cd2e79237b7b63fcb7b0af435206a8e781b6c3b42ecd054b3f26c181fe9010cb"
+      },
+      "resourceId": "SFX_LOCK_IRON"
+    },
+    "sfx_paper": {
+      "id": "sfx_paper",
+      "file": "Assets/Resources/Audio/sfx_paper.wav",
+      "sha256": "9a968c3dbc3cdca6084c394b396c7142f9b3e7ef4003fdb475b1104fa5ad5287",
+      "guid": "a2520e2b4ff0de24e99077727f067dfe",
+      "bytes": 34000,
+      "group": "FX",
+      "channels": 1,
+      "hz": 22050,
+      "bits": 16,
+      "seconds": 0.76998,
+      "pk": -12.18,
+      "rms": -27.58,
+      "w50": -20.87,
+      "gain": 0.64,
+      "defaultPeak": -16.06,
+      "defaultRMS": -31.46,
+      "clip": 0,
+      "loop": false,
+      "block": {
+        "channels": 1,
+        "hz": 22050,
+        "bits": 16,
+        "duration": 0.76998,
+        "load": 0,
+        "compression": 1,
+        "offset": 1411264,
+        "size": 4352,
+        "fsbMode": 15,
+        "block": "02c5c7512f94ea386847e81d24146d7f1e81e7cb0e143de0ad178943f33521bb"
+      },
+      "resourceId": "SFX_PAPER"
+    },
+    "sfx_run": {
+      "id": "sfx_run",
+      "file": "Assets/Resources/Audio/sfx_run.wav",
+      "sha256": "0477cd3d810f6377802d2d8cb6f26a4c93217945554bcd9acbd0be46af16a15e",
+      "guid": "0ce7600ba4b93f941974fcd9a80ef47f",
+      "bytes": 34000,
+      "group": "FX",
+      "channels": 1,
+      "hz": 22050,
+      "bits": 16,
+      "seconds": 0.76998,
+      "pk": -4.21,
+      "rms": -21.3,
+      "w50": -15.39,
+      "gain": 0.64,
+      "defaultPeak": -8.09,
+      "defaultRMS": -25.18,
+      "clip": 0,
+      "loop": false,
+      "block": {
+        "channels": 1,
+        "hz": 22050,
+        "bits": 16,
+        "duration": 0.76998,
+        "load": 0,
+        "compression": 1,
+        "offset": 8256,
+        "size": 5472,
+        "fsbMode": 15,
+        "block": "e1ec98759c6c8feb1621cb284e6bc5cb3712012d558484af9be4a235ae328bdb"
+      },
+      "resourceId": "SFX_RUN"
+    },
+    "sfx_stamp": {
+      "id": "sfx_stamp",
+      "file": "Assets/Resources/Audio/sfx_stamp.wav",
+      "sha256": "277dd35be769ae17312e7926c1e6c2a9469158fc9ab88a42bbaa165084e02819",
+      "guid": "0e6b9862e83241a4f8b21088605be31c",
+      "bytes": 36646,
+      "group": "FX",
+      "channels": 1,
+      "hz": 22050,
+      "bits": 16,
+      "seconds": 0.82998,
+      "pk": -6.66,
+      "rms": -25.87,
+      "w50": -15.15,
+      "gain": 0.64,
+      "defaultPeak": -10.53,
+      "defaultRMS": -29.75,
+      "clip": 0,
+      "loop": false,
+      "block": {
+        "channels": 1,
+        "hz": 22050,
+        "bits": 16,
+        "duration": 0.82998,
+        "load": 0,
+        "compression": 1,
+        "offset": 13728,
+        "size": 4416,
+        "fsbMode": 15,
+        "block": "eead074cc50cc76f7698692b1b98715c5248344e071eda96ffd234c14991ba86"
+      },
+      "resourceId": "SFX_STAMP"
+    },
+    "sfx_string": {
+      "id": "sfx_string",
+      "file": "Assets/Resources/Audio/sfx_string.wav",
+      "sha256": "3a778b0abd1ffd3f6e09da09d3e5b1ec710c3a74c6531042e1ce3639cdaa6e54",
+      "guid": "68618cde0b8d54e40809dc11b92c8d7b",
+      "bytes": 34000,
+      "group": "FX",
+      "channels": 1,
+      "hz": 22050,
+      "bits": 16,
+      "seconds": 0.76998,
+      "pk": -11.93,
+      "rms": -27.76,
+      "w50": -21.09,
+      "gain": 0.64,
+      "defaultPeak": -15.81,
+      "defaultRMS": -31.63,
+      "clip": 0,
+      "loop": false,
+      "block": {
+        "channels": 1,
+        "hz": 22050,
+        "bits": 16,
+        "duration": 0.76998,
+        "load": 0,
+        "compression": 1,
+        "offset": 1302784,
+        "size": 4640,
+        "fsbMode": 15,
+        "block": "02d5bc16fcec7f65d3efac18ba31c6c780315cdda2d429976a09262c7395b569"
+      },
+      "resourceId": "SFX_STRING"
+    },
+    "sfx_wax": {
+      "id": "sfx_wax",
+      "file": "Assets/Resources/Audio/sfx_wax.wav",
+      "sha256": "822b1138692a55d6800dc9e28984180749c38b1cb6c9fcbeab72df0e477c4108",
+      "guid": "6b50536d6d5513147a7280af3b2e5fe4",
+      "bytes": 34000,
+      "group": "FX",
+      "channels": 1,
+      "hz": 22050,
+      "bits": 16,
+      "seconds": 0.76998,
+      "pk": -5.72,
+      "rms": -23.61,
+      "w50": -13.96,
+      "gain": 0.64,
+      "defaultPeak": -9.6,
+      "defaultRMS": -27.49,
+      "clip": 0,
+      "loop": false,
+      "block": {
+        "channels": 1,
+        "hz": 22050,
+        "bits": 16,
+        "duration": 0.76998,
+        "load": 0,
+        "compression": 1,
+        "offset": 1312928,
+        "size": 4608,
+        "fsbMode": 15,
+        "block": "864b371275de7ee4245b032d824cdb913fee4c464368edcfe99936206ec1b710"
+      },
+      "resourceId": "SFX_WAX"
+    },
+    "sfx_wet_boot": {
+      "id": "sfx_wet_boot",
+      "file": "Assets/Resources/Audio/sfx_wet_boot.wav",
+      "sha256": "305c4c7644f78de6bd1754342acf6da3769010b3569f099d6954addd3a46133d",
+      "guid": "6a4d7835e7fa8b54db8d13eebb0934a6",
+      "bytes": 34000,
+      "group": "FX",
+      "channels": 1,
+      "hz": 22050,
+      "bits": 16,
+      "seconds": 0.76998,
+      "pk": -5.75,
+      "rms": -21.67,
+      "w50": -16,
+      "gain": 0.64,
+      "defaultPeak": -9.63,
+      "defaultRMS": -25.54,
+      "clip": 0,
+      "loop": false,
+      "block": {
+        "channels": 1,
+        "hz": 22050,
+        "bits": 16,
+        "duration": 0.76998,
+        "load": 0,
+        "compression": 1,
+        "offset": 1307424,
+        "size": 5504,
+        "fsbMode": 15,
+        "block": "e156db0cc56bc4fa3e97f716550298428da422571e8b73fb4ea346a5438205a6"
+      },
+      "resourceId": "SFX_WET_BOOT"
+    },
+    "sfx_wood_tags": {
+      "id": "sfx_wood_tags",
+      "file": "Assets/Resources/Audio/sfx_wood_tags.wav",
+      "sha256": "a681c7168da1ae7c28d797189e97e96b7f236353badacdb2c9ea6378c1c9506e",
+      "guid": "7dae5c80c6da1d64f8f69b397b068fdc",
+      "bytes": 34000,
+      "group": "FX",
+      "channels": 1,
+      "hz": 22050,
+      "bits": 16,
+      "seconds": 0.76998,
+      "pk": -5.96,
+      "rms": -21.61,
+      "w50": -16.12,
+      "gain": 0.64,
+      "defaultPeak": -9.83,
+      "defaultRMS": -25.48,
+      "clip": 0,
+      "loop": false,
+      "block": {
+        "channels": 1,
+        "hz": 22050,
+        "bits": 16,
+        "duration": 0.76998,
+        "load": 0,
+        "compression": 1,
+        "offset": 1373952,
+        "size": 5504,
+        "fsbMode": 15,
+        "block": "a3dd2b9b3a925d25f8b83b8f87629871476be875b8ccaefd387010dff87f4dd0"
+      },
+      "resourceId": "SFX_WOOD_TAGS"
+    },
+    "wind": {
+      "id": "wind",
+      "file": "Assets/Resources/Audio/wind.wav",
+      "sha256": "1518707d9da3b57f4ccd9115baf3707cc7c97e4b7713206975c7ea1e847a0a04",
+      "guid": "4f59a9357b97c4b498b8171ee2db1faa",
+      "bytes": 1728044,
+      "group": "AMB",
+      "channels": 2,
+      "hz": 24000,
+      "bits": 16,
+      "seconds": 18,
+      "pk": -12.49,
+      "rms": -29.12,
+      "w50": -22.35,
+      "gain": 0.64,
+      "defaultPeak": -16.37,
+      "defaultRMS": -33,
+      "clip": 0,
+      "loop": true,
+      "block": {
+        "channels": 2,
+        "hz": 24000,
+        "bits": 16,
+        "duration": 18,
+        "load": 0,
+        "compression": 1,
+        "offset": 800000,
+        "size": 400128,
+        "fsbMode": 15,
+        "block": "5ce60265eefaf70c143b5334f761948491baf547108d99bec184ccfec86b3eb9"
+      },
+      "seam": {
+        "stepLSB": 116,
+        "first100": -28.45,
+        "last100": -29.87,
+        "edgeVsAll": 0.02,
+        "deltaHalf": -0.68
+      }
+    }
+  },
+  "active": [
+    "mus_routine",
+    "amb_room",
+    "sfx_cup",
+    "sfx_wood_tags",
+    "sfx_drawer",
+    "sfx_paper",
+    "amb_crowd",
+    "sfx_run",
+    "sfx_bell_short",
+    "sfx_gate_temp",
+    "amb_crowd_fade",
+    "mus_arrival",
+    "amb_room_after_crowd",
+    "sfx_stamp",
+    "amb_wind",
+    "sfx_distant_impact",
+    "sfx_chair",
+    "sfx_ledger",
+    "amb_rain",
+    "sfx_lamp_light",
+    "sfx_wet_boot",
+    "sfx_key",
+    "sfx_wax",
+    "amb_hammer_distant",
+    "sfx_glove",
+    "sfx_lock_iron",
+    "sfx_helmet",
+    "mus_home",
+    "sfx_cloth",
+    "sfx_string",
+    "sfx_envelope",
+    "mus_after",
+    "sfx_chair_steady",
+    "sfx_key_far",
+    "click",
+    "page"
+  ],
+  "scene": [
+    {
+      "id": "P00",
+      "clock": "主菜单",
+      "bg": null,
+      "amb": null,
+      "fx": []
+    },
+    {
+      "id": "A1_01",
+      "clock": "复桥纪422年春 · 事发当日 08:10",
+      "bg": [
+        "A1_01_e4",
+        "mus_routine",
+        0.65
+      ],
+      "amb": [
+        "A1_01_e5",
+        "amb_room",
+        0.45
+      ],
+      "fx": [
+        [
+          "A1_01_e6",
+          "sfx_cup",
+          "in"
+        ]
+      ]
+    },
+    {
+      "id": "A1_02",
+      "clock": "D1 08:25",
+      "bg": [
+        "A1_02_e6",
+        "mus_routine",
+        0.65
+      ],
+      "amb": [
+        "A1_02_e7",
+        "amb_room",
+        0.45
+      ],
+      "fx": [
+        [
+          "A1_02_e8",
+          "sfx_wood_tags",
+          "in"
+        ]
+      ]
+    },
+    {
+      "id": "A1_03",
+      "clock": "D1 08:35",
+      "bg": [
+        "A1_03_e4",
+        "mus_routine",
+        0.65
+      ],
+      "amb": [
+        "A1_03_e5",
+        "amb_room",
+        0.45
+      ],
+      "fx": [
+        [
+          "A1_03_e6",
+          "sfx_drawer",
+          "in"
+        ]
+      ]
+    },
+    {
+      "id": "A1_04",
+      "clock": "D1 09:05",
+      "bg": [
+        "A1_04_e4",
+        "mus_routine",
+        0.65
+      ],
+      "amb": [
+        "A1_04_e5",
+        "amb_room",
+        0.45
+      ],
+      "fx": [
+        [
+          "A1_04_e6",
+          "sfx_paper",
+          "in"
+        ]
+      ]
+    },
+    {
+      "id": "A2_01",
+      "clock": "D1 11:25",
+      "bg": [
+        "A2_01_e5",
+        "",
+        0
+      ],
+      "amb": [
+        "A2_01_e6",
+        "amb_crowd",
+        0.45
+      ],
+      "fx": [
+        [
+          "A2_01_e7",
+          "sfx_run",
+          "in"
+        ],
+        [
+          "A2_01_e8",
+          "sfx_bell_short",
+          "in"
+        ]
+      ]
+    },
+    {
+      "id": "A2_02",
+      "clock": "D1 11:36—11:40",
+      "bg": [
+        "A2_02_e6",
+        "",
+        0
+      ],
+      "amb": [
+        "A2_02_e7",
+        "amb_crowd",
+        0.45
+      ],
+      "fx": [
+        [
+          "A2_02_e8",
+          "sfx_paper",
+          "in"
+        ],
+        [
+          "A2_02_e10",
+          "sfx_gate_temp",
+          "A2_02_L007"
+        ]
+      ]
+    },
+    {
+      "id": "A2_03",
+      "clock": "D1 13:10",
+      "bg": [
+        "A2_03_e6",
+        "",
+        0
+      ],
+      "amb": [
+        "A2_03_e7",
+        "amb_crowd_fade",
+        0.45
+      ],
+      "fx": [
+        [
+          "A2_03_e8",
+          "sfx_paper",
+          "in"
+        ]
+      ]
+    },
+    {
+      "id": "A2_04",
+      "clock": "D1 13:15",
+      "bg": [
+        "A2_04_e8",
+        "mus_arrival",
+        0.65
+      ],
+      "amb": [
+        "A2_04_e9",
+        "amb_room_after_crowd",
+        0.45
+      ],
+      "fx": [
+        [
+          "A2_04_e10",
+          "sfx_cup",
+          "in"
+        ]
+      ]
+    },
+    {
+      "id": "A2_05",
+      "clock": "D1 13:25",
+      "bg": [
+        "A2_05_e4",
+        "mus_arrival",
+        0.65
+      ],
+      "amb": [
+        "A2_05_e5",
+        "amb_room_after_crowd",
+        0.45
+      ],
+      "fx": [
+        [
+          "A2_05_e6",
+          "sfx_stamp",
+          "in"
+        ]
+      ]
+    },
+    {
+      "id": "A3_01",
+      "clock": "D1 14:50—15:40",
+      "bg": [
+        "A3_01_e8",
+        "",
+        0
+      ],
+      "amb": [
+        "A3_01_e9",
+        "amb_wind",
+        0.45
+      ],
+      "fx": [
+        [
+          "A3_01_e11",
+          "sfx_distant_impact",
+          "in"
+        ],
+        [
+          "A3_01_e12",
+          "sfx_paper",
+          "in"
+        ]
+      ]
+    },
+    {
+      "id": "A3_02",
+      "clock": "D1 15:50",
+      "bg": [
+        "A3_02_e15",
+        "",
+        0
+      ],
+      "amb": [
+        "A3_02_e16",
+        "amb_wind",
+        0.45
+      ],
+      "fx": [
+        [
+          "A3_02_e17",
+          "sfx_chair",
+          "in"
+        ]
+      ]
+    },
+    {
+      "id": "A3_03",
+      "clock": "D1 16:00",
+      "bg": [
+        "A3_03_e8",
+        "",
+        0
+      ],
+      "amb": [
+        "A3_03_e9",
+        "amb_wind",
+        0.45
+      ],
+      "fx": [
+        [
+          "A3_03_e10",
+          "sfx_ledger",
+          "in"
+        ]
+      ]
+    },
+    {
+      "id": "A3_04",
+      "clock": "D1 16:20",
+      "bg": [
+        "A3_04_e11",
+        "",
+        0
+      ],
+      "amb": [
+        "A3_04_e12",
+        "amb_rain",
+        0.45
+      ],
+      "fx": [
+        [
+          "A3_04_e13",
+          "sfx_paper",
+          "in"
+        ]
+      ]
+    },
+    {
+      "id": "A3_05",
+      "clock": "D1 17:25—17:40",
+      "bg": [
+        "A3_05_e4",
+        "",
+        0
+      ],
+      "amb": [
+        "A3_05_e5",
+        "amb_rain",
+        0.45
+      ],
+      "fx": [
+        [
+          "A3_05_e6",
+          "sfx_wet_boot",
+          "in"
+        ],
+        [
+          "A3_05_e12",
+          "sfx_lamp_light",
+          "A3_05_L009"
+        ]
+      ]
+    },
+    {
+      "id": "A3_06",
+      "clock": "D1 19:00",
+      "bg": [
+        "A3_06_e4",
+        "",
+        0
+      ],
+      "amb": [
+        "A3_06_e5",
+        "amb_rain",
+        0.45
+      ],
+      "fx": [
+        [
+          "A3_06_e6",
+          "sfx_key",
+          "in"
+        ]
+      ]
+    },
+    {
+      "id": "A4_01",
+      "clock": "D2 08:35—08:45",
+      "bg": [
+        "A4_01_e4",
+        "",
+        0
+      ],
+      "amb": [
+        "A4_01_e5",
+        "amb_wind",
+        0.45
+      ],
+      "fx": [
+        [
+          "A4_01_e6",
+          "sfx_wax",
+          "in"
+        ],
+        [
+          "A4_01_e7",
+          "sfx_paper",
+          "in"
+        ]
+      ]
+    },
+    {
+      "id": "A4_02",
+      "clock": "D2 08:50",
+      "bg": [
+        "A4_02_e8",
+        "",
+        0
+      ],
+      "amb": [
+        "A4_02_e9",
+        "amb_hammer_distant",
+        0.45
+      ],
+      "fx": [
+        [
+          "A4_02_e10",
+          "sfx_glove",
+          "in"
+        ]
+      ]
+    },
+    {
+      "id": "A4_03",
+      "clock": "D2 09:00—09:10",
+      "bg": [
+        "A4_03_e6",
+        "",
+        0
+      ],
+      "amb": [
+        "A4_03_e7",
+        "amb_wind",
+        0.45
+      ],
+      "fx": [
+        [
+          "A4_03_e8",
+          "sfx_paper",
+          "in"
+        ],
+        [
+          "A4_03_e11",
+          "sfx_lock_iron",
+          "A4_03_L007"
+        ]
+      ]
+    },
+    {
+      "id": "A4_04",
+      "clock": "D2 11:10",
+      "bg": [
+        "A4_04_e9",
+        "",
+        0
+      ],
+      "amb": [
+        "A4_04_e10",
+        "amb_room",
+        0.45
+      ],
+      "fx": [
+        [
+          "A4_04_e11",
+          "sfx_helmet",
+          "in"
+        ]
+      ]
+    },
+    {
+      "id": "A4_05",
+      "clock": "D2 12:00",
+      "bg": [
+        "A4_05_e6",
+        "mus_home",
+        0.65
+      ],
+      "amb": [
+        "A4_05_e7",
+        "amb_room",
+        0.45
+      ],
+      "fx": [
+        [
+          "A4_05_e8",
+          "sfx_cloth",
+          "in"
+        ]
+      ]
+    },
+    {
+      "id": "A4_06",
+      "clock": "D2 16:30",
+      "bg": [
+        "A4_06_e11",
+        "",
+        0
+      ],
+      "amb": [
+        "A4_06_e12",
+        "amb_room",
+        0.45
+      ],
+      "fx": [
+        [
+          "A4_06_e13",
+          "sfx_drawer",
+          "in"
+        ]
+      ]
+    },
+    {
+      "id": "A5_01",
+      "clock": "D3 09:00",
+      "bg": [
+        "A5_01_e8",
+        "",
+        0
+      ],
+      "amb": [
+        "A5_01_e9",
+        "amb_room",
+        0.45
+      ],
+      "fx": [
+        [
+          "A5_01_e10",
+          "sfx_paper",
+          "in"
+        ]
+      ]
+    },
+    {
+      "id": "A5_02",
+      "clock": "D3 09:15",
+      "bg": [
+        "A5_02_e4",
+        "",
+        0
+      ],
+      "amb": [
+        "A5_02_e5",
+        "amb_room",
+        0.45
+      ],
+      "fx": [
+        [
+          "A5_02_e6",
+          "sfx_ledger",
+          "in"
+        ]
+      ]
+    },
+    {
+      "id": "A5_03",
+      "clock": "D3 09:35",
+      "bg": [
+        "A5_03_e18",
+        "",
+        0
+      ],
+      "amb": [
+        "A5_03_e19",
+        "amb_room",
+        0.45
+      ],
+      "fx": [
+        [
+          "A5_03_e20",
+          "sfx_paper",
+          "in"
+        ]
+      ]
+    },
+    {
+      "id": "A5_04",
+      "clock": "D3 09:50",
+      "bg": [
+        "A5_04_e4",
+        "",
+        0
+      ],
+      "amb": [
+        "A5_04_e5",
+        "amb_room",
+        0.45
+      ],
+      "fx": [
+        [
+          "A5_04_e6",
+          "sfx_string",
+          "in"
+        ]
+      ]
+    },
+    {
+      "id": "E_M01",
+      "clock": "D3 10:10 · 《功绩》",
+      "bg": [
+        "E_M01_e4",
+        "",
+        0
+      ],
+      "amb": [
+        "E_M01_e5",
+        "amb_room",
+        0.45
+      ],
+      "fx": [
+        [
+          "E_M01_e7",
+          "sfx_stamp",
+          "in"
+        ],
+        [
+          "E_M01_e8",
+          "sfx_envelope",
+          "in"
+        ]
+      ]
+    },
+    {
+      "id": "E_M02",
+      "clock": "事发后第三十五日 · 《功绩》尾声",
+      "bg": [
+        "E_M02_e4",
+        "mus_after",
+        0.65
+      ],
+      "amb": [
+        "E_M02_e5",
+        "amb_room",
+        0.45
+      ],
+      "fx": [
+        [
+          "E_M02_e6",
+          "sfx_chair_steady",
+          "in"
+        ]
+      ]
+    },
+    {
+      "id": "E_T01",
+      "clock": "D3 10:10 · 《证词》",
+      "bg": [
+        "E_T01_e4",
+        "",
+        0
+      ],
+      "amb": [
+        "E_T01_e5",
+        "amb_room",
+        0.45
+      ],
+      "fx": [
+        [
+          "E_T01_e7",
+          "sfx_stamp",
+          "in"
+        ]
+      ]
+    },
+    {
+      "id": "E_T02",
+      "clock": "事发后第三十五日 · 《证词》尾声",
+      "bg": [
+        "E_T02_e4",
+        "mus_after",
+        0.65
+      ],
+      "amb": [
+        "E_T02_e5",
+        "amb_room",
+        0.45
+      ],
+      "fx": [
+        [
+          "E_T02_e6",
+          "sfx_paper",
+          "in"
+        ],
+        [
+          "E_T02_e7",
+          "sfx_key_far",
+          "in"
+        ]
+      ]
+    },
+    {
+      "id": "E_C01",
+      "clock": "D3 10:10 · 《副本》",
+      "bg": [
+        "E_C01_e4",
+        "",
+        0
+      ],
+      "amb": [
+        "E_C01_e5",
+        "amb_room",
+        0.45
+      ],
+      "fx": [
+        [
+          "E_C01_e7",
+          "sfx_string",
+          "in"
+        ],
+        [
+          "E_C01_e8",
+          "sfx_paper",
+          "in"
+        ]
+      ]
+    },
+    {
+      "id": "E_C02",
+      "clock": "事发后第三十五日 · 《副本》尾声",
+      "bg": [
+        "E_C02_e6",
+        "mus_after",
+        0.65
+      ],
+      "amb": [
+        "E_C02_e7",
+        "amb_room",
+        0.45
+      ],
+      "fx": [
+        [
+          "E_C02_e8",
+          "sfx_cloth",
+          "in"
+        ],
+        [
+          "E_C02_e9",
+          "sfx_paper",
+          "in"
+        ]
+      ]
+    },
+    {
+      "id": "END_FRAME",
+      "clock": "尾声结束",
+      "bg": [
+        "END_FRAME_e1",
+        "",
+        0
+      ],
+      "amb": [
+        "END_FRAME_e6",
+        "amb_room",
+        0.45
+      ],
+      "fx": []
+    },
+    {
+      "id": "CREDITS",
+      "clock": "制作人员名单",
+      "bg": [
+        "CREDITS_e4",
+        "mus_after",
+        0.65
+      ],
+      "amb": [
+        "CREDITS_e5",
+        "",
+        0.45
+      ],
+      "fx": []
+    },
+    {
+      "id": "END_SCREEN",
+      "clock": "游戏结束画面",
+      "bg": [
+        "END_SCREEN_e6",
+        "",
+        0
+      ],
+      "amb": null,
+      "fx": []
+    }
+  ],
+  "tests": [
+    {
+      "name": "formal",
+      "node": "ACT_01_MUSIC",
+      "type": "music",
+      "id": "music",
+      "seconds": 0.4,
+      "once": false,
+      "next": "ACT_01_AMBIENCE"
+    },
+    {
+      "name": "formal",
+      "node": "ACT_01_AMBIENCE",
+      "type": "ambience",
+      "id": "wind",
+      "seconds": 0,
+      "once": false,
+      "next": "ACT_01_PORTRAIT"
+    },
+    {
+      "name": "formal",
+      "node": "ACT_01_SFX",
+      "type": "sound",
+      "id": "page",
+      "seconds": 0,
+      "once": false,
+      "next": "ACT_01_CHOICE"
+    },
+    {
+      "name": "formal",
+      "node": "ACT_02_MUSIC",
+      "type": "music",
+      "id": "music",
+      "seconds": 0.4,
+      "once": false,
+      "next": "ACT_02_AMBIENCE"
+    },
+    {
+      "name": "formal",
+      "node": "ACT_02_AMBIENCE",
+      "type": "ambience",
+      "id": "wind",
+      "seconds": 0,
+      "once": false,
+      "next": "ACT_02_PORTRAIT"
+    },
+    {
+      "name": "formal",
+      "node": "ACT_02_SFX",
+      "type": "sound",
+      "id": "page",
+      "seconds": 0,
+      "once": false,
+      "next": "ACT_02_CHOICE"
+    },
+    {
+      "name": "formal",
+      "node": "ACT_03_MUSIC",
+      "type": "music",
+      "id": "music",
+      "seconds": 0.4,
+      "once": false,
+      "next": "ACT_03_AMBIENCE"
+    },
+    {
+      "name": "formal",
+      "node": "ACT_03_AMBIENCE",
+      "type": "ambience",
+      "id": "wind",
+      "seconds": 0,
+      "once": false,
+      "next": "ACT_03_PORTRAIT"
+    },
+    {
+      "name": "formal",
+      "node": "ACT_03_SFX",
+      "type": "sound",
+      "id": "page",
+      "seconds": 0,
+      "once": false,
+      "next": "ACT_03_CHOICE"
+    },
+    {
+      "name": "formal",
+      "node": "ACT_04_MUSIC",
+      "type": "music",
+      "id": "music",
+      "seconds": 0.4,
+      "once": false,
+      "next": "ACT_04_AMBIENCE"
+    },
+    {
+      "name": "formal",
+      "node": "ACT_04_AMBIENCE",
+      "type": "ambience",
+      "id": "wind",
+      "seconds": 0,
+      "once": false,
+      "next": "ACT_04_PORTRAIT"
+    },
+    {
+      "name": "formal",
+      "node": "ACT_04_SFX",
+      "type": "sound",
+      "id": "page",
+      "seconds": 0,
+      "once": false,
+      "next": "ACT_04_CHOICE"
+    },
+    {
+      "name": "formal",
+      "node": "ACT_05_MUSIC",
+      "type": "music",
+      "id": "music",
+      "seconds": 0.4,
+      "once": false,
+      "next": "ACT_05_AMBIENCE"
+    },
+    {
+      "name": "formal",
+      "node": "ACT_05_AMBIENCE",
+      "type": "ambience",
+      "id": "wind",
+      "seconds": 0,
+      "once": false,
+      "next": "ACT_05_PORTRAIT"
+    },
+    {
+      "name": "formal",
+      "node": "ACT_05_SFX",
+      "type": "sound",
+      "id": "page",
+      "seconds": 0,
+      "once": false,
+      "next": "ACT_05_CHOICE"
+    },
+    {
+      "name": "story",
+      "node": "TEST_MUSIC",
+      "type": "music",
+      "id": "music",
+      "seconds": 1.6,
+      "once": false,
+      "next": "TEST_WIND"
+    },
+    {
+      "name": "story",
+      "node": "TEST_WIND",
+      "type": "ambience",
+      "id": "wind",
+      "seconds": 0,
+      "once": false,
+      "next": "TEST_SHOW"
+    },
+    {
+      "name": "story",
+      "node": "TEST_SOUND_LETTER",
+      "type": "sound",
+      "id": "page",
+      "seconds": 0,
+      "once": true,
+      "next": "TEST_SHAKE"
+    },
+    {
+      "name": "story",
+      "node": "TEST_COLLECT",
+      "type": "clue",
+      "id": "clue",
+      "seconds": 0,
+      "once": false,
+      "next": "TEST_EVENT_06"
+    },
+    {
+      "name": "story",
+      "node": "TEST_MUSIC_02",
+      "type": "music",
+      "id": "echo",
+      "seconds": 1.8,
+      "once": false,
+      "next": "TEST_DIM_02"
+    },
+    {
+      "name": "story",
+      "node": "TEST_SOUND_BOOK",
+      "type": "sound",
+      "id": "page",
+      "seconds": 0,
+      "once": true,
+      "next": "TEST_RECHECK"
+    },
+    {
+      "name": "story",
+      "node": "TEST_RECHECK",
+      "type": "clue",
+      "id": "clue",
+      "seconds": 0,
+      "once": false,
+      "next": "TEST_UNLIGHT_02"
+    }
+  ],
+  "groups": [
+    {
+      "id": "A2_01",
+      "first": "sfx_run",
+      "second": "sfx_bell_short",
+      "pk": -0.95,
+      "defaultPk": -4.83
+    },
+    {
+      "id": "A3_01",
+      "first": "sfx_distant_impact",
+      "second": "sfx_paper",
+      "pk": -12.26,
+      "defaultPk": -16.13
+    },
+    {
+      "id": "A4_01",
+      "first": "sfx_wax",
+      "second": "sfx_paper",
+      "pk": -5.54,
+      "defaultPk": -9.42
+    },
+    {
+      "id": "E_M01",
+      "first": "sfx_stamp",
+      "second": "sfx_envelope",
+      "pk": -6.64,
+      "defaultPk": -10.51
+    },
+    {
+      "id": "E_T02",
+      "first": "sfx_paper",
+      "second": "sfx_key_far",
+      "pk": -11.98,
+      "defaultPk": -15.85
+    },
+    {
+      "id": "E_C01",
+      "first": "sfx_string",
+      "second": "sfx_paper",
+      "pk": -9.06,
+      "defaultPk": -12.94
+    },
+    {
+      "id": "E_C02",
+      "first": "sfx_cloth",
+      "second": "sfx_paper",
+      "pk": -9.69,
+      "defaultPk": -13.57
+    }
+  ],
+  "windows": {
+    "1280x720": [
+      {
+        "route": "merit",
+        "count": 34
+      },
+      {
+        "route": "testimony",
+        "count": 34
+      },
+      {
+        "route": "copy",
+        "count": 35
+      }
+    ],
+    "1920x1080": [
+      {
+        "route": "merit",
+        "count": 34
+      },
+      {
+        "route": "testimony",
+        "count": 34
+      },
+      {
+        "route": "copy",
+        "count": 35
+      }
+    ],
+    "1440x900": [
+      {
+        "route": "merit",
+        "count": 34
+      },
+      {
+        "route": "testimony",
+        "count": 34
+      },
+      {
+        "route": "copy",
+        "count": 35
+      }
+    ]
+  },
+  "knocks": {
+    "s": 1.5,
+    "peak": [
+      0.472107,
+      0.53183,
+      0.532623
+    ],
+    "gapPk": 0,
+    "rawGap": 0.454895
+  },
+  "released": [
+    {
+      "target": "Windows",
+      "stream": [
+        "campaign.json",
+        "ui.json"
+      ],
+      "fsb": 40,
+      "exe": "a9e56561d280007b64e001cc2f8a3b96288e60ffb57abba9cd4877d67746ee7f",
+      "resources": "33b0288f11abc5c8103b3ae30fad653f244703167147d316431d64b5d6ad7695",
+      "index": "3984e33ee0973bce02a998bfae24af0878ae419d7214f34a6963d4f776be3590",
+      "assembly": "254a946fcb8dda64a3e36a23724ed7a49e0f06e66aee80a52ef0510ae14a5bb6",
+      "level": "63916545ace16355c2efb9ac74b86403ac3c497fafda7cf1e9012cef63a7e5c1"
+    },
+    {
+      "target": "Development",
+      "stream": [
+        "campaign.json",
+        "formal.json",
+        "story.json",
+        "ui.json"
+      ],
+      "fsb": 40,
+      "exe": "ba16ee6d34fb9524739a9eadf174843e56aaae885ae5b3bada118500851e2c4b",
+      "resources": "33b0288f11abc5c8103b3ae30fad653f244703167147d316431d64b5d6ad7695",
+      "index": "3984e33ee0973bce02a998bfae24af0878ae419d7214f34a6963d4f776be3590",
+      "assembly": "a1d7a916ee222a7b3c9a59099940678fe48ecef43f57ff1bb4c2127469a3986f",
+      "level": "63916545ace16355c2efb9ac74b86403ac3c497fafda7cf1e9012cef63a7e5c1"
+    },
+    {
+      "target": "Checks",
+      "stream": [
+        "campaign.json",
+        "formal.json",
+        "story.json",
+        "ui.json"
+      ],
+      "fsb": 40,
+      "exe": "50366583f2a50a10299ed933d24c15c4f574804298f90d6a171cb39657be6fe5",
+      "resources": "33b0288f11abc5c8103b3ae30fad653f244703167147d316431d64b5d6ad7695",
+      "index": "3984e33ee0973bce02a998bfae24af0878ae419d7214f34a6963d4f776be3590",
+      "assembly": "993c0bd737e5c709edcc8389fe02de78e07805c088e5913cba6610b4ac09bc0f",
+      "level": "63916545ace16355c2efb9ac74b86403ac3c497fafda7cf1e9012cef63a7e5c1"
+    }
+  ],
+  "events": 41,
+  "sha256": {
+    "campaign": "fe55e6d83582bb5c6f60a4237662bc426292bbaa9c14ae2b9c5aa6fcb9f2893e",
+    "raw": "f8d85938e7727cb848bad04a0ce6ace8b9f000949b38cf11ad64b76e14efb91c",
+    "ui": "8f2926e832c18d1a07cdc844fe5a5a65f9d24edcb24df87b11e561985c60e3c0",
+    "scene": "28b6de4e09cc3db90054e16fabee2add15b5611599fd3c454399f5beddca2ace",
+    "soundDesk": "7b25936550128e6899379ac941b548472f604d399a8611eb3f64988104c196f6"
+  },
+  "levels": {
+    "amb_crowd": {
+      "lufs": -30.64,
+      "tp": -16.16
+    },
+    "amb_crowd_fade": {
+      "lufs": -35.85,
+      "tp": -17
+    },
+    "amb_hammer_distant": {
+      "lufs": -33.47,
+      "tp": -17.68
+    },
+    "amb_rain": {
+      "lufs": -26.39,
+      "tp": -10.08
+    },
+    "amb_room": {
+      "lufs": -53.56,
+      "tp": -38.05
+    },
+    "amb_room_after_crowd": {
+      "lufs": -41.91,
+      "tp": -26.55
+    },
+    "amb_wind": {
+      "lufs": -38.72,
+      "tp": -20.35
+    },
+    "click": {
+      "lufs": null,
+      "tp": -6.61
+    },
+    "clue": {
+      "lufs": -15.49,
+      "tp": -5.46
+    },
+    "echo": {
+      "lufs": -18.35,
+      "tp": -5.4
+    },
+    "mus_after": {
+      "lufs": -21.82,
+      "tp": -9.94
+    },
+    "mus_arrival": {
+      "lufs": -21.9,
+      "tp": -9.93
+    },
+    "mus_home": {
+      "lufs": -21.75,
+      "tp": -10.05
+    },
+    "mus_routine": {
+      "lufs": -21.66,
+      "tp": -10.22
+    },
+    "music": {
+      "lufs": -18.4,
+      "tp": -5.46
+    },
+    "page": {
+      "lufs": -19.27,
+      "tp": -7.78
+    },
+    "sfx_bell_short": {
+      "lufs": -24.9,
+      "tp": -5.91
+    },
+    "sfx_chair": {
+      "lufs": -27.15,
+      "tp": -6.09
+    },
+    "sfx_chair_steady": {
+      "lufs": -26.93,
+      "tp": -5.75
+    },
+    "sfx_cloth": {
+      "lufs": -23.05,
+      "tp": -10.26
+    },
+    "sfx_cup": {
+      "lufs": -25.35,
+      "tp": -6.42
+    },
+    "sfx_distant_impact": {
+      "lufs": -34.97,
+      "tp": -13.17
+    },
+    "sfx_drawer": {
+      "lufs": -23.83,
+      "tp": -4.76
+    },
+    "sfx_envelope": {
+      "lufs": -23.15,
+      "tp": -10.83
+    },
+    "sfx_gate_temp": {
+      "lufs": -27.04,
+      "tp": -5.05
+    },
+    "sfx_glove": {
+      "lufs": -23.19,
+      "tp": -11.64
+    },
+    "sfx_helmet": {
+      "lufs": -25.8,
+      "tp": -5.52
+    },
+    "sfx_key": {
+      "lufs": -25.8,
+      "tp": -6.84
+    },
+    "sfx_key_far": {
+      "lufs": -34.03,
+      "tp": -12.44
+    },
+    "sfx_lamp_light": {
+      "lufs": -25.35,
+      "tp": -5.85
+    },
+    "sfx_ledger": {
+      "lufs": -23.22,
+      "tp": -11.72
+    },
+    "sfx_lock_iron": {
+      "lufs": -19.47,
+      "tp": -4.24
+    },
+    "sfx_paper": {
+      "lufs": -23.41,
+      "tp": -10.76
+    },
+    "sfx_run": {
+      "lufs": -20.79,
+      "tp": -3.71
+    },
+    "sfx_stamp": {
+      "lufs": -26.42,
+      "tp": -5.18
+    },
+    "sfx_string": {
+      "lufs": -23.29,
+      "tp": -11.9
+    },
+    "sfx_wax": {
+      "lufs": -19.78,
+      "tp": -2.52
+    },
+    "sfx_wet_boot": {
+      "lufs": -21,
+      "tp": -4.45
+    },
+    "sfx_wood_tags": {
+      "lufs": -21.09,
+      "tp": -4.87
+    },
+    "wind": {
+      "lufs": -27.23,
+      "tp": -12.48
+    }
+  },
+  "simulations": {
+    "A2_01": [
+      [
+        "sfx_run",
+        "sfx_bell_short"
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        -0.94,
+        -4.82
+      ]
+    ],
+    "A3_01": [
+      [
+        "sfx_distant_impact",
+        "sfx_paper"
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        -10.77,
+        -14.64
+      ]
+    ],
+    "A4_01": [
+      [
+        "sfx_wax",
+        "sfx_paper"
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        -2.15,
+        -6.03
+      ]
+    ],
+    "E_M01": [
+      [
+        "sfx_stamp",
+        "sfx_envelope"
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        -5.19,
+        -9.07
+      ]
+    ],
+    "E_T02": [
+      [
+        "sfx_paper",
+        "sfx_key_far"
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        -11.11,
+        -14.99
+      ]
+    ],
+    "E_C01": [
+      [
+        "sfx_string",
+        "sfx_paper"
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        -8.43,
+        -12.3
+      ]
+    ],
+    "E_C02": [
+      [
+        "sfx_cloth",
+        "sfx_paper"
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        -9.33,
+        -13.2
+      ]
+    ],
+    "翻页": [
+      [
+        "click",
+        "page"
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        -6.61,
+        -10.49
+      ]
+    ],
+    "连按": [
+      [
+        "click",
+        "click",
+        "click",
+        "click"
+      ],
+      [
+        0,
+        125,
+        250,
+        375
+      ],
+      [
+        -6.61,
+        -10.48
+      ]
+    ],
+    "风+远响": [
+      [
+        "amb_wind",
+        "sfx_distant_impact",
+        "sfx_paper"
+      ],
+      [
+        0,
+        1650,
+        1650
+      ],
+      [
+        -10.53,
+        -14.45
+      ]
+    ],
+    "雨+湿靴": [
+      [
+        "amb_rain",
+        "sfx_wet_boot"
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        -4.09,
+        -8.03
+      ]
+    ],
+    "雨+钥匙": [
+      [
+        "amb_rain",
+        "sfx_key"
+      ],
+      [
+        0,
+        2000
+      ],
+      [
+        -6.42,
+        -10.54
+      ]
+    ],
+    "人群+奔跑与铃": [
+      [
+        "amb_crowd",
+        "sfx_run",
+        "sfx_bell_short"
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        -0.94,
+        -4.82
+      ]
+    ]
+  },
+  "historicalWindows": [
+    {
+      "name": "Builds/Verification/V041/Windows-merit/merit.txt",
+      "logFile": "Builds/Verification/V041/merit-1280-720.log",
+      "sha256": "e19459be9118dc6a48b8391e00e3fb1d9f89a1a6a0ba884f46ecffca98267fbb",
+      "count": 34,
+      "unique": 34,
+      "missing": [],
+      "silent": true,
+      "cuePages": [
+        "A1_01_L001 sfx_cup",
+        "A1_02_L001 sfx_wood_tags",
+        "A1_03_L001 sfx_drawer",
+        "A1_04_L001 sfx_paper",
+        "A2_01_L001 sfx_run,sfx_bell_short",
+        "A2_02_L001 sfx_paper",
+        "A2_02_L007 sfx_gate_temp",
+        "A2_03_L001 sfx_paper",
+        "A2_04_L001 sfx_cup",
+        "A2_05_L001 sfx_stamp",
+        "A3_01_L001 sfx_distant_impact,sfx_paper",
+        "A3_02_L001 sfx_chair",
+        "A3_03_L001 sfx_ledger",
+        "A3_04_L001 sfx_paper",
+        "A3_05_L001 sfx_wet_boot",
+        "A3_05_L009 sfx_lamp_light",
+        "A3_06_L001 sfx_key",
+        "A4_01_L001 sfx_wax,sfx_paper",
+        "A4_02_L001 sfx_glove",
+        "A4_03_L001 sfx_paper",
+        "A4_03_L007 sfx_lock_iron",
+        "A4_04_L001 sfx_helmet",
+        "A4_05_L001 sfx_cloth",
+        "A4_06_L001 sfx_drawer",
+        "A5_01_L001 sfx_paper",
+        "A5_02_L001 sfx_ledger",
+        "A5_03_L001 sfx_paper",
+        "A5_04_L001 sfx_string",
+        "E_M01_L001 sfx_stamp,sfx_envelope",
+        "E_M02_L001 sfx_chair_steady"
+      ]
+    },
+    {
+      "name": "Builds/Verification/V05C/Matrix/1280x720/testimony/testimony.txt",
+      "logFile": "Builds/Verification/V05C/Matrix/1280x720/testimony/Windows.log",
+      "sha256": "aa48cb2c3ded9300190858177fdf48e5496fc99f76233db4e3b32640c0dc9768",
+      "count": 34,
+      "unique": 34,
+      "missing": [],
+      "silent": true,
+      "cuePages": [
+        "A1_01_L001 sfx_cup",
+        "A1_02_L001 sfx_wood_tags",
+        "A1_03_L001 sfx_drawer",
+        "A1_04_L001 sfx_paper",
+        "A2_01_L001 sfx_run,sfx_bell_short",
+        "A2_02_L001 sfx_paper",
+        "A2_02_L007 sfx_gate_temp",
+        "A2_03_L001 sfx_paper",
+        "A2_04_L001 sfx_cup",
+        "A2_05_L001 sfx_stamp",
+        "A3_01_L001 sfx_distant_impact,sfx_paper",
+        "A3_02_L001 sfx_chair",
+        "A3_03_L001 sfx_ledger",
+        "A3_04_L001 sfx_paper",
+        "A3_05_L001 sfx_wet_boot",
+        "A3_05_L009 sfx_lamp_light",
+        "A3_06_L001 sfx_key",
+        "A4_01_L001 sfx_wax,sfx_paper",
+        "A4_02_L001 sfx_glove",
+        "A4_03_L001 sfx_paper",
+        "A4_03_L007 sfx_lock_iron",
+        "A4_04_L001 sfx_helmet",
+        "A4_05_L001 sfx_cloth",
+        "A4_06_L001 sfx_drawer",
+        "A5_01_L001 sfx_paper",
+        "A5_02_L001 sfx_ledger",
+        "A5_03_L001 sfx_paper",
+        "A5_04_L001 sfx_string",
+        "E_T01_L001 sfx_stamp",
+        "E_T02_L001 sfx_paper,sfx_key_far"
+      ]
+    },
+    {
+      "name": "Builds/Verification/V05C/Matrix/1280x720/copy/copy.txt",
+      "logFile": "Builds/Verification/V05C/Matrix/1280x720/copy/Windows.log",
+      "sha256": "f16a7b61506ce713807d4c45f8bf2b071ef2abab75f7d3220aaa8538e784d74e",
+      "count": 35,
+      "unique": 35,
+      "missing": [],
+      "silent": true,
+      "cuePages": [
+        "A1_01_L001 sfx_cup",
+        "A1_02_L001 sfx_wood_tags",
+        "A1_03_L001 sfx_drawer",
+        "A1_04_L001 sfx_paper",
+        "A2_01_L001 sfx_run,sfx_bell_short",
+        "A2_02_L001 sfx_paper",
+        "A2_02_L007 sfx_gate_temp",
+        "A2_03_L001 sfx_paper",
+        "A2_04_L001 sfx_cup",
+        "A2_05_L001 sfx_stamp",
+        "A3_01_L001 sfx_distant_impact,sfx_paper",
+        "A3_02_L001 sfx_chair",
+        "A3_03_L001 sfx_ledger",
+        "A3_04_L001 sfx_paper",
+        "A3_05_L001 sfx_wet_boot",
+        "A3_05_L009 sfx_lamp_light",
+        "A3_06_L001 sfx_key",
+        "A4_01_L001 sfx_wax,sfx_paper",
+        "A4_02_L001 sfx_glove",
+        "A4_03_L001 sfx_paper",
+        "A4_03_L007 sfx_lock_iron",
+        "A4_04_L001 sfx_helmet",
+        "A4_05_L001 sfx_cloth",
+        "A4_06_L001 sfx_drawer",
+        "A5_01_L001 sfx_paper",
+        "A5_02_L001 sfx_ledger",
+        "A5_03_L001 sfx_paper",
+        "A5_04_L001 sfx_string",
+        "E_C01_L001 sfx_string,sfx_paper",
+        "E_C02_L001 sfx_cloth,sfx_paper"
+      ]
+    },
+    {
+      "name": "Builds/Verification/V05C/Matrix/1920x1080/merit/merit.txt",
+      "logFile": "Builds/Verification/V05C/Matrix/1920x1080/merit/Windows.log",
+      "sha256": "8900b1c2a539e302ddab0929973a9f743f646d27e821fa795a2b51f585f96781",
+      "count": 34,
+      "unique": 34,
+      "missing": [],
+      "silent": true,
+      "cuePages": [
+        "A1_01_L001 sfx_cup",
+        "A1_02_L001 sfx_wood_tags",
+        "A1_03_L001 sfx_drawer",
+        "A1_04_L001 sfx_paper",
+        "A2_01_L001 sfx_run,sfx_bell_short",
+        "A2_02_L001 sfx_paper",
+        "A2_02_L007 sfx_gate_temp",
+        "A2_03_L001 sfx_paper",
+        "A2_04_L001 sfx_cup",
+        "A2_05_L001 sfx_stamp",
+        "A3_01_L001 sfx_distant_impact,sfx_paper",
+        "A3_02_L001 sfx_chair",
+        "A3_03_L001 sfx_ledger",
+        "A3_04_L001 sfx_paper",
+        "A3_05_L001 sfx_wet_boot",
+        "A3_05_L009 sfx_lamp_light",
+        "A3_06_L001 sfx_key",
+        "A4_01_L001 sfx_wax,sfx_paper",
+        "A4_02_L001 sfx_glove",
+        "A4_03_L001 sfx_paper",
+        "A4_03_L007 sfx_lock_iron",
+        "A4_04_L001 sfx_helmet",
+        "A4_05_L001 sfx_cloth",
+        "A4_06_L001 sfx_drawer",
+        "A5_01_L001 sfx_paper",
+        "A5_02_L001 sfx_ledger",
+        "A5_03_L001 sfx_paper",
+        "A5_04_L001 sfx_string",
+        "E_M01_L001 sfx_stamp,sfx_envelope",
+        "E_M02_L001 sfx_chair_steady"
+      ]
+    },
+    {
+      "name": "Builds/Verification/V041/Windows-testimony/testimony.txt",
+      "logFile": "Builds/Verification/V041/testimony-1920-1080.log",
+      "sha256": "0380e507b6d053786df3ba7847051ef16aff977b768e105211d93bf5d08ba7b4",
+      "count": 34,
+      "unique": 34,
+      "missing": [],
+      "silent": true,
+      "cuePages": [
+        "A1_01_L001 sfx_cup",
+        "A1_02_L001 sfx_wood_tags",
+        "A1_03_L001 sfx_drawer",
+        "A1_04_L001 sfx_paper",
+        "A2_01_L001 sfx_run,sfx_bell_short",
+        "A2_02_L001 sfx_paper",
+        "A2_02_L007 sfx_gate_temp",
+        "A2_03_L001 sfx_paper",
+        "A2_04_L001 sfx_cup",
+        "A2_05_L001 sfx_stamp",
+        "A3_01_L001 sfx_distant_impact,sfx_paper",
+        "A3_02_L001 sfx_chair",
+        "A3_03_L001 sfx_ledger",
+        "A3_04_L001 sfx_paper",
+        "A3_05_L002 sfx_wet_boot",
+        "A3_05_L009 sfx_lamp_light",
+        "A3_06_L001 sfx_key",
+        "A4_01_L001 sfx_wax,sfx_paper",
+        "A4_02_L001 sfx_glove",
+        "A4_03_L001 sfx_paper",
+        "A4_03_L007 sfx_lock_iron",
+        "A4_04_L001 sfx_helmet",
+        "A4_05_L001 sfx_cloth",
+        "A4_06_L002 sfx_drawer",
+        "A5_01_L001 sfx_paper",
+        "A5_02_L009 sfx_ledger",
+        "A5_03_L001 sfx_paper",
+        "A5_04_L001 sfx_string",
+        "E_T01_L002 sfx_stamp",
+        "E_T02_L001 sfx_paper,sfx_key_far"
+      ]
+    },
+    {
+      "name": "Builds/Verification/V05C/Matrix/1920x1080/copy/copy.txt",
+      "logFile": "Builds/Verification/V05C/Matrix/1920x1080/copy/Windows.log",
+      "sha256": "50a17848f342bf2a86b81ae7abcd65e3a6fca2fdebb9139cdf9c7a729ab8ebea",
+      "count": 35,
+      "unique": 35,
+      "missing": [],
+      "silent": true,
+      "cuePages": [
+        "A1_01_L001 sfx_cup",
+        "A1_02_L001 sfx_wood_tags",
+        "A1_03_L001 sfx_drawer",
+        "A1_04_L001 sfx_paper",
+        "A2_01_L001 sfx_run,sfx_bell_short",
+        "A2_02_L001 sfx_paper",
+        "A2_02_L007 sfx_gate_temp",
+        "A2_03_L001 sfx_paper",
+        "A2_04_L001 sfx_cup",
+        "A2_05_L001 sfx_stamp",
+        "A3_01_L001 sfx_distant_impact,sfx_paper",
+        "A3_02_L001 sfx_chair",
+        "A3_03_L001 sfx_ledger",
+        "A3_04_L001 sfx_paper",
+        "A3_05_L001 sfx_wet_boot",
+        "A3_05_L009 sfx_lamp_light",
+        "A3_06_L001 sfx_key",
+        "A4_01_L001 sfx_wax,sfx_paper",
+        "A4_02_L001 sfx_glove",
+        "A4_03_L001 sfx_paper",
+        "A4_03_L007 sfx_lock_iron",
+        "A4_04_L001 sfx_helmet",
+        "A4_05_L001 sfx_cloth",
+        "A4_06_L001 sfx_drawer",
+        "A5_01_L001 sfx_paper",
+        "A5_02_L001 sfx_ledger",
+        "A5_03_L001 sfx_paper",
+        "A5_04_L001 sfx_string",
+        "E_C01_L001 sfx_string,sfx_paper",
+        "E_C02_L001 sfx_cloth,sfx_paper"
+      ]
+    },
+    {
+      "name": "Builds/Verification/V05C/Matrix/1440x900/merit/merit.txt",
+      "logFile": "Builds/Verification/V05C/Matrix/1440x900/merit/Windows.log",
+      "sha256": "24067df6680495b31d21c1c475a86c63633c10a1312737f80898ec48ea4e9324",
+      "count": 34,
+      "unique": 34,
+      "missing": [],
+      "silent": true,
+      "cuePages": [
+        "A1_01_L001 sfx_cup",
+        "A1_02_L001 sfx_wood_tags",
+        "A1_03_L001 sfx_drawer",
+        "A1_04_L001 sfx_paper",
+        "A2_01_L001 sfx_run,sfx_bell_short",
+        "A2_02_L001 sfx_paper",
+        "A2_02_L007 sfx_gate_temp",
+        "A2_03_L001 sfx_paper",
+        "A2_04_L001 sfx_cup",
+        "A2_05_L001 sfx_stamp",
+        "A3_01_L001 sfx_distant_impact,sfx_paper",
+        "A3_02_L001 sfx_chair",
+        "A3_03_L001 sfx_ledger",
+        "A3_04_L001 sfx_paper",
+        "A3_05_L001 sfx_wet_boot",
+        "A3_05_L009 sfx_lamp_light",
+        "A3_06_L001 sfx_key",
+        "A4_01_L001 sfx_wax,sfx_paper",
+        "A4_02_L001 sfx_glove",
+        "A4_03_L001 sfx_paper",
+        "A4_03_L007 sfx_lock_iron",
+        "A4_04_L001 sfx_helmet",
+        "A4_05_L001 sfx_cloth",
+        "A4_06_L001 sfx_drawer",
+        "A5_01_L001 sfx_paper",
+        "A5_02_L001 sfx_ledger",
+        "A5_03_L001 sfx_paper",
+        "A5_04_L001 sfx_string",
+        "E_M01_L001 sfx_stamp,sfx_envelope",
+        "E_M02_L001 sfx_chair_steady"
+      ]
+    },
+    {
+      "name": "Builds/Verification/V05C/Matrix/1440x900/testimony/testimony.txt",
+      "logFile": "Builds/Verification/V05C/Matrix/1440x900/testimony/Windows.log",
+      "sha256": "5874e675f5d2507576225fb9f18a0199c688f024a04cb3219b53b026e1a4ab13",
+      "count": 34,
+      "unique": 34,
+      "missing": [],
+      "silent": true,
+      "cuePages": [
+        "A1_01_L001 sfx_cup",
+        "A1_02_L001 sfx_wood_tags",
+        "A1_03_L001 sfx_drawer",
+        "A1_04_L001 sfx_paper",
+        "A2_01_L001 sfx_run,sfx_bell_short",
+        "A2_02_L001 sfx_paper",
+        "A2_02_L007 sfx_gate_temp",
+        "A2_03_L001 sfx_paper",
+        "A2_04_L001 sfx_cup",
+        "A2_05_L001 sfx_stamp",
+        "A3_01_L001 sfx_distant_impact,sfx_paper",
+        "A3_02_L001 sfx_chair",
+        "A3_03_L001 sfx_ledger",
+        "A3_04_L001 sfx_paper",
+        "A3_05_L002 sfx_wet_boot",
+        "A3_05_L009 sfx_lamp_light",
+        "A3_06_L001 sfx_key",
+        "A4_01_L001 sfx_wax,sfx_paper",
+        "A4_02_L001 sfx_glove",
+        "A4_03_L001 sfx_paper",
+        "A4_03_L007 sfx_lock_iron",
+        "A4_04_L001 sfx_helmet",
+        "A4_05_L001 sfx_cloth",
+        "A4_06_L002 sfx_drawer",
+        "A5_01_L001 sfx_paper",
+        "A5_02_L009 sfx_ledger",
+        "A5_03_L001 sfx_paper",
+        "A5_04_L001 sfx_string",
+        "E_T01_L002 sfx_stamp",
+        "E_T02_L001 sfx_paper,sfx_key_far"
+      ]
+    },
+    {
+      "name": "Builds/Verification/V041/Windows-copy/copy.txt",
+      "logFile": "Builds/Verification/V041/copy-1440-900.log",
+      "sha256": "e39460e02e4c8ad36f9a1639ca7a38f6758c0b0d56c1d15923fca6d8d230fd59",
+      "count": 35,
+      "unique": 35,
+      "missing": [],
+      "silent": true,
+      "cuePages": [
+        "A1_01_L001 sfx_cup",
+        "A1_02_L001 sfx_wood_tags",
+        "A1_03_L001 sfx_drawer",
+        "A1_04_L001 sfx_paper",
+        "A2_01_L001 sfx_run,sfx_bell_short",
+        "A2_02_L001 sfx_paper",
+        "A2_02_L007 sfx_gate_temp",
+        "A2_03_L001 sfx_paper",
+        "A2_04_L001 sfx_cup",
+        "A2_05_L001 sfx_stamp",
+        "A3_01_L001 sfx_distant_impact,sfx_paper",
+        "A3_02_L001 sfx_chair",
+        "A3_03_L001 sfx_ledger",
+        "A3_04_L001 sfx_paper",
+        "A3_05_L001 sfx_wet_boot",
+        "A3_05_L009 sfx_lamp_light",
+        "A3_06_L001 sfx_key",
+        "A4_01_L001 sfx_wax,sfx_paper",
+        "A4_02_L001 sfx_glove",
+        "A4_03_L001 sfx_paper",
+        "A4_03_L007 sfx_lock_iron",
+        "A4_04_L001 sfx_helmet",
+        "A4_05_L001 sfx_cloth",
+        "A4_06_L001 sfx_drawer",
+        "A5_01_L001 sfx_paper",
+        "A5_02_L001 sfx_ledger",
+        "A5_03_L001 sfx_paper",
+        "A5_04_L001 sfx_string",
+        "E_C01_L001 sfx_string,sfx_paper",
+        "E_C02_L001 sfx_cloth,sfx_paper"
+      ]
+    }
+  ],
+  "sourceChecks": {
+    "AudioV04": "Tools/V04/sound.cjs (IR audio_ids) · 34/34 byte-identical WAV, in-memory only",
+    "legacy": "Tools/synthesize.py · 6/6 identical PCM sample streams, in-memory only",
+    "zip": [
+      "V0.6.0-Windows",
+      "V0.6.0-Development-Data",
+      "V0.6.0-Development-Engine"
+    ],
+    "zipSHA256": [
+      "bfed2c54ca09d2974a2d658925397353d4749f4f2fe23c4925fe914d6b9e700b",
+      "a5c16e75101a336be7abdbe406b34e5c0d312db2b932e349db17ea9e5477f9f3",
+      "f6981de5dcf4c478a24a26015c075b9daca9594d472b8b3aabfe10c1267cc700"
+    ],
+    "zipEntries": "16/16 selected entries match local builds"
+  },
+  "说明": "读数均取源 WAV。levels 为 FFmpeg loudnorm 输入 LUFS-I、dBTP。simulations 依次为键、延迟毫秒、全开与默认 dBTP。historicalWindows 为既存验收日志，按 LF 计算散列。无新增实机录音。"
+}

@@ -1,0 +1,277 @@
+{
+  "masters": {
+    "sfx_lock_iron": {
+      "seconds": 1.5,
+      "peak_dBFS": -8.0,
+      "dBTP": -7.99,
+      "knock_windows": [
+        0.348297,
+        0.32666,
+        0.398102,
+        0.0
+      ]
+    },
+    "sfx_gate_temp": {
+      "seconds": 2.04,
+      "peak_dBFS": -10.0,
+      "dBTP": -9.99
+    },
+    "sfx_distant_impact": {
+      "seconds": 0.93,
+      "peak_dBFS": -13.0,
+      "dBTP": -12.99
+    },
+    "sfx_lamp_light": {
+      "seconds": 0.674,
+      "peak_dBFS": -16.0,
+      "dBTP": -16.0
+    },
+    "sfx_run": {
+      "seconds": 1.16,
+      "peak_dBFS": -12.0,
+      "dBTP": -11.99
+    },
+    "sfx_bell_short": {
+      "seconds": 1.14,
+      "peak_dBFS": -12.0,
+      "dBTP": -11.98
+    },
+    "sfx_wax": {
+      "seconds": 0.375,
+      "peak_dBFS": -14.0,
+      "dBTP": -13.98
+    },
+    "sfx_paper": {
+      "seconds": 0.552,
+      "peak_dBFS": -17.0,
+      "dBTP": -17.0
+    },
+    "click": {
+      "seconds": 0.089,
+      "peak_dBFS": -18.0,
+      "dBTP": -17.96
+    },
+    "page": {
+      "seconds": 0.545,
+      "peak_dBFS": -16.0,
+      "dBTP": -15.96
+    },
+    "sfx_cup": {
+      "seconds": 0.327,
+      "peak_dBFS": -14.0,
+      "dBTP": -13.99
+    },
+    "sfx_wood_tags": {
+      "seconds": 0.663,
+      "peak_dBFS": -13.0,
+      "dBTP": -12.95
+    },
+    "sfx_drawer": {
+      "seconds": 0.937,
+      "peak_dBFS": -13.0,
+      "dBTP": -12.99
+    },
+    "sfx_stamp": {
+      "seconds": 0.377,
+      "peak_dBFS": -12.0,
+      "dBTP": -11.94
+    },
+    "sfx_chair": {
+      "seconds": 0.873,
+      "peak_dBFS": -14.0,
+      "dBTP": -13.99
+    },
+    "sfx_ledger": {
+      "seconds": 0.779,
+      "peak_dBFS": -14.0,
+      "dBTP": -13.99
+    },
+    "sfx_wet_boot": {
+      "seconds": 1.22,
+      "peak_dBFS": -13.0,
+      "dBTP": -12.99
+    },
+    "sfx_key": {
+      "seconds": 0.824,
+      "peak_dBFS": -14.0,
+      "dBTP": -13.97
+    },
+    "sfx_key_far": {
+      "seconds": 0.86,
+      "peak_dBFS": -20.0,
+      "dBTP": -19.99
+    },
+    "sfx_glove": {
+      "seconds": 0.607,
+      "peak_dBFS": -17.0,
+      "dBTP": -16.94
+    },
+    "sfx_helmet": {
+      "seconds": 0.767,
+      "peak_dBFS": -13.0,
+      "dBTP": -12.99
+    },
+    "sfx_cloth": {
+      "seconds": 0.721,
+      "peak_dBFS": -17.0,
+      "dBTP": -17.0
+    },
+    "sfx_string": {
+      "seconds": 0.715,
+      "peak_dBFS": -15.0,
+      "dBTP": -14.99
+    },
+    "sfx_envelope": {
+      "seconds": 0.756,
+      "peak_dBFS": -17.0,
+      "dBTP": -16.91
+    },
+    "sfx_chair_steady": {
+      "seconds": 0.458,
+      "peak_dBFS": -16.0,
+      "dBTP": -16.0
+    },
+    "amb_room": {
+      "seconds": 80.0,
+      "peak_dBFS": -22.08,
+      "LUFS": -36.99,
+      "dBTP": -22.07,
+      "wrapStep_dBFS": -59.43,
+      "maxNearbyStep_dBFS": -39.53
+    },
+    "amb_wind": {
+      "seconds": 92.0,
+      "peak_dBFS": -18.07,
+      "LUFS": -34.0,
+      "dBTP": -18.07,
+      "wrapStep_dBFS": -60.48,
+      "maxNearbyStep_dBFS": -51.82
+    },
+    "amb_rain": {
+      "seconds": 128.0,
+      "peak_dBFS": -22.17,
+      "LUFS": -32.0,
+      "dBTP": -21.58,
+      "wrapStep_dBFS": -46.45,
+      "maxNearbyStep_dBFS": -23.79
+    },
+    "amb_hammer_distant": {
+      "seconds": 80.0,
+      "peak_dBFS": -16.7,
+      "LUFS": -35.0,
+      "dBTP": -16.68,
+      "wrapStep_dBFS": -43.99,
+      "maxNearbyStep_dBFS": -37.4
+    },
+    "amb_crowd": {
+      "seconds": 72.0,
+      "peak_dBFS": -13.36,
+      "LUFS": -30.0,
+      "dBTP": -13.36,
+      "wrapStep_dBFS": -53.41,
+      "maxNearbyStep_dBFS": -33.15
+    },
+    "amb_crowd_fade": {
+      "seconds": 80.0,
+      "peak_dBFS": -18.86,
+      "LUFS": -34.0,
+      "dBTP": -18.86,
+      "wrapStep_dBFS": -52.58,
+      "maxNearbyStep_dBFS": -38.83
+    },
+    "amb_room_after_crowd": {
+      "seconds": 80.0,
+      "peak_dBFS": -21.22,
+      "LUFS": -36.0,
+      "dBTP": -21.21,
+      "wrapStep_dBFS": -58.71,
+      "maxNearbyStep_dBFS": -39.02
+    },
+    "mus_routine": {
+      "seconds": 96.0,
+      "peak_dBFS": -9.96,
+      "LUFS": -24.0,
+      "dBTP": -9.96,
+      "wrapStep_dBFS": -53.79,
+      "maxNearbyStep_dBFS": -36.06
+    },
+    "mus_home": {
+      "seconds": 84.0,
+      "peak_dBFS": -5.59,
+      "LUFS": -26.01,
+      "dBTP": -5.58,
+      "wrapStep_dBFS": -57.05,
+      "maxNearbyStep_dBFS": -45.7
+    },
+    "mus_arrival": {
+      "seconds": 80.0,
+      "peak_dBFS": -9.92,
+      "LUFS": -25.0,
+      "dBTP": -9.92,
+      "wrapStep_dBFS": -55.5,
+      "maxNearbyStep_dBFS": -38.36
+    },
+    "mus_after": {
+      "seconds": 108.0,
+      "peak_dBFS": -7.08,
+      "LUFS": -25.0,
+      "dBTP": -7.08,
+      "wrapStep_dBFS": -63.07,
+      "maxNearbyStep_dBFS": -38.12
+    }
+  },
+  "mix": {
+    "A2_01": {
+      "full_dBTP": -11.67,
+      "default_dBTP": -15.54
+    },
+    "A3_01": {
+      "full_dBTP": -12.41,
+      "default_dBTP": -16.29
+    },
+    "A4_01": {
+      "full_dBTP": -13.98,
+      "default_dBTP": -17.86
+    },
+    "E_M01": {
+      "full_dBTP": -11.94,
+      "default_dBTP": -15.82
+    },
+    "E_T02": {
+      "full_dBTP": -14.8,
+      "default_dBTP": -18.67
+    },
+    "E_C01": {
+      "full_dBTP": -11.72,
+      "default_dBTP": -15.6
+    },
+    "E_C02": {
+      "full_dBTP": -16.82,
+      "default_dBTP": -20.69
+    },
+    "翻页": {
+      "full_dBTP": -15.96,
+      "default_dBTP": -19.84
+    },
+    "连按": {
+      "full_dBTP": -17.96,
+      "default_dBTP": -21.84
+    },
+    "人群+冲门": {
+      "full_dBTP": -10.47,
+      "default_dBTP": -14.56
+    },
+    "风+远响": {
+      "full_dBTP": -12.19,
+      "default_dBTP": -16.11
+    },
+    "雨+湿靴": {
+      "full_dBTP": -13.04,
+      "default_dBTP": -16.93
+    },
+    "雨+钥匙": {
+      "full_dBTP": -13.79,
+      "default_dBTP": -17.91
+    }
+  }
+}

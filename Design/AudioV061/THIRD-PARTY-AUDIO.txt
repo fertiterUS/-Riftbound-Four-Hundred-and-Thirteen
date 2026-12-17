@@ -1,0 +1,169 @@
+Worldsunder: Four Hundred and Thirteen | Evan | V0.6.1
+
+Audio source credits / 第三方音频素材记录
+
+All 40 source recordings and samples below were offered under CC0 1.0 Universal on Freesound.
+https://creativecommons.org/publicdomain/zero/1.0/
+The list identifies the source recordings only. The game and its arrangements are separate works.
+本清单仅说明下列源录音与采样的授权。游戏、编曲和其他资产单独管理。
+制作使用公开的高质量 MP3 版本，经过剪辑、滤波、调速、空间处理、混音和编排。
+
+F386130   Anvil - Lokomo 125 kg - Hammer on 6mm steel 1 time short   /   ldezem   /   CC0 1.0
+https://freesound.org/people/ldezem/sounds/386130/
+   sfx_lock_iron
+
+F321889   Hammer and anvil   /   Duasun   /   CC0 1.0
+https://freesound.org/people/Duasun/sounds/321889/
+   sfx_lock_iron
+
+F410560   Metal warehouse door opened with chains.wav   /   MichelleGrobler   /   CC0 1.0
+https://freesound.org/people/MichelleGrobler/sounds/410560/
+   sfx_gate_temp
+
+F167917   Hard steel chain plate drop   /   ani_music   /   CC0 1.0
+https://freesound.org/people/ani_music/sounds/167917/
+   sfx_gate_temp
+
+F857862   wood plank impact ground hits forest bouncing   /   unfa   /   CC0 1.0
+https://freesound.org/people/unfa/sounds/857862/
+   sfx_distant_impact
+
+F365037   Match Strike   /   dpusetic   /   CC0 1.0
+https://freesound.org/people/dpusetic/sounds/365037/
+   sfx_lamp_light
+
+F273117   paving_18c_trekkingboots_run.wav   /   sturmankin   /   CC0 1.0
+https://freesound.org/people/sturmankin/sounds/273117/
+   sfx_run
+
+F648960   Handheld Bell   /   IENBA   /   CC0 1.0
+https://freesound.org/people/IENBA/sounds/648960/
+   sfx_bell_short
+
+F342546   Ice cracking   /   timbreknight   /   CC0 1.0
+https://freesound.org/people/timbreknight/sounds/342546/
+   sfx_wax
+
+F759526   Wax seal   /   Cerise_Virtuelle   /   CC0 1.0
+https://freesound.org/people/Cerise_Virtuelle/sounds/759526/
+   sfx_wax
+
+F550862   paper movement and sliding - semi-rigid paper and normal paper.wav   /   DrDufus   /   CC0 1.0
+https://freesound.org/people/DrDufus/sounds/550862/
+   sfx_paper
+
+F831981   Fingers Hitting the Wood Table Top #003   /   bassimat   /   CC0 1.0
+https://freesound.org/people/bassimat/sounds/831981/
+   click
+
+F749880   Page turned   /   Beussa   /   CC0 1.0
+https://freesound.org/people/Beussa/sounds/749880/
+   page
+
+F839346   Mug On Table: Setting Down and Picking Up   /   haus.the.child   /   CC0 1.0
+https://freesound.org/people/haus.the.child/sounds/839346/
+   sfx_cup
+
+F245919   Wooden blocks falling.wav   /   sophiehall3535   /   CC0 1.0
+https://freesound.org/people/sophiehall3535/sounds/245919/
+   sfx_wood_tags
+
+F383157   Wooden drawer in old kitchen cabinet opening and closing   /   Davor   /   CC0 1.0
+https://freesound.org/people/Davor/sounds/383157/
+   sfx_drawer
+
+F362622   Stamp   /   kermite607   /   CC0 1.0
+https://freesound.org/people/kermite607/sounds/362622/
+   sfx_stamp
+
+F784217   Chair Scoots (on wood floor)   /   OverlookHotelRecords   /   CC0 1.0
+https://freesound.org/people/OverlookHotelRecords/sounds/784217/
+   sfx_chair
+
+F478743   Book Manipulations - Page turns, open, close   /   timothyd4y   /   CC0 1.0
+https://freesound.org/people/timothyd4y/sounds/478743/
+   sfx_ledger
+
+F376809   MUDDY AND WET FOOTSTEPS.wav   /   Alex_hears_things   /   CC0 1.0
+https://freesound.org/people/Alex_hears_things/sounds/376809/
+   sfx_wet_boot
+
+F574101   Keys jingle lock old foley 190309.flac   /   TRP   /   CC0 1.0
+https://freesound.org/people/TRP/sounds/574101/
+   sfx_key, sfx_key_far
+
+F704770   Leather Gloves Clench Fist   /   Err0rC0de   /   CC0 1.0
+https://freesound.org/people/Err0rC0de/sounds/704770/
+   sfx_glove
+
+F567861   Finger - slide - wood - tap.wav   /   ValentinPetiteau   /   CC0 1.0
+https://freesound.org/people/ValentinPetiteau/sounds/567861/
+   sfx_glove, sfx_helmet, sfx_chair_steady
+
+F634135   Thump Putting Metal Bowl on Soft Surface   /   Erbsland-Music   /   CC0 1.0
+https://freesound.org/people/Erbsland-Music/sounds/634135/
+   sfx_helmet
+
+F481075   Foley - Cotton clothes rustling - Fabric movement sound.wav   /   khenshom   /   CC0 1.0
+https://freesound.org/people/khenshom/sounds/481075/
+   sfx_cloth
+
+F137711   ROPE_GOES_TIGHT.WAV   /   dansotak   /   CC0 1.0
+https://freesound.org/people/dansotak/sounds/137711/
+   sfx_string
+
+F468035   papers pen in cup ripping open envelope sliding paper back into envelope.wav   /   buzzatsea   /   CC0 1.0
+https://freesound.org/people/buzzatsea/sounds/468035/
+   sfx_envelope
+
+F465687   FOLEY_Wooden chair adjustments_1.wav   /   WilliamJMeyer   /   CC0 1.0
+https://freesound.org/people/WilliamJMeyer/sounds/465687/
+   sfx_chair_steady
+
+F744447   Soft Room Tone   /   callmethefoo   /   CC0 1.0
+https://freesound.org/people/callmethefoo/sounds/744447/
+   amb_room, amb_crowd_fade, amb_room_after_crowd, amb_hammer_distant
+
+F867051   Medium Crowd Walla   /   IENBA   /   CC0 1.0
+https://freesound.org/people/IENBA/sounds/867051/
+   amb_crowd
+
+F766658   murmuring   /   blaastaal   /   CC0 1.0
+https://freesound.org/people/blaastaal/sounds/766658/
+   amb_crowd, amb_crowd_fade, amb_room_after_crowd
+
+F521590   Hiking Boot Footsteps on Stone   /   Fission9   /   CC0 1.0
+https://freesound.org/people/Fission9/sounds/521590/
+   amb_crowd
+
+F557380   AMB_Wind_Howling_empty Church close to window_48kHz.wav   /   Tonmeister88   /   CC0 1.0
+https://freesound.org/people/Tonmeister88/sounds/557380/
+   amb_wind
+
+F845591   Stereo Interior Rain on Window (loopable)   /   AderuMoro   /   CC0 1.0
+https://freesound.org/people/AderuMoro/sounds/845591/
+   amb_rain
+
+F540139   Hitting nails with Hammer.wav   /   aidansamuel   /   CC0 1.0
+https://freesound.org/people/aidansamuel/sounds/540139/
+   amb_hammer_distant
+
+F205624   Hurdy Gurdy Textures 01   /   missionariojose   /   CC0 1.0
+https://freesound.org/people/missionariojose/sounds/205624/
+   mus_routine, mus_after
+
+F365423   Harpe Celtique.wav   /   tarane468   /   CC0 1.0
+https://freesound.org/people/tarane468/sounds/365423/
+   mus_routine, mus_home
+
+F415394   Harp Melody 9.wav   /   luckylittleraven   /   CC0 1.0
+https://freesound.org/people/luckylittleraven/sounds/415394/
+   mus_arrival
+
+F159109   Cello Play C - 02.wav   /   cms4f   /   CC0 1.0
+https://freesound.org/people/cms4f/sounds/159109/
+   mus_arrival, mus_after
+
+F415389   Harp Melody 1.wav   /   luckylittleraven   /   CC0 1.0
+https://freesound.org/people/luckylittleraven/sounds/415389/
+   mus_home

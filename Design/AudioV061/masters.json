@@ -1,0 +1,2373 @@
+{
+  "sfx_lock_iron": {
+    "duration": 1.5,
+    "rate": 48000,
+    "channels": 1,
+    "target": -8,
+    "details": "三次铁件实击，末击叠加短颤音，静段置于第二和第三击之间",
+    "edits": [
+      {
+        "id": "386130",
+        "start": 0,
+        "duration": 0.189,
+        "speed": 0.745,
+        "hp": 78,
+        "lp": 3070
+      },
+      {
+        "id": "321889",
+        "start": 5.217,
+        "duration": 0.183,
+        "speed": 0.7,
+        "hp": 86,
+        "lp": 2790
+      },
+      {
+        "id": "386130",
+        "start": 0,
+        "duration": 0.418,
+        "speed": 0.66,
+        "hp": 72,
+        "lp": 5400
+      },
+      {
+        "id": "321889",
+        "start": 18.166,
+        "duration": 0.275,
+        "speed": 0.835,
+        "hp": 114,
+        "lp": 6800
+      }
+    ],
+    "sha256": "55e50eb5e19a065a08cb6c201acc2d8492f97eb46036dbf7b39b710a2efc1c1c",
+    "previous": "f64a9522ce278904af2018f7a70758da12930046911a186191a54c5936ac6412",
+    "name": "新锁三击",
+    "trigger": "A4_03_L007 前",
+    "file": "Assets/Resources/Audio/sfx_lock_iron.wav",
+    "sources": [
+      "386130",
+      "321889"
+    ]
+  },
+  "sfx_gate_temp": {
+    "duration": 2.04,
+    "rate": 48000,
+    "channels": 1,
+    "target": -10,
+    "details": "链条收紧后落座",
+    "edits": [
+      {
+        "id": "410560",
+        "start": 0.039,
+        "duration": 1.2,
+        "speed": 0.82,
+        "hp": 60,
+        "lp": 5750
+      },
+      {
+        "id": "167917",
+        "start": 0.492,
+        "duration": 0.486,
+        "speed": 0.66,
+        "hp": 46,
+        "lp": 2550
+      },
+      {
+        "id": "410560",
+        "start": 2.48,
+        "duration": 0.366,
+        "speed": 0.63,
+        "hp": 48,
+        "lp": 1110
+      }
+    ],
+    "sha256": "a3ad676cae62501daa4686200d243d8a1301de09c587341f0f755ebcc8bfc382",
+    "previous": "4b1ad68f296d68bd4d52969fb19e9a40feea363206c918c429b9a3830033e290",
+    "name": "临时落闸",
+    "trigger": "A2_02_L007 前",
+    "file": "Assets/Resources/Audio/sfx_gate_temp.wav",
+    "sources": [
+      "410560",
+      "167917"
+    ]
+  },
+  "sfx_distant_impact": {
+    "duration": 0.93,
+    "rate": 48000,
+    "channels": 1,
+    "target": -13,
+    "details": "木梁落地两次，第二次弱约三分贝",
+    "edits": [
+      {
+        "id": "857862",
+        "start": 0.706,
+        "duration": 0.414,
+        "speed": 0.684,
+        "hp": 43,
+        "lp": 1460
+      },
+      {
+        "id": "857862",
+        "start": 11.493,
+        "duration": 0.268,
+        "speed": 0.636,
+        "hp": 45,
+        "lp": 1210
+      }
+    ],
+    "sha256": "2602a45ef94f8ed1e879f6b9899892c602745d41d696386431a39b0f6e9a3965",
+    "previous": "d0026d35d8067c142649a013f6b762629c00c7c39a599a14014314e67a7727e8",
+    "name": "桥上传来的两声闷响",
+    "trigger": "A3_01 入场",
+    "file": "Assets/Resources/Audio/sfx_distant_impact.wav",
+    "sources": [
+      "857862"
+    ]
+  },
+  "sfx_lamp_light": {
+    "duration": 0.674,
+    "rate": 48000,
+    "channels": 1,
+    "target": -16,
+    "details": "火苗擦过灯芯，略去火柴盒声",
+    "edits": [
+      {
+        "id": "365037",
+        "start": 0.081,
+        "duration": 0.082,
+        "speed": 0.83,
+        "hp": 360,
+        "lp": 6200
+      },
+      {
+        "id": "365037",
+        "start": 0.379,
+        "duration": 0.657,
+        "speed": 1.042,
+        "hp": 210,
+        "lp": 10400
+      }
+    ],
+    "sha256": "2b89132374beb2084abc85827292a4897cdbcab198542c7d4c880cdd171bb744",
+    "previous": "32f5ea4196d985ed8c81bc1abdfce2b081c502668af468f9006b65b40de6ae02",
+    "name": "点灯",
+    "trigger": "A3_05_L009 前",
+    "file": "Assets/Resources/Audio/sfx_lamp_light.wav",
+    "sources": [
+      "365037"
+    ]
+  },
+  "sfx_run": {
+    "duration": 1.16,
+    "rate": 48000,
+    "channels": 1,
+    "target": -12,
+    "details": "靴底石上奔跑，早段压低",
+    "edits": [
+      {
+        "id": "273117",
+        "start": 7.742,
+        "duration": 1.071,
+        "speed": 0.948,
+        "hp": 74,
+        "lp": 5770
+      }
+    ],
+    "sha256": "632e1f5a700379e3e2a2b4f8fe21588f9eb6b57386ad26c1dc33e0b1a22ea241",
+    "previous": "0477cd3d810f6377802d2d8cb6f26a4c93217945554bcd9acbd0be46af16a15e",
+    "name": "急靴奔近",
+    "trigger": "A2_01 入场",
+    "file": "Assets/Resources/Audio/sfx_run.wav",
+    "sources": [
+      "273117"
+    ]
+  },
+  "sfx_bell_short": {
+    "duration": 1.14,
+    "rate": 48000,
+    "channels": 1,
+    "target": -12,
+    "details": "钟体移低，给第一步留空",
+    "edits": [
+      {
+        "id": "648960",
+        "start": 0,
+        "duration": 0.737,
+        "speed": 0.733,
+        "hp": 260,
+        "lp": 7200
+      }
+    ],
+    "sha256": "06c7775af24edd7d7833730b92fddf82b97399dd4b7ba814185e1a0c2c9468d6",
+    "previous": "62824e7407144e39794747329bbec118d9bc3627c63f3a95e3c098c1363bc850",
+    "name": "窗外短铃",
+    "trigger": "A2_01 入场",
+    "file": "Assets/Resources/Audio/sfx_bell_short.wav",
+    "sources": [
+      "648960"
+    ]
+  },
+  "sfx_wax": {
+    "duration": 0.375,
+    "rate": 48000,
+    "channels": 1,
+    "target": -14,
+    "details": "碎裂和印面脱离的复合拟音",
+    "edits": [
+      {
+        "id": "759526",
+        "start": 0.903,
+        "duration": 0.257,
+        "speed": 0.88,
+        "hp": 102,
+        "lp": 7500
+      },
+      {
+        "id": "342546",
+        "start": 4.049,
+        "duration": 0.234,
+        "speed": 1.11,
+        "hp": 310,
+        "lp": 7400
+      }
+    ],
+    "sha256": "748f19feca7e43bb3842f897c6a76970cc97da71aeeaafd2ec557138f8316a74",
+    "previous": "822b1138692a55d6800dc9e28984180749c38b1cb6c9fcbeab72df0e477c4108",
+    "name": "封蜡松裂",
+    "trigger": "A4_01 入场",
+    "file": "Assets/Resources/Audio/sfx_wax.wav",
+    "sources": [
+      "342546",
+      "759526"
+    ]
+  },
+  "sfx_paper": {
+    "duration": 0.552,
+    "rate": 48000,
+    "channels": 1,
+    "target": -17,
+    "details": "纸页平移，起音给同帧事件让位",
+    "edits": [
+      {
+        "id": "550862",
+        "start": 6.864,
+        "duration": 0.512,
+        "speed": 1.015,
+        "hp": 230,
+        "lp": 8800
+      }
+    ],
+    "sha256": "32c17e677efb8c5b70725e4a72b1b27a0371f3afaeb0cc28439fe3b94405b55a",
+    "previous": "9a968c3dbc3cdca6084c394b396c7142f9b3e7ef4003fdb475b1104fa5ad5287",
+    "name": "递纸与展页",
+    "trigger": "A1_04 入场、A2_02 入场、A2_03 入场、A3_01 入场、A3_04 入场、A4_01 入场、A4_03 入场、A5_01 入场、A5_03 入场、E_T02 入场、E_C01 入场、E_C02 入场",
+    "file": "Assets/Resources/Audio/sfx_paper.wav",
+    "sources": [
+      "550862"
+    ]
+  },
+  "click": {
+    "duration": 0.089,
+    "rate": 48000,
+    "channels": 1,
+    "target": -18,
+    "details": "指尖短触",
+    "edits": [
+      {
+        "id": "831981",
+        "start": 2.806,
+        "duration": 0.09,
+        "speed": 1.147,
+        "hp": 210,
+        "lp": 7250
+      }
+    ],
+    "sha256": "b73adba8277cdb9955cb75df5f2a206eef76e6e7a400ed62f87395233cf08fa7",
+    "previous": "b03a2bfffd3ea6070dc79dd29cfda204cecf9932860af276dd851f7e18a9211c",
+    "name": "界面轻触",
+    "trigger": "GameLayout.Click 通过状态检查后，先响再执行按钮回调。含对白快显、选择、翻页和预览。自动推进不经过 Click。",
+    "file": "Assets/Resources/Audio/click.wav",
+    "sources": [
+      "831981"
+    ]
+  },
+  "page": {
+    "duration": 0.545,
+    "rate": 48000,
+    "channels": 1,
+    "target": -16,
+    "details": "单页翻落",
+    "edits": [
+      {
+        "id": "749880",
+        "start": 0.02,
+        "duration": 0.577,
+        "speed": 1.1,
+        "hp": 217,
+        "lp": 11400
+      }
+    ],
+    "sha256": "b8f62f1a568aac8b7cdd8b1c51b1c718895dca5dd2abd14574d9fc65c66c32cf",
+    "previous": "9cd8d03139e98d87ec845cd3055f968f84251301b1754e388e4de1dbc05207cb",
+    "name": "文书翻页",
+    "trigger": "CampaignWindows.Leaf 成功提交 Turn 后响，叠加 click。旧 ACT_01…05_SFX 与 TEST_SOUND_LETTER/BOOK 也用。",
+    "file": "Assets/Resources/Audio/page.wav",
+    "sources": [
+      "749880"
+    ]
+  },
+  "sfx_cup": {
+    "duration": 0.327,
+    "rate": 48000,
+    "channels": 1,
+    "target": -14,
+    "details": "杯底接木",
+    "edits": [
+      {
+        "id": "839346",
+        "start": 1.124,
+        "duration": 0.247,
+        "speed": 0.89,
+        "hp": 115,
+        "lp": 6910
+      }
+    ],
+    "sha256": "193766852a829e8588c6a3160c3c00a34843f554dd050fdd544a8cef9e308424",
+    "previous": "c82576f46635aa1089b89db9add333d46140504eac7ff675f79e75d59811daa4",
+    "name": "陶杯落木",
+    "trigger": "A1_01 入场、A2_04 入场",
+    "file": "Assets/Resources/Audio/sfx_cup.wav",
+    "sources": [
+      "839346"
+    ]
+  },
+  "sfx_wood_tags": {
+    "duration": 0.663,
+    "rate": 48000,
+    "channels": 1,
+    "target": -13,
+    "details": "薄木片散落",
+    "edits": [
+      {
+        "id": "245919",
+        "start": 0.035,
+        "duration": 0.55,
+        "speed": 0.88,
+        "hp": 148,
+        "lp": 7900
+      }
+    ],
+    "sha256": "0b9a8f3c41135478a1f319d7466b65b85c833eeb8f55efaa570dc5196052ed21",
+    "previous": "a681c7168da1ae7c28d797189e97e96b7f236353badacdb2c9ea6378c1c9506e",
+    "name": "入闸木牌",
+    "trigger": "A1_02 入场",
+    "file": "Assets/Resources/Audio/sfx_wood_tags.wav",
+    "sources": [
+      "245919"
+    ]
+  },
+  "sfx_drawer": {
+    "duration": 0.937,
+    "rate": 48000,
+    "channels": 1,
+    "target": -13,
+    "details": "抽屉短行程",
+    "edits": [
+      {
+        "id": "383157",
+        "start": 0.477,
+        "duration": 1.174,
+        "speed": 1.258,
+        "hp": 69,
+        "lp": 5520
+      }
+    ],
+    "sha256": "cc8b77f58b726f0647f013b2761db1f8e9a784ce734531a94fca23ad42b870a8",
+    "previous": "3ee13b01a2bcce27bdf23c2bff9a13548e3e98fdca7cb7be9aa9604278a6400b",
+    "name": "旧抽屉",
+    "trigger": "A1_03 入场、A4_06 入场",
+    "file": "Assets/Resources/Audio/sfx_drawer.wav",
+    "sources": [
+      "383157"
+    ]
+  },
+  "sfx_stamp": {
+    "duration": 0.377,
+    "rate": 48000,
+    "channels": 1,
+    "target": -12,
+    "details": "截下印章第一下接触",
+    "edits": [
+      {
+        "id": "362622",
+        "start": 0.02,
+        "duration": 0.28,
+        "speed": 0.775,
+        "hp": 62,
+        "lp": 3960
+      }
+    ],
+    "sha256": "d56a073aeb77b04f8e8a79bb55e3e79de64f837de299427390e2965bd2acbf52",
+    "previous": "277dd35be769ae17312e7926c1e6c2a9469158fc9ab88a42bbaa165084e02819",
+    "name": "桥务印落纸",
+    "trigger": "A2_05 入场、E_M01 入场、E_T01 入场",
+    "file": "Assets/Resources/Audio/sfx_stamp.wav",
+    "sources": [
+      "362622"
+    ]
+  },
+  "sfx_chair": {
+    "duration": 0.873,
+    "rate": 48000,
+    "channels": 1,
+    "target": -14,
+    "details": "木椅脚短拖",
+    "edits": [
+      {
+        "id": "784217",
+        "start": 1.391,
+        "duration": 0.769,
+        "speed": 0.906,
+        "hp": 102,
+        "lp": 4730
+      }
+    ],
+    "sha256": "ece508187a00632dc70aee49b2ddfdd222fdccd7bfe183ab08a3aea99ba65106",
+    "previous": "03c3c34fd03173bc2c853dfab8230385e7b5e2239c05f4b9a6d561bb6332bc7a",
+    "name": "拉近木椅",
+    "trigger": "A3_02 入场",
+    "file": "Assets/Resources/Audio/sfx_chair.wav",
+    "sources": [
+      "784217"
+    ]
+  },
+  "sfx_ledger": {
+    "duration": 0.779,
+    "rate": 48000,
+    "channels": 1,
+    "target": -14,
+    "details": "书封与厚页两个动作",
+    "edits": [
+      {
+        "id": "478743",
+        "start": 0.21,
+        "duration": 0.497,
+        "speed": 0.914,
+        "hp": 77,
+        "lp": 5280
+      },
+      {
+        "id": "478743",
+        "start": 4.089,
+        "duration": 0.498,
+        "speed": 0.914,
+        "hp": 202,
+        "lp": 7350
+      }
+    ],
+    "sha256": "da6c41ccceaf20f4307a1037f432875f53afa0b69810b7d8a79f851230887afc",
+    "previous": "1b64a7412a33c8fd96e7baefa0c019712823ed6cd7abf898da37c9657076665f",
+    "name": "厚账簿",
+    "trigger": "A3_03 入场、A5_02 入场",
+    "file": "Assets/Resources/Audio/sfx_ledger.wav",
+    "sources": [
+      "478743"
+    ]
+  },
+  "sfx_wet_boot": {
+    "duration": 1.22,
+    "rate": 48000,
+    "channels": 1,
+    "target": -13,
+    "details": "雨靴踏过湿地",
+    "edits": [
+      {
+        "id": "376809",
+        "start": 29.676,
+        "duration": 1.176,
+        "speed": 0.972,
+        "hp": 91,
+        "lp": 6430
+      }
+    ],
+    "sha256": "d2727b17808a9aa7cadab27f93e3af72c44d9926f527f212424c3eaef236a21b",
+    "previous": "305c4c7644f78de6bd1754342acf6da3769010b3569f099d6954addd3a46133d",
+    "name": "湿靴停步",
+    "trigger": "A3_05 入场",
+    "file": "Assets/Resources/Audio/sfx_wet_boot.wav",
+    "sources": [
+      "376809"
+    ]
+  },
+  "sfx_key": {
+    "duration": 0.824,
+    "rate": 48000,
+    "channels": 1,
+    "target": -14,
+    "details": "旧钥匙近景",
+    "edits": [
+      {
+        "id": "574101",
+        "start": 2.579,
+        "duration": 0.609,
+        "speed": 0.772,
+        "hp": 190,
+        "lp": 9670
+      }
+    ],
+    "sha256": "64e9d7fbf1b2bc3c4455cc82b428801a8327c62f536dbf667a79aea584630f90",
+    "previous": "6ed24a9b5dcf16edaa2b82496e8e64b930efe1f6dbe885537d891f039fe47f00",
+    "name": "夜班交钥匙",
+    "trigger": "A3_06 入场",
+    "file": "Assets/Resources/Audio/sfx_key.wav",
+    "sources": [
+      "574101"
+    ]
+  },
+  "sfx_key_far": {
+    "duration": 0.86,
+    "rate": 48000,
+    "channels": 1,
+    "target": -20,
+    "details": "另取同串钥匙，减少直达高频",
+    "edits": [
+      {
+        "id": "574101",
+        "start": 8.173,
+        "duration": 0.653,
+        "speed": 0.834,
+        "hp": 168,
+        "lp": 3750
+      }
+    ],
+    "sha256": "c64ffe704122c574ec0811466a716a97d72c49659dc9e19e51b54eaf32bc581d",
+    "previous": "8e8abc7ae0d267276ed17eebaa00da2c7af336a8061a5b2cacb0aa8bb3cc7d7d",
+    "name": "远处钥匙",
+    "trigger": "E_T02 入场",
+    "file": "Assets/Resources/Audio/sfx_key_far.wav",
+    "sources": [
+      "574101"
+    ]
+  },
+  "sfx_glove": {
+    "duration": 0.607,
+    "rate": 48000,
+    "channels": 1,
+    "target": -17,
+    "details": "皮革与木面",
+    "edits": [
+      {
+        "id": "704770",
+        "start": 0.402,
+        "duration": 0.523,
+        "speed": 0.891,
+        "hp": 125,
+        "lp": 8010
+      },
+      {
+        "id": "567861",
+        "start": 1.95,
+        "duration": 0.266,
+        "speed": 0.8,
+        "hp": 100,
+        "lp": 2690
+      }
+    ],
+    "sha256": "db813efdf47947382981b27c5f5378ebd835a8c916508130bd9a6a5eccb57956",
+    "previous": "09b6d1cf8fb32947fa8b51bd29ca2cfccbf0767d53bea95a53d658bb5ab3e540",
+    "name": "干手套压桌",
+    "trigger": "A4_02 入场",
+    "file": "Assets/Resources/Audio/sfx_glove.wav",
+    "sources": [
+      "704770",
+      "567861"
+    ]
+  },
+  "sfx_helmet": {
+    "duration": 0.767,
+    "rate": 48000,
+    "channels": 1,
+    "target": -13,
+    "details": "空腔钝放与木面",
+    "edits": [
+      {
+        "id": "634135",
+        "start": 4.95,
+        "duration": 0.454,
+        "speed": 0.686,
+        "hp": 68,
+        "lp": 5530
+      },
+      {
+        "id": "567861",
+        "start": 0.381,
+        "duration": 0.255,
+        "speed": 0.741,
+        "hp": 59,
+        "lp": 2900
+      }
+    ],
+    "sha256": "909e32d088bf9e18a914f89f36fecba674270dfa11e675afccf432cd887c5cea",
+    "previous": "181df96f578536c5848d795de7084e6183fcf6e75439d36b444c35f0c57e600e",
+    "name": "头盔放地",
+    "trigger": "A4_04 入场",
+    "file": "Assets/Resources/Audio/sfx_helmet.wav",
+    "sources": [
+      "634135",
+      "567861"
+    ]
+  },
+  "sfx_cloth": {
+    "duration": 0.721,
+    "rate": 48000,
+    "channels": 1,
+    "target": -17,
+    "details": "布料折擦",
+    "edits": [
+      {
+        "id": "481075",
+        "start": 17.979,
+        "duration": 0.672,
+        "speed": 0.956,
+        "hp": 125,
+        "lp": 6840
+      }
+    ],
+    "sha256": "60d8ff1c9687e32c8559d2bd4d549013aaf2b39ca199cec33ce50336434d100b",
+    "previous": "36b8aa6085dbff523cb5d613093c3cebecc6ab6395d54321cd29b8c503b4c3a4",
+    "name": "布包和帆布",
+    "trigger": "A4_05 入场、E_C02 入场",
+    "file": "Assets/Resources/Audio/sfx_cloth.wav",
+    "sources": [
+      "481075"
+    ]
+  },
+  "sfx_string": {
+    "duration": 0.715,
+    "rate": 48000,
+    "channels": 1,
+    "target": -15,
+    "details": "束绳抽紧",
+    "edits": [
+      {
+        "id": "137711",
+        "start": 3.69,
+        "duration": 0.638,
+        "speed": 0.91,
+        "hp": 170,
+        "lp": 7700
+      }
+    ],
+    "sha256": "e851a7a875a6736ab22782876648999126368d8aa41adc2c6f6a242aa91588c7",
+    "previous": "3a778b0abd1ffd3f6e09da09d3e5b1ec710c3a74c6531042e1ce3639cdaa6e54",
+    "name": "扎紧封卷绳",
+    "trigger": "A5_04 入场、E_C01 入场",
+    "file": "Assets/Resources/Audio/sfx_string.wav",
+    "sources": [
+      "137711"
+    ]
+  },
+  "sfx_envelope": {
+    "duration": 0.756,
+    "rate": 48000,
+    "channels": 1,
+    "target": -17,
+    "details": "纸页进入袋内，给印声留空间",
+    "edits": [
+      {
+        "id": "468035",
+        "start": 110.57,
+        "duration": 0.654,
+        "speed": 0.99,
+        "hp": 249,
+        "lp": 7540
+      }
+    ],
+    "sha256": "1986e89be91f3df35d3708f9736f4070c11c628b531b3257b73fd29dd70eab6d",
+    "previous": "3576efca04b92178e808acf18f83e07ae5fdbae7c49c7c2925e355e222260fdd",
+    "name": "副页装袋",
+    "trigger": "E_M01 入场",
+    "file": "Assets/Resources/Audio/sfx_envelope.wav",
+    "sources": [
+      "468035"
+    ]
+  },
+  "sfx_chair_steady": {
+    "duration": 0.458,
+    "rate": 48000,
+    "channels": 1,
+    "target": -16,
+    "details": "稳固短触，无拉椅长鸣",
+    "edits": [
+      {
+        "id": "465687",
+        "start": 3.07,
+        "duration": 0.387,
+        "speed": 0.915,
+        "hp": 92,
+        "lp": 4300
+      },
+      {
+        "id": "567861",
+        "start": 3.6,
+        "duration": 0.251,
+        "speed": 0.85,
+        "hp": 93,
+        "lp": 3280
+      }
+    ],
+    "sha256": "02f6e21489210a251d3a720de8b7444602d3f9c7c0b2e9e1ed003a27dd50afca",
+    "previous": "c10c43f446e78c119e7a549171798ce87a7d43e6561c824002ffde656c6742b3",
+    "name": "修稳的小椅",
+    "trigger": "E_M02 入场",
+    "file": "Assets/Resources/Audio/sfx_chair_steady.wav",
+    "sources": [
+      "465687",
+      "567861"
+    ]
+  },
+  "amb_room": {
+    "duration": 80.0,
+    "rate": 32000,
+    "channels": 2,
+    "target": -37,
+    "details": "木屋气息，五秒等功率交叠",
+    "edits": [
+      {
+        "id": "744447",
+        "start": 2,
+        "duration": 85.0,
+        "speed": 1.0,
+        "hp": 61,
+        "lp": 5800
+      }
+    ],
+    "sha256": "0b7872e100ae855ea4668981ec884a0832b660e26279be7876a390b4ca6618a1",
+    "previous": "d4f62340ef475cdfbeef777d7e47ed03a7ffa8c59d9aca04b63a11bf8c050729",
+    "name": "值守室底噪",
+    "trigger": "标题 Home、A1_01、A1_02、A1_03、A1_04、A4_04、A4_05、A4_06、A5_01、A5_02、A5_03、A5_04、E_M01、E_M02、E_T01、E_T02、E_C01、E_C02、END_FRAME",
+    "file": "Assets/Resources/Audio/amb_room.wav",
+    "sources": [
+      "744447"
+    ]
+  },
+  "amb_wind": {
+    "duration": 92.0,
+    "rate": 32000,
+    "channels": 2,
+    "target": -34,
+    "details": "关窗听风，截去低频震动与高啸",
+    "edits": [
+      {
+        "id": "557380",
+        "start": 7,
+        "duration": 97.0,
+        "speed": 1.0,
+        "hp": 61,
+        "lp": 3370
+      }
+    ],
+    "sha256": "f1ddc9cd1cc9149351756505522d5a5fa1f3d3c06a95da31d40240853f70acdd",
+    "previous": "685afda8d22f7d44c67cdda9c4225a2f031268df19b57c4caa6326077a39e944",
+    "name": "窗隙风",
+    "trigger": "A3_01、A3_02、A3_03、A4_01、A4_03",
+    "file": "Assets/Resources/Audio/amb_wind.wav",
+    "sources": [
+      "557380"
+    ]
+  },
+  "amb_rain": {
+    "duration": 128.0,
+    "rate": 32000,
+    "channels": 2,
+    "target": -32,
+    "details": "檐雨，七秒衔接，刻意不加雷声",
+    "edits": [
+      {
+        "id": "845591",
+        "start": 137,
+        "duration": 135.0,
+        "speed": 1.0,
+        "hp": 86,
+        "lp": 6380
+      }
+    ],
+    "sha256": "eb52ffe422f53a41ddafb341487daa423366771889ec2fe075c480bd66f1bd95",
+    "previous": "e259579bd4b8863a2c60a322f39c2774f853314a86ad0f15d251e573ff9bcdd5",
+    "name": "檐雨",
+    "trigger": "A3_04、A3_05、A3_06",
+    "file": "Assets/Resources/Audio/amb_rain.wav",
+    "sources": [
+      "845591"
+    ]
+  },
+  "amb_hammer_distant": {
+    "duration": 80.0,
+    "rate": 32000,
+    "channels": 2,
+    "target": -35,
+    "details": "木料远响，隔墙短反射，单击与双击相间",
+    "edits": [
+      {
+        "id": "744447",
+        "start": 8,
+        "duration": 85.0,
+        "speed": 1.0,
+        "hp": 61,
+        "lp": 5800
+      },
+      {
+        "id": "540139",
+        "start": 0.239,
+        "duration": 0.372,
+        "speed": 0.86,
+        "hp": 148,
+        "lp": 1420
+      },
+      {
+        "id": "540139",
+        "start": 0.928,
+        "duration": 0.372,
+        "speed": 0.756,
+        "hp": 148,
+        "lp": 1420
+      },
+      {
+        "id": "540139",
+        "start": 1.514,
+        "duration": 0.372,
+        "speed": 0.809,
+        "hp": 148,
+        "lp": 1420
+      },
+      {
+        "id": "540139",
+        "start": 2.094,
+        "duration": 0.372,
+        "speed": 0.776,
+        "hp": 148,
+        "lp": 1420
+      },
+      {
+        "id": "540139",
+        "start": 2.651,
+        "duration": 0.372,
+        "speed": 0.86,
+        "hp": 148,
+        "lp": 1420
+      },
+      {
+        "id": "540139",
+        "start": 3.2,
+        "duration": 0.372,
+        "speed": 0.756,
+        "hp": 148,
+        "lp": 1420
+      },
+      {
+        "id": "540139",
+        "start": 0.239,
+        "duration": 0.372,
+        "speed": 0.809,
+        "hp": 148,
+        "lp": 1420
+      },
+      {
+        "id": "540139",
+        "start": 0.928,
+        "duration": 0.372,
+        "speed": 0.776,
+        "hp": 148,
+        "lp": 1420
+      },
+      {
+        "id": "540139",
+        "start": 1.514,
+        "duration": 0.372,
+        "speed": 0.86,
+        "hp": 148,
+        "lp": 1420
+      }
+    ],
+    "sha256": "fb50228831f109fac5ac49525433db9080850cea180a174fe1bd37b84715f9aa",
+    "previous": "8c715a5354aa36c1b2b32b199a092c49f5544ed201ffbe993634be71a608726a",
+    "name": "远处工务",
+    "trigger": "A4_02",
+    "file": "Assets/Resources/Audio/amb_hammer_distant.wav",
+    "sources": [
+      "744447",
+      "540139"
+    ]
+  },
+  "amb_crowd": {
+    "duration": 72.0,
+    "rate": 32000,
+    "channels": 2,
+    "target": -30,
+    "details": "两层人群与稀疏靴步，去除清晰语音频段",
+    "edits": [
+      {
+        "id": "766658",
+        "start": 2,
+        "duration": 78.0,
+        "speed": 1.0,
+        "hp": 182,
+        "lp": 1490
+      },
+      {
+        "id": "766658",
+        "start": 38,
+        "duration": 77.0,
+        "speed": 1.0,
+        "hp": 158,
+        "lp": 1366
+      },
+      {
+        "id": "867051",
+        "start": 2.0,
+        "duration": 12.12,
+        "speed": 0.92,
+        "hp": 186,
+        "lp": 1220
+      },
+      {
+        "id": "867051",
+        "start": 2.51,
+        "duration": 12.12,
+        "speed": 0.82,
+        "hp": 186,
+        "lp": 1220
+      },
+      {
+        "id": "867051",
+        "start": 3.02,
+        "duration": 12.12,
+        "speed": 0.979,
+        "hp": 186,
+        "lp": 1220
+      },
+      {
+        "id": "867051",
+        "start": 3.5300000000000002,
+        "duration": 12.12,
+        "speed": 0.85,
+        "hp": 186,
+        "lp": 1220
+      },
+      {
+        "id": "867051",
+        "start": 4.04,
+        "duration": 12.12,
+        "speed": 0.91,
+        "hp": 186,
+        "lp": 1220
+      },
+      {
+        "id": "867051",
+        "start": 4.55,
+        "duration": 12.12,
+        "speed": 0.956,
+        "hp": 186,
+        "lp": 1220
+      },
+      {
+        "id": "521590",
+        "start": 0.025,
+        "duration": 2.19,
+        "speed": 0.875,
+        "hp": 69,
+        "lp": 2180
+      },
+      {
+        "id": "521590",
+        "start": 0.59,
+        "duration": 2.19,
+        "speed": 0.965,
+        "hp": 69,
+        "lp": 2180
+      },
+      {
+        "id": "521590",
+        "start": 1.1549999999999998,
+        "duration": 2.19,
+        "speed": 1.067,
+        "hp": 69,
+        "lp": 2180
+      },
+      {
+        "id": "521590",
+        "start": 0.025,
+        "duration": 2.19,
+        "speed": 0.803,
+        "hp": 69,
+        "lp": 2180
+      },
+      {
+        "id": "521590",
+        "start": 0.59,
+        "duration": 2.19,
+        "speed": 0.886,
+        "hp": 69,
+        "lp": 2180
+      },
+      {
+        "id": "521590",
+        "start": 1.1549999999999998,
+        "duration": 2.19,
+        "speed": 0.875,
+        "hp": 69,
+        "lp": 2180
+      },
+      {
+        "id": "521590",
+        "start": 0.025,
+        "duration": 2.19,
+        "speed": 0.965,
+        "hp": 69,
+        "lp": 2180
+      },
+      {
+        "id": "521590",
+        "start": 0.59,
+        "duration": 2.19,
+        "speed": 1.067,
+        "hp": 69,
+        "lp": 2180
+      },
+      {
+        "id": "521590",
+        "start": 1.1549999999999998,
+        "duration": 2.19,
+        "speed": 0.803,
+        "hp": 69,
+        "lp": 2180
+      },
+      {
+        "id": "521590",
+        "start": 0.025,
+        "duration": 2.19,
+        "speed": 0.886,
+        "hp": 69,
+        "lp": 2180
+      },
+      {
+        "id": "521590",
+        "start": 0.59,
+        "duration": 2.19,
+        "speed": 0.875,
+        "hp": 69,
+        "lp": 2180
+      },
+      {
+        "id": "521590",
+        "start": 1.1549999999999998,
+        "duration": 2.19,
+        "speed": 0.965,
+        "hp": 69,
+        "lp": 2180
+      }
+    ],
+    "sha256": "08a909f47f4e9ef45cd05da1a51b132720a0a9e45f89cd2f5600f5bbbe9a25c8",
+    "previous": "673135bbaa64b3e1a1f37d2a9429009273ff43cc8f2cd80f1c419d0c6fa7cc32",
+    "name": "桥头人群",
+    "trigger": "A2_01、A2_02",
+    "file": "Assets/Resources/Audio/amb_crowd.wav",
+    "sources": [
+      "867051",
+      "766658",
+      "521590"
+    ]
+  },
+  "amb_crowd_fade": {
+    "duration": 80.0,
+    "rate": 32000,
+    "channels": 2,
+    "target": -34,
+    "details": "稳定循环的远处残声，保留房间底噪",
+    "edits": [
+      {
+        "id": "744447",
+        "start": 9,
+        "duration": 85.0,
+        "speed": 1.0,
+        "hp": 61,
+        "lp": 5800
+      },
+      {
+        "id": "766658",
+        "start": 6,
+        "duration": 86.0,
+        "speed": 1.0,
+        "hp": 182,
+        "lp": 872
+      },
+      {
+        "id": "766658",
+        "start": 42,
+        "duration": 85.0,
+        "speed": 1.0,
+        "hp": 158,
+        "lp": 748
+      }
+    ],
+    "sha256": "f3776eb00d4662492f6f31c0d851340dfc371d00b57fdb118eace82e5c84d5db",
+    "previous": "53ec5a1cefb89cc1c5e3eb12b08a00a824195730953caed1d074797140970e72",
+    "name": "人群退远",
+    "trigger": "A2_03",
+    "file": "Assets/Resources/Audio/amb_crowd_fade.wav",
+    "sources": [
+      "766658",
+      "744447"
+    ]
+  },
+  "amb_room_after_crowd": {
+    "duration": 80.0,
+    "rate": 32000,
+    "channels": 2,
+    "target": -36,
+    "details": "稳定循环的远处残声，保留房间底噪",
+    "edits": [
+      {
+        "id": "744447",
+        "start": 1,
+        "duration": 85.0,
+        "speed": 1.0,
+        "hp": 61,
+        "lp": 5800
+      },
+      {
+        "id": "766658",
+        "start": 14,
+        "duration": 86.0,
+        "speed": 1.0,
+        "hp": 182,
+        "lp": 872
+      },
+      {
+        "id": "766658",
+        "start": 50,
+        "duration": 85.0,
+        "speed": 1.0,
+        "hp": 158,
+        "lp": 748
+      }
+    ],
+    "sha256": "c419ac29a41c70a37608ff093275d4ba8175a0656467bc9cba7d94013e9608ac",
+    "previous": "54fcc63d4474f7a95614707a12a063aa709e179b16dff30955431718173248c3",
+    "name": "散场后的值守室",
+    "trigger": "A2_04、A2_05",
+    "file": "Assets/Resources/Audio/amb_room_after_crowd.wav",
+    "sources": [
+      "744447",
+      "766658"
+    ]
+  },
+  "mus_routine": {
+    "duration": 96.0,
+    "rate": 32000,
+    "channels": 2,
+    "target": -24,
+    "details": "值守。轮擦弦托住低声部，竖琴以 D、A 和高一层的回句记拍。",
+    "edits": [
+      {
+        "id": "205624",
+        "start": 84,
+        "duration": 6.8,
+        "speed": 0.531539,
+        "hp": 46,
+        "lp": 472
+      },
+      {
+        "id": "205624",
+        "start": 87.15,
+        "duration": 6.59,
+        "speed": 0.796409,
+        "hp": 46,
+        "lp": 785
+      },
+      {
+        "id": "365423",
+        "start": 0.0,
+        "duration": 2.86,
+        "speed": 0.4996,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 4.736,
+        "duration": 2.88,
+        "speed": 0.498979,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 9.614,
+        "duration": 2.74,
+        "speed": 0.560877,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 4.736,
+        "duration": 2.88,
+        "speed": 0.666058,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "205624",
+        "start": 87.15,
+        "duration": 6.59,
+        "speed": 0.531539,
+        "hp": 46,
+        "lp": 472
+      },
+      {
+        "id": "205624",
+        "start": 88.6,
+        "duration": 6.15,
+        "speed": 0.796409,
+        "hp": 46,
+        "lp": 785
+      },
+      {
+        "id": "365423",
+        "start": 0.0,
+        "duration": 2.86,
+        "speed": 0.594128,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 4.736,
+        "duration": 2.88,
+        "speed": 0.498979,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 4.736,
+        "duration": 2.88,
+        "speed": 0.59339,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 4.736,
+        "duration": 2.88,
+        "speed": 0.498979,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 4.736,
+        "duration": 2.88,
+        "speed": 0.498979,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "205624",
+        "start": 88.6,
+        "duration": 6.15,
+        "speed": 0.473548,
+        "hp": 46,
+        "lp": 472
+      },
+      {
+        "id": "205624",
+        "start": 84.34,
+        "duration": 7.57,
+        "speed": 0.70952,
+        "hp": 46,
+        "lp": 472
+      },
+      {
+        "id": "365423",
+        "start": 0.0,
+        "duration": 2.86,
+        "speed": 0.445093,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 0.0,
+        "duration": 2.86,
+        "speed": 0.666886,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 4.736,
+        "duration": 2.88,
+        "speed": 0.666058,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 9.614,
+        "duration": 2.74,
+        "speed": 0.560877,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "205624",
+        "start": 84.34,
+        "duration": 7.57,
+        "speed": 0.421883,
+        "hp": 46,
+        "lp": 472
+      },
+      {
+        "id": "205624",
+        "start": 84,
+        "duration": 6.8,
+        "speed": 0.63211,
+        "hp": 46,
+        "lp": 472
+      },
+      {
+        "id": "365423",
+        "start": 0.0,
+        "duration": 2.86,
+        "speed": 0.4996,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 0.0,
+        "duration": 2.86,
+        "speed": 0.594128,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 4.736,
+        "duration": 2.88,
+        "speed": 0.498979,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 0.0,
+        "duration": 2.86,
+        "speed": 0.666886,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "205624",
+        "start": 84,
+        "duration": 6.8,
+        "speed": 0.531539,
+        "hp": 46,
+        "lp": 472
+      },
+      {
+        "id": "205624",
+        "start": 87.15,
+        "duration": 6.59,
+        "speed": 0.796409,
+        "hp": 46,
+        "lp": 785
+      },
+      {
+        "id": "365423",
+        "start": 0.0,
+        "duration": 2.86,
+        "speed": 0.4996,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 4.736,
+        "duration": 2.88,
+        "speed": 0.498979,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 9.614,
+        "duration": 2.74,
+        "speed": 0.594229,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 9.614,
+        "duration": 2.74,
+        "speed": 0.560877,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 4.736,
+        "duration": 2.88,
+        "speed": 0.498979,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "205624",
+        "start": 87.15,
+        "duration": 6.59,
+        "speed": 0.63211,
+        "hp": 46,
+        "lp": 472
+      },
+      {
+        "id": "205624",
+        "start": 88.6,
+        "duration": 6.15,
+        "speed": 0.947095,
+        "hp": 46,
+        "lp": 785
+      },
+      {
+        "id": "365423",
+        "start": 0.0,
+        "duration": 2.86,
+        "speed": 0.594128,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 4.736,
+        "duration": 2.88,
+        "speed": 0.59339,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 4.736,
+        "duration": 2.88,
+        "speed": 0.666058,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 4.736,
+        "duration": 2.88,
+        "speed": 0.498979,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 4.736,
+        "duration": 2.88,
+        "speed": 0.498979,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "205624",
+        "start": 88.6,
+        "duration": 6.15,
+        "speed": 0.473548,
+        "hp": 46,
+        "lp": 472
+      },
+      {
+        "id": "205624",
+        "start": 84.34,
+        "duration": 7.57,
+        "speed": 0.70952,
+        "hp": 46,
+        "lp": 472
+      },
+      {
+        "id": "365423",
+        "start": 0.0,
+        "duration": 2.86,
+        "speed": 0.445093,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 0.0,
+        "duration": 2.86,
+        "speed": 0.666886,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 9.614,
+        "duration": 2.74,
+        "speed": 0.560877,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 4.736,
+        "duration": 2.88,
+        "speed": 0.666058,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "205624",
+        "start": 84.34,
+        "duration": 7.57,
+        "speed": 0.398204,
+        "hp": 46,
+        "lp": 472
+      },
+      {
+        "id": "205624",
+        "start": 84,
+        "duration": 6.8,
+        "speed": 0.596633,
+        "hp": 46,
+        "lp": 472
+      },
+      {
+        "id": "365423",
+        "start": 0.0,
+        "duration": 2.86,
+        "speed": 0.374277,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 0.0,
+        "duration": 2.86,
+        "speed": 0.560782,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 4.736,
+        "duration": 2.88,
+        "speed": 0.498979,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 0.0,
+        "duration": 2.86,
+        "speed": 0.666886,
+        "hp": 65,
+        "lp": 5420
+      }
+    ],
+    "sha256": "c634f79a9fe17f407cd3c56d450402d810c55daea34b16213110b36166f1ad28",
+    "previous": "7daef679c86e5d5d27ee8de3a1ea15d7e9fa867263b9d2d2e5301747e847a2ed",
+    "name": "晨班主题",
+    "trigger": "标题 Home、A1_01、A1_02、A1_03、A1_04",
+    "file": "Assets/Resources/Audio/mus_routine.wav",
+    "sources": [
+      "205624",
+      "365423"
+    ]
+  },
+  "mus_home": {
+    "duration": 84.0,
+    "rate": 32000,
+    "channels": 2,
+    "target": -26,
+    "details": "室内。延长两个拨弦音之间的空隙，另一侧以细弱弦鸣作答。",
+    "edits": [
+      {
+        "id": "415389",
+        "start": 0.18,
+        "duration": 4.4,
+        "speed": 0.468589,
+        "hp": 86,
+        "lp": 2160
+      },
+      {
+        "id": "365423",
+        "start": 0.0,
+        "duration": 2.86,
+        "speed": 0.4996,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 4.736,
+        "duration": 2.88,
+        "speed": 0.498979,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 4.736,
+        "duration": 2.88,
+        "speed": 0.666058,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 4.736,
+        "duration": 2.88,
+        "speed": 0.498979,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "415389",
+        "start": 10.32,
+        "duration": 4.4,
+        "speed": 0.557249,
+        "hp": 86,
+        "lp": 2160
+      },
+      {
+        "id": "365423",
+        "start": 0.0,
+        "duration": 2.86,
+        "speed": 0.594128,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 4.736,
+        "duration": 2.88,
+        "speed": 0.59339,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 4.736,
+        "duration": 2.88,
+        "speed": 0.498979,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "415389",
+        "start": 13.14,
+        "duration": 4.4,
+        "speed": 0.417465,
+        "hp": 86,
+        "lp": 2160
+      },
+      {
+        "id": "365423",
+        "start": 0.0,
+        "duration": 2.86,
+        "speed": 0.445093,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 0.0,
+        "duration": 2.86,
+        "speed": 0.666886,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 9.614,
+        "duration": 2.74,
+        "speed": 0.560877,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 4.736,
+        "duration": 2.88,
+        "speed": 0.59339,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "415389",
+        "start": 16.34,
+        "duration": 4.4,
+        "speed": 0.468589,
+        "hp": 86,
+        "lp": 2160
+      },
+      {
+        "id": "365423",
+        "start": 0.0,
+        "duration": 2.86,
+        "speed": 0.4996,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 4.736,
+        "duration": 2.88,
+        "speed": 0.498979,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 9.614,
+        "duration": 2.74,
+        "speed": 0.594229,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 4.736,
+        "duration": 2.88,
+        "speed": 0.666058,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "415389",
+        "start": 7.3,
+        "duration": 4.4,
+        "speed": 0.625491,
+        "hp": 86,
+        "lp": 2160
+      },
+      {
+        "id": "365423",
+        "start": 0.0,
+        "duration": 2.86,
+        "speed": 0.666886,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 4.736,
+        "duration": 2.88,
+        "speed": 0.666058,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 4.736,
+        "duration": 2.88,
+        "speed": 0.498979,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "415389",
+        "start": 21.76,
+        "duration": 4.4,
+        "speed": 0.468589,
+        "hp": 86,
+        "lp": 2160
+      },
+      {
+        "id": "365423",
+        "start": 0.0,
+        "duration": 2.86,
+        "speed": 0.4996,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 4.736,
+        "duration": 2.88,
+        "speed": 0.498979,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 0.0,
+        "duration": 2.86,
+        "speed": 0.560782,
+        "hp": 65,
+        "lp": 5420
+      },
+      {
+        "id": "365423",
+        "start": 4.736,
+        "duration": 2.88,
+        "speed": 0.498979,
+        "hp": 65,
+        "lp": 5420
+      }
+    ],
+    "sha256": "9342cbce6b5cdb063af4233d8050a56ba14202609c197ab5e6b1ccf605d7d99f",
+    "previous": "d0119bfc0f3911bbab83af58e32f1b7f22bd456e3cb185b3191124893952520f",
+    "name": "午休家常",
+    "trigger": "A4_05",
+    "file": "Assets/Resources/Audio/mus_home.wav",
+    "sources": [
+      "365423",
+      "415389"
+    ]
+  },
+  "mus_arrival": {
+    "duration": 80.0,
+    "rate": 32000,
+    "channels": 2,
+    "target": -25,
+    "details": "来客。以门外拨弦的短句应答低弓，回到悬置的五度。",
+    "edits": [
+      {
+        "id": "159109",
+        "start": 1.14,
+        "duration": 4.52,
+        "speed": 0.560686,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "159109",
+        "start": 25.1,
+        "duration": 4.61,
+        "speed": 0.840079,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "415394",
+        "start": 0.25,
+        "duration": 3.66,
+        "speed": 0.630317,
+        "hp": 85,
+        "lp": 3790
+      },
+      {
+        "id": "159109",
+        "start": 25.1,
+        "duration": 4.61,
+        "speed": 0.42004,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "159109",
+        "start": 2.11,
+        "duration": 3.62,
+        "speed": 0.629348,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "415394",
+        "start": 4.46,
+        "duration": 3.81,
+        "speed": 0.472204,
+        "hp": 85,
+        "lp": 3790
+      },
+      {
+        "id": "159109",
+        "start": 2.11,
+        "duration": 3.62,
+        "speed": 0.499514,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "159109",
+        "start": 6.08,
+        "duration": 3.74,
+        "speed": 0.748426,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "415394",
+        "start": 8.37,
+        "duration": 3.3,
+        "speed": 0.561549,
+        "hp": 85,
+        "lp": 3790
+      },
+      {
+        "id": "159109",
+        "start": 6.08,
+        "duration": 3.74,
+        "speed": 0.560686,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "159109",
+        "start": 1.14,
+        "duration": 4.52,
+        "speed": 0.840079,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "415394",
+        "start": 14.14,
+        "duration": 4.12,
+        "speed": 0.630317,
+        "hp": 85,
+        "lp": 3790
+      },
+      {
+        "id": "159109",
+        "start": 1.14,
+        "duration": 4.52,
+        "speed": 0.666771,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "159109",
+        "start": 25.1,
+        "duration": 4.61,
+        "speed": 0.999028,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "415394",
+        "start": 19.5,
+        "duration": 3.26,
+        "speed": 0.749578,
+        "hp": 85,
+        "lp": 3790
+      },
+      {
+        "id": "159109",
+        "start": 25.1,
+        "duration": 4.61,
+        "speed": 0.499514,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "159109",
+        "start": 2.11,
+        "duration": 3.62,
+        "speed": 0.748426,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "415394",
+        "start": 1.14,
+        "duration": 3.6,
+        "speed": 0.561549,
+        "hp": 85,
+        "lp": 3790
+      },
+      {
+        "id": "159109",
+        "start": 2.11,
+        "duration": 3.62,
+        "speed": 0.445017,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "159109",
+        "start": 6.08,
+        "duration": 3.74,
+        "speed": 0.666771,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "415394",
+        "start": 9.7,
+        "duration": 3.01,
+        "speed": 0.500283,
+        "hp": 85,
+        "lp": 3790
+      },
+      {
+        "id": "159109",
+        "start": 6.08,
+        "duration": 3.74,
+        "speed": 0.42004,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "159109",
+        "start": 1.14,
+        "duration": 4.52,
+        "speed": 0.629348,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "415394",
+        "start": 22.69,
+        "duration": 4.38,
+        "speed": 0.472204,
+        "hp": 85,
+        "lp": 3790
+      }
+    ],
+    "sha256": "0d81d815bc0840e23ee107aa2fd5ef363e00f4043d0464ab7ddba103e77dbf4b",
+    "previous": "890f8f5c4879ae584591f8f472926009e7270aadfc1f8474c7ccb3ed6e02f8bd",
+    "name": "短暂松弛",
+    "trigger": "A2_04、A2_05",
+    "file": "Assets/Resources/Audio/mus_arrival.wav",
+    "sources": [
+      "415394",
+      "159109"
+    ]
+  },
+  "mus_after": {
+    "duration": 108.0,
+    "rate": 32000,
+    "channels": 2,
+    "target": -25,
+    "details": "余音。弓弦重述空五度，最后的 E 音接回下一轮的 D。",
+    "edits": [
+      {
+        "id": "205624",
+        "start": 84,
+        "duration": 6.8,
+        "speed": 0.531539,
+        "hp": 46,
+        "lp": 472
+      },
+      {
+        "id": "159109",
+        "start": 25.1,
+        "duration": 4.61,
+        "speed": 0.560686,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "159109",
+        "start": 2.11,
+        "duration": 3.62,
+        "speed": 0.840079,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "159109",
+        "start": 25.1,
+        "duration": 4.61,
+        "speed": 1.121371,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "205624",
+        "start": 87.15,
+        "duration": 6.59,
+        "speed": 0.531539,
+        "hp": 46,
+        "lp": 472
+      },
+      {
+        "id": "159109",
+        "start": 2.11,
+        "duration": 3.62,
+        "speed": 0.560686,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "159109",
+        "start": 6.08,
+        "duration": 3.74,
+        "speed": 0.666771,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "159109",
+        "start": 2.11,
+        "duration": 3.62,
+        "speed": 0.840079,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "205624",
+        "start": 88.6,
+        "duration": 6.15,
+        "speed": 0.473548,
+        "hp": 46,
+        "lp": 472
+      },
+      {
+        "id": "159109",
+        "start": 6.08,
+        "duration": 3.74,
+        "speed": 0.499514,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "159109",
+        "start": 1.14,
+        "duration": 4.52,
+        "speed": 0.748426,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "159109",
+        "start": 6.08,
+        "duration": 3.74,
+        "speed": 1.121371,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "205624",
+        "start": 84,
+        "duration": 6.8,
+        "speed": 0.70952,
+        "hp": 46,
+        "lp": 472
+      },
+      {
+        "id": "205624",
+        "start": 84.34,
+        "duration": 7.57,
+        "speed": 0.421883,
+        "hp": 46,
+        "lp": 472
+      },
+      {
+        "id": "159109",
+        "start": 1.14,
+        "duration": 4.52,
+        "speed": 0.445017,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "159109",
+        "start": 25.1,
+        "duration": 4.61,
+        "speed": 0.666771,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "159109",
+        "start": 1.14,
+        "duration": 4.52,
+        "speed": 0.840079,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "205624",
+        "start": 84,
+        "duration": 6.8,
+        "speed": 0.531539,
+        "hp": 46,
+        "lp": 472
+      },
+      {
+        "id": "159109",
+        "start": 25.1,
+        "duration": 4.61,
+        "speed": 0.560686,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "159109",
+        "start": 2.11,
+        "duration": 3.62,
+        "speed": 0.840079,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "159109",
+        "start": 25.1,
+        "duration": 4.61,
+        "speed": 1.333543,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "205624",
+        "start": 87.15,
+        "duration": 6.59,
+        "speed": 0.63211,
+        "hp": 46,
+        "lp": 472
+      },
+      {
+        "id": "159109",
+        "start": 2.11,
+        "duration": 3.62,
+        "speed": 0.666771,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "159109",
+        "start": 6.08,
+        "duration": 3.74,
+        "speed": 0.999028,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "159109",
+        "start": 2.11,
+        "duration": 3.62,
+        "speed": 1.121371,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "205624",
+        "start": 84.34,
+        "duration": 7.57,
+        "speed": 0.947095,
+        "hp": 46,
+        "lp": 785
+      },
+      {
+        "id": "205624",
+        "start": 88.6,
+        "duration": 6.15,
+        "speed": 0.473548,
+        "hp": 46,
+        "lp": 472
+      },
+      {
+        "id": "159109",
+        "start": 6.08,
+        "duration": 3.74,
+        "speed": 0.499514,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "159109",
+        "start": 1.14,
+        "duration": 4.52,
+        "speed": 0.748426,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "159109",
+        "start": 6.08,
+        "duration": 3.74,
+        "speed": 0.999028,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "205624",
+        "start": 84.34,
+        "duration": 7.57,
+        "speed": 0.398204,
+        "hp": 46,
+        "lp": 472
+      },
+      {
+        "id": "159109",
+        "start": 1.14,
+        "duration": 4.52,
+        "speed": 0.42004,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "159109",
+        "start": 25.1,
+        "duration": 4.61,
+        "speed": 0.629348,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "159109",
+        "start": 1.14,
+        "duration": 4.52,
+        "speed": 0.942957,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "205624",
+        "start": 84,
+        "duration": 6.8,
+        "speed": 0.531539,
+        "hp": 46,
+        "lp": 472
+      },
+      {
+        "id": "159109",
+        "start": 25.1,
+        "duration": 4.61,
+        "speed": 0.560686,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "159109",
+        "start": 2.11,
+        "duration": 3.62,
+        "speed": 0.840079,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "159109",
+        "start": 25.1,
+        "duration": 4.61,
+        "speed": 1.258697,
+        "hp": 42,
+        "lp": 1520
+      },
+      {
+        "id": "205624",
+        "start": 88.6,
+        "duration": 6.15,
+        "speed": 0.796409,
+        "hp": 46,
+        "lp": 785
+      }
+    ],
+    "sha256": "523a00803b300d71554e05af306e51dd17f9359f746b9b18faa40e1f25b2cf99",
+    "previous": "b1630538c7bd200d3081adb12253dcfe6d0d71dd28b1b543dd19336e72e4a847",
+    "name": "三尾声共用主题",
+    "trigger": "E_M02、E_T02、E_C02、CREDITS",
+    "file": "Assets/Resources/Audio/mus_after.wav",
+    "sources": [
+      "159109",
+      "205624"
+    ]
+  }
+}

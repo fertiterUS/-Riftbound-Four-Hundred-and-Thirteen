@@ -58,172 +58,172 @@
     "AMB_CROWD": {
       "resourceId": "AMB_CROWD",
       "file": "Audio/amb_crowd.wav",
-      "sha256": "673135bbaa64b3e1a1f37d2a9429009273ff43cc8f2cd80f1c419d0c6fa7cc32"
+      "sha256": "08a909f47f4e9ef45cd05da1a51b132720a0a9e45f89cd2f5600f5bbbe9a25c8"
     },
     "AMB_CROWD_FADE": {
       "resourceId": "AMB_CROWD_FADE",
       "file": "Audio/amb_crowd_fade.wav",
-      "sha256": "53ec5a1cefb89cc1c5e3eb12b08a00a824195730953caed1d074797140970e72"
+      "sha256": "f3776eb00d4662492f6f31c0d851340dfc371d00b57fdb118eace82e5c84d5db"
     },
     "AMB_HAMMER_DISTANT": {
       "resourceId": "AMB_HAMMER_DISTANT",
       "file": "Audio/amb_hammer_distant.wav",
-      "sha256": "8c715a5354aa36c1b2b32b199a092c49f5544ed201ffbe993634be71a608726a"
+      "sha256": "fb50228831f109fac5ac49525433db9080850cea180a174fe1bd37b84715f9aa"
     },
     "AMB_RAIN": {
       "resourceId": "AMB_RAIN",
       "file": "Audio/amb_rain.wav",
-      "sha256": "e259579bd4b8863a2c60a322f39c2774f853314a86ad0f15d251e573ff9bcdd5"
+      "sha256": "eb52ffe422f53a41ddafb341487daa423366771889ec2fe075c480bd66f1bd95"
     },
     "AMB_ROOM": {
       "resourceId": "AMB_ROOM",
       "file": "Audio/amb_room.wav",
-      "sha256": "d4f62340ef475cdfbeef777d7e47ed03a7ffa8c59d9aca04b63a11bf8c050729"
+      "sha256": "0b7872e100ae855ea4668981ec884a0832b660e26279be7876a390b4ca6618a1"
     },
     "AMB_ROOM_AFTER_CROWD": {
       "resourceId": "AMB_ROOM_AFTER_CROWD",
       "file": "Audio/amb_room_after_crowd.wav",
-      "sha256": "54fcc63d4474f7a95614707a12a063aa709e179b16dff30955431718173248c3"
+      "sha256": "c419ac29a41c70a37608ff093275d4ba8175a0656467bc9cba7d94013e9608ac"
     },
     "AMB_WIND": {
       "resourceId": "AMB_WIND",
       "file": "Audio/amb_wind.wav",
-      "sha256": "685afda8d22f7d44c67cdda9c4225a2f031268df19b57c4caa6326077a39e944"
+      "sha256": "f1ddc9cd1cc9149351756505522d5a5fa1f3d3c06a95da31d40240853f70acdd"
     },
     "MUS_AFTER": {
       "resourceId": "BGM_AFTER",
       "file": "Audio/mus_after.wav",
-      "sha256": "b1630538c7bd200d3081adb12253dcfe6d0d71dd28b1b543dd19336e72e4a847"
+      "sha256": "523a00803b300d71554e05af306e51dd17f9359f746b9b18faa40e1f25b2cf99"
     },
     "MUS_ARRIVAL": {
       "resourceId": "BGM_ARRIVAL",
       "file": "Audio/mus_arrival.wav",
-      "sha256": "890f8f5c4879ae584591f8f472926009e7270aadfc1f8474c7ccb3ed6e02f8bd"
+      "sha256": "0d81d815bc0840e23ee107aa2fd5ef363e00f4043d0464ab7ddba103e77dbf4b"
     },
     "MUS_HOME": {
       "resourceId": "BGM_HOME",
       "file": "Audio/mus_home.wav",
-      "sha256": "d0119bfc0f3911bbab83af58e32f1b7f22bd456e3cb185b3191124893952520f"
+      "sha256": "9342cbce6b5cdb063af4233d8050a56ba14202609c197ab5e6b1ccf605d7d99f"
     },
     "MUS_ROUTINE": {
       "resourceId": "BGM_ROUTINE",
       "file": "Audio/mus_routine.wav",
-      "sha256": "7daef679c86e5d5d27ee8de3a1ea15d7e9fa867263b9d2d2e5301747e847a2ed"
+      "sha256": "c634f79a9fe17f407cd3c56d450402d810c55daea34b16213110b36166f1ad28"
     },
     "SFX_BELL_SHORT": {
       "resourceId": "SFX_BELL_SHORT",
       "file": "Audio/sfx_bell_short.wav",
-      "sha256": "62824e7407144e39794747329bbec118d9bc3627c63f3a95e3c098c1363bc850"
+      "sha256": "06c7775af24edd7d7833730b92fddf82b97399dd4b7ba814185e1a0c2c9468d6"
     },
     "SFX_CHAIR": {
       "resourceId": "SFX_CHAIR",
       "file": "Audio/sfx_chair.wav",
-      "sha256": "03c3c34fd03173bc2c853dfab8230385e7b5e2239c05f4b9a6d561bb6332bc7a"
+      "sha256": "ece508187a00632dc70aee49b2ddfdd222fdccd7bfe183ab08a3aea99ba65106"
     },
     "SFX_CHAIR_STEADY": {
       "resourceId": "SFX_CHAIR_STEADY",
       "file": "Audio/sfx_chair_steady.wav",
-      "sha256": "c10c43f446e78c119e7a549171798ce87a7d43e6561c824002ffde656c6742b3"
+      "sha256": "02f6e21489210a251d3a720de8b7444602d3f9c7c0b2e9e1ed003a27dd50afca"
     },
     "SFX_CLOTH": {
       "resourceId": "SFX_CLOTH",
       "file": "Audio/sfx_cloth.wav",
-      "sha256": "36b8aa6085dbff523cb5d613093c3cebecc6ab6395d54321cd29b8c503b4c3a4"
+      "sha256": "60d8ff1c9687e32c8559d2bd4d549013aaf2b39ca199cec33ce50336434d100b"
     },
     "SFX_CUP": {
       "resourceId": "SFX_CUP",
       "file": "Audio/sfx_cup.wav",
-      "sha256": "c82576f46635aa1089b89db9add333d46140504eac7ff675f79e75d59811daa4"
+      "sha256": "193766852a829e8588c6a3160c3c00a34843f554dd050fdd544a8cef9e308424"
     },
     "SFX_DISTANT_IMPACT": {
       "resourceId": "SFX_DISTANT_IMPACT",
       "file": "Audio/sfx_distant_impact.wav",
-      "sha256": "d0026d35d8067c142649a013f6b762629c00c7c39a599a14014314e67a7727e8"
+      "sha256": "2602a45ef94f8ed1e879f6b9899892c602745d41d696386431a39b0f6e9a3965"
     },
     "SFX_DRAWER": {
       "resourceId": "SFX_DRAWER",
       "file": "Audio/sfx_drawer.wav",
-      "sha256": "3ee13b01a2bcce27bdf23c2bff9a13548e3e98fdca7cb7be9aa9604278a6400b"
+      "sha256": "cc8b77f58b726f0647f013b2761db1f8e9a784ce734531a94fca23ad42b870a8"
     },
     "SFX_ENVELOPE": {
       "resourceId": "SFX_ENVELOPE",
       "file": "Audio/sfx_envelope.wav",
-      "sha256": "3576efca04b92178e808acf18f83e07ae5fdbae7c49c7c2925e355e222260fdd"
+      "sha256": "1986e89be91f3df35d3708f9736f4070c11c628b531b3257b73fd29dd70eab6d"
     },
     "SFX_GATE_TEMP": {
       "resourceId": "SFX_GATE_TEMP",
       "file": "Audio/sfx_gate_temp.wav",
-      "sha256": "4b1ad68f296d68bd4d52969fb19e9a40feea363206c918c429b9a3830033e290"
+      "sha256": "a3ad676cae62501daa4686200d243d8a1301de09c587341f0f755ebcc8bfc382"
     },
     "SFX_GLOVE": {
       "resourceId": "SFX_GLOVE",
       "file": "Audio/sfx_glove.wav",
-      "sha256": "09b6d1cf8fb32947fa8b51bd29ca2cfccbf0767d53bea95a53d658bb5ab3e540"
+      "sha256": "db813efdf47947382981b27c5f5378ebd835a8c916508130bd9a6a5eccb57956"
     },
     "SFX_HELMET": {
       "resourceId": "SFX_HELMET",
       "file": "Audio/sfx_helmet.wav",
-      "sha256": "181df96f578536c5848d795de7084e6183fcf6e75439d36b444c35f0c57e600e"
+      "sha256": "909e32d088bf9e18a914f89f36fecba674270dfa11e675afccf432cd887c5cea"
     },
     "SFX_KEY": {
       "resourceId": "SFX_KEY",
       "file": "Audio/sfx_key.wav",
-      "sha256": "6ed24a9b5dcf16edaa2b82496e8e64b930efe1f6dbe885537d891f039fe47f00"
+      "sha256": "64e9d7fbf1b2bc3c4455cc82b428801a8327c62f536dbf667a79aea584630f90"
     },
     "SFX_KEY_FAR": {
       "resourceId": "SFX_KEY_FAR",
       "file": "Audio/sfx_key_far.wav",
-      "sha256": "8e8abc7ae0d267276ed17eebaa00da2c7af336a8061a5b2cacb0aa8bb3cc7d7d"
+      "sha256": "c64ffe704122c574ec0811466a716a97d72c49659dc9e19e51b54eaf32bc581d"
     },
     "SFX_LAMP_LIGHT": {
       "resourceId": "SFX_LAMP_LIGHT",
       "file": "Audio/sfx_lamp_light.wav",
-      "sha256": "32f5ea4196d985ed8c81bc1abdfce2b081c502668af468f9006b65b40de6ae02"
+      "sha256": "2b89132374beb2084abc85827292a4897cdbcab198542c7d4c880cdd171bb744"
     },
     "SFX_LEDGER": {
       "resourceId": "SFX_LEDGER",
       "file": "Audio/sfx_ledger.wav",
-      "sha256": "1b64a7412a33c8fd96e7baefa0c019712823ed6cd7abf898da37c9657076665f"
+      "sha256": "da6c41ccceaf20f4307a1037f432875f53afa0b69810b7d8a79f851230887afc"
     },
     "SFX_LOCK_IRON": {
       "resourceId": "SFX_LOCK_IRON",
       "file": "Audio/sfx_lock_iron.wav",
-      "sha256": "f64a9522ce278904af2018f7a70758da12930046911a186191a54c5936ac6412"
+      "sha256": "55e50eb5e19a065a08cb6c201acc2d8492f97eb46036dbf7b39b710a2efc1c1c"
     },
     "SFX_PAPER": {
       "resourceId": "SFX_PAPER",
       "file": "Audio/sfx_paper.wav",
-      "sha256": "9a968c3dbc3cdca6084c394b396c7142f9b3e7ef4003fdb475b1104fa5ad5287"
+      "sha256": "32c17e677efb8c5b70725e4a72b1b27a0371f3afaeb0cc28439fe3b94405b55a"
     },
     "SFX_RUN": {
       "resourceId": "SFX_RUN",
       "file": "Audio/sfx_run.wav",
-      "sha256": "0477cd3d810f6377802d2d8cb6f26a4c93217945554bcd9acbd0be46af16a15e"
+      "sha256": "632e1f5a700379e3e2a2b4f8fe21588f9eb6b57386ad26c1dc33e0b1a22ea241"
     },
     "SFX_STAMP": {
       "resourceId": "SFX_STAMP",
       "file": "Audio/sfx_stamp.wav",
-      "sha256": "277dd35be769ae17312e7926c1e6c2a9469158fc9ab88a42bbaa165084e02819"
+      "sha256": "d56a073aeb77b04f8e8a79bb55e3e79de64f837de299427390e2965bd2acbf52"
     },
     "SFX_STRING": {
       "resourceId": "SFX_STRING",
       "file": "Audio/sfx_string.wav",
-      "sha256": "3a778b0abd1ffd3f6e09da09d3e5b1ec710c3a74c6531042e1ce3639cdaa6e54"
+      "sha256": "e851a7a875a6736ab22782876648999126368d8aa41adc2c6f6a242aa91588c7"
     },
     "SFX_WAX": {
       "resourceId": "SFX_WAX",
       "file": "Audio/sfx_wax.wav",
-      "sha256": "822b1138692a55d6800dc9e28984180749c38b1cb6c9fcbeab72df0e477c4108"
+      "sha256": "748f19feca7e43bb3842f897c6a76970cc97da71aeeaafd2ec557138f8316a74"
     },
     "SFX_WET_BOOT": {
       "resourceId": "SFX_WET_BOOT",
       "file": "Audio/sfx_wet_boot.wav",
-      "sha256": "305c4c7644f78de6bd1754342acf6da3769010b3569f099d6954addd3a46133d"
+      "sha256": "d2727b17808a9aa7cadab27f93e3af72c44d9926f527f212424c3eaef236a21b"
     },
     "SFX_WOOD_TAGS": {
       "resourceId": "SFX_WOOD_TAGS",
       "file": "Audio/sfx_wood_tags.wav",
-      "sha256": "a681c7168da1ae7c28d797189e97e96b7f236353badacdb2c9ea6378c1c9506e"
+      "sha256": "0b9a8f3c41135478a1f319d7466b65b85c833eeb8f55efaa570dc5196052ed21"
     }
   },
   "lights": {

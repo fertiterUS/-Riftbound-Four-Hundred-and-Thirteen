@@ -1,5 +1,6 @@
 // Run from the candidate root. No source or old release file is ever a write target.
 'use strict'
+if(process.argv.includes('--audio'))throw new Error('V0.6.1 protects the approved audio masters. Omit --audio to convert the narrative.')
 const fs=require('node:fs'), path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict')
 const root=path.resolve(__dirname,'../..'), out=path.join(root,'Design/Evan'),include=path.join(root,'Assets/StreamingAssets')
 const SHA=b=>crypto.createHash('sha256').update(b).digest('hex')
@@ -194,7 +195,6 @@ if(stage===4){
 }
 fs.mkdirSync(out,{recursive:true})
 const save=(name,x,dir=out)=>fs.writeFileSync(path.join(dir,name),JSON.stringify(x,null,2)+'\n')
-if(process.argv.includes('--audio'))require('./sound.cjs')(ir.audio_ids,path.join(root,'Assets/Resources/Audio'))
 for(const b of Object.values(bindings)){
  const f=path.join(root,'Assets/Resources',b.file)
  assert(fs.existsSync(f),b.file)

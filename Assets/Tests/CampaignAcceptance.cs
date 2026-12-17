@@ -44,7 +44,7 @@ namespace Gatekeeper.Tests
                 Path.Combine("FracturedRealm","Gatekeeper"),StringComparison.OrdinalIgnoreCase),"Original Windows save root");
             #endif
             Check(Find(menu+"Episode").GetComponent<TMP_Text>().text=="断界：四百与十三　·　埃文篇" &&
-                Find(menu+"Version").GetComponent<TMP_Text>().text=="V0.6.0","Evan menu");
+                Find(menu+"Version").GetComponent<TMP_Text>().text=="V0.6.1","Evan menu");
             yield return Shot("00-Menu");
             yield return Use(menu+"Credits");
             Check(Find(win+"Credits").GetComponent<TMP_Text>().text==ExpectedCredits,"Menu credits title");

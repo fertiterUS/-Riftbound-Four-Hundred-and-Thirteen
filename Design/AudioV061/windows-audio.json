@@ -1,0 +1,1223 @@
+{
+  "Windows": {
+    "exe": "a8b79c6fd60147b572bc8d5e19cb1a56ca41f700a718286a5798ea544ee4ccd2",
+    "bank": "20607cd979bc65be4eacf02455ca62d76acae96c4446a144e69b3bd3d7cf79ed",
+    "index": "50b3dd77317a8116686d4a4ac7de77ba63a2ba42e38bd954944362dc45e8798a",
+    "clips": {
+      "amb_crowd": {
+        "offset": 6694880,
+        "size": 511360,
+        "frames": 2304000,
+        "rate": 32000,
+        "channels": 2,
+        "loadType": 2,
+        "codec": 15,
+        "sha256": "b3410f52bdc6c0eb17c00a4e1ab31cec9d368c7bc694dcbe33cca568b1571479"
+      },
+      "amb_crowd_fade": {
+        "offset": 2649632,
+        "size": 720288,
+        "frames": 2560000,
+        "rate": 32000,
+        "channels": 2,
+        "loadType": 2,
+        "codec": 15,
+        "sha256": "1786139e7c78445962b34cc16d89e41f7daa9884570ede30c2ef5293cbfd289f"
+      },
+      "amb_hammer_distant": {
+        "offset": 1758624,
+        "size": 728224,
+        "frames": 2560000,
+        "rate": 32000,
+        "channels": 2,
+        "loadType": 2,
+        "codec": 15,
+        "sha256": "c62d53a1edeb80249298547b47f5606f2a27eb280bb94d6b454048a097909f5b"
+      },
+      "amb_rain": {
+        "offset": 8358112,
+        "size": 1223200,
+        "frames": 4096000,
+        "rate": 32000,
+        "channels": 2,
+        "loadType": 2,
+        "codec": 15,
+        "sha256": "3d75ee081d4d86919c16846c5e523191a4b578cacea01a114f625c1bf84171b2"
+      },
+      "amb_room": {
+        "offset": 5747776,
+        "size": 724960,
+        "frames": 2560000,
+        "rate": 32000,
+        "channels": 2,
+        "loadType": 2,
+        "codec": 15,
+        "sha256": "d99bac6e44ba3dbb17a575e1facc0b14d3b6a8cdbb801437eccadc65fdb88356"
+      },
+      "amb_room_after_crowd": {
+        "offset": 12091424,
+        "size": 725024,
+        "frames": 2560000,
+        "rate": 32000,
+        "channels": 2,
+        "loadType": 2,
+        "codec": 15,
+        "sha256": "bb1f0e5bbe4bb89866268c1cf6d46c30d2d24d4a057e00cf27699990621d8b41"
+      },
+      "amb_wind": {
+        "offset": 332288,
+        "size": 708352,
+        "frames": 2944000,
+        "rate": 32000,
+        "channels": 2,
+        "loadType": 2,
+        "codec": 15,
+        "sha256": "4aa455544030c71aa3e9a0ebebc74edb8e0fb759acfa62ecd4c0c71569f40d38"
+      },
+      "click": {
+        "offset": 7404192,
+        "size": 8672,
+        "frames": 4272,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "1b19620474c39bec232400858e5df57f57f43b6b8810165cf85ce7c3a8dc8eed"
+      },
+      "clue": {
+        "offset": 7412864,
+        "size": 29216,
+        "frames": 56400,
+        "rate": 24000,
+        "channels": 2,
+        "loadType": 0,
+        "codec": 15,
+        "sha256": "b560018100f0b3ebe2f4a199d4a1603e2c53991c8dcd00df91fc08aaf387b0ae"
+      },
+      "echo": {
+        "offset": 7691168,
+        "size": 666944,
+        "frames": 960000,
+        "rate": 24000,
+        "channels": 2,
+        "loadType": 0,
+        "codec": 15,
+        "sha256": "0499800b6c7fe2c6efec299bc09fa53da2d154838bf956b1e5f62bf81ac42dac"
+      },
+      "mus_after": {
+        "offset": 9581312,
+        "size": 1025152,
+        "frames": 3456000,
+        "rate": 32000,
+        "channels": 2,
+        "loadType": 2,
+        "codec": 15,
+        "sha256": "4f1fcc40de2d99311e7c5172c0ff479aad118a6ef6d526cbbe792ca8364ff4a0"
+      },
+      "mus_arrival": {
+        "offset": 3852736,
+        "size": 946080,
+        "frames": 2560000,
+        "rate": 32000,
+        "channels": 2,
+        "loadType": 2,
+        "codec": 15,
+        "sha256": "0c713dddebcca6cb79d089ea1597d95eaf194a99e4e99dd864e6084d14647298"
+      },
+      "mus_home": {
+        "offset": 4798816,
+        "size": 948960,
+        "frames": 2688000,
+        "rate": 32000,
+        "channels": 2,
+        "loadType": 2,
+        "codec": 15,
+        "sha256": "c45f3bb064f826f7742834904d8c06d31b94e9f770499101210ad91933d591c5"
+      },
+      "mus_routine": {
+        "offset": 11076928,
+        "size": 982976,
+        "frames": 3072000,
+        "rate": 32000,
+        "channels": 2,
+        "loadType": 2,
+        "codec": 15,
+        "sha256": "ab5c7de7873049ca9b1cab075e640b04fef041cdf18e21d7e892522b123c97fb"
+      },
+      "music": {
+        "offset": 1040640,
+        "size": 607136,
+        "frames": 864000,
+        "rate": 24000,
+        "channels": 2,
+        "loadType": 0,
+        "codec": 15,
+        "sha256": "2466c35d49051af68b3c7c9f8ba2eb6e1ce5ec28d1a4ca2de012e158792b539c"
+      },
+      "page": {
+        "offset": 1647776,
+        "size": 52448,
+        "frames": 26160,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "865bde7849fbdf2d2721dda0dbad4faab5dc5a36e75dabb741df9d3ff8277c76"
+      },
+      "sfx_bell_short": {
+        "offset": 0,
+        "size": 109568,
+        "frames": 54720,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "42bdaf31044be61f3be8d21cf24b4c3be90a36523ef7538e0e27fb2e98388bad"
+      },
+      "sfx_chair": {
+        "offset": 10685696,
+        "size": 83936,
+        "frames": 41904,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "976f2e5ae14dcd10d8339cfee860ecd96365a5ebf0ccd6d1051cae1867a79bae"
+      },
+      "sfx_chair_steady": {
+        "offset": 12816448,
+        "size": 44096,
+        "frames": 21984,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "d5c613a57199ea6984f674da122f142e4733b17e972f1cee8f2fe629a8be9f19"
+      },
+      "sfx_cloth": {
+        "offset": 7271072,
+        "size": 69344,
+        "frames": 34608,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "03c085c0dc0375bfb225a344d2fc05453d197fc6eccffce39400d46af75c8102"
+      },
+      "sfx_cup": {
+        "offset": 12059904,
+        "size": 31520,
+        "frames": 15696,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "8886090ae439b01324a4dd468af507d87950a147cf57367588343db0e3170a9d"
+      },
+      "sfx_distant_impact": {
+        "offset": 10987520,
+        "size": 89408,
+        "frames": 44640,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "c8972b100940b9f9026b276d31ac8e09089a756171383881b49e018c5b5da1c4"
+      },
+      "sfx_drawer": {
+        "offset": 2486848,
+        "size": 90080,
+        "frames": 44976,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "9030815f71ce5da66a592d5d67400adc31e4d464a057d584eab80948d579e84b"
+      },
+      "sfx_envelope": {
+        "offset": 2576928,
+        "size": 72704,
+        "frames": 36288,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "c283a30d579350d4f9f21db6f2c21f70e27263dd6882e507df2e2f99b513447e"
+      },
+      "sfx_gate_temp": {
+        "offset": 7495200,
+        "size": 195968,
+        "frames": 97920,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "bcdda11242ae4faa59aa6fe87007f63c2b3606c46d0fd3f4b5b7f4d939cd832e"
+      },
+      "sfx_glove": {
+        "offset": 1700224,
+        "size": 58400,
+        "frames": 29136,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "a5b851e686c8958dd2e4389d5801a41af2e17c96409246fe980d6efa09bada3c"
+      },
+      "sfx_helmet": {
+        "offset": 10913760,
+        "size": 73760,
+        "frames": 36816,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "e0bcada4d7c7de39059db68174612c0728ed6ac55c43d34fdb19c87ddfd0f4cc"
+      },
+      "sfx_key": {
+        "offset": 10606464,
+        "size": 79232,
+        "frames": 39552,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "c2c975570c32700401f325f4eb073b233c29acbeb41050501d03e170ef578f41"
+      },
+      "sfx_key_far": {
+        "offset": 3369920,
+        "size": 82688,
+        "frames": 41280,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "1cfd81407daee20d73cec68cce5e392e2961c2db78bdd55d7087882ea1bd01f0"
+      },
+      "sfx_lamp_light": {
+        "offset": 7206240,
+        "size": 64832,
+        "frames": 32352,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "ca52e0d4ebe3455fb76e26fd51b8ad30f9f9157346b6084b14319b4d790496ca"
+      },
+      "sfx_ledger": {
+        "offset": 109568,
+        "size": 74912,
+        "frames": 37392,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "744804ba88e7fb1a3b7ed960f629326a0a4c18a34f7041c73f9b98df98628804"
+      },
+      "sfx_lock_iron": {
+        "offset": 10769632,
+        "size": 144128,
+        "frames": 72000,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "c44a707623c5f66fb6d94a96c9d153100fbe3b70dc29d489a7876e95fe48e6c1"
+      },
+      "sfx_paper": {
+        "offset": 7442080,
+        "size": 53120,
+        "frames": 26496,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "e7e05bd44982a2499e0a88123cca7b9465f9d8989a9ae5476dfd556adb3c3b48"
+      },
+      "sfx_run": {
+        "offset": 184480,
+        "size": 111488,
+        "frames": 55680,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "24a2db902db7621ca848747f5f80e2ea849f421364985b15ad512333fcd6412f"
+      },
+      "sfx_stamp": {
+        "offset": 295968,
+        "size": 36320,
+        "frames": 18096,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "a2625577d4b50cb3a5ebe7c53f2cbda9181601d19fd4536a12b6ee91ce2abc8d"
+      },
+      "sfx_string": {
+        "offset": 6472736,
+        "size": 68768,
+        "frames": 34320,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "afa8b01a0484c5f101a0560bb27a20ac2fd39dc99732081aaa7c63cff3443b06"
+      },
+      "sfx_wax": {
+        "offset": 6658752,
+        "size": 36128,
+        "frames": 18000,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "f41b64c0f0769674d3e35fedb0cc6a618db15c250c07b7daa0dbdfeaf442c578"
+      },
+      "sfx_wet_boot": {
+        "offset": 6541504,
+        "size": 117248,
+        "frames": 58560,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "0b75375d56320857a94a3fed11b869409097142eb7217d092a59599dad73a2a2"
+      },
+      "sfx_wood_tags": {
+        "offset": 7340416,
+        "size": 63776,
+        "frames": 31824,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "6041295643bded818011fde71de257632d7a69ddbdaa015dc630652a3c5b3178"
+      },
+      "wind": {
+        "offset": 3452608,
+        "size": 400128,
+        "frames": 432000,
+        "rate": 24000,
+        "channels": 2,
+        "loadType": 0,
+        "codec": 15,
+        "sha256": "5ce60265eefaf70c143b5334f761948491baf547108d99bec184ccfec86b3eb9"
+      }
+    }
+  },
+  "Development": {
+    "exe": "76a54380527af0f653ba912de081e2181a6cbe318d6e087138202b4f40060b7f",
+    "bank": "20607cd979bc65be4eacf02455ca62d76acae96c4446a144e69b3bd3d7cf79ed",
+    "index": "50b3dd77317a8116686d4a4ac7de77ba63a2ba42e38bd954944362dc45e8798a",
+    "clips": {
+      "amb_crowd": {
+        "offset": 6694880,
+        "size": 511360,
+        "frames": 2304000,
+        "rate": 32000,
+        "channels": 2,
+        "loadType": 2,
+        "codec": 15,
+        "sha256": "b3410f52bdc6c0eb17c00a4e1ab31cec9d368c7bc694dcbe33cca568b1571479"
+      },
+      "amb_crowd_fade": {
+        "offset": 2649632,
+        "size": 720288,
+        "frames": 2560000,
+        "rate": 32000,
+        "channels": 2,
+        "loadType": 2,
+        "codec": 15,
+        "sha256": "1786139e7c78445962b34cc16d89e41f7daa9884570ede30c2ef5293cbfd289f"
+      },
+      "amb_hammer_distant": {
+        "offset": 1758624,
+        "size": 728224,
+        "frames": 2560000,
+        "rate": 32000,
+        "channels": 2,
+        "loadType": 2,
+        "codec": 15,
+        "sha256": "c62d53a1edeb80249298547b47f5606f2a27eb280bb94d6b454048a097909f5b"
+      },
+      "amb_rain": {
+        "offset": 8358112,
+        "size": 1223200,
+        "frames": 4096000,
+        "rate": 32000,
+        "channels": 2,
+        "loadType": 2,
+        "codec": 15,
+        "sha256": "3d75ee081d4d86919c16846c5e523191a4b578cacea01a114f625c1bf84171b2"
+      },
+      "amb_room": {
+        "offset": 5747776,
+        "size": 724960,
+        "frames": 2560000,
+        "rate": 32000,
+        "channels": 2,
+        "loadType": 2,
+        "codec": 15,
+        "sha256": "d99bac6e44ba3dbb17a575e1facc0b14d3b6a8cdbb801437eccadc65fdb88356"
+      },
+      "amb_room_after_crowd": {
+        "offset": 12091424,
+        "size": 725024,
+        "frames": 2560000,
+        "rate": 32000,
+        "channels": 2,
+        "loadType": 2,
+        "codec": 15,
+        "sha256": "bb1f0e5bbe4bb89866268c1cf6d46c30d2d24d4a057e00cf27699990621d8b41"
+      },
+      "amb_wind": {
+        "offset": 332288,
+        "size": 708352,
+        "frames": 2944000,
+        "rate": 32000,
+        "channels": 2,
+        "loadType": 2,
+        "codec": 15,
+        "sha256": "4aa455544030c71aa3e9a0ebebc74edb8e0fb759acfa62ecd4c0c71569f40d38"
+      },
+      "click": {
+        "offset": 7404192,
+        "size": 8672,
+        "frames": 4272,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "1b19620474c39bec232400858e5df57f57f43b6b8810165cf85ce7c3a8dc8eed"
+      },
+      "clue": {
+        "offset": 7412864,
+        "size": 29216,
+        "frames": 56400,
+        "rate": 24000,
+        "channels": 2,
+        "loadType": 0,
+        "codec": 15,
+        "sha256": "b560018100f0b3ebe2f4a199d4a1603e2c53991c8dcd00df91fc08aaf387b0ae"
+      },
+      "echo": {
+        "offset": 7691168,
+        "size": 666944,
+        "frames": 960000,
+        "rate": 24000,
+        "channels": 2,
+        "loadType": 0,
+        "codec": 15,
+        "sha256": "0499800b6c7fe2c6efec299bc09fa53da2d154838bf956b1e5f62bf81ac42dac"
+      },
+      "mus_after": {
+        "offset": 9581312,
+        "size": 1025152,
+        "frames": 3456000,
+        "rate": 32000,
+        "channels": 2,
+        "loadType": 2,
+        "codec": 15,
+        "sha256": "4f1fcc40de2d99311e7c5172c0ff479aad118a6ef6d526cbbe792ca8364ff4a0"
+      },
+      "mus_arrival": {
+        "offset": 3852736,
+        "size": 946080,
+        "frames": 2560000,
+        "rate": 32000,
+        "channels": 2,
+        "loadType": 2,
+        "codec": 15,
+        "sha256": "0c713dddebcca6cb79d089ea1597d95eaf194a99e4e99dd864e6084d14647298"
+      },
+      "mus_home": {
+        "offset": 4798816,
+        "size": 948960,
+        "frames": 2688000,
+        "rate": 32000,
+        "channels": 2,
+        "loadType": 2,
+        "codec": 15,
+        "sha256": "c45f3bb064f826f7742834904d8c06d31b94e9f770499101210ad91933d591c5"
+      },
+      "mus_routine": {
+        "offset": 11076928,
+        "size": 982976,
+        "frames": 3072000,
+        "rate": 32000,
+        "channels": 2,
+        "loadType": 2,
+        "codec": 15,
+        "sha256": "ab5c7de7873049ca9b1cab075e640b04fef041cdf18e21d7e892522b123c97fb"
+      },
+      "music": {
+        "offset": 1040640,
+        "size": 607136,
+        "frames": 864000,
+        "rate": 24000,
+        "channels": 2,
+        "loadType": 0,
+        "codec": 15,
+        "sha256": "2466c35d49051af68b3c7c9f8ba2eb6e1ce5ec28d1a4ca2de012e158792b539c"
+      },
+      "page": {
+        "offset": 1647776,
+        "size": 52448,
+        "frames": 26160,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "865bde7849fbdf2d2721dda0dbad4faab5dc5a36e75dabb741df9d3ff8277c76"
+      },
+      "sfx_bell_short": {
+        "offset": 0,
+        "size": 109568,
+        "frames": 54720,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "42bdaf31044be61f3be8d21cf24b4c3be90a36523ef7538e0e27fb2e98388bad"
+      },
+      "sfx_chair": {
+        "offset": 10685696,
+        "size": 83936,
+        "frames": 41904,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "976f2e5ae14dcd10d8339cfee860ecd96365a5ebf0ccd6d1051cae1867a79bae"
+      },
+      "sfx_chair_steady": {
+        "offset": 12816448,
+        "size": 44096,
+        "frames": 21984,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "d5c613a57199ea6984f674da122f142e4733b17e972f1cee8f2fe629a8be9f19"
+      },
+      "sfx_cloth": {
+        "offset": 7271072,
+        "size": 69344,
+        "frames": 34608,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "03c085c0dc0375bfb225a344d2fc05453d197fc6eccffce39400d46af75c8102"
+      },
+      "sfx_cup": {
+        "offset": 12059904,
+        "size": 31520,
+        "frames": 15696,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "8886090ae439b01324a4dd468af507d87950a147cf57367588343db0e3170a9d"
+      },
+      "sfx_distant_impact": {
+        "offset": 10987520,
+        "size": 89408,
+        "frames": 44640,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "c8972b100940b9f9026b276d31ac8e09089a756171383881b49e018c5b5da1c4"
+      },
+      "sfx_drawer": {
+        "offset": 2486848,
+        "size": 90080,
+        "frames": 44976,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "9030815f71ce5da66a592d5d67400adc31e4d464a057d584eab80948d579e84b"
+      },
+      "sfx_envelope": {
+        "offset": 2576928,
+        "size": 72704,
+        "frames": 36288,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "c283a30d579350d4f9f21db6f2c21f70e27263dd6882e507df2e2f99b513447e"
+      },
+      "sfx_gate_temp": {
+        "offset": 7495200,
+        "size": 195968,
+        "frames": 97920,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "bcdda11242ae4faa59aa6fe87007f63c2b3606c46d0fd3f4b5b7f4d939cd832e"
+      },
+      "sfx_glove": {
+        "offset": 1700224,
+        "size": 58400,
+        "frames": 29136,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "a5b851e686c8958dd2e4389d5801a41af2e17c96409246fe980d6efa09bada3c"
+      },
+      "sfx_helmet": {
+        "offset": 10913760,
+        "size": 73760,
+        "frames": 36816,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "e0bcada4d7c7de39059db68174612c0728ed6ac55c43d34fdb19c87ddfd0f4cc"
+      },
+      "sfx_key": {
+        "offset": 10606464,
+        "size": 79232,
+        "frames": 39552,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "c2c975570c32700401f325f4eb073b233c29acbeb41050501d03e170ef578f41"
+      },
+      "sfx_key_far": {
+        "offset": 3369920,
+        "size": 82688,
+        "frames": 41280,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "1cfd81407daee20d73cec68cce5e392e2961c2db78bdd55d7087882ea1bd01f0"
+      },
+      "sfx_lamp_light": {
+        "offset": 7206240,
+        "size": 64832,
+        "frames": 32352,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "ca52e0d4ebe3455fb76e26fd51b8ad30f9f9157346b6084b14319b4d790496ca"
+      },
+      "sfx_ledger": {
+        "offset": 109568,
+        "size": 74912,
+        "frames": 37392,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "744804ba88e7fb1a3b7ed960f629326a0a4c18a34f7041c73f9b98df98628804"
+      },
+      "sfx_lock_iron": {
+        "offset": 10769632,
+        "size": 144128,
+        "frames": 72000,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "c44a707623c5f66fb6d94a96c9d153100fbe3b70dc29d489a7876e95fe48e6c1"
+      },
+      "sfx_paper": {
+        "offset": 7442080,
+        "size": 53120,
+        "frames": 26496,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "e7e05bd44982a2499e0a88123cca7b9465f9d8989a9ae5476dfd556adb3c3b48"
+      },
+      "sfx_run": {
+        "offset": 184480,
+        "size": 111488,
+        "frames": 55680,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "24a2db902db7621ca848747f5f80e2ea849f421364985b15ad512333fcd6412f"
+      },
+      "sfx_stamp": {
+        "offset": 295968,
+        "size": 36320,
+        "frames": 18096,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "a2625577d4b50cb3a5ebe7c53f2cbda9181601d19fd4536a12b6ee91ce2abc8d"
+      },
+      "sfx_string": {
+        "offset": 6472736,
+        "size": 68768,
+        "frames": 34320,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "afa8b01a0484c5f101a0560bb27a20ac2fd39dc99732081aaa7c63cff3443b06"
+      },
+      "sfx_wax": {
+        "offset": 6658752,
+        "size": 36128,
+        "frames": 18000,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "f41b64c0f0769674d3e35fedb0cc6a618db15c250c07b7daa0dbdfeaf442c578"
+      },
+      "sfx_wet_boot": {
+        "offset": 6541504,
+        "size": 117248,
+        "frames": 58560,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "0b75375d56320857a94a3fed11b869409097142eb7217d092a59599dad73a2a2"
+      },
+      "sfx_wood_tags": {
+        "offset": 7340416,
+        "size": 63776,
+        "frames": 31824,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "6041295643bded818011fde71de257632d7a69ddbdaa015dc630652a3c5b3178"
+      },
+      "wind": {
+        "offset": 3452608,
+        "size": 400128,
+        "frames": 432000,
+        "rate": 24000,
+        "channels": 2,
+        "loadType": 0,
+        "codec": 15,
+        "sha256": "5ce60265eefaf70c143b5334f761948491baf547108d99bec184ccfec86b3eb9"
+      }
+    }
+  },
+  "Checks": {
+    "exe": "50366583f2a50a10299ed933d24c15c4f574804298f90d6a171cb39657be6fe5",
+    "bank": "20607cd979bc65be4eacf02455ca62d76acae96c4446a144e69b3bd3d7cf79ed",
+    "index": "50b3dd77317a8116686d4a4ac7de77ba63a2ba42e38bd954944362dc45e8798a",
+    "clips": {
+      "amb_crowd": {
+        "offset": 6694880,
+        "size": 511360,
+        "frames": 2304000,
+        "rate": 32000,
+        "channels": 2,
+        "loadType": 2,
+        "codec": 15,
+        "sha256": "b3410f52bdc6c0eb17c00a4e1ab31cec9d368c7bc694dcbe33cca568b1571479"
+      },
+      "amb_crowd_fade": {
+        "offset": 2649632,
+        "size": 720288,
+        "frames": 2560000,
+        "rate": 32000,
+        "channels": 2,
+        "loadType": 2,
+        "codec": 15,
+        "sha256": "1786139e7c78445962b34cc16d89e41f7daa9884570ede30c2ef5293cbfd289f"
+      },
+      "amb_hammer_distant": {
+        "offset": 1758624,
+        "size": 728224,
+        "frames": 2560000,
+        "rate": 32000,
+        "channels": 2,
+        "loadType": 2,
+        "codec": 15,
+        "sha256": "c62d53a1edeb80249298547b47f5606f2a27eb280bb94d6b454048a097909f5b"
+      },
+      "amb_rain": {
+        "offset": 8358112,
+        "size": 1223200,
+        "frames": 4096000,
+        "rate": 32000,
+        "channels": 2,
+        "loadType": 2,
+        "codec": 15,
+        "sha256": "3d75ee081d4d86919c16846c5e523191a4b578cacea01a114f625c1bf84171b2"
+      },
+      "amb_room": {
+        "offset": 5747776,
+        "size": 724960,
+        "frames": 2560000,
+        "rate": 32000,
+        "channels": 2,
+        "loadType": 2,
+        "codec": 15,
+        "sha256": "d99bac6e44ba3dbb17a575e1facc0b14d3b6a8cdbb801437eccadc65fdb88356"
+      },
+      "amb_room_after_crowd": {
+        "offset": 12091424,
+        "size": 725024,
+        "frames": 2560000,
+        "rate": 32000,
+        "channels": 2,
+        "loadType": 2,
+        "codec": 15,
+        "sha256": "bb1f0e5bbe4bb89866268c1cf6d46c30d2d24d4a057e00cf27699990621d8b41"
+      },
+      "amb_wind": {
+        "offset": 332288,
+        "size": 708352,
+        "frames": 2944000,
+        "rate": 32000,
+        "channels": 2,
+        "loadType": 2,
+        "codec": 15,
+        "sha256": "4aa455544030c71aa3e9a0ebebc74edb8e0fb759acfa62ecd4c0c71569f40d38"
+      },
+      "click": {
+        "offset": 7404192,
+        "size": 8672,
+        "frames": 4272,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "1b19620474c39bec232400858e5df57f57f43b6b8810165cf85ce7c3a8dc8eed"
+      },
+      "clue": {
+        "offset": 7412864,
+        "size": 29216,
+        "frames": 56400,
+        "rate": 24000,
+        "channels": 2,
+        "loadType": 0,
+        "codec": 15,
+        "sha256": "b560018100f0b3ebe2f4a199d4a1603e2c53991c8dcd00df91fc08aaf387b0ae"
+      },
+      "echo": {
+        "offset": 7691168,
+        "size": 666944,
+        "frames": 960000,
+        "rate": 24000,
+        "channels": 2,
+        "loadType": 0,
+        "codec": 15,
+        "sha256": "0499800b6c7fe2c6efec299bc09fa53da2d154838bf956b1e5f62bf81ac42dac"
+      },
+      "mus_after": {
+        "offset": 9581312,
+        "size": 1025152,
+        "frames": 3456000,
+        "rate": 32000,
+        "channels": 2,
+        "loadType": 2,
+        "codec": 15,
+        "sha256": "4f1fcc40de2d99311e7c5172c0ff479aad118a6ef6d526cbbe792ca8364ff4a0"
+      },
+      "mus_arrival": {
+        "offset": 3852736,
+        "size": 946080,
+        "frames": 2560000,
+        "rate": 32000,
+        "channels": 2,
+        "loadType": 2,
+        "codec": 15,
+        "sha256": "0c713dddebcca6cb79d089ea1597d95eaf194a99e4e99dd864e6084d14647298"
+      },
+      "mus_home": {
+        "offset": 4798816,
+        "size": 948960,
+        "frames": 2688000,
+        "rate": 32000,
+        "channels": 2,
+        "loadType": 2,
+        "codec": 15,
+        "sha256": "c45f3bb064f826f7742834904d8c06d31b94e9f770499101210ad91933d591c5"
+      },
+      "mus_routine": {
+        "offset": 11076928,
+        "size": 982976,
+        "frames": 3072000,
+        "rate": 32000,
+        "channels": 2,
+        "loadType": 2,
+        "codec": 15,
+        "sha256": "ab5c7de7873049ca9b1cab075e640b04fef041cdf18e21d7e892522b123c97fb"
+      },
+      "music": {
+        "offset": 1040640,
+        "size": 607136,
+        "frames": 864000,
+        "rate": 24000,
+        "channels": 2,
+        "loadType": 0,
+        "codec": 15,
+        "sha256": "2466c35d49051af68b3c7c9f8ba2eb6e1ce5ec28d1a4ca2de012e158792b539c"
+      },
+      "page": {
+        "offset": 1647776,
+        "size": 52448,
+        "frames": 26160,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "865bde7849fbdf2d2721dda0dbad4faab5dc5a36e75dabb741df9d3ff8277c76"
+      },
+      "sfx_bell_short": {
+        "offset": 0,
+        "size": 109568,
+        "frames": 54720,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "42bdaf31044be61f3be8d21cf24b4c3be90a36523ef7538e0e27fb2e98388bad"
+      },
+      "sfx_chair": {
+        "offset": 10685696,
+        "size": 83936,
+        "frames": 41904,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "976f2e5ae14dcd10d8339cfee860ecd96365a5ebf0ccd6d1051cae1867a79bae"
+      },
+      "sfx_chair_steady": {
+        "offset": 12816448,
+        "size": 44096,
+        "frames": 21984,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "d5c613a57199ea6984f674da122f142e4733b17e972f1cee8f2fe629a8be9f19"
+      },
+      "sfx_cloth": {
+        "offset": 7271072,
+        "size": 69344,
+        "frames": 34608,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "03c085c0dc0375bfb225a344d2fc05453d197fc6eccffce39400d46af75c8102"
+      },
+      "sfx_cup": {
+        "offset": 12059904,
+        "size": 31520,
+        "frames": 15696,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "8886090ae439b01324a4dd468af507d87950a147cf57367588343db0e3170a9d"
+      },
+      "sfx_distant_impact": {
+        "offset": 10987520,
+        "size": 89408,
+        "frames": 44640,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "c8972b100940b9f9026b276d31ac8e09089a756171383881b49e018c5b5da1c4"
+      },
+      "sfx_drawer": {
+        "offset": 2486848,
+        "size": 90080,
+        "frames": 44976,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "9030815f71ce5da66a592d5d67400adc31e4d464a057d584eab80948d579e84b"
+      },
+      "sfx_envelope": {
+        "offset": 2576928,
+        "size": 72704,
+        "frames": 36288,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "c283a30d579350d4f9f21db6f2c21f70e27263dd6882e507df2e2f99b513447e"
+      },
+      "sfx_gate_temp": {
+        "offset": 7495200,
+        "size": 195968,
+        "frames": 97920,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "bcdda11242ae4faa59aa6fe87007f63c2b3606c46d0fd3f4b5b7f4d939cd832e"
+      },
+      "sfx_glove": {
+        "offset": 1700224,
+        "size": 58400,
+        "frames": 29136,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "a5b851e686c8958dd2e4389d5801a41af2e17c96409246fe980d6efa09bada3c"
+      },
+      "sfx_helmet": {
+        "offset": 10913760,
+        "size": 73760,
+        "frames": 36816,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "e0bcada4d7c7de39059db68174612c0728ed6ac55c43d34fdb19c87ddfd0f4cc"
+      },
+      "sfx_key": {
+        "offset": 10606464,
+        "size": 79232,
+        "frames": 39552,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "c2c975570c32700401f325f4eb073b233c29acbeb41050501d03e170ef578f41"
+      },
+      "sfx_key_far": {
+        "offset": 3369920,
+        "size": 82688,
+        "frames": 41280,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "1cfd81407daee20d73cec68cce5e392e2961c2db78bdd55d7087882ea1bd01f0"
+      },
+      "sfx_lamp_light": {
+        "offset": 7206240,
+        "size": 64832,
+        "frames": 32352,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "ca52e0d4ebe3455fb76e26fd51b8ad30f9f9157346b6084b14319b4d790496ca"
+      },
+      "sfx_ledger": {
+        "offset": 109568,
+        "size": 74912,
+        "frames": 37392,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "744804ba88e7fb1a3b7ed960f629326a0a4c18a34f7041c73f9b98df98628804"
+      },
+      "sfx_lock_iron": {
+        "offset": 10769632,
+        "size": 144128,
+        "frames": 72000,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "c44a707623c5f66fb6d94a96c9d153100fbe3b70dc29d489a7876e95fe48e6c1"
+      },
+      "sfx_paper": {
+        "offset": 7442080,
+        "size": 53120,
+        "frames": 26496,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "e7e05bd44982a2499e0a88123cca7b9465f9d8989a9ae5476dfd556adb3c3b48"
+      },
+      "sfx_run": {
+        "offset": 184480,
+        "size": 111488,
+        "frames": 55680,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "24a2db902db7621ca848747f5f80e2ea849f421364985b15ad512333fcd6412f"
+      },
+      "sfx_stamp": {
+        "offset": 295968,
+        "size": 36320,
+        "frames": 18096,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "a2625577d4b50cb3a5ebe7c53f2cbda9181601d19fd4536a12b6ee91ce2abc8d"
+      },
+      "sfx_string": {
+        "offset": 6472736,
+        "size": 68768,
+        "frames": 34320,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "afa8b01a0484c5f101a0560bb27a20ac2fd39dc99732081aaa7c63cff3443b06"
+      },
+      "sfx_wax": {
+        "offset": 6658752,
+        "size": 36128,
+        "frames": 18000,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "f41b64c0f0769674d3e35fedb0cc6a618db15c250c07b7daa0dbdfeaf442c578"
+      },
+      "sfx_wet_boot": {
+        "offset": 6541504,
+        "size": 117248,
+        "frames": 58560,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "0b75375d56320857a94a3fed11b869409097142eb7217d092a59599dad73a2a2"
+      },
+      "sfx_wood_tags": {
+        "offset": 7340416,
+        "size": 63776,
+        "frames": 31824,
+        "rate": 48000,
+        "channels": 1,
+        "loadType": 0,
+        "codec": 2,
+        "sha256": "6041295643bded818011fde71de257632d7a69ddbdaa015dc630652a3c5b3178"
+      },
+      "wind": {
+        "offset": 3452608,
+        "size": 400128,
+        "frames": 432000,
+        "rate": 24000,
+        "channels": 2,
+        "loadType": 0,
+        "codec": 15,
+        "sha256": "5ce60265eefaf70c143b5334f761948491baf547108d99bec184ccfec86b3eb9"
+      }
+    }
+  }
+}

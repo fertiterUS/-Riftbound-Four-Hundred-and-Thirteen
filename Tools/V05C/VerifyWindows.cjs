@@ -100,7 +100,7 @@ for(const dir of ['Props','Documents'])for(const name of fs.readdirSync(path.joi
 assert.equal(Object.keys(sources).length,25)
 assert.equal(new Set(Object.values(bindings)).size,20)
 evidence.assets=sources
-let lines=['# 埃文篇 V0.6.0 调查对象与文书绑定','','以下 43 个图位按 Windows 验收程序实际解析的纹理、阅读窗使用的底纸和当前剧情允许点击的场段生成。所有物件均可在 Props 目录以第一列的 ID 单独换图。已使用通用图的物件可新增专图覆盖。','',
+let lines=['# 埃文篇 V0.6.1 调查对象与文书绑定','','以下 43 个图位按 Windows 验收程序实际解析的纹理、阅读窗使用的底纸和当前剧情允许点击的场段生成。所有物件均可在 Props 目录以第一列的 ID 单独换图。已使用通用图的物件可新增专图覆盖。','',
 '| 专图 ID | 调查对象 | 随包图 | 文书 | 底纸与印记 | 可点击场段 |','| --- | --- | --- | --- | --- | --- |']
 for(const o of c.objects){
  const id=o.id, texture=bindings[id], route=o.routes.map(r=>r.paper).join(' / ')||'实物',

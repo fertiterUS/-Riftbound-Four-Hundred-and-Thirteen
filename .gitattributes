@@ -5,6 +5,9 @@ Design/V04/Archived/*.json -text
 Design/V041/*.json text eol=lf
 Design/V041/Archived/*.json -text
 Design/Evan/*.json text eol=lf
+Design/AudioV061/*.json text eol=lf
+Design/AudioV061/THIRD-PARTY-AUDIO.txt -text
+Design/AudioAudit-V060/*.json text eol=lf
 Narrative/埃文篇-重构稿/** -text
 Design/V05A/*.json text eol=lf
 Design/V05C/*.json text eol=lf
