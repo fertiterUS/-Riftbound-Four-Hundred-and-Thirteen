@@ -30,7 +30,7 @@ namespace Gatekeeper
         RectTransform timeStrip;
         public void RequestSkip()
         {
-            if((busy||LockInProgress) && !overlay.gameObject.activeSelf)skipRequested=true;
+            if(turningBook || ((busy||LockInProgress) && !overlay.gameObject.activeSelf))skipRequested=true;
         }
 
         void CancelExecution()
@@ -51,7 +51,7 @@ namespace Gatekeeper
             {
                 timeStrip=Box(play,"Execution");
                 RoomClock(timeStrip,"Clock",story.Current.stamp);
-                Btn(timeStrip,"Pause",labels.pause,1703,45,176,69,Pause,false,25,Mark.Pause);
+                Btn(timeStrip,"Pause",labels.pause,1683,42,179,68,Pause,false,25,Mark.Pause,Finish.Tool);
             }
             timeStrip.SetAsLastSibling();
             timeStrip.gameObject.SetActive(true);
@@ -117,10 +117,11 @@ namespace Gatekeeper
             titleGroup.blocksRaycasts=false;
             Fill(card,"Velvet",0,0,1920,1080,A(Hex("09080A"),.87f));
             Sign(card,"Firelight",Mark.Glow,180,130,1560,820,A(Hex("AC773B"),.13f));
-            Sign(card,"Emblem",Mark.Crest,860,288,200,112,gold);
-            Sign(card,"UpperRule",Mark.Rule,497,407,926,30,A(brass,.8f));
-            cardText=Label(card,"Words","",220,450,1480,184,55,ivory,TextAlignmentOptions.Center,12);
-            Sign(card,"LowerRule",Mark.Rule,497,665,926,30,brass);
+            if(card.Find("Emblem"))card.Find("Emblem").gameObject.SetActive(false);
+            Print(card,"Bridge","Bridge",746,239,428,144,Color.white,true);
+            Sign(card,"UpperRule",Mark.Rule,497,407,926,30,A(gilt,.8f));
+            cardText=Label(card,"Words","",220,450,1480,184,55,bone,TextAlignmentOptions.Center,12);
+            Sign(card,"LowerRule",Mark.Rule,497,665,926,30,gilt);
             titleGroup.alpha=0;
             card.gameObject.SetActive(false);
         }
@@ -165,12 +166,23 @@ namespace Gatekeeper
             card.gameObject.SetActive(false);
         }
 
+        static float FrameStep
+        {
+            get
+            {
+                #if UNITY_EDITOR || GK_ACCEPTANCE
+                if(Time.captureDeltaTime>0)return Time.captureDeltaTime;
+                #endif
+                return Time.unscaledDeltaTime;
+            }
+        }
+
         IEnumerator Animate(float seconds,Action<float> sample)
         {
             #if UNITY_EDITOR || GK_ACCEPTANCE
-            if(accelerated && seconds>0)seconds=.003f;
+            if(accelerated && Time.captureDeltaTime<=0 && seconds>0)seconds=.003f;
             #endif
-            for(float t=0;t<seconds && !FastForward;t+=Time.unscaledDeltaTime)
+            for(float t=0;t<seconds && !FastForward;t+=FrameStep)
             {
                 sample(t/seconds);
                 yield return null;
@@ -246,8 +258,24 @@ namespace Gatekeeper
         static bool NeedsClearStage(StoryNode n) =>
             n.type=="fade"||n.type=="caption"||n.type=="portrait"||n.type=="crossfade";
 
-        IEnumerator ShowPage(bool restored)
+        IEnumerator ShowPage(bool restored,int leaves,StoryNode before)
         {
+            if(leaves>0)yield return BookPassage(restored,leaves,before);
+            else yield return PreparePage(restored);
+            // A paused execution may be cancelled by a confirmed return to the title.
+            if(turningBook)yield break;
+            if(skipRequested){ApplyState(story.State,0);skipRequested=false;}
+            pageGroup.blocksRaycasts=true;
+            busy=false;
+            if(Official && story.Reading)Reader();
+            else if(story.Current.type=="ending")Ending();
+        }
+
+        IEnumerator PreparePage(bool restored)
+        {
+            ClearRows(actions);
+            if(!Official)ClearRows(foreground);
+            ClearRows(regions);
             if(Official)DressDesk(RoomArt.Desk(story.Current));
             bool prepared=false;
             void Prepare()
@@ -261,6 +289,9 @@ namespace Gatekeeper
             foreach(var e in story.Effects)
             {
                 if(FastForward && !Official)break;
+                // A timed intertitle or the knock sequence must have the entire stage to itself.
+                if(e.type=="caption" || (e.type=="sound" && e.asset=="sfx_lock_iron"))
+                    while(turningBook)yield return null;
                 switch(e.type)
                 {
                     case "background":SetArt(backdrop,e.asset);break;
@@ -303,11 +334,6 @@ namespace Gatekeeper
             if(curtain.color.a>.01f)yield return Fade(curtain,curtain.color.a,0,.25f);
             Prepare();
             if(!showingPanel)yield return Panel(true,restored?.12f:.23f);
-            if(skipRequested){ApplyState(story.State,0);skipRequested=false;}
-            pageGroup.blocksRaycasts=true;
-            busy=false;
-            if(Official && story.Reading)Reader();
-            else if(story.Current.type=="ending")Ending();
         }
 
         IEnumerator Fade(Graphic g,float from,float to,float seconds) =>
@@ -332,8 +358,8 @@ namespace Gatekeeper
             {
                 float v=after==null?1-Mathf.Pow(1-t,3):1-t*t;
                 veil.alpha=v;
-                window.anchoredPosition=origin+Vector2.down*((inspection?42:16)*(1-v));
-                window.localScale=Vector3.one*Mathf.Lerp(inspection?.84f:.97f,1,v);
+                window.anchoredPosition=origin+Vector2.down*((inspection?34:12)*(1-v));
+                window.localScale=Vector3.one*Mathf.Lerp(inspection?.925f:1f,1,v);
                 if(item)
                 {
                     item.localScale=Vector3.one*Mathf.Lerp(.68f,1,v);

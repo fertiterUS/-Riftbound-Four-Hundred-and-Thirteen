@@ -94,34 +94,34 @@ namespace Gatekeeper
             var shade=Fill(overlay,"ReaderShade",0,0,1920,1080,A(Hex("0C0A09"),.92f));
             shade.transform.SetAsFirstSibling();
             var title=(RectTransform)r.Find("Title");
-            Place(title,92,34,905,73);
+            Place(title,150,31,844,72);
             title.GetComponent<TMP_Text>().alignment=TextAlignmentOptions.Left;
             r.Find("Ornament").gameObject.SetActive(false);
-            Label(r,"Version",e.stamp+"    ·    "+version,1006,41,556,61,25,dim,TextAlignmentOptions.Right);
-            Fill(r,"HeadRule",85,118,1530,1,A(brass,.52f));
+            Label(r,"Version",ShowTime(e.stamp)+"    ·    "+version,1006,41,556,61,25,sepia,TextAlignmentOptions.Right);
+            Fill(r,"HeadRule",149,115,1465,1.5f,A(lapis,.52f));
             string stock=RoomArt.PaperFor(e.paper);
             var face=Box(r,"Folio",50,137,1600,660);
             if(stock!="") SheetFace(face,stock,RoomArt.SealFor(e.paper),text,preferences.large,index==0);
             else
             {
                 // A physical examination has no paper or implied signature.
-                Fill(face,"Backing",28,23,1544,614,Hex("201B17"));
-                Sign(face,"Glow",Mark.Glow,32,15,808,630,A(Hex("805636"),.43f));
+                PlainPaper(face,"Backing",28,23,1544,614).color=Hex("F1DFC6");
+                Sign(face,"Glow",Mark.Glow,32,15,808,630,A(Hex("805636"),.25f));
                 var texture=RoomArt.Lookup(story.ObjectFor(e.item).image,e.item);
                 Plate(face,"Object",texture,100,80,670,500);
-                Fill(face,"Spine",827,108,1,444,A(brass,.65f));
-                Sign(face,"Pin",Mark.Compass,877,176,27,27,gold);
-                Label(face,"Kind","物件细节",925,163,525,51,27,gold,TextAlignmentOptions.Left,9);
-                var body=Label(face,"Body",text,879,242,615,300,preferences.large?36:32,ivory,TextAlignmentOptions.TopLeft);
+                Fill(face,"Spine",827,108,1,444,A(lapis,.65f));
+                Sign(face,"Pin",Mark.Quill,877,176,29,29,rubric);
+                Label(face,"Kind","物件细节",925,163,525,51,27,rubric,TextAlignmentOptions.Left,9);
+                var body=Label(face,"Body",text,879,242,615,300,preferences.large?36:32,soot,TextAlignmentOptions.TopLeft);
                 body.lineSpacing=14;
             }
-            Fill(r,"FootRule",85,821,1530,1,A(brass,.52f));
-            Label(r,"Position",(index+1)+"    /    "+count,86,852,169,78,29,gold);
-            for(int n=0;n<count;n++)Fill(r,"Tick"+n,171-count*21+n*42,927,33,3,n==index?gold:A(brass,.32f));
+            Fill(r,"FootRule",85,821,1530,1.5f,A(lapis,.52f));
+            Label(r,"Position",(index+1)+"    /    "+count,86,852,169,78,29,rubric);
+            for(int n=0;n<count;n++)Fill(r,"Tick"+n,171-count*21+n*42,927,33,3,n==index?rubric:A(lapis,.32f));
             if(index>0)Btn(r,"Prev",UI.document_previous,290,857,210,78,()=>turn(index-1),false,27);
             if(index+1<count)Btn(r,"Next",UI.document_next,525,857,210,78,()=>turn(index+1),true,27);
             Btn(r,"Save",UI.pause[1],1040,857,240,78,()=>Slots(true),false,27);
-            Btn(r,"ClosePaper",UI.document_close,1304,857,309,78,close,true,27);
+            Btn(r,"ClosePaper",UI.document_close,1304,857,309,78,close,index+1==count,27);
         }
     }
 }

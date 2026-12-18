@@ -8,7 +8,9 @@ if($FromZip -or $FromDistribution){
     $label+=if($FromDistribution){'-Distribution'}else{'-Zip'}
     $dir=Join-Path $root ("Builds/Verification/V05C/Extracted-"+[guid]::NewGuid().ToString('N'))
     $folder=if($FromDistribution){"Distribution/$($gameInfo.version)"}else{'Builds'}
-    $parts=if($FromDistribution -and $Build -eq 'Development'){'Development-Engine','Development-Data'}else{$Build}
+    $parts=if($FromDistribution -and (Test-Path -LiteralPath (Join-Path $root "$folder/$gameArchive-$Build-Engine.zip"))){
+        "$Build-Engine","$Build-Data"
+    }else{$Build}
     foreach($part in $parts){
         [IO.Compression.ZipFile]::ExtractToDirectory((Join-Path $root "$folder/$gameArchive-$part.zip"),$dir)
     }

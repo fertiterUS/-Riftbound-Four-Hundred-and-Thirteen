@@ -69,10 +69,11 @@ namespace Gatekeeper.Editor
             Validate();
             AppCrest.Install();
             var face=CreateTypeface();
+            PressArt.MakeTitleMaterial(face);
             PlayerSettings.companyName="FracturedRealm";
             PlayerSettings.productName=JsonUtility.FromJson<InterfaceText>(
                 File.ReadAllText(Path.Combine(Application.streamingAssetsPath,"ui.json"))).title;
-            PlayerSettings.bundleVersion="0.6.1";
+            PlayerSettings.bundleVersion="0.6.7";
             PlayerSettings.defaultScreenWidth=1920; PlayerSettings.defaultScreenHeight=1080;
             PlayerSettings.defaultIsNativeResolution=false;
             PlayerSettings.resizableWindow=true;
@@ -114,6 +115,8 @@ namespace Gatekeeper.Editor
             // Older scenes had a third line with a second name.
             var oldTitle=canvas.transform.Find("Stage/TitleScreen/English");
             if(oldTitle)UnityEngine.Object.DestroyImmediate(oldTitle.gameObject);
+            var oldArchive=canvas.transform.Find("Stage/TitleScreen/Archive");
+            if(oldArchive && oldArchive.GetComponent<Image>())UnityEngine.Object.DestroyImmediate(oldArchive.gameObject);
             game.Configure((RectTransform)canvas.transform.Find("Stage"),face,canvas.GetComponent<SoundDesk>());
             if(!EditorSceneManager.SaveScene(scene,Scene))throw new BuildFailedException("Scene save failed");
             EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene(Scene,true)};
@@ -126,6 +129,8 @@ namespace Gatekeeper.Editor
 
         [MenuItem("Gatekeeper/Build Windows")]
         public static void Windows()=>Build(false);
+        public static void BuildChecks()=>Build(true);
+        public static void WorkshopChecks()=>Build(true,true);
         [MenuItem("Gatekeeper/Build Development Windows")]
         public static void Development()=>Build(false,true);
         [MenuItem("Gatekeeper/Run sample checks")]
@@ -148,7 +153,8 @@ namespace Gatekeeper.Editor
             var ui=JsonUtility.FromJson<InterfaceText>(File.ReadAllText(Path.Combine(Application.streamingAssetsPath,"ui.json")));
             if(PlayerSettings.productName!=ui.title || product.IndexOfAny(Path.GetInvalidFileNameChars())>=0)
                 throw new BuildFailedException("Run ProjectBuild.Setup to sync the Windows product name with ui.json.");
-            string folder=development?"Builds/Development":acceptance?"Builds/Checks":"Builds/Windows";
+            string folder=acceptance?(development?"Builds/WorkshopChecks":"Builds/Checks"):
+                development?"Builds/Development":"Builds/Windows";
             Directory.CreateDirectory(folder);
             var options=new BuildPlayerOptions {
                 scenes=new[]{Scene}, target=BuildTarget.StandaloneWindows64,

@@ -64,6 +64,7 @@ namespace Gatekeeper.Tests
                 yield return Use(controls+"Next0");
                 CheckPose(one);
                 Check(one.texture==RoomArt.Lookup(RoomArt.People[i]),"Preview ID "+i);
+                if(Flag("-ui-review"))yield return Shot("Portrait-"+i);
             }
             yield return Use(controls+"Next1");
             yield return Use(controls+"Prev2");

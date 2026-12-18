@@ -45,17 +45,32 @@ namespace Gatekeeper.Tests
             if(Flag("-v04-test"))folder=Path.Combine(root,"Builds","Verification","V041",Application.isEditor?"Play":"Windows-"+PathName);
             if(!Application.isEditor && Flag("-v04-test") && Flag("-doc-matrix"))
                 folder=Path.Combine(root,"Builds","Verification","V05C","Matrix",Screen.width+"x"+Screen.height,PathName);
+            if(Flag("-ui-review"))
+            {
+                string pass=Flag("-ui-final")?"Final":Flag("-ui-second")?"Round2":"Round1";
+                folder=Path.Combine(root,"Builds","Verification","Manuscript",pass,Screen.width+"x"+Screen.height,PathName);
+            }
+            if(Flag("-motion") || Flag("-motion-route"))
+                folder=Path.Combine(root,"Builds","Verification",Flag("-cover-return")?"Return":"Motion",Flag("-motion")?"Preview":"Journey");
+            if(Flag("-lift-film")||Flag("-lift-timing")||Flag("-lift-journey"))
+                folder=Path.Combine(root,"Builds","Verification","Lift",Flag("-lift-film")?"Film":Flag("-lift-timing")?"Timing":"Journey");
+            if(Flag("-close-book"))
+                folder=Path.Combine(root,"Builds","Verification","Close",CloseMode);
             Directory.CreateDirectory(folder);
             Application.logMessageReceived+=OnLog;
             StartCoroutine(Run());
         }
-        void Update(){if(Time.realtimeSinceStartup>deadline)End("Timeout");}
+        void Update()
+        {
+            if(Time.realtimeSinceStartup>deadline)End("Timeout");
+            if(observeLeaves)ObserveLeaves();
+        }
         void OnLog(string msg,string trace,LogType type)
         {
             if(type==LogType.Exception||type==LogType.Error||type==LogType.Assert||msg.Contains("was not found in the"))
                 End(msg+"\n"+trace);
         }
-        void End(string error)
+        void End(string error,bool alreadyClosing=false)
         {
             if(ended)return;
             ended=true;
@@ -71,6 +86,7 @@ namespace Gatekeeper.Tests
             if(Flag("-test-act"))report="Preview-"+PreviewAct;
             File.WriteAllLines(Path.Combine(folder,report+".txt"),log);
             Debug.Log("[QA] "+summary);
+            if(alreadyClosing)return;
             int code=error==null?0:1;
             #if UNITY_EDITOR
             UnityEditor.EditorApplication.Exit(code);
@@ -181,8 +197,13 @@ namespace Gatekeeper.Tests
             if(Flag("-test-preview")){yield return PreviewChecks();End(null);yield break;}
             if(Flag("-test-act")){yield return ActPreviewChecks();End(null);yield break;}
             #else
+            if(Flag("-ui-workshop")){yield return WorkshopReview();End(null);yield break;}
             Check(!stage.Find("Development"),"No debug UI in non-development player");
             #endif
+            if(Flag("-close-book")){yield return CheckClosing();yield break;}
+            if(Flag("-lift-film")||Flag("-lift-timing")){yield return LiftCheck(Flag("-lift-film"));End(null);yield break;}
+            observeLeaves=Flag("-motion-route")||Flag("-motion");
+            if(Flag("-motion")){yield return Film();End(null);yield break;}
             if(Flag("-v04-test")){yield return CampaignWalk();End(null);yield break;}
             if(Flag("-test-formal")){yield return FormalPlay();End(null);yield break;}
             yield return Tap(menu+"SwitchStory");

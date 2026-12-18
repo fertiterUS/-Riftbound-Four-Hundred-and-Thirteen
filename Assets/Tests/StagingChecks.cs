@@ -17,16 +17,18 @@ namespace Gatekeeper.Tests
         void LateUpdate()
         {
             if(!stage || !game.InTransition)return;
-            float blend=stage.Find(world+"Backdrops/Crossfade").GetComponent<RawImage>().color.a;
+            var mount=stage.Find("Narrative")?null:stage.Find("BookTransition/Spread/Miniature");
+            var live=mount?mount:stage;
+            float blend=live.Find(world+"Backdrops/Crossfade").GetComponent<RawImage>().color.a;
             float words=stage.Find("Intertitle").GetComponent<CanvasGroup>().alpha;
-            float alpha=stage.Find("Narrative/Page").GetComponent<CanvasGroup>().alpha;
-            float level=stage.Find(world+"Atmosphere/Exposure").GetComponent<Image>().color.a;
+            float alpha=live.Find(mount?"Narrative/ReadingLayer/Page":"Narrative/Page").GetComponent<CanvasGroup>().alpha;
+            float level=live.Find(world+"Atmosphere/Exposure").GetComponent<Image>().color.a;
             float black=stage.Find("Fade").GetComponent<Image>().color.a;
-            float figure=stage.Find(world+"Portraits/Portrait").GetComponent<RawImage>().color.a;
+            float figure=live.Find(world+"Portraits/Portrait").GetComponent<RawImage>().color.a;
             crossed|=blend>.03f && blend<.97f;
             captioned|=words>.8f;
             dimmed|=level>.005f && level<.18f;
-            tremor|=stage.Find("Narrative/Viewport/Scenery").localScale.x>1.00001f;
+            tremor|=live.Find("Narrative/Viewport/Scenery").localScale.x>1.00001f;
             sawPanel|=alpha>.01f && alpha<.99f;
             faded|=black>.01f && black<.99f;
             portraitFade|=figure>.03f && figure<.97f;

@@ -1,32 +1,66 @@
 # Worldsunder: Four Hundred and Thirteen
 
-**断界：四百与十三　·　埃文篇　V0.6.1**
+**断界：四百与十三　·　埃文篇　V0.6.7**
 
 你叫埃文，在盐闸桥头坐了十一年。朵娜又来问，几点能接她男人下工。这回你答不上来。
 
-## 音频版
+## 合上《断界》 · V0.6.7
 
-本版沿用 V0.6.0 的剧情、角色和画面。新的锁声在第二击后留出空拍，灯、印章、木牌和钥匙各自使用独立录音。雨、风和人群从值守室内听见。四段配乐以拨弦与低弓呼应。
+下载 [Windows 程序包](Distribution/V0.6.7/Worldsunder-Four-Hundred-and-Thirteen-V0.6.7-Windows-Engine.zip?raw=true) 和 [游戏资源包](Distribution/V0.6.7/Worldsunder-Four-Hundred-and-Thirteen-V0.6.7-Windows-Data.zip?raw=true)，将两个 ZIP 的内容解压到**同一个空目录**，合并同名文件夹。双击 `Worldsunder - Four Hundred and Thirteen.exe` 即可启动。两个包都需要下载。
+
+[SHA256 校验值](Distribution/V0.6.7/SHA256SUMS.txt)　·　[设计规范](UI_DESIGN.md)　·　[动画验收记录](Design/UI/MOTION.md)　·　[手抄本截图](Design/UI/REVIEW.md)
+
+在主菜单或暂停菜单选择“退出游戏”并确认，手抄本会合上，封面浮出金色的「断界」二字，随后画面淡出，游戏关闭。在值守室里退出时，眼前的场景会先缩回右页。按 F8 可以跳过收尾。选“返回主菜单”依旧翻回卷首。
+
+[从值守室合书退出](Design/UI/Close-V067.mp4)　·　[从主菜单合书退出](Design/UI/Cover-V067.mp4)
+
+## 书页抬起 · V0.6.6
+
+最后一页还在落下时，手抄本就从桌上抬起，微微侧转，向你靠近。右页里的值守室渐渐铺满屏幕，人物始终留在画面中。开始、继续、读档与跨幕、跨日共用这段动作。按 F8 可快进。
+
+[观看 60 帧进场预览](Design/UI/Lift-V066.mp4)
+
+## 翻回卷首 · V0.6.5
+
+在暂停菜单确认返回后，值守室会缩回右页，书页从左往右翻回城门。结局页也有同样的过渡。返回按进度翻 3 至 9 页，按 F8 可快进。取消返回会留在原场景。
+
+[观看返回主菜单](Design/UI/Return-V065.mp4)
+
+## 翻页入画 · V0.6.4
+
+选择“开始值守”后，手抄本连续翻过三页，右页的值守室逐渐铺满屏幕。继续游戏或读档时，越靠后的进度翻过的页数越多。游玩时跨幕、跨日也会翻页。按 F8 可以快进。设置等窗口沿纸面展开和收起。
+
+[开场与设置](Design/UI/Chronicle-V064.mp4)　·　[跨日与继续游戏](Design/UI/Progress-V064.mp4)
+
+## 盐闸手抄本 · V0.6.3
+
+这一版把标题画面做成一本对开的盐闸手抄本。左页点选“开始值守”或继续进度。对话、文书、设置与记录采用同一套纸页、墨色和织边。六名来访者、剧情、音频与存档沿用 V0.6.2。Tab 与方向键移动焦点，Enter 确认，Esc 返回。
+
+## 上一版音频更新 · V0.6.1
+
+V0.6.1 沿用 V0.6.0 的剧情、角色和画面。新的锁声在第二击后留出空拍，灯、印章、木牌和钥匙各自使用独立录音。雨、风和人群从值守室内听见。四段配乐以拨弦与低弓呼应。
 
 [音频交付记录](Design/AudioV061/README.md)　·　[第三方音频](Design/AudioV061/THIRD-PARTY-AUDIO.txt)　·　[上一版 V0.6.0 玩家包](Distribution/V0.6.0/Worldsunder-Four-Hundred-and-Thirteen-V0.6.0-Windows.zip)
 
-## 直接游玩
+## 游玩说明与历史版本
 
 [下载 V0.6.1 完整 ZIP](Distribution/V0.6.1/Worldsunder-Four-Hundred-and-Thirteen-V0.6.1-Windows.zip)　·　[校验值](Distribution/V0.6.1/SHA256SUMS.txt)　·　[旧版 V0.5-C](Distribution/V0.5-C/Worldsunder-Four-Hundred-and-Thirteen-V0.5-C-Windows.zip)
 
-下载玩家 ZIP 并完整解压至新目录，双击 **Worldsunder - Four Hundred and Thirteen.exe**。保持程序和同目录的 DLL、`Worldsunder - Four Hundred and Thirteen_Data`、MonoBleedingEdge 在一起。本机构建的两个入口分别在 `Builds/Windows` 和 `Builds/Development`。看见标题下的“埃文篇”后，点“开始值守”。
+V0.6.1 的玩家包是单个 ZIP。本页顶部的 V0.6.7 需要同时解压程序和资源。保持程序和同目录的 DLL、`Worldsunder - Four Hundred and Thirteen_Data`、MonoBleedingEdge 在一起。本机构建的两个入口分别在 `Builds/Windows` 和 `Builds/Development`。看见标题上方的“埃文篇”后，点“开始值守”。
 
-**开发版**请将 [Engine](Distribution/V0.6.1/Worldsunder-Four-Hundred-and-Thirteen-V0.6.1-Development-Engine.zip) 和 [Data](Distribution/V0.6.1/Worldsunder-Four-Hundred-and-Thirteen-V0.6.1-Development-Data.zip) 两个 ZIP 的内容解压到同一个空文件夹，确认 `Worldsunder - Four Hundred and Thirteen.exe` 和 `Worldsunder - Four Hundred and Thirteen_Data` 并排后双击启动。仓库版保留 F2 工具，调试符号仅在本机完整开发包内保留。
+**旧版 V0.6.1 开发版**请将 [Engine](Distribution/V0.6.1/Worldsunder-Four-Hundred-and-Thirteen-V0.6.1-Development-Engine.zip) 和 [Data](Distribution/V0.6.1/Worldsunder-Four-Hundred-and-Thirteen-V0.6.1-Development-Data.zip) 两个 ZIP 的内容解压到同一个空文件夹，确认 `Worldsunder - Four Hundred and Thirteen.exe` 和 `Worldsunder - Four Hundred and Thirteen_Data` 并排后双击启动。仓库版保留 F2 工具，调试符号仅在本机完整开发包内保留。
 
 - 在标题选择 **美术预览** 或按 **F6**。按 **1–4** 切换晨间、阴天、夜间和尾声。可选人物组合、桌面组合和构图线。按 **Esc** 或 **F6** 退出预览。
 - 选择“道具图录”，翻看 43 个物件，点单件可对照晨间、阴天和夜间。选择“文书样张”可切换底纸、印记、字号和页码。只显示独立排版示例。
 - 在程序旁的 `RoomArt/Props` 或 `RoomArt/Documents` 放入同 ID 的 PNG，在美术预览按 **F5** 重载。详见[道具与文书绑定表](Design/Evan/道具与文书绑定表.md)和[文书美术规范](Design/V05C/文书美术规范.md)。
 - 点击对白区域显示全文或继续。必须阅读的文书会标注，收起后返回当前剧情页。
 - 埃文篇有一个自动档、三个手动档。重开会保留手动档和本篇已看过的结局。想换个选择时，可以在决定前打开暂停菜单手动保存。
-- 音频版与 V0.6.0 共用埃文篇存档目录 `V01/FourHundred/Evan1R`，更早的 `StoryV1_1` 仍在原处。请用相应版本打开旧篇进度。
+- V0.6.7、V0.6.6、V0.6.5、V0.6.4、V0.6.3、V0.6.2、音频版与 V0.6.0 共用埃文篇存档目录 `V01/FourHundred/Evan1R`，更早的 `StoryV1_1` 仍在原处。请用相应版本打开旧篇进度。
 - F8 提前完成当前演出。开发版可用 F2 打开调试工具。
 
-![Worldsunder: Four Hundred and Thirteen](Design/Evan/Screens/1920x1080-00-Menu.png)
+![盐闸手抄本的主菜单](Design/UI/Screens/V063/00-Menu.png)
+
+![合书后的断界封面](Design/UI/Screens/Book-Closed-V067.jpg)
 
 [道具图录](Design/V05C/Screens/1920x1080-Props-1.png) · [文书样张](Design/V05C/Screens/1920x1080-Stock-1.png)
 
@@ -36,7 +70,7 @@
 
 用 Unity 6000.7.0f1 的批处理模式运行 `Gatekeeper.Editor.EvanAudioBuild.All`，依次导入音频并构建验收、正式与开发版。再用 `Gatekeeper.Editor.CampaignChecks.AllRoutes` 核验发行剧情。点错人数后可以反复重数，测试会单独验证这个循环。
 
-运行 `Tools/V05C/Matrix.ps1`，再用 `node Tools/V05C/VerifyWindows.cjs` 核对 Windows 实际点击过的选项和画面。验收程序使用临时存档。发行前运行 `Tools/PackageWindows.ps1 -Build Windows` 和 `Tools/V04/Smoke.ps1 -Build Windows` 核对玩家包、程序版本与启动情况。
+运行 `Tools/V05C/Matrix.ps1`，再用 `node Tools/V05C/VerifyWindows.cjs` 核对 Windows 实际点击过的选项和画面。验收程序使用临时存档。发行前运行 `Tools/PackageWindows.ps1 -Build Windows` 和 `Tools/V04/Smoke.ps1 -Build Windows` 核对玩家包、程序版本与启动情况。运行 `./Tools/V05C/Distribution.ps1 -WindowsOnly` 生成仓库版玩家包，使用 `./Tools/V04/Smoke.ps1 -Build Windows -FromDistribution` 检查解压后启动。
 
 ## 以前的版本
 

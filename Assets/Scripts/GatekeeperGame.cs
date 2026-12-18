@@ -28,7 +28,7 @@ namespace Gatekeeper
         public const string PreviewNodeKey="Gatekeeper.PreviewNode", PreviewSampleKey="Gatekeeper.PreviewSample";
         #endif
         public NarrativeManager Narrative => story;
-        public bool InTransition => busy || windowMotion!=null;
+        public bool InTransition => busy || turningBook || windowMotion!=null;
         string SaveFolder(bool useSample)=>useSample?storage:Path.Combine(storage,"FourHundred");
         public string StoragePath => StoryFolder;
 
@@ -120,10 +120,15 @@ namespace Gatekeeper
             #else
             storySwitchLabel.transform.parent.gameObject.SetActive(false);
             #endif
-            Label(menu,"Episode",Official?UI.title+"　·　埃文篇":"",57,411,700,52,28,ivory,TextAlignmentOptions.Center,5);
+            if(Official)
+            {
+                var title=UI.title.Split('：');
+                menu.Find("Realm").GetComponent<TMP_Text>().text=title[0];
+                menu.Find("Volume").GetComponent<TMP_Text>().text=title.Length>1?title[1]:"";
+            }
             menu.Find("New/Text").GetComponent<TextMeshProUGUI>().text=Official?UI.main_menu[0]:labels.start;
             menu.Find("Continue/Text").GetComponent<TextMeshProUGUI>().text=Official?UI.main_menu[1]:labels.resume;
-            menu.Find("Archive/Caption").GetComponent<TextMeshProUGUI>().text=Official?UI.pause[2]:"读取存档";
+            menu.Find("Archive/Text").GetComponent<TextMeshProUGUI>().text=Official?UI.pause[2]:"读取存档";
         }
 
         void SwitchStory()
@@ -145,8 +150,8 @@ namespace Gatekeeper
             busy=false;
             curtain.color=Color.clear;
             var r=Modal("数据载入失败",1200,670,null);
-            Label(r,"Reason",msg,75,148,1050,332,27,ivory);
-            Btn(r,"Exit","退出游戏",440,530,320,78,Quit,true);
+            Label(r,"Reason",msg,75,148,1050,332,27,soot);
+            Btn(r,"Exit","退出游戏",440,530,320,78,QuitNow,true);
         }
 
         static void ClearRows(Transform parent)
@@ -163,16 +168,27 @@ namespace Gatekeeper
         void Home()
         {
             CancelExecution();
-            Close();
+            HideStage();
+            PrepareTitle();
+        }
+
+        void HideStage()
+        {
+            CloseNow();
+            skipRequested=false;
             busy=false;
             autoplay=false;
             showingPanel=false;
             PanelPose(0);
             page.gameObject.SetActive(false);
             play.gameObject.SetActive(false);
-            menu.gameObject.SetActive(true);
             toast.gameObject.SetActive(false);
             curtain.color=Color.clear;
+        }
+
+        void PrepareTitle()
+        {
+            menu.gameObject.SetActive(true);
             var auto=saves.Info(0);
             bool manual=auto.occupied&&!auto.valid;
             bool canLoad=auto.valid;
@@ -184,9 +200,7 @@ namespace Gatekeeper
             }
             archiveButton.gameObject.SetActive(manual);
             continueButton.interactable=canLoad;
-            var empty=Label(menu,"Empty",Official?UI.no_continue:"",650,584,414,56,23,dim,TextAlignmentOptions.Left);
-            empty.gameObject.SetActive(Official && !manual && !canLoad);
-            continueButton.GetComponentInChildren<TextMeshProUGUI>().color=canLoad?ivory:A(dim,.45f);
+            ArrangeTitle(manual,canLoad);
             audioDesk.Music(Official?"mus_routine":labels.theme,1);
             audioDesk.Ambience(Official?"amb_room":"");
         }
@@ -253,6 +267,8 @@ namespace Gatekeeper
         void Run(Action change,bool restored=false,bool autosave=true)
         {
             if(busy)return;
+            bool fromMenu=menu.gameObject.activeSelf;
+            var previousPage=Official && !fromMenu?story.Current:null;
             if(Official)
             {
                 var prior=story;
@@ -271,25 +287,22 @@ namespace Gatekeeper
                     if(e is InvalidOperationException){Notice(e.Message);return;}
                     Debug.LogException(e);Fatal(e.Message);return;
                 }
-                if(restored) ApplyState(story.State,string.IsNullOrEmpty(story.State.music)?0:.4f);
-                else if(menu.gameObject.activeSelf)ApplyState(null,.4f);
+                if(!restored && fromMenu)ApplyState(null,.4f);
                 autosave=false; change=null;
             }
             if(LockInProgress || restored)CancelExecution();
-            Close();
+            CloseNow();
             toast.gameObject.SetActive(false);
             try { change?.Invoke(); }
             catch(Exception e) { Debug.LogException(e); Fatal(e.Message);return; }
             busy=true;
-            menu.gameObject.SetActive(false);
+            int leaves=Official?LeavesFor(previousPage,story.Current,fromMenu||restored):0;
+            if(leaves==0)menu.gameObject.SetActive(false);
             play.gameObject.SetActive(true);
             pageGroup.blocksRaycasts=false;
-            ClearRows(actions);
-            if(!Official) ClearRows(foreground);
-            ClearRows(regions);
             try { if(autosave)saves.Save(0,story.State); }
             catch(Exception e) { Notice(e.Message); }
-            StartCoroutine(ShowPage(restored));
+            StartCoroutine(ShowPage(restored,leaves,previousPage));
         }
 
         void SetArt(RawImage target,string name)
@@ -341,7 +354,10 @@ namespace Gatekeeper
             bool speech=story.Current.type=="dialogue";
             if(Official && !story.GateMet) autoplay=false;
             mode.text=autoplay?"自动播放中":labels.auto;
-            mode.color=autoplay?gold:ivory;
+            mode.color=autoplay?rubric:soot;
+            var playMark=mode.transform.parent.Find("Icon").GetComponent<Filigree>();
+            playMark.kind=autoplay?Mark.Pause:Mark.Play;
+            playMark.Refresh();
             indicator.enabled=speech&&letters>=count;
             hint.text=speech?(letters>=count?(autoplay?"自动继续":labels.next):"点击显示全文"):
                 story.Current.type=="choice"?"请选择一项":"点击场景中的标记调查";
@@ -365,6 +381,7 @@ namespace Gatekeeper
         void Update()
         {
             if(!overlay)return;
+            NavigateInterface();
             if(TickArtPreview())return;
             if(Official && UnityEngine.InputSystem.Keyboard.current?.f8Key.wasPressedThisFrame==true)RequestSkip();
             TickAtmosphere();
@@ -384,14 +401,14 @@ namespace Gatekeeper
             if(LockInProgress || overlay.gameObject.activeSelf || story.Current.type!="dialogue")return;
             if(letters<count)
             {
-                letters=Mathf.Min(count,letters+Time.unscaledDeltaTime*preferences.speed);
+                letters=Mathf.Min(count,letters+FrameStep*preferences.speed);
                 line.maxVisibleCharacters=(int)letters;
                 if(letters>=count)UpdateHint();
             }
             else
             {
                 dwell+=Time.unscaledDeltaTime;
-                indicator.rectTransform.anchoredPosition=new Vector2(1767,-1002+Mathf.Sin(Time.unscaledTime*3.5f)*4);
+                indicator.rectTransform.anchoredPosition=new Vector2(1757,-1002+Mathf.Sin(Time.unscaledTime*3.5f)*4);
                 if(autoplay&&dwell>=1.8f)Advance();
             }
         }
@@ -399,7 +416,7 @@ namespace Gatekeeper
         void Options(int offset)
         {
             ClearRows(actions);
-            Label(actions,"Question",story.Current.text,149,813,1622,59,31,ivory,TextAlignmentOptions.Left);
+            Label(actions,"Question",story.Current.text,149,813,1622,59,31,soot,TextAlignmentOptions.Left);
             for(int i=offset;i<Mathf.Min(story.Options.Count,offset+2);i++)
             {
                 int selected=i;

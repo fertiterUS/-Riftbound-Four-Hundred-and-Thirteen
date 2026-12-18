@@ -43,22 +43,25 @@ namespace Gatekeeper.Tests
             Check(GatekeeperGame.DataRoot(Application.persistentDataPath).EndsWith(
                 Path.Combine("FracturedRealm","Gatekeeper"),StringComparison.OrdinalIgnoreCase),"Original Windows save root");
             #endif
-            Check(Find(menu+"Episode").GetComponent<TMP_Text>().text=="断界：四百与十三　·　埃文篇" &&
-                Find(menu+"Version").GetComponent<TMP_Text>().text=="V0.6.1","Evan menu");
+            Check(Find(menu+"Realm").GetComponent<TMP_Text>().text+"："+Find(menu+"Volume").GetComponent<TMP_Text>().text==Story.Campaign.ui.title &&
+                Find(menu+"Episode").GetComponent<TMP_Text>().text=="埃文篇" &&
+                Find(menu+"Version").GetComponent<TMP_Text>().text=="V0.6.7","Evan menu");
             yield return Shot("00-Menu");
+            if(Flag("-ui-review"))yield return CoverReview();
             yield return Use(menu+"Credits");
             Check(Find(win+"Credits").GetComponent<TMP_Text>().text==ExpectedCredits,"Menu credits title");
             yield return Shot("00-Credits");
             yield return Use(win+"Return");
-            yield return RoomPreviewCheck();
+            if(!Flag("-ui-quick"))yield return RoomPreviewCheck();
             if(Flag("-art-only"))yield break;
             yield return Use(menu+"Settings");
-            yield return Use(win+"Scale");
+            if(!Flag("-ui-review") || PathName!="merit")yield return Use(win+"Scale");
             yield return Use(win+"Apply");
             yield return Use(menu+"New");
             Check(Node=="A1_01_L001"&&Story.Current.text=="复桥纪四二二年春。维斯塔王国，盐闸。","Evan opening");
             yield return Use(ui+"Advance");
             yield return Shot("01-Opening");
+            if(Flag("-ui-review"))yield return DeskReview();
             bool home=Flag("-evan-home"), family=Flag("-evan-family");
             bool strong=PathName!="testimony" || family;
             var select=new HashSet<string>((strong?
@@ -79,7 +82,7 @@ namespace Gatekeeper.Tests
             var portrait=stage.Find(world+"Portraits/Portrait").GetComponent<RawImage>();
             var beat=new List<string>();int sealedGroup=0;
             var allCueIds=new List<string>();
-            bool slot3=false;
+            bool slot3=Flag("-ui-review");
             IEnumerator FullLine(string label)
             {
                 var body=Find(ui+"Body").GetComponent<TMP_Text>();
@@ -104,6 +107,19 @@ namespace Gatekeeper.Tests
             {
                 var p=Story.Current;
                 CheckRoomPage(p);
+                if(Flag("-ui-review") && p.id=="A1_01_menu" && p.items.Length>0)
+                    yield return PointAt(world+"Hotspots/"+p.items[0],"Object-Hover");
+                if(Flag("-ui-review") && p.id=="A1_04_menu")yield return Shot("Long-Label");
+                if(Flag("-ui-review") && p.id=="A2_02_L001")
+                {
+                    yield return Use(ui+"History");yield return Shot("History-Full");
+                    var logLines=Story.State.history;
+                    for(int j=0;j<4;j++)
+                        Check(Find(win+"Line"+j).GetComponent<TMP_Text>().text==logLines[logLines.Count-4+j].text,"Latest history "+j);
+                    yield return Use(win+"Prev");
+                    Check(Find(win+"Line3").GetComponent<TMP_Text>().text==logLines[logLines.Count-5].text,"Previous history boundary");
+                    yield return Use(win+"Next");yield return Use(win+"Close");
+                }
                 if(p.id=="A1_02_menu" || p.id=="A1_03_menu" || p.id=="A3_01_menu" || p.id=="A4_01_menu" || p.id=="A4_05_menu" ||
                    p.id=="A4_06_menu" || p.id=="E_M02_menu" || p.id=="E_T02_menu" || p.id=="E_C02_menu" ||
                    p.id=="A5_01_menu" || p.id=="A5_04_menu")yield return Shot(p.id);
@@ -157,6 +173,14 @@ namespace Gatekeeper.Tests
                 if(p.id=="A5_01_L001"||p.id=="A4_03_L007"||p.id=="A4_03_L006"||p.id=="A5_04_L001"||
                    p.id=="A3_03_L008"||p.id=="A1_03_store_F001"||p.id=="A2_05_finish_rescue_F001"||
                    p.id=="E_M01_L004"||p.id=="A4_01_L005"||p.id=="A4_06_store_letter_F004"||p.id=="A4_06_return_letter_F001")yield return Recover(p.id);
+                if(Flag("-motion-route") && p.id=="A4_01_L005")
+                {
+                    yield return Use(ui+"Pause");yield return Use(win+"Home");
+                    if(Flag("-cover-return"))yield return FilmChange(win+"Store","ReturnIV",6);
+                    else yield return Use(win+"Leave");
+                    yield return FilmChange(menu+"Continue","Continue",6);
+                    Check(Node==p.id,"Continue in Act IV restores its original node");
+                }
                 if(p.origin=="END_FRAME")Check(!audio.MusicPlaying&&string.IsNullOrEmpty(Story.State.music),"Silent end frame");
                 if(p.origin=="CREDITS")Check(Story.State.music=="mus_after"&&Find(desk+"Roll").GetComponent<TMP_Text>().text==ExpectedCredits,"Credit text and music");
                 Check(Story.State.endings.Count==0,"Before terminal "+Node);
@@ -233,7 +257,13 @@ namespace Gatekeeper.Tests
                         if(outcome)Check(Find(desk+"Outcome").GetComponent<TMP_Text>().text=="《"+p.text+"》","Epilogue title");
                         yield return Shot(outcome?"10-Frame":first?"10-400":"10-13");
                     }
-                    if(p.id=="A4_03_L006"&&PathName=="merit"){
+                    if(Flag("-motion-route") && p.id=="A3_06_handover_night_F003")
+                    {
+                        Check(Find(desk+"Card").GetComponent<TMP_Text>().text==p.text,"Night ends on its intertitle");
+                        yield return FilmChange(ui+"Advance","Dawn",3);
+                        Check(Node=="A4_01_L001","Act and date share one turn");
+                    }
+                    else if(p.id=="A4_03_L006"&&PathName=="merit"){
                         yield return Use(ui+"Auto");
                         while(Node==p.id)yield return null;
                     }else{
@@ -272,6 +302,14 @@ namespace Gatekeeper.Tests
                     continue;
                 }
                 Check(Story.GateMet,"Gate ready");
+                if(Flag("-ui-review") && (p.id=="A3_02_menu"||p.id=="A2_02_menu"||p.id=="A1_02_menu"))
+                {
+                    yield return Shot(p.id+"-Ready");
+                    if(p.id=="A3_02_menu"){
+                        yield return PointAt(desk+Story.Options[1].id,"Choice-Hover");
+                        if(Flag("-ui-quick"))yield break;
+                    }
+                }
                 var o=Story.Options.FirstOrDefault(c=>select.Contains(c.id))??Story.Options.First();
                 if(p.origin=="A2_03"&&retry++<2)o=Story.Options.Single(c=>c.id=="count_399");
                 if(p.origin=="CREDITS")yield return Shot("11-Credits");
@@ -307,7 +345,10 @@ namespace Gatekeeper.Tests
                 Check(Story.OpenEntry.paper==(item=="IT_PACKET_LIST"?"D28":Story.SignedReport),"Final item "+item);
                 yield return Use(win+"ClosePaper");
             }
-            yield return Use(win+"Done");yield return Use(win+"Home");
+            yield return Use(win+"Done");
+            if(Flag("-cover-return"))yield return FilmChange(win+"Home","ReturnEnd",9);
+            else yield return Use(win+"Home");
+            if(Flag("-ui-review"))yield return Shot("Menu-Progress");
             yield return Use(menu+"Continue");Check(Story.Current.value==PathName,"Terminal resume");
             yield return Use(win+"Home");yield return Use(menu+"New");yield return Use(win+"Confirm");
             Check(Story.State.endings.Count==1&&Story.State.read.Count==0&&Story.GetVar("ending_id")=="unset","New run keeps only profile");

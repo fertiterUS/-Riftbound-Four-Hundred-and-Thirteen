@@ -31,7 +31,7 @@ const ui=readJson(path.join(stream,'ui.json'))
 exact(ui,'title version sampleVersion toSample toFormal cover theme start resume preferences team quit narrator notes history pause auto next inspect ending returnMenu')
 assert.equal(main.credits,ir.nodes.find(x=>x.id==='CREDITS').presentation[1].split('完整默认文字：\n')[1])
 assert.equal(ui.title,title)
-assert.equal(ui.version,'V0.6.1')
+assert.equal(ui.version,'V0.6.7')
 assert(main.credits.startsWith(main.ui.title+'\n'+main.ui.subtitle+'\n\n'))
 const whitelist=new Set(['继续','14:50 支护架受损','15:40 原定复开时刻',main.credits,main.frame,...ir.endings.map(e=>'《'+e.title+'》'),...Object.values(ir.ui_strings).flat()])
 for(const n of ir.nodes){

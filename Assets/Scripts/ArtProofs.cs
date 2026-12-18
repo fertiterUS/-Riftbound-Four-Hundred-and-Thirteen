@@ -75,13 +75,12 @@ namespace Gatekeeper
             SetRoomLight(RoomArt.Grade((RoomArt.Light)weatherIndex,0),previewLamp[weatherIndex],0);
             var bar=Box(proofs,"Bar",0,720,1920,360);
             Fill(bar,"Ground",0,0,1920,360,ink);
-            Fill(bar,"Line",0,0,1920,2,brass);
-            Sign(bar,"Trim",Mark.Frame,30,17,1860,318,A(brass,.65f));
+            DeskBand(bar);
             string caption=mode==3?"文书样张":mode==2?"光照对照":"道具图录";
-            Label(bar,"Title",caption,86,42,280,74,41,ivory,TextAlignmentOptions.Left,9);
+            Label(bar,"Title",caption,86,42,280,74,41,soot,TextAlignmentOptions.Left,9);
             Btn(bar,"Desk","值守室",1477,46,160,66,BackToRoom,false,26);
             Btn(bar,"Exit","退出   Esc",1656,46,166,66,LeavePreview,false,25);
-            Fill(bar,"Rule",90,140,1730,1,A(brass,.50f));
+            Fill(bar,"Rule",90,140,1730,1,A(lapis,.50f));
             Btn(bar,"Other",mode==3?"道具图录":"文书样张",1477,253,165,54,()=>ShowProof(mode==3?1:3),false,23);
             Btn(bar,"Reload","重载   F5",1656,253,166,54,ReloadProof,false,23);
             if(mode==3) PaperProof(bar);
@@ -101,8 +100,7 @@ namespace Gatekeeper
                     { weatherIndex=v;ShowProof(proofMode); },i==weatherIndex,27);
             }
             var frame=Box(proofs,"Gallery",133,53,1654,446);
-            Fill(frame,"Ground",0,0,1654,446,A(Hex("161310"),.965f));
-            Sign(frame,"Trim",Mark.Frame,0,0,1654,446,brass);
+            Skin(frame,1654,446);
             int columns=compare?3:ids.Length;
             float step=1600f/columns;
             for(int i=0;i<columns;i++)
@@ -111,7 +109,7 @@ namespace Gatekeeper
                 string key=ids[compare?0:i];
                 var tex=RoomArt.Lookup(story.ObjectFor(key).image,key);
                 var tile=Box(frame,"Slot"+i,27+step*i,22,step,403);
-                if(i>0) Fill(tile,"Stroke",0,42,1,316,A(brass,.44f));
+                if(i>0) Fill(tile,"Stroke",0,42,1,316,A(lapis,.44f));
                 Sign(tile,"Glow",Mark.Glow,8,7,step-16,312,A(Hex("856347"),.37f));
                 var pic=Plate(tile,"Art",tex,30,18,step-60,266);
                 if(compare)
@@ -125,12 +123,14 @@ namespace Gatekeeper
                 }
                 else pic.material=roomMaterials[2];
                 string idLabel=compare?lightNames[i]:key;
-                Label(tile,"Key",idLabel,9,298,step-18,50,compare?30:24,gold);
-                Label(tile,"Status",ArtName(key)+"   ·   "+RoomArt.Source(key,tex),12,351,step-24,39,22,dim);
+                Label(tile,"Key",idLabel,9,298,step-18,50,compare?30:24,rubric);
+                Label(tile,"Status",ArtName(key)+"   ·   "+RoomArt.Source(key,tex),12,351,step-24,39,22,sepia);
                 if(!compare)
                 {
                     var hit=Fill(tile,"Compare",0,0,step,403,Color.clear);
-                    Click(hit,()=>{propIndex=pick;ShowProof(2);},false);
+                    var aim=Sign(tile,"Hover",Mark.Utility,5,5,step-10,392,rubric);
+                    var action=Click(hit,()=>{propIndex=pick;ShowProof(2);},false);
+                    CourtButton.Bind(action,aim);
                 }
             }
             void Move(int delta)
@@ -141,16 +141,16 @@ namespace Gatekeeper
             Btn(bar,"Prev","<",93,163,95,66,()=>Move(-1));
             Btn(bar,"Next",">",556,163,95,66,()=>Move(1));
             string counter=compare?"物件   "+(propIndex+1)+"   /   "+length:"图录   "+(group+1)+"   /   "+groups;
-            Label(bar,"Counter",counter,200,163,343,66,29,ivory);
+            Label(bar,"Counter",counter,200,163,343,66,29,soot);
             Btn(bar,"Compare",compare?"返回图录":"三种光照对照",720,163,292,66,()=>ShowProof(compare?1:2),true,26);
             if(!compare)
-                Label(bar,"Count","共 "+length+" 个物件    ·    点击上方任一物件查看光照对照",1052,163,761,66,25,dim,TextAlignmentOptions.Right);
+                Label(bar,"Count","共 "+length+" 个物件    ·    点击上方任一物件查看光照对照",1052,163,761,66,25,sepia,TextAlignmentOptions.Right);
             else
-                Label(bar,"Selected",proofKeys[propIndex],1052,163,761,66,28,gold,TextAlignmentOptions.Right);
+                Label(bar,"Selected",proofKeys[propIndex],1052,163,761,66,28,rubric,TextAlignmentOptions.Right);
             var current=RoomArt.Lookup(story.ObjectFor(ids[0]).image,ids[0]);
             string guide=compare?"当前素材    "+(current?current.name+".png":"缺失")+"     /     下方桌面随光照切换":
                 "将同名 PNG 放入 RoomArt / Props 后按 F5    ·    通用图可用物件专图替换";
-            Label(bar,"Status",guide,94,251,1360,58,23,dim,TextAlignmentOptions.Left);
+            Label(bar,"Status",guide,94,251,1360,58,23,sepia,TextAlignmentOptions.Left);
         }
 
         static string ArtName(string key)
@@ -194,10 +194,10 @@ namespace Gatekeeper
             }
             Btn(bar,"Large",proofLarge?"切换标准字":"切换大字",797,163,259,66,()=>{proofLarge=!proofLarge;ShowProof(3);},false,26);
             Btn(bar,"Page","翻页    "+(proofLeaf+1)+"  /  2",1111,163,286,66,()=>{proofLeaf=1-proofLeaf;ShowProof(3);},true,26);
-            Label(bar,"Size",proofLarge?"大字    34":"标准字    31",1478,163,341,66,27,dim,TextAlignmentOptions.Right);
+            Label(bar,"Size",proofLarge?"大字    34":"标准字    31",1478,163,341,66,27,sepia,TextAlignmentOptions.Right);
             string detail=stock+"    "+RoomArt.Source(stock,RoomArt.Document(stock));
             if(seal!="") detail+="      /      "+seal+"    "+RoomArt.Source(seal,RoomArt.Document(seal));
-            Label(bar,"Status",detail+"      /      外置目录   RoomArt / Documents",94,251,1360,58,23,dim,TextAlignmentOptions.Left);
+            Label(bar,"Status",detail+"      /      外置目录   RoomArt / Documents",94,251,1360,58,23,sepia,TextAlignmentOptions.Left);
         }
     }
 }

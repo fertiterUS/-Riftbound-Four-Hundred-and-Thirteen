@@ -49,12 +49,25 @@ namespace Gatekeeper
             grade = weights;
             intensity = lamp;
             dimFrame = shade;
-            foreach (var material in roomMaterials)
+            void Apply(Material material)
             {
-                material.SetVector("_Grade", weights);
-                material.SetFloat("_Lamp", lamp);
-                material.SetFloat("_Dim", shade);
+                material.SetVector("_Grade",weights);
+                material.SetFloat("_Lamp",lamp);
+                material.SetFloat("_Dim",shade);
             }
+            foreach(var material in roomMaterials)Apply(material);
+            if(!turningBook)return;
+            // Unity's stencil mask holds a material copy per layer. Keep its light in
+            // sync during a scene change so removing the book cannot change exposure.
+            void Masked(RawImage image)
+            {
+                if(!image || !image.enabled || image.canvasRenderer.materialCount==0)return;
+                var active=image.canvasRenderer.GetMaterial(0);
+                if(active && active!=image.material && active.shader==roomMaterials[0].shader)Apply(active);
+            }
+            Masked(backdrop);Masked(incoming);Masked(actor);Masked(partner);
+            for(int i=0;i<foreground.childCount;i++)
+                if(foreground.GetChild(i).Find("Object") is Transform prop)Masked(prop.GetComponent<RawImage>());
         }
 
         Vector4 PageLight => RoomArt.Grade(RoomArt.Mood(story.Current.origin, story.State.darkness), story.State.darkness);
@@ -85,13 +98,15 @@ namespace Gatekeeper
 
         void RoomClock(Transform parent, string id, string time)
         {
-            var ground=Fill(parent,"TimeGround",63,46,715,65,A(ink,.97f));
-            var stamp=Label(parent,id,time,90,46,672,65,27,gold,TextAlignmentOptions.Left,4);
-            float width=Mathf.Clamp(stamp.GetPreferredValues(time).x+54,194,726);
-            Place(ground.rectTransform,63,46,width,65);
-            Fill(ground.transform,"Top",0,0,width,1,A(brass,.67f));
-            Fill(ground.transform,"Bottom",0,64,width,1,A(brass,.67f));
-            Fill(ground.transform,"End",0,0,3,65,brass);
+            time=ShowTime(time);
+            var ground=Fill(parent,"TimeGround",59,42,715,68,Color.clear);
+            var stamp=Label(parent,id,time,131,42,672,68,27,bone,TextAlignmentOptions.Left,4);
+            float width=Mathf.Clamp(stamp.GetPreferredValues(time).x+128,232,798);
+            Place(ground.rectTransform,59,42,width,68);
+            Print(ground.transform,"Braid","Livery",0,0,width,68,lapis);
+            Sign(ground.transform,"Sand",Mark.Hourglass,36,18,25,32,gilt);
+            Fill(ground.transform,"End",48,7,width-96,1.65f,A(gilt,.92f));
+            Fill(ground.transform,"Bottom",48,59,width-96,1.65f,A(gilt,.92f));
         }
 
         void DressDesk(string[] keys)
@@ -123,19 +138,31 @@ namespace Gatekeeper
             string state = entry.read ? "已阅" : required ? "必读" : "查阅";
             if (key == "IT_FINAL_REPORT") state = story.GetVar("report_mode") == "official" ? "救援结报" : "亲历陈述";
             float x = RoomArt.Center(i,count)-184;
-            var plaque = Box(actions, key+"Label", x, 506, 368, 64);
-            Fill(plaque,"Surface",0,0,368,64,required ? Hex("3F2C19") : A(ink,.94f));
-            var edge = Sign(plaque,"Edge",Mark.Frame,0,0,368,64,required ? gold : A(brass,.86f));
-            Sign(plaque,"Point",Mark.Compass,14,22,18,20,required ? gold : brass);
-            float tag = state.Length == 2 ? 76 : 115;
-            Label(plaque,"Name",story.ObjectFor(key).name,44,0,313-tag,64,25,ivory,TextAlignmentOptions.Left);
-            Fill(plaque,"Divider",355-tag,15,1,34,A(brass,.58f));
-            Label(plaque,"State",state,358-tag,0,tag,64,22,required ? gold : dim);
+            var name=story.ObjectFor(key).name;
+            float tag=state.Length==2?76:115;
+            float width=Mathf.Clamp(61+name.Length*25+tag,240,368);
+            var plaque=Box(actions,key+"Label",RoomArt.Center(i,count)-width/2,510,width,60);
+            Fill(plaque,"Surface",0,0,width,60,Hex("442A17"));
+            PlainPaper(plaque,"Manuscript",2,2,width-4,56);
+            Pigment(plaque,false,width,60,Hex("875922"));
+            var edge=Sign(plaque,"Edge",Mark.Row,0,0,width,60,lapis);
+            Fill(plaque,"Docket",width-tag,0,tag,60,required?wax:entry.read?verdigris:lapis);
+            // Drop the decorative mark before shrinking long titles. Keep the state and hit area fixed.
+            bool showMark = name.Length * 24 <= width - tag - 51;
+            float left = showMark ? 43 : 10;
+            if(showMark)Sign(plaque,"Point",entry.read?Mark.Tick:Mark.Leaf,14,20,18,20,entry.read?verdigris:rubric);
+            Label(plaque,"Name",name,left,0,width-tag-left-8,60,25,soot,TextAlignmentOptions.Left);
+            Label(plaque,"State",state,width-tag,0,tag,60,23,bone);
+            Fill(plaque,"Underline",0,58,width,2,required?rubric:A(lapis,.46f));
+            Sign(plaque,"Pin",Mark.Compass,width*.5f-9,54,18,16,gilt);
+            var glow=Sign(foreground.Find(key),"Focus",Mark.Glow,-3,6,294,151,A(gilt,0));
+            glow.transform.SetAsFirstSibling();
             // Keep every label and prop non-interactive. One clear rectangle spans both.
             var hit = Fill(regions,key,x,506,368,207,Color.clear);
             var b = Click(hit,()=>ReadAt(index,false,token),false);
             b.targetGraphic = edge;
             CourtButton.Bind(b,edge);
+            b.GetComponent<CourtButton>().SetPool(glow);
         }
     }
 }

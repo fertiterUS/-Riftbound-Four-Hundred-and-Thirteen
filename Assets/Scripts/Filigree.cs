@@ -7,7 +7,8 @@ namespace Gatekeeper
     [RequireComponent(typeof(CanvasRenderer))]
     public sealed class Filigree : MaskableGraphic
     {
-        public enum Mark { Crest, Rule, Frame, Tab, Arrow, Shade, Glow, Mist, Compass, Book, Pause, Back, Bar, Embers }
+        public enum Mark { Crest, Rule, Frame, Tab, Arrow, Shade, Glow, Mist, Compass, Book, Pause, Back, Bar, Embers,
+            Action, Row, Utility, Quill, Hourglass, Play, Lock, Tick, Entry, Key, Scale, Sun, Sound, Leaf }
         public Mark kind;
         public bool highlight;
         VertexHelper mesh;
@@ -32,14 +33,15 @@ namespace Gatekeeper
 
         Color Ink(float a)
         {
-            var tone=Color.Lerp(color,new Color(1f,.855f,.58f,1),focus*.83f);
+            var hot=color.r+color.g+color.b<1.65f?new Color(.56f,.11f,.045f,1):new Color(1f,.889f,.63f,1);
+            var tone=Color.Lerp(color,hot,focus*.83f);
             tone.a*=a;
             return tone;
         }
         void Line(float x,float y,float x1,float y1,float t=1.45f,float a=1,float b=-1)
         {
             Vector2 p=new Vector2(x,y), q=new Vector2(x1,y1);
-            float width=(x==x1||y==y1)?Mathf.Max(t,1.8f):t;
+            float width=(x==x1||y==y1)?Mathf.Max(t,1.25f):t;
             Vector2 n=Vector2.Perpendicular((q-p).normalized)*width*.5f;
             Quad(p-n,p+n,q+n,q-n,Ink(a),Ink(b<0?a:b));
         }
@@ -61,47 +63,161 @@ namespace Gatekeeper
 
         static readonly int[] sides={-1,1};
 
-        // A beveled, burnished plate. The drawing moves within the fixed click rectangle.
-        void Plate()
+        void Ring(float x,float y,float r,float width=1.8f)
         {
-            float x=w-press*2, y=h-press*2, corner=Mathf.Min(9,Mathf.Min(x,y)*.4f);
-            float gleam=.026f+.13f*focus-.017f*press;
-            Quad(new Vector2(-x+corner,y),new Vector2(x-corner,y),
-                new Vector2(x-corner,-y),new Vector2(-x+corner,-y),Ink(gleam),Ink(0));
-            float reach=Mathf.Min(x*.55f,27+33*focus);
+            for(int j=0;j<24;j++)
+            {
+                float a=j*Mathf.PI/12,b=(j+1)*Mathf.PI/12;
+                Line(x+r*Mathf.Cos(a),y+r*Mathf.Sin(a),x+r*Mathf.Cos(b),y+r*Mathf.Sin(b),width);
+            }
+        }
+        // A warded key is also the title cursor. Strokes sit inside the target at every scale.
+        void Ward(float x,float y,float d,float a=1)
+        {
+            Line(x,y,x+d*30,y,2.2f,a);
             foreach(int i in sides)
             {
-                Line(-x+corner,i*y,x-corner,i*y,1.8f,(i>0?.85f:.61f)+.14f*focus);
-                Line(i*x,-y+corner,i*x,y-corner,1.8f,.55f,.92f);
-                foreach(int j in sides)
+                Line(x+d*4,y+i*8,x-d*4,y+i*8,2,a);
+                Line(x-d*4,y+i*8,x-d*10,y,1.9f,a);
+                Line(x+d*4,y+i*8,x+d*10,y,1.9f,a);
+            }
+            Gem(x,y,3.3f,4,true,a);
+            Line(x+d*15,y+3,x+d*15,y-3,2,a);
+            Line(x+d*24,y,x+d*24,y-5,2.4f,a);
+            Line(x+d*29,y,x+d*29,y-7,2.4f,a);
+        }
+        // Open rules are reserved for inked actions. Quiet rows only acquire an edge on focus.
+        void Band(bool tab)
+        {
+            float t=highlight?1:focus;
+            float y=h-7-press*2;
+            foreach(int s in sides)
+            {
+                float a=tab?t:(highlight?.78f+.16f*focus:.36f+.51f*focus);
+                Line(0,s*y,-w+18,s*y,1.6f,a,a*.25f);
+                Line(0,s*y,w-18,s*y,1.6f,a,a*.25f);
+            }
+            if(tab && t>0)
+            {
+                Ward(-w+81+focus*6,0,1,t);
+                Ward(w-81-focus*6,0,-1,t);
+            }
+            else if(!tab && w>96 && (highlight || focus>0))
+            {
+                foreach(int s in sides)
                 {
-                    Line(i*(x-corner),j*y,i*x,j*(y-corner),1.85f);
-                    if(x<60 || y<22)continue;
-                    Gem(i*(x-10),j*(y-8),2.2f,2.2f,true,.8f);
-                    Line(i*(x-15),j*(y-5),i*(x-reach),j*(y-5),1.3f,.42f+.5f*focus,0);
+                    float x=s*(w-37-4*focus);
+                    Gem(x,0,3.1f,5,true,t);
+                    Line(x,0,x+s*16,0,1.4f,t,0);
                 }
             }
         }
-
-        void Ribbon()
+        void Binding()
         {
-            float lit=highlight?1:focus;
-            float shine=.023f+.109f*lit+.082f*focus;
-            float y=h-press*2;
+            if(h<60) { Band(false);return; }
             foreach(int i in sides)
             {
-                float end=w*i;
-                Quad(new Vector2(0,-y),new Vector2(0,y),new Vector2(end,y),new Vector2(end,-y),Ink(shine),Ink(0));
+                Line(-w+19,i*(h-1),w-19,i*(h-1),2,.55f);
+                Line(-w+9,i*(h-7),w-9,i*(h-7),1.2f,.28f);
+                Line(i*(w-6),-h+10,i*(w-6),h-10,1.4f,.31f);
                 foreach(int j in sides)
                 {
-                    Line(0,y*j,end,y*j,1.6f,.44f+.56f*lit,0);
-                    Line(i*(w-35),j*(y-5),i*(w-105),j*(y-5),1.4f,.55f*lit,0);
+                    float x=i*(w-7),y=j*(h-7);
+                    // Folded brass book corner with two rivets and a pierced trefoil.
+                    Line(x-i*83,y,x,y,2,.1f,.95f);
+                    Line(x,y,x,y-j*83,2,.95f,.1f);
+                    Line(x-i*40,y,x,y-j*40,2,.65f);
+                    Line(x-i*29,y,x,y-j*29,1.3f,.6f);
+                    Gem(x-i*8,y-j*8,3.7f,3.7f,true);
+                    Gem(x-i*30,y-j*6,2.4f,2.4f,true);
+                    Gem(x-i*6,y-j*30,2.4f,2.4f,true);
+                    Line(x-i*8,y-j*8,x-i*32,y-j*32,1.6f,.82f,.26f);
                 }
-                float anchor=i*(w-26-7*focus+3*press);
-                Line(i*(w-5),0,anchor,0,1.5f,0,.9f);
-                Line(anchor,0,i*(w-84),0,1.5f,.9f,0);
-                Gem(anchor,0,8,8,false,lit);
-                Gem(anchor,0,3.6f,3.6f,true,.84f+.16f*focus);
+            }
+        }
+        void Pictogram()
+        {
+            switch(kind)
+            {
+                case Mark.Row: case Mark.Utility:
+                    if(kind==Mark.Row)Line(-w,-h+1,w,-h+1,1.3f,.32f,.08f);
+                    if(focus>0){
+                        Line(-w+2,-h+5,-w+2,h-5,3.2f,focus);
+                        Line(-w+2,-h+3,w,-h+3,1.6f,focus,0);
+                    }
+                    break;
+                case Mark.Key: Ward(-9,0,1); break;
+                case Mark.Quill:
+                    Line(-w,-h,w*.77f,h*.83f,2.2f);
+                    for(int i=0;i<11;i++){
+                        float d=i/10f, x=w*(-.59f+d*1.32f), y=h*(-.55f+d*1.38f);
+                        float spread=Mathf.Sin((d+.08f)*2.85f);
+                        if(i!=7)Line(x-2,y,x-2-w*.29f*spread,y+h*.62f*spread,2.8f);
+                        if(i!=4)Line(x+2,y,x+w*.58f*spread+2,y-h*.19f*spread,2.5f);
+                    }
+                    Line(w*.34f,h*.70f,w,h,2.2f);
+                    Line(w*.72f,h*.44f,w,h,2.3f);
+                    Line(-w,-h,w*.55f,-h,1.5f,.92f,0);
+                    break;
+                case Mark.Hourglass:
+                    foreach(int i in sides){
+                        Line(-w,h*i,w,h*i,2.6f);
+                        Line(-w*.73f,h*i-3*i,w*.73f,h*i-3*i,1.4f);
+                        Line(-w*.72f,h*i-3*i,w*.72f,-h*i+3*i,1.9f);
+                    }
+                    Gem(0,-h*.57f,w*.51f,3.2f,true);
+                    Line(0,-1,0,-h*.5f,1.7f);
+                    Line(-3,h*.4f,3,h*.4f,2.6f);
+                    break;
+                case Mark.Play:
+                    foreach(int i in sides){
+                        Line(w-1,0,-3,h*.78f*i,3);
+                        Line(1,0,-w,h*.78f*i,3);
+                    }
+                    break;
+                case Mark.Lock:
+                    Ring(0,3,6,2.8f);
+                    Line(-9,-5,9,-5,11);
+                    break;
+                case Mark.Tick:
+                    Line(-w,0,-w*.28f,-h*.69f,2.8f);
+                    Line(-w*.28f,-h*.69f,w,h*.8f,2.8f);
+                    break;
+                case Mark.Entry:
+                    Line(-w*.82f,0,w,0,2.3f);
+                    foreach(int i in sides)Line(w,0,w*.27f,i*h*.76f,2.5f);
+                    break;
+                case Mark.Scale:
+                    for(int j=-1;j<=1;j++){
+                        float x=j*w*.78f,y=j==0?-h*.37f:h*(j<0?.54f:.18f);
+                        Line(x,-h,x,h,2);Gem(x,y,4.8f,5.4f,true);
+                    }
+                    break;
+                case Mark.Sun:
+                    Ring(0,0,w*.45f,2);
+                    for(int j=0;j<12;j++){
+                        float a=j*Mathf.PI/6;
+                        float x=w*Mathf.Cos(a),y=h*Mathf.Sin(a);
+                        Line(x*.66f,y*.66f,x,y,2);
+                    }
+                    break;
+                case Mark.Sound:
+                    Line(-w*.79f,-3,-w*.79f,3,5);
+                    Line(-1,-h*.75f,-1,h*.75f,2);
+                    foreach(int i in sides){
+                        Line(-w*.62f,i*3,-1,h*.75f*i,2);
+                        Line(4,i*6,7,0,2);
+                        Line(8,i*10,12,0,2);
+                    }
+                    break;
+                case Mark.Leaf:
+                    foreach(int i in sides){
+                        Line(i*w*.72f,h,i*w*.72f,-h,2);
+                        Line(-w*.72f,i*h,w*.72f,i*h,2);
+                    }
+                    for(int j=0;j<3;j++)Line(-w*.41f,h*.52f-j*5,w*.39f,h*.52f-j*5,1.7f);
+                    Gem(w*.56f,-h*.68f,4.1f,5.5f,true);
+                    break;
             }
         }
 
@@ -125,27 +241,8 @@ namespace Gatekeeper
                         Quad(Vector2.zero,Vector2.zero,new Vector2(w*Mathf.Cos(a),h*Mathf.Sin(a)),new Vector2(w*Mathf.Cos(b),h*Mathf.Sin(b)),Ink(1),Ink(0));
                     }
                     break;
-                case Mark.Frame:
-                    if(h<60)
-                    {
-                        Plate();
-                        break;
-                    }
-                    foreach(int i in sides)
-                    {
-                        Line(-w+13,i*h,w-13,i*h,1.3f,.68f);
-                        Line(i*w,-h+13,i*w,h-13,1.3f,.68f);
-                        foreach(int j in sides)
-                        {
-                            Line(i*(w-13),j*h,i*w,j*(h-13),1.6f);
-                            Line(i*(w-47),j*(h-6),i*(w-16),j*(h-6),1.4f);
-                            Line(i*(w-6),j*(h-47),i*(w-6),j*(h-16),1.4f);
-                            Gem(i*(w-13),j*(h-13),4,4,true);
-                            Line(i*(w-34),j*h,i*(w-23),j*(h-11));
-                            Line(i*w,j*(h-34),i*(w-11),j*(h-23));
-                        }
-                    }
-                    break;
+                case Mark.Frame: Binding(); break;
+                case Mark.Action: Band(false);break;
                 case Mark.Rule:
                     foreach(int i in sides)
                     {
@@ -174,7 +271,7 @@ namespace Gatekeeper
                     Gem(0,0,23,34); Gem(0,0,4,16,true);
                     break;
                 case Mark.Tab:
-                    Ribbon();break;
+                    Band(true);break;
                 case Mark.Compass:
                     Gem(0,0,w,h); Gem(0,0,w*.6f,h*.6f,true);
                     break;
@@ -194,6 +291,7 @@ namespace Gatekeeper
                     break;
                 case Mark.Pause: foreach(int i in sides) Line(i*5,-h,i*5,h,4); break;
                 case Mark.Bar: Line(-w,0,w,0,h*2);break;
+                default: Pictogram(); break;
                 case Mark.Embers:
                     float t=Application.isPlaying?Time.unscaledTime:0;
                     for(int i=1;i<75;i++)
