@@ -104,6 +104,7 @@ namespace Gatekeeper
                 {
                     var image=Part<TurningLeaf>(Box(rect,name));
                     image.Bind(layer,texture,number==0);
+                    if(texture)image.material=PrintedStock(layer==TurningLeaf.Layer.Paper?"Chronicle":texture.name);
                     return image;
                 }
                 shade=Make("Cast",TurningLeaf.Layer.Shade,null);

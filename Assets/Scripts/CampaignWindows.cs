@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
@@ -85,6 +86,14 @@ namespace Gatekeeper
                     (where=="family"?"家属保管":where=="home"?"家中保管":"随卷封存");
             }
             Label(actions,"Prompt",tip,579,742,1196,62,25,sepia,TextAlignmentOptions.Right);
+            if(p.origin=="A2_03" || p.origin=="A5_03")
+            {
+                bool tally=p.origin=="A2_03";
+                // The choices themselves live on the open ledger, not beneath the modal.
+                Btn(actions,tally?"CountSlips":"Distribute",tally?"摊开四张单子，核对人和牌":"摊开封套，决定是否另留一份",538,836,844,88,
+                    ()=>WorkAtDesk(tally?"tally":"file_copy",token),true,preferences.large?34:30,Mark.Book).interactable=story.GateMet;
+                return;
+            }
             int total=story.Options.Count;
             if(total>=3)
             {
@@ -102,7 +111,7 @@ namespace Gatekeeper
                 var button=Btn(actions,option.id,option.text,single?Mathf.Max(420,960-(option.text.Length*34+214)*.5f):164,top+i*rowHeight,
                     single?Mathf.Min(1080,option.text.Length*34+214):1592,rowHeight-2,()=>
                 {
-                    if(story.Epoch==token && story.GateMet && !story.Reading)Run(()=>story.ChooseId(option.id,token));
+                    WorkAtDesk(option.id,token);
                 },single&&story.GateMet,preferences.large?34:30,null,single?Finish.Action:Finish.Choice);
                 var caption=button.transform.Find("Caption").GetComponent<TextMeshProUGUI>();
                 if(!single)
@@ -142,9 +151,16 @@ namespace Gatekeeper
             return true;
         }
 
+        // Record indices are append-only within a playthrough. A temporary bookmark is
+        // deliberately separate from the persisted reader position and slot checksum.
+        readonly Dictionary<int,int> nextUnread=new Dictionary<int,int>();
         void ReadAt(int index,bool archive,long token)
         {
-            if(EditReader(t=>t.OpenPaper(index,archive,token)))Reader();
+            if(EditReader(t=>{
+                t.OpenPaper(index,archive,token);
+                if(t.Current.type!="ending" && !t.OpenEntry.read && nextUnread.TryGetValue(index,out int next) &&
+                    next>0 && next<t.Leaves(t.OpenEntry).Length)t.Turn(next,t.Epoch);
+            }))Reader();
         }
 
         void Reader()
@@ -167,6 +183,9 @@ namespace Gatekeeper
                     }
                     return;
                 }
+                if(story.Current.type!="ending" && !story.State.records[index].read && leaf+1<sheets.Length)
+                    nextUnread[index]=Math.Max(leaf+1,nextUnread.TryGetValue(index,out int next)?next:0);
+                else nextUnread.Remove(index);
                 Close();
                 if(story.Current.type!="ending")RefreshDesk();
                 if(archive)Catalogue(Array.IndexOf(RecordOrder(),index)/8);
@@ -214,7 +233,8 @@ namespace Gatekeeper
                 Label(b.transform,"Name",story.DocumentName(entry),203,0,540,69,28,entry.read?soot:lapis,TextAlignmentOptions.Left);
                 Fill(b.transform,"Rule",18,68,1312,1.3f,A(lapis,.22f));
                 Label(b.transform,"When",ShowTime(entry.stamp),753,0,427,69,23,sepia);
-                Label(b.transform,"Status",entry.read?"已阅":"未读",1203,0,112,69,24,entry.read?verdigris:rubric);
+                string progress=entry.read?"已阅":nextUnread.TryGetValue(index,out int page)?$"读至{page}页":"未读";
+                Label(b.transform,"Status",progress,1194,0,130,69,24,entry.read?verdigris:rubric);
             }
             Pager(r,pageNo,pages,792,Catalogue);
             Btn(r,"Done",end?UI.review_close:"返回值守",555,872,400,61,Done,false,24);

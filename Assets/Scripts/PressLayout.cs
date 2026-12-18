@@ -9,10 +9,18 @@ namespace Gatekeeper
     public sealed partial class GatekeeperGame
     {
         // Manuscript inks. Reserve light lettering for cloth, night cards and wax.
-        static readonly Color rubric=Hex("892C21"), soot=Hex("271B15"), lapis=Hex("203C68"),
-            sepia=Hex("57402D"), ink=Hex("180F0B"), wax=Hex("992B20"),
-            bone=Hex("FFF3CE"), faded=Hex("735F49"), verdigris=Hex("255241"),
-            gilt=Hex("E1B263");
+        static readonly Color rubric=Hex("5C2421"), soot=Hex("231D19"), lapis=Hex("2D3E46"),
+            sepia=Hex("392E27"), ink=Hex("191512"), wax=Hex("733731"),
+            bone=Hex("F3E6CD"), faded=Hex("655342"), verdigris=Hex("203F36"),
+            gilt=Hex("CEAC77"), washInk=Hex("765941");
+        static Material PrintedStock(string key) => key switch
+        {
+            "Chronicle" => Resources.Load<Material>("Press/PaintingTone"),
+            "Scribe" => Resources.Load<Material>("Press/VellumTone"),
+            "Headband" or "Marginalia" or "Bookmark" or "Stamp" => Resources.Load<Material>("Press/TrimTone"),
+            "Seal" or "Bridge" or "Key" => Resources.Load<Material>("Press/PaintingTone"),
+            _ => null
+        };
 
         enum Finish { Action, Tool, Index, Choice, Link }
 
@@ -26,6 +34,7 @@ namespace Gatekeeper
         static RawImage Print(Transform p,string id,string key,float x,float y,float w,float h,Color tint,bool fit=false)
         {
             var decal=Plate(p,id,Resources.Load<Texture2D>("Press/"+key),x,y,w,h,fit);
+            decal.material=PrintedStock(key);
             decal.color=tint;
             return decal;
         }
@@ -35,9 +44,9 @@ namespace Gatekeeper
         static void Skin(Transform r,float w,float h)
         {
             Fill(r,"Cast", -8,9,w+24,h+17,A(ink,.52f));
-            Fill(r,"Leather",-10,-9,w+20,h+24,Hex("421B14"));
-            Fill(r,"TextBlock",-3,1,w+6,h+7,Hex("A2794B"));
-            Fill(r,"Rim",-3,0,w+6,h+3,Hex("59351D"));
+            Fill(r,"Leather",-10,-9,w+20,h+24,Hex("36241F"));
+            Fill(r,"TextBlock",-3,1,w+6,h+7,Hex("927856"));
+            Fill(r,"Rim",-3,0,w+6,h+3,Hex("49372A"));
             // Nine pieces of the same illumination. Never stretch a corner across a Chinese title.
             const float corner=82;
             float[] xs={0,corner,w-corner,w}, ys={0,corner,h-corner,h};
@@ -59,9 +68,9 @@ namespace Gatekeeper
             return g;
         }
 
-        static void DeskBand(Transform r)
+        static RawImage DeskBand(Transform r)
         {
-            PlainPaper(r,"Binding",0,0,1920,360);
+            var stock=PlainPaper(r,"Binding",0,0,1920,360);
             Print(r,"TopEdge","Headband",0,-2,1920,20,Color.white);
             if(r.Find("LowerLight"))r.Find("LowerLight").gameObject.SetActive(false);
             bool storyBand=r.name=="Dialogue";
@@ -76,6 +85,7 @@ namespace Gatekeeper
                 Fill(r,"Gilt"+side,x+3,26,1,316,A(lapis,.32f));
             }
             Fill(r,"Horizon",142,244,1636,1.5f,A(rubric,.52f));
+            return stock;
         }
 
         static RawImage Pigment(Transform r,bool centered,float w,float h,Color tint)
@@ -87,7 +97,7 @@ namespace Gatekeeper
             var r=Box(p,id,x,y,w,h);
             bool tool=finish==Finish.Tool, row=finish==Finish.Index || finish==Finish.Choice;
             var ground=Fill(r,"Base",0,0,w,h,Color.clear);
-            var pigment=Pigment(r,!row,w,h,tool?lapis:primary?wax:Hex("875922"));
+            var pigment=Pigment(r,!row,w,h,tool?lapis:primary?wax:washInk);
             pigment.transform.SetSiblingIndex(1);
             pigment.canvasRenderer.SetAlpha(primary||tool?1:row||finish==Finish.Link?0:.105f);
             var edge=Sign(r,"Edge",row?Mark.Row:finish==Finish.Action?Mark.Action:Mark.Utility,

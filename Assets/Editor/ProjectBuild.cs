@@ -70,10 +70,11 @@ namespace Gatekeeper.Editor
             AppCrest.Install();
             var face=CreateTypeface();
             PressArt.MakeTitleMaterial(face);
+            PressArt.MakePrintMaterials();
             PlayerSettings.companyName="FracturedRealm";
             PlayerSettings.productName=JsonUtility.FromJson<InterfaceText>(
                 File.ReadAllText(Path.Combine(Application.streamingAssetsPath,"ui.json"))).title;
-            PlayerSettings.bundleVersion="0.6.7";
+            PlayerSettings.bundleVersion="0.7.1";
             PlayerSettings.defaultScreenWidth=1920; PlayerSettings.defaultScreenHeight=1080;
             PlayerSettings.defaultIsNativeResolution=false;
             PlayerSettings.resizableWindow=true;

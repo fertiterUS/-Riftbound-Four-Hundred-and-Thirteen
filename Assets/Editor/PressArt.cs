@@ -22,6 +22,31 @@ namespace Gatekeeper.Editor
             t.maxTextureSize=engraving?1024:2048;
         }
 
+        // Shared UI materials keep the original print textures unmodified. The moving
+        // leaves and the still title must have identical ink when they meet.
+        internal static void MakePrintMaterials()
+        {
+            var shader=AssetDatabase.LoadAssetAtPath<Shader>("Assets/Resources/Press/Manuscript.shader");
+            if(!shader)throw new InvalidOperationException("Missing manuscript shader");
+            void Make(string name,Vector4 pigment)
+            {
+                var path="Assets/Resources/Press/"+name+".mat";
+                var mat=AssetDatabase.LoadAssetAtPath<Material>(path);
+                if(!mat)
+                {
+                    mat=new Material(shader){name=name};
+                    AssetDatabase.CreateAsset(mat,path);
+                }
+                mat.shader=shader;
+                mat.SetVector("_Pigment",pigment);
+                EditorUtility.SetDirty(mat);
+            }
+            Make("VellumTone",new Vector4(.747f,.708f,.646f,.54f));
+            Make("LetterTone",new Vector4(.858f,.832f,.773f,.61f));
+            Make("PaintingTone",new Vector4(.86f,.85f,.818f,.56f));
+            Make("TrimTone",new Vector4(.705f,.643f,.56f,.41f));
+        }
+
         // Match the active font atlas. Never modify the shared Chinese text material.
         internal static void MakeTitleMaterial(TMPro.TMP_FontAsset font)
         {

@@ -47,6 +47,11 @@ namespace Gatekeeper
         void SetRoomLight(Vector4 weights, float lamp, float shade)
         {
             grade = weights;
+            // Match the page to the existing daylight mix, preserving a reading light
+            // after dusk. Only the dialogue paper responds, not the text or room art.
+            if(dialogueStock)dialogueStock.color=Color.white*weights.x+
+                new Color(.912f,.93f,.955f)*weights.y+new Color(.806f,.827f,.867f)*weights.z+
+                new Color(.986f,.962f,.924f)*weights.w;
             intensity = lamp;
             dimFrame = shade;
             void Apply(Material material)
@@ -135,7 +140,7 @@ namespace Gatekeeper
             int index = story.Latest(key);
             var entry = story.State.records[index];
             bool required = !entry.read && Array.IndexOf(story.Current.required ?? Array.Empty<string>(),entry.paper) >= 0;
-            string state = entry.read ? "已阅" : required ? "必读" : "查阅";
+            string state = entry.read ? "已阅" : nextUnread.ContainsKey(index) ? "续读" : required ? "必读" : "查阅";
             if (key == "IT_FINAL_REPORT") state = story.GetVar("report_mode") == "official" ? "救援结报" : "亲历陈述";
             float x = RoomArt.Center(i,count)-184;
             var name=story.ObjectFor(key).name;
@@ -144,7 +149,7 @@ namespace Gatekeeper
             var plaque=Box(actions,key+"Label",RoomArt.Center(i,count)-width/2,510,width,60);
             Fill(plaque,"Surface",0,0,width,60,Hex("442A17"));
             PlainPaper(plaque,"Manuscript",2,2,width-4,56);
-            Pigment(plaque,false,width,60,Hex("875922"));
+            Pigment(plaque,false,width,60,washInk);
             var edge=Sign(plaque,"Edge",Mark.Row,0,0,width,60,lapis);
             Fill(plaque,"Docket",width-tag,0,tag,60,required?wax:entry.read?verdigris:lapis);
             // Drop the decorative mark before shrinking long titles. Keep the state and hit area fixed.

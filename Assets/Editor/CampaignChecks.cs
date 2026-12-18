@@ -30,6 +30,7 @@ namespace Gatekeeper.Editor
             var chapters=new HashSet<string>{"P00"};
             var documents=new HashSet<string>();
             var counts=new Dictionary<string,int>{{"merit",0},{"testimony",0},{"copy",0}};
+            var packets=new HashSet<string>();
             int retries=0, paths=0;
             void Walk(NarrativeManager m,int depth)
             {
@@ -69,6 +70,7 @@ namespace Gatekeeper.Editor
                     if(p.type=="dialogue"){m.Advance();continue;}
                     Check(p.type=="choice" && m.Options.Count>0,"no choice at "+p.id);
                     var options=m.Options.Select(o=>o.id).ToArray();
+                    if(p.id=="A5_02_menu")packets.Add(Tests.GameAcceptance.ValidateDocket(m));
                     if(p.id=="A5_03_menu")
                     {
                         Check(options.Any(o=>o.StartsWith("home_"))==m.State.commits.Contains("share_risk"),"home consent");
@@ -105,7 +107,8 @@ namespace Gatekeeper.Editor
             string result=$"paths={paths} merit={counts["merit"]} testimony={counts["testimony"]} copy={counts["copy"]} retries={retries} chapters={chapters.Count} choices={choices.Count} lines={lines.Count} papers={documents.Count}";
             Check(counts["merit"]==6144 && counts["testimony"]==13312 && counts["copy"]==7168 &&
                 retries==4 && chapters.Count==35 && choices.Count==56 && lines.Count==541 && documents.Count==37,result);
-            Debug.Log("[Evan] PASS "+result);
+            Check(packets.Count==64,"Attachment variants: "+packets.Count);
+            Debug.Log("[Evan] PASS "+result+" packets="+packets.Count);
         }
 
         public static void Run()

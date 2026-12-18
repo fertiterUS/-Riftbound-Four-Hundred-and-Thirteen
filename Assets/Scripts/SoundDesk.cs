@@ -164,6 +164,14 @@ namespace Gatekeeper
         public void StopKnocks(){if(knocks)knocks.Stop();}
         void OnDestroy(){if(spaced)Destroy(spaced);}
 
+        // Small diegetic UI actions share the effects fader, but are never replayed as plot cues.
+        public void HandlePaper(string id,float gain=.52f)
+        {
+            EnsureSources();
+            var clip=Clip(id);
+            if(clip)effects.PlayOneShot(clip,gain);
+        }
+
         public void Play(string id)
         {
             EnsureSources();

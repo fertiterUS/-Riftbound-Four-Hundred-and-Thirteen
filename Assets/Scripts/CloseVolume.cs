@@ -67,6 +67,7 @@ namespace Gatekeeper
             {
                 var layer=Part<ClosingBoard>(Box(book,part.ToString()));
                 layer.Bind(part,paper,binding);
+                if(part==ClosingBoard.Surface.Face)layer.material=PrintedStock("Chronicle");
                 return layer;
             }
             var bottom=Make(ClosingBoard.Surface.UnderBook);

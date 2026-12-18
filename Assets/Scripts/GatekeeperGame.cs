@@ -287,6 +287,7 @@ namespace Gatekeeper
                     if(e is InvalidOperationException){Notice(e.Message);return;}
                     Debug.LogException(e);Fatal(e.Message);return;
                 }
+                if(restored || fromMenu)nextUnread.Clear();
                 if(!restored && fromMenu)ApplyState(null,.4f);
                 autosave=false; change=null;
             }
@@ -362,7 +363,9 @@ namespace Gatekeeper
             hint.text=speech?(letters>=count?(autoplay?"自动继续":labels.next):"点击显示全文"):
                 story.Current.type=="choice"?"请选择一项":"点击场景中的标记调查";
             if(Official && !story.GateMet)hint.text="请先核对必读文书";
-            else if(Official && story.Current.type=="choice") hint.text=story.Options.Count==1?"确认后继续":"请选择一项";
+            else if(Official && story.Current.type=="choice") hint.text=story.Current.origin=="A2_03"?"核对人数":
+                story.Current.origin=="A5_03"?"安排去处":
+                story.Options.Count==1?"确认后继续":"请选择一项";
         }
 
         void Advance()

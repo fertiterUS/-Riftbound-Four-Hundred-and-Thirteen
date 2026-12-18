@@ -56,6 +56,9 @@ namespace Gatekeeper.Tests
                 folder=Path.Combine(root,"Builds","Verification","Lift",Flag("-lift-film")?"Film":Flag("-lift-timing")?"Timing":"Journey");
             if(Flag("-close-book"))
                 folder=Path.Combine(root,"Builds","Verification","Close",CloseMode);
+            if(Flag("-desk-review"))
+                folder=Path.Combine(root,"Builds","Verification","V070",Flag("-desk-final")?"Final":Flag("-desk-second")?"Review":"First",
+                    Screen.width+"x"+Screen.height,PathName);
             Directory.CreateDirectory(folder);
             Application.logMessageReceived+=OnLog;
             StartCoroutine(Run());

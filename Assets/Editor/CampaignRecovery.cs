@@ -9,6 +9,14 @@ namespace Gatekeeper.Editor
     // Read only the completed Windows acceptance session identified by its generated GUID.
     public static class CampaignRecovery
     {
+        // Verify the previous Windows release's test shelf before replacing the QA build.
+        public static void VerifyDeskBuild()
+        {
+            ReadWindowsRun();
+            CampaignChecks.Run();
+            PressArt.Checks();
+        }
+
         public static void ReadWindowsRun()
         {
             var args=Environment.GetCommandLineArgs();
@@ -22,6 +30,9 @@ namespace Gatekeeper.Editor
             void Expect(bool ok,string test){if(!ok)throw new BuildFailedException(test);}
             Expect(shelf.Endings.Count==1,"Profile");
             Expect(Enumerable.Range(0,3).All(s=>shelf.Info(s).valid&&string.IsNullOrEmpty(shelf.Info(s).error)),"Primary slots");
+            Expect(shelf.Info(3).valid && string.IsNullOrEmpty(shelf.Info(3).error),"Last manual slot");
+            player.Restore(shelf.Load(3));
+            Expect(player.Effects.Count==0,"No effects on manual restore");
             player.Restore(shelf.Load(1));
             Expect(player.Current.id=="A1_02_names_F002"&&player.Effects.Count==0,"Feedback");
             player.Advance();

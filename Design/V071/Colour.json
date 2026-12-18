@@ -1,0 +1,30 @@
+[
+  {
+    "shot": "02-Workers",
+    "paper": "CFC1AA",
+    "body": 9.4,
+    "hint": 7.4,
+    "matchPct": 99.94
+  },
+  {
+    "shot": "09-Dona",
+    "paper": "BDB3A3",
+    "body": 8.0,
+    "hint": 6.4,
+    "matchPct": 99.91
+  },
+  {
+    "shot": "A3_05_L008",
+    "paper": "A69F93",
+    "body": 6.3,
+    "hint": 5.0,
+    "matchPct": 99.96
+  },
+  {
+    "shot": "E_T02_L001",
+    "paper": "CBB99D",
+    "body": 8.7,
+    "hint": 6.9,
+    "matchPct": 99.96
+  }
+]

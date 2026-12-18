@@ -1,8 +1,28 @@
 # Worldsunder: Four Hundred and Thirteen
 
-**断界：四百与十三　·　埃文篇　V0.6.7**
+**断界：四百与十三　·　埃文篇　V0.7.1**
 
 你叫埃文，在盐闸桥头坐了十一年。朵娜又来问，几点能接她男人下工。这回你答不上来。
+
+## 值守室的纸与墨 · V0.7.1
+
+下载时请将 [Windows 程序包](Distribution/V0.7.1/Worldsunder-Four-Hundred-and-Thirteen-V0.7.1-Windows-Engine.zip?raw=true) 和 [游戏资源包](Distribution/V0.7.1/Worldsunder-Four-Hundred-and-Thirteen-V0.7.1-Windows-Data.zip?raw=true) 都解压到同一空目录，合并同名文件夹，再双击 `Worldsunder - Four Hundred and Thirteen.exe`。
+
+这一版只调界面配色。白天的对白衬在暖灰色纸上，阴天纸色稍冷，入夜后亮度随灯光收低。手抄本、文书和按钮改用灰蓝、暗红与旧铜金。画面构图、字体、纹样、操作和存档沿用 V0.7.0。
+
+[前后对照与验收](Design/V071/README.md)　·　[分包校验值](Distribution/V0.7.1/SHA256SUMS.txt)
+
+## 亲手值守 · V0.7.0
+
+早上接班，按住笔尖向右拖，试着签下埃文的名字。桥头送来四张单子时，逐队点收，看看人数和木牌能不能对上。接到第二道命令后，把两天的纸摊开，找出约好接人的时刻和要求封闸的时刻。
+
+交班前，由你署名、整理附卷、决定副本去处，最后把印盖在封口上。在清单里选中一件材料，点“回看经手记录”就能翻到当时的那页。回来后，刚才整理好的材料还在。能留下什么、能托给谁，取决于这次值守中做过的事。
+
+- 所有拖放都有点选方式。按 Tab 或方向键移动焦点，Enter 确认。提交前按 Esc 或点“放回桌上”可放弃这一步的草稿。从经手记录按 Esc 会先回到附卷。
+- 多页文书翻到末页才记为已阅。同一次游玩提前收起的文书会显示“续读”。在阅读时存档，读档后会回到保存的页码。
+- 可以继续旧进度。想体验首次落笔，先把当前进度存入空的手动栏，再选“开始值守”。新一轮会替换自动存档。
+
+[分包校验值](Distribution/V0.7.0/SHA256SUMS.txt)　·　[交互截图与验收说明，含剧透](Design/V070/README.md)　·　[界面设计规范](UI_DESIGN.md)
 
 ## 合上《断界》 · V0.6.7
 
@@ -46,7 +66,7 @@ V0.6.1 沿用 V0.6.0 的剧情、角色和画面。新的锁声在第二击后�
 
 [下载 V0.6.1 完整 ZIP](Distribution/V0.6.1/Worldsunder-Four-Hundred-and-Thirteen-V0.6.1-Windows.zip)　·　[校验值](Distribution/V0.6.1/SHA256SUMS.txt)　·　[旧版 V0.5-C](Distribution/V0.5-C/Worldsunder-Four-Hundred-and-Thirteen-V0.5-C-Windows.zip)
 
-V0.6.1 的玩家包是单个 ZIP。本页顶部的 V0.6.7 需要同时解压程序和资源。保持程序和同目录的 DLL、`Worldsunder - Four Hundred and Thirteen_Data`、MonoBleedingEdge 在一起。本机构建的两个入口分别在 `Builds/Windows` 和 `Builds/Development`。看见标题上方的“埃文篇”后，点“开始值守”。
+V0.6.1 的玩家包是单个 ZIP。使用新版分包时，需要同时解压程序和资源。保持程序和同目录的 DLL、`Worldsunder - Four Hundred and Thirteen_Data`、MonoBleedingEdge 在一起。本机构建的两个入口分别在 `Builds/Windows` 和 `Builds/Development`。看见标题上方的“埃文篇”后，点“开始值守”。
 
 **旧版 V0.6.1 开发版**请将 [Engine](Distribution/V0.6.1/Worldsunder-Four-Hundred-and-Thirteen-V0.6.1-Development-Engine.zip) 和 [Data](Distribution/V0.6.1/Worldsunder-Four-Hundred-and-Thirteen-V0.6.1-Development-Data.zip) 两个 ZIP 的内容解压到同一个空文件夹，确认 `Worldsunder - Four Hundred and Thirteen.exe` 和 `Worldsunder - Four Hundred and Thirteen_Data` 并排后双击启动。仓库版保留 F2 工具，调试符号仅在本机完整开发包内保留。
 
@@ -55,7 +75,7 @@ V0.6.1 的玩家包是单个 ZIP。本页顶部的 V0.6.7 需要同时解压程�
 - 在程序旁的 `RoomArt/Props` 或 `RoomArt/Documents` 放入同 ID 的 PNG，在美术预览按 **F5** 重载。详见[道具与文书绑定表](Design/Evan/道具与文书绑定表.md)和[文书美术规范](Design/V05C/文书美术规范.md)。
 - 点击对白区域显示全文或继续。必须阅读的文书会标注，收起后返回当前剧情页。
 - 埃文篇有一个自动档、三个手动档。重开会保留手动档和本篇已看过的结局。想换个选择时，可以在决定前打开暂停菜单手动保存。
-- V0.6.7、V0.6.6、V0.6.5、V0.6.4、V0.6.3、V0.6.2、音频版与 V0.6.0 共用埃文篇存档目录 `V01/FourHundred/Evan1R`，更早的 `StoryV1_1` 仍在原处。请用相应版本打开旧篇进度。
+- V0.7.0 与 V0.6 系列共用埃文篇存档目录 `V01/FourHundred/Evan1R`，更早的 `StoryV1_1` 仍在原处。请用相应版本打开旧篇进度。
 - F8 提前完成当前演出。开发版可用 F2 打开调试工具。
 
 ![盐闸手抄本的主菜单](Design/UI/Screens/V063/00-Menu.png)
@@ -68,9 +88,9 @@ V0.6.1 的玩家包是单个 ZIP。本页顶部的 V0.6.7 需要同时解压程�
 
 公开工程提供已编译的剧情数据和源文件校验值。持有作者原稿的本地工作副本可用 `node Tools/V04/audit.cjs` 复核剧情。无需重新生成剧情或美术。
 
-用 Unity 6000.7.0f1 的批处理模式运行 `Gatekeeper.Editor.EvanAudioBuild.All`，依次导入音频并构建验收、正式与开发版。再用 `Gatekeeper.Editor.CampaignChecks.AllRoutes` 核验发行剧情。点错人数后可以反复重数，测试会单独验证这个循环。
+用 Unity 6000.7.0f1 的批处理模式运行 `Gatekeeper.Editor.PressArt.Checks`，然后按[交互验收说明](Design/V070/README.md)运行 `Tools/UI/Duty.ps1` 的三组配置。通过后用 `Gatekeeper.Editor.PressArt.PublishLocal` 构建正式与开发版。用 `Gatekeeper.Editor.CampaignChecks.AllRoutes` 核验发行剧情和附卷组合。点错人数后可以反复重数，测试会单独验证这个循环。
 
-运行 `Tools/V05C/Matrix.ps1`，再用 `node Tools/V05C/VerifyWindows.cjs` 核对 Windows 实际点击过的选项和画面。验收程序使用临时存档。发行前运行 `Tools/PackageWindows.ps1 -Build Windows` 和 `Tools/V04/Smoke.ps1 -Build Windows` 核对玩家包、程序版本与启动情况。运行 `./Tools/V05C/Distribution.ps1 -WindowsOnly` 生成仓库版玩家包，使用 `./Tools/V04/Smoke.ps1 -Build Windows -FromDistribution` 检查解压后启动。
+验收程序使用临时存档。发行前运行 `Tools/PackageWindows.ps1 -Build Windows` 和 `Tools/V04/Smoke.ps1 -Build Windows` 核对玩家包、程序版本与启动情况。运行 `./Tools/V05C/Distribution.ps1 -WindowsOnly` 生成仓库版玩家包，使用 `./Tools/V04/Smoke.ps1 -Build Windows -FromDistribution` 检查解压后启动。
 
 ## 以前的版本
 

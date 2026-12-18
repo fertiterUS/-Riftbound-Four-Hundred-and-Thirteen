@@ -45,7 +45,7 @@ namespace Gatekeeper.Tests
             #endif
             Check(Find(menu+"Realm").GetComponent<TMP_Text>().text+"："+Find(menu+"Volume").GetComponent<TMP_Text>().text==Story.Campaign.ui.title &&
                 Find(menu+"Episode").GetComponent<TMP_Text>().text=="埃文篇" &&
-                Find(menu+"Version").GetComponent<TMP_Text>().text=="V0.6.7","Evan menu");
+                Find(menu+"Version").GetComponent<TMP_Text>().text=="V"+Application.version,"Evan menu");
             yield return Shot("00-Menu");
             if(Flag("-ui-review"))yield return CoverReview();
             yield return Use(menu+"Credits");
@@ -55,7 +55,7 @@ namespace Gatekeeper.Tests
             if(!Flag("-ui-quick"))yield return RoomPreviewCheck();
             if(Flag("-art-only"))yield break;
             yield return Use(menu+"Settings");
-            if(!Flag("-ui-review") || PathName!="merit")yield return Use(win+"Scale");
+            if(!Flag("-desk-standard") && (!Flag("-ui-review") || PathName!="merit"))yield return Use(win+"Scale");
             yield return Use(win+"Apply");
             yield return Use(menu+"New");
             Check(Node=="A1_01_L001"&&Story.Current.text=="复桥纪四二二年春。维斯塔王国，盐闸。","Evan opening");
@@ -196,7 +196,7 @@ namespace Gatekeeper.Tests
                 }
                 if(p.id=="A3_02_menu"||p.id=="A5_03_menu")yield return Shot(p.id);
                 if(!Story.GateMet&&p.type=="choice"){
-                    Check(!Find(desk+Story.Options[0].id).GetComponent<Button>().interactable,"Locked before read");
+                    Check(!Find(desk+(p.origin=="A2_03"?"CountSlips":Story.Options[0].id)).GetComponent<Button>().interactable,"Locked before read");
                     if(p.origin=="A2_02")yield return Shot("03-Orders");
                 }
                 if(p.id=="A3_03_menu"){
@@ -216,6 +216,17 @@ namespace Gatekeeper.Tests
                     yield return Use(world+"Hotspots/"+key);
                     Check(Story.OpenEntry.item==key,"Opened "+key);
                     var pages=Story.Leaves(Story.OpenEntry);
+                    if(key=="IT_ROSTER" && !Story.GateMet)
+                    {
+                        Check(pages.Length>1,"Roster has a second page");
+                        yield return Use(win+"ClosePaper");
+                        Check(!Story.GateMet&&!Story.State.read.Contains("D03"),"First page does not unlock roster");
+                        Check(Find(desk+key+"Label/State").GetComponent<TMP_Text>().text=="续读","Bookmark on roster");
+                        yield return Shot("Desk-Bookmark");
+                        yield return Use(world+"Hotspots/"+key);
+                        Check(Story.State.leaf==1,"Continue at first unread page");
+                        yield return Use(win+"Prev");
+                    }
                     CheckDocumentPage();
                     if(new[]{"IT_CUP","IT_TAGS","IT_LETTER_SEALED","IT_CHAIR_SKETCH","IT_CHAIR_FIXED","IT_LETTER_OPEN",
                              "IT_TEMP_ORDER","IT_PERM_ORDER","IT_HOME_LUNCH","IT_SETTLEMENT","IT_EXEC_ACK","IT_ROSTER",
@@ -318,15 +329,13 @@ namespace Gatekeeper.Tests
                     string auto=Path.Combine(game.StoragePath,"auto.json");
                     var state=File.ReadAllBytes(auto);var old=Story.Epoch;
                     Directory.CreateDirectory(auto+".tmp");
-                    yield return Use(desk+o.id);
+                    yield return WorkCheck(o.id,true);
                     Check(Node==p.id && Story.Epoch==old && !Story.State.commits.Contains(o.id) && audio.Played.Count==played &&
                         File.ReadAllBytes(auto).SequenceEqual(state),"Failed autosave, unchanged receipt and sound");
                     Directory.Move(auto+".tmp",auto+".test-"+Guid.NewGuid().ToString("N"));
+                    yield return Use(win+"Back");
                 }
-                var button=Find(desk+o.id).GetComponent<Button>();
-                yield return Tap(desk+o.id);
-                button.onClick.Invoke();
-                yield return Stable();
+                yield return WorkCheck(o.id,false);
                 if(o.id!="count_399")Check(Story.State.commits.Count(k=>k==o.id)==1,"One receipt "+o.id);
             }
             Check(replies==1&&beat.SequenceEqual(new[]{"A4_03_L006","A4_03_L007","A4_03_L008","A4_03_L009"}),"Execution sequence");

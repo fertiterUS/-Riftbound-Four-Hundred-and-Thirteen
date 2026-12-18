@@ -33,7 +33,7 @@ namespace Gatekeeper
 
         Color Ink(float a)
         {
-            var hot=color.r+color.g+color.b<1.65f?new Color(.56f,.11f,.045f,1):new Color(1f,.889f,.63f,1);
+            var hot=color.r+color.g+color.b<1.65f?new Color(.50f,.205f,.157f,1):new Color(.965f,.858f,.66f,1);
             var tone=Color.Lerp(color,hot,focus*.83f);
             tone.a*=a;
             return tone;

@@ -1,0 +1,4 @@
+PASS Serialized scene differs only in colors, print materials and version. 85 properties.
+PASS Preserved all 16 original manuscript images.
+PASS Campaign data, narrative, save reader, original controls, staging and attachment logic unchanged.
+PASS UI strings unchanged except version.

@@ -1,0 +1,44 @@
+[
+  {
+    "Resolution": "1280x720",
+    "Ending": "testimony",
+    "Custody": "archive_testimony",
+    "Passed": 5760,
+    "Font": "large"
+  },
+  {
+    "Resolution": "1440x900",
+    "Ending": "copy",
+    "Custody": "family_official",
+    "Passed": 5942,
+    "Font": "large"
+  },
+  {
+    "Resolution": "1920x1080",
+    "Ending": "copy",
+    "Custody": "home_official",
+    "Passed": 5912,
+    "Font": "large"
+  },
+  {
+    "Resolution": "1920x1080",
+    "Ending": "merit",
+    "Custody": "archive_official",
+    "Passed": 5921,
+    "Font": "standard"
+  },
+  {
+    "Resolution": "1920x1080",
+    "Ending": "testimony",
+    "Custody": "family_testimony",
+    "Passed": 5968,
+    "Font": "large"
+  },
+  {
+    "Resolution": "2560x1080",
+    "Ending": "testimony",
+    "Custody": "home_testimony",
+    "Passed": 5783,
+    "Font": "large"
+  }
+]

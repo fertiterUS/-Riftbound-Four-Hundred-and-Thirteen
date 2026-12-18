@@ -202,7 +202,9 @@ namespace Gatekeeper
         public void Turn(int page, long epoch)
         {
             if (epoch != Epoch || !Reading || page < 0 || page >= Leaves(OpenEntry).Length) throw new InvalidOperationException();
-            State.leaf = page; Epoch++;
+            State.leaf = page;
+            if(Current.type!="ending" && page==Leaves(OpenEntry).Length-1)MarkRead(OpenEntry);
+            Epoch++;
         }
         public void CancelReader(long epoch)
         {
@@ -214,9 +216,15 @@ namespace Gatekeeper
             if (epoch != Epoch || !Reading) throw new InvalidOperationException();
             var e = OpenEntry;
             if(Current.type=="ending"){CancelReader(epoch);return;}
-            e.read = true;
-            if (!Blank(e.paper) && !State.read.Contains(e.paper)) State.read.Add(e.paper);
+            // An early close must leave the item available and a required document locked.
+            if(State.leaf==Leaves(e).Length-1)MarkRead(e);
             State.leaf = State.reader = 0; State.fromArchive = false; Epoch++;
+        }
+
+        void MarkRead(Entry entry)
+        {
+            entry.read=true;
+            if(!Blank(entry.paper) && !State.read.Contains(entry.paper))State.read.Add(entry.paper);
         }
 
         void CheckResume(StoryState s, StoryNode n)

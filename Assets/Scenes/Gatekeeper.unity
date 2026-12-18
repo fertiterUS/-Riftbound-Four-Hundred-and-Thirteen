@@ -377,7 +377,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gatekeeper.Filigree
   m_Material: {fileID: 0}
-  m_Color: {r: 0.88235295, g: 0.69803923, b: 0.3882353, a: 1}
+  m_Color: {r: 0.80784315, g: 0.6745098, b: 0.46666667, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -462,7 +462,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.15294118, g: 0.105882354, b: 0.08235294, a: 1}
+  m_fontColor: {r: 0.13725491, g: 0.11372549, b: 0.09803922, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -658,7 +658,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gatekeeper.Filigree
   m_Material: {fileID: 0}
-  m_Color: {r: 0.88235295, g: 0.69803923, b: 0.3882353, a: 1}
+  m_Color: {r: 0.80784315, g: 0.6745098, b: 0.46666667, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -830,7 +830,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gatekeeper.Filigree
   m_Material: {fileID: 0}
-  m_Color: {r: 0.88235295, g: 0.69803923, b: 0.3882353, a: 1}
+  m_Color: {r: 0.80784315, g: 0.6745098, b: 0.46666667, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -898,7 +898,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.5372549, g: 0.17254902, b: 0.12941177, a: 0.64}
+  m_Color: {r: 0.36078432, g: 0.14117648, b: 0.12941177, a: 0.64}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -991,7 +991,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.15294118, g: 0.105882354, b: 0.08235294, a: 1}
+  m_fontColor: {r: 0.13725491, g: 0.11372549, b: 0.09803922, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1176,7 +1176,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gatekeeper.Filigree
   m_Material: {fileID: 0}
-  m_Color: {r: 0.88235295, g: 0.69803923, b: 0.3882353, a: 1}
+  m_Color: {r: 0.80784315, g: 0.6745098, b: 0.46666667, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1273,7 +1273,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.5372549, g: 0.17254902, b: 0.12941177, a: 1}
+  m_fontColor: {r: 0.36078432, g: 0.14117648, b: 0.12941177, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1576,7 +1576,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.5372549, g: 0.17254902, b: 0.12941177, a: 0.52}
+  m_Color: {r: 0.36078432, g: 0.14117648, b: 0.12941177, a: 0.52}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1679,7 +1679,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.09411765, g: 0.05882353, b: 0.043137256, a: 1}
+  m_Color: {r: 0.09803922, g: 0.08235294, b: 0.07058824, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1754,7 +1754,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: a0ebe5aa3bcafe94d921f5c90bdee86d, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -1884,7 +1884,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gatekeeper.Filigree
   m_Material: {fileID: 0}
-  m_Color: {r: 0.88235295, g: 0.69803923, b: 0.3882353, a: 1}
+  m_Color: {r: 0.80784315, g: 0.6745098, b: 0.46666667, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1951,7 +1951,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: a3d8e5757927c8046bea88ea51ab3e95, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -2025,7 +2025,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
   m_Material: {fileID: 0}
-  m_Color: {r: 0.5294118, g: 0.34901962, b: 0.13333334, a: 1}
+  m_Color: {r: 0.4627451, g: 0.34901962, b: 0.25490198, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2279,7 +2279,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
   m_Material: {fileID: 0}
-  m_Color: {r: 0.1254902, g: 0.23529412, b: 0.40784314, a: 1}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.27450982, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2369,7 +2369,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.34117648, g: 0.2509804, b: 0.1764706, a: 1}
+  m_fontColor: {r: 0.22352941, g: 0.18039216, b: 0.15294118, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -2491,7 +2491,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gatekeeper.Filigree
   m_Material: {fileID: 0}
-  m_Color: {r: 0.1254902, g: 0.23529412, b: 0.40784314, a: 1}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.27450982, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2644,7 +2644,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.15294118, g: 0.105882354, b: 0.08235294, a: 1}
+  m_fontColor: {r: 0.13725491, g: 0.11372549, b: 0.09803922, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -2765,7 +2765,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: a3d8e5757927c8046bea88ea51ab3e95, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -2902,7 +2902,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gatekeeper.Filigree
   m_Material: {fileID: 0}
-  m_Color: {r: 0.88235295, g: 0.69803923, b: 0.3882353, a: 1}
+  m_Color: {r: 0.80784315, g: 0.6745098, b: 0.46666667, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2982,7 +2982,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gatekeeper.Filigree
   m_Material: {fileID: 0}
-  m_Color: {r: 0.1254902, g: 0.23529412, b: 0.40784314, a: 1}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.27450982, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3057,7 +3057,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: V0.6.7
+  m_text: V0.7.1
   m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: 709d27229f4c7a343b9bcde899d89b0d, type: 2}
   m_sharedMaterial: {fileID: 8919886472078617057, guid: 709d27229f4c7a343b9bcde899d89b0d, type: 2}
@@ -3067,7 +3067,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.34117648, g: 0.2509804, b: 0.1764706, a: 1}
+  m_fontColor: {r: 0.22352941, g: 0.18039216, b: 0.15294118, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -3282,7 +3282,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 1, g: 0.9529412, b: 0.80784315, a: 1}
+  m_fontColor: {r: 0.9529412, g: 0.9019608, b: 0.8039216, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -3494,7 +3494,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
   m_Material: {fileID: 0}
-  m_Color: {r: 0.1254902, g: 0.23529412, b: 0.40784314, a: 1}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.27450982, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3628,7 +3628,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gatekeeper.Filigree
   m_Material: {fileID: 0}
-  m_Color: {r: 0.88235295, g: 0.69803923, b: 0.3882353, a: 0.8}
+  m_Color: {r: 0.80784315, g: 0.6745098, b: 0.46666667, a: 0.8}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3937,7 +3937,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 1, g: 0.9529412, b: 0.80784315, a: 1}
+  m_fontColor: {r: 0.9529412, g: 0.9019608, b: 0.8039216, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -4371,7 +4371,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.1254902, g: 0.23529412, b: 0.40784314, a: 1}
+  m_fontColor: {r: 0.1764706, g: 0.24313726, b: 0.27450982, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -4632,7 +4632,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gatekeeper.Filigree
   m_Material: {fileID: 0}
-  m_Color: {r: 0.88235295, g: 0.69803923, b: 0.3882353, a: 1}
+  m_Color: {r: 0.80784315, g: 0.6745098, b: 0.46666667, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -4700,7 +4700,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gatekeeper.Filigree
   m_Material: {fileID: 0}
-  m_Color: {r: 0.88235295, g: 0.69803923, b: 0.3882353, a: 1}
+  m_Color: {r: 0.80784315, g: 0.6745098, b: 0.46666667, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -5075,7 +5075,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gatekeeper.Filigree
   m_Material: {fileID: 0}
-  m_Color: {r: 0.88235295, g: 0.69803923, b: 0.3882353, a: 1}
+  m_Color: {r: 0.80784315, g: 0.6745098, b: 0.46666667, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -5146,7 +5146,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.09411765, g: 0.05882353, b: 0.043137256, a: 0.97}
+  m_Color: {r: 0.09803922, g: 0.08235294, b: 0.07058824, a: 0.97}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -5239,7 +5239,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.15294118, g: 0.105882354, b: 0.08235294, a: 1}
+  m_fontColor: {r: 0.13725491, g: 0.11372549, b: 0.09803922, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -5360,7 +5360,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: a3d8e5757927c8046bea88ea51ab3e95, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -5434,7 +5434,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gatekeeper.Filigree
   m_Material: {fileID: 0}
-  m_Color: {r: 0.88235295, g: 0.69803923, b: 0.3882353, a: 0.43}
+  m_Color: {r: 0.80784315, g: 0.6745098, b: 0.46666667, a: 0.43}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -5516,7 +5516,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gatekeeper.Filigree
   m_Material: {fileID: 0}
-  m_Color: {r: 0.88235295, g: 0.69803923, b: 0.3882353, a: 1}
+  m_Color: {r: 0.80784315, g: 0.6745098, b: 0.46666667, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -5673,7 +5673,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gatekeeper.Filigree
   m_Material: {fileID: 0}
-  m_Color: {r: 0.5372549, g: 0.17254902, b: 0.12941177, a: 1}
+  m_Color: {r: 0.36078432, g: 0.14117648, b: 0.12941177, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -5758,7 +5758,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.15294118, g: 0.105882354, b: 0.08235294, a: 1}
+  m_fontColor: {r: 0.13725491, g: 0.11372549, b: 0.09803922, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -5916,7 +5916,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gatekeeper.Filigree
   m_Material: {fileID: 0}
-  m_Color: {r: 0.5372549, g: 0.17254902, b: 0.12941177, a: 1}
+  m_Color: {r: 0.36078432, g: 0.14117648, b: 0.12941177, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -5984,7 +5984,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
   m_Material: {fileID: 0}
-  m_Color: {r: 0.5294118, g: 0.34901962, b: 0.13333334, a: 1}
+  m_Color: {r: 0.4627451, g: 0.34901962, b: 0.25490198, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -6198,7 +6198,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gatekeeper.Filigree
   m_Material: {fileID: 0}
-  m_Color: {r: 0.1254902, g: 0.23529412, b: 0.40784314, a: 1}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.27450982, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -6266,7 +6266,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gatekeeper.Filigree
   m_Material: {fileID: 0}
-  m_Color: {r: 0.88235295, g: 0.69803923, b: 0.3882353, a: 1}
+  m_Color: {r: 0.80784315, g: 0.6745098, b: 0.46666667, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -6334,7 +6334,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gatekeeper.Filigree
   m_Material: {fileID: 0}
-  m_Color: {r: 0.88235295, g: 0.69803923, b: 0.3882353, a: 1}
+  m_Color: {r: 0.80784315, g: 0.6745098, b: 0.46666667, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -6433,7 +6433,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 1, g: 0.9529412, b: 0.80784315, a: 1}
+  m_fontColor: {r: 0.9529412, g: 0.9019608, b: 0.8039216, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -6704,7 +6704,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gatekeeper.Filigree
   m_Material: {fileID: 0}
-  m_Color: {r: 0.5372549, g: 0.17254902, b: 0.12941177, a: 1}
+  m_Color: {r: 0.36078432, g: 0.14117648, b: 0.12941177, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -6789,7 +6789,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.15294118, g: 0.105882354, b: 0.08235294, a: 1}
+  m_fontColor: {r: 0.13725491, g: 0.11372549, b: 0.09803922, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -6928,7 +6928,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.15294118, g: 0.105882354, b: 0.08235294, a: 1}
+  m_fontColor: {r: 0.13725491, g: 0.11372549, b: 0.09803922, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -7050,7 +7050,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gatekeeper.Filigree
   m_Material: {fileID: 0}
-  m_Color: {r: 0.88235295, g: 0.69803923, b: 0.3882353, a: 1}
+  m_Color: {r: 0.80784315, g: 0.6745098, b: 0.46666667, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -7118,7 +7118,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gatekeeper.Filigree
   m_Material: {fileID: 0}
-  m_Color: {r: 0.5372549, g: 0.17254902, b: 0.12941177, a: 1}
+  m_Color: {r: 0.36078432, g: 0.14117648, b: 0.12941177, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -7186,7 +7186,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
   m_Material: {fileID: 0}
-  m_Color: {r: 0.1254902, g: 0.23529412, b: 0.40784314, a: 1}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.27450982, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -7326,7 +7326,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: a0ebe5aa3bcafe94d921f5c90bdee86d, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -7468,7 +7468,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gatekeeper.Filigree
   m_Material: {fileID: 0}
-  m_Color: {r: 0.88235295, g: 0.69803923, b: 0.3882353, a: 1}
+  m_Color: {r: 0.80784315, g: 0.6745098, b: 0.46666667, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -7612,7 +7612,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
   m_Material: {fileID: 0}
-  m_Color: {r: 0.1254902, g: 0.23529412, b: 0.40784314, a: 1}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.27450982, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -7702,7 +7702,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.15294118, g: 0.105882354, b: 0.08235294, a: 1}
+  m_fontColor: {r: 0.13725491, g: 0.11372549, b: 0.09803922, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -7841,7 +7841,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.34117648, g: 0.2509804, b: 0.1764706, a: 1}
+  m_fontColor: {r: 0.22352941, g: 0.18039216, b: 0.15294118, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -7963,7 +7963,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
   m_Material: {fileID: 0}
-  m_Color: {r: 0.1254902, g: 0.23529412, b: 0.40784314, a: 1}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.27450982, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -8300,7 +8300,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gatekeeper.Filigree
   m_Material: {fileID: 0}
-  m_Color: {r: 0.88235295, g: 0.69803923, b: 0.3882353, a: 1}
+  m_Color: {r: 0.80784315, g: 0.6745098, b: 0.46666667, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -8380,7 +8380,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gatekeeper.Filigree
   m_Material: {fileID: 0}
-  m_Color: {r: 0.5372549, g: 0.17254902, b: 0.12941177, a: 1}
+  m_Color: {r: 0.36078432, g: 0.14117648, b: 0.12941177, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -8448,7 +8448,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
   m_Material: {fileID: 0}
-  m_Color: {r: 0.1254902, g: 0.23529412, b: 0.40784314, a: 1}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.27450982, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -8781,7 +8781,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.1254902, g: 0.23529412, b: 0.40784314, a: 0.32}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.27450982, a: 0.32}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -8857,7 +8857,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gatekeeper.Filigree
   m_Material: {fileID: 0}
-  m_Color: {r: 0.88235295, g: 0.69803923, b: 0.3882353, a: 1}
+  m_Color: {r: 0.80784315, g: 0.6745098, b: 0.46666667, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -8925,7 +8925,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gatekeeper.Filigree
   m_Material: {fileID: 0}
-  m_Color: {r: 0.5372549, g: 0.17254902, b: 0.12941177, a: 1}
+  m_Color: {r: 0.36078432, g: 0.14117648, b: 0.12941177, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -8992,7 +8992,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: a0ebe5aa3bcafe94d921f5c90bdee86d, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -9083,7 +9083,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.15294118, g: 0.105882354, b: 0.08235294, a: 1}
+  m_fontColor: {r: 0.13725491, g: 0.11372549, b: 0.09803922, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -9414,7 +9414,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gatekeeper.Filigree
   m_Material: {fileID: 0}
-  m_Color: {r: 0.88235295, g: 0.69803923, b: 0.3882353, a: 1}
+  m_Color: {r: 0.80784315, g: 0.6745098, b: 0.46666667, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -9610,7 +9610,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.5372549, g: 0.17254902, b: 0.12941177, a: 0.6}
+  m_Color: {r: 0.36078432, g: 0.14117648, b: 0.12941177, a: 0.6}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -9703,7 +9703,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.15294118, g: 0.105882354, b: 0.08235294, a: 1}
+  m_fontColor: {r: 0.13725491, g: 0.11372549, b: 0.09803922, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -9951,7 +9951,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 1, g: 0.9529412, b: 0.80784315, a: 1}
+  m_fontColor: {r: 0.9529412, g: 0.9019608, b: 0.8039216, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -10146,7 +10146,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.5372549, g: 0.17254902, b: 0.12941177, a: 0.64}
+  m_Color: {r: 0.36078432, g: 0.14117648, b: 0.12941177, a: 0.64}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -10222,7 +10222,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gatekeeper.Filigree
   m_Material: {fileID: 0}
-  m_Color: {r: 0.5372549, g: 0.17254902, b: 0.12941177, a: 1}
+  m_Color: {r: 0.36078432, g: 0.14117648, b: 0.12941177, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -10304,7 +10304,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
   m_Material: {fileID: 0}
-  m_Color: {r: 0.1254902, g: 0.23529412, b: 0.40784314, a: 1}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.27450982, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -10529,7 +10529,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
   m_Material: {fileID: 0}
-  m_Color: {r: 0.5294118, g: 0.34901962, b: 0.13333334, a: 1}
+  m_Color: {r: 0.4627451, g: 0.34901962, b: 0.25490198, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -10602,7 +10602,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gatekeeper.Filigree
   m_Material: {fileID: 0}
-  m_Color: {r: 0.09411765, g: 0.05882353, b: 0.043137256, a: 0.76}
+  m_Color: {r: 0.09803922, g: 0.08235294, b: 0.07058824, a: 0.76}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -10670,7 +10670,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
   m_Material: {fileID: 0}
-  m_Color: {r: 0.1254902, g: 0.23529412, b: 0.40784314, a: 1}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.27450982, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -10760,7 +10760,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.5372549, g: 0.17254902, b: 0.12941177, a: 1}
+  m_fontColor: {r: 0.36078432, g: 0.14117648, b: 0.12941177, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -10896,7 +10896,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gatekeeper.Filigree
   m_Material: {fileID: 0}
-  m_Color: {r: 0.5372549, g: 0.17254902, b: 0.12941177, a: 1}
+  m_Color: {r: 0.36078432, g: 0.14117648, b: 0.12941177, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -11122,7 +11122,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.1254902, g: 0.23529412, b: 0.40784314, a: 0.32}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.27450982, a: 0.32}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -12000,7 +12000,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gatekeeper.Filigree
   m_Material: {fileID: 0}
-  m_Color: {r: 0.88235295, g: 0.69803923, b: 0.3882353, a: 1}
+  m_Color: {r: 0.80784315, g: 0.6745098, b: 0.46666667, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -12301,7 +12301,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 1, g: 0.9529412, b: 0.80784315, a: 1}
+  m_fontColor: {r: 0.9529412, g: 0.9019608, b: 0.8039216, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -12440,7 +12440,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 1, g: 0.9529412, b: 0.80784315, a: 1}
+  m_fontColor: {r: 0.9529412, g: 0.9019608, b: 0.8039216, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -12561,7 +12561,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: a5baa3cc1efe01a46b5954a329818c3a, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -12635,7 +12635,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gatekeeper.Filigree
   m_Material: {fileID: 0}
-  m_Color: {r: 0.88235295, g: 0.69803923, b: 0.3882353, a: 1}
+  m_Color: {r: 0.80784315, g: 0.6745098, b: 0.46666667, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -12703,7 +12703,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
   m_Material: {fileID: 0}
-  m_Color: {r: 0.1254902, g: 0.23529412, b: 0.40784314, a: 1}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.27450982, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -12793,7 +12793,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.34117648, g: 0.2509804, b: 0.1764706, a: 1}
+  m_fontColor: {r: 0.22352941, g: 0.18039216, b: 0.15294118, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -12978,7 +12978,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gatekeeper.Filigree
   m_Material: {fileID: 0}
-  m_Color: {r: 0.88235295, g: 0.69803923, b: 0.3882353, a: 1}
+  m_Color: {r: 0.80784315, g: 0.6745098, b: 0.46666667, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1

@@ -8,7 +8,8 @@ namespace Gatekeeper
 {
     public sealed partial class GatekeeperGame
     {
-        static readonly Color textInk=Hex("28221B"), sienna=Hex("76321E"), indigo=Hex("1E3950");
+        static readonly Color textInk=Hex("241E19"), sienna=Hex("65342A"), indigo=Hex("2A3C45");
+        static Material LetterStock => Resources.Load<Material>("Press/LetterTone");
         static readonly string[] paperNames={"军务公文","私人信纸","回联与凭据"};
 
         static RawImage Plate(Transform parent,string key,Texture texture,float x,float y,float w,float h,bool fit=true)
@@ -62,8 +63,8 @@ namespace Gatekeeper
             var texture=RoomArt.Document(stock);
             bool receipt=stock=="P3";
             Color accent=seal==RoomArt.Seals[2] || receipt ? indigo : sienna;
-            Fill(r,"Support",60,48,1480,563,stock=="P2"?Hex("F1DDBA"):Hex("EBE1C9"));
-            Plate(r,"Sheet",texture,0,0,1600,660,false);
+            Fill(r,"Support",60,48,1480,563,stock=="P2"?Hex("D9C6A8"):Hex("D8CDB8"));
+            Plate(r,"Sheet",texture,0,0,1600,660,false).material=LetterStock;
             if(stock!="P2")
             {
                 Fill(r,"Margin",90,69,2,521,A(accent,.56f));
@@ -77,6 +78,7 @@ namespace Gatekeeper
             if(!string.IsNullOrEmpty(seal))
             {
                 var stamp=Plate(r,"Stamp",RoomArt.Document(seal),1380,355,150,150);
+                stamp.material=PrintedStock("Stamp");
                 stamp.color=A(Color.white,.90f);
                 stamp.rectTransform.localRotation=Quaternion.Euler(0,0,seal==RoomArt.Seals[1]?-6:3);
                 Label(r,"StampName",RoomArt.SealName(seal),1364,520,182,47,26,accent,TextAlignmentOptions.Center,7);
@@ -88,7 +90,8 @@ namespace Gatekeeper
             Accents(body,contents,accent,first);
         }
 
-        void DisplayDocument(Entry e,string text,int index,int count,string version,Action close,Action<int> turn)
+        void DisplayDocument(Entry e,string text,int index,int count,string version,Action close,Action<int> turn,
+            string filing=null,Action pairedRecord=null)
         {
             var r=Modal(story.DocumentName(e),1700,990,close);
             var shade=Fill(overlay,"ReaderShade",0,0,1920,1080,A(Hex("0C0A09"),.92f));
@@ -120,6 +123,16 @@ namespace Gatekeeper
             for(int n=0;n<count;n++)Fill(r,"Tick"+n,171-count*21+n*42,927,33,3,n==index?rubric:A(lapis,.32f));
             if(index>0)Btn(r,"Prev",UI.document_previous,290,857,210,78,()=>turn(index-1),false,27);
             if(index+1<count)Btn(r,"Next",UI.document_next,525,857,210,78,()=>turn(index+1),true,27);
+            if(filing!=null)
+            {
+                Label(r,"Filing",filing,746,858,280,74,26,sepia);
+                if(pairedRecord!=null)
+                    Btn(r,"Pair",e.item=="IT_PERM_ORDER"?"对照回单":"对照军令",1040,857,240,78,pairedRecord,false,27);
+                Btn(r,"ReturnPacket","返回附卷",1304,857,309,78,close,index+1==count,27,Mark.Back);
+                return;
+            }
+            if(index+1<count && !e.read && story.Current.type!="ending")
+                Label(r,"More","翻完才算已阅",744,862,266,68,25,rubric);
             Btn(r,"Save",UI.pause[1],1040,857,240,78,()=>Slots(true),false,27);
             Btn(r,"ClosePaper",UI.document_close,1304,857,309,78,close,index+1==count,27);
         }

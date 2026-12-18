@@ -23,7 +23,7 @@ namespace Gatekeeper
         InterfaceText labels;
         RectTransform menu, play, page, actions, overlay;
         TextMeshProUGUI speaker, line, hint, mode, toastLabel, noteCount, versionLabel, storySwitchLabel;
-        RawImage backdrop, actor;
+        RawImage backdrop, actor, dialogueStock;
         Image curtain, toast;
         Filigree embers, indicator;
         Button continueButton,archiveButton;
@@ -136,7 +136,7 @@ namespace Gatekeeper
             var band=Fill(page,"Dialogue",0,720,1920,360,ink);
             foreach(string name in new[]{"Wash","GoldRule","Inset"})
                 if(band.transform.Find(name))band.transform.Find(name).gameObject.SetActive(false);
-            DeskBand(band.transform);
+            dialogueStock=DeskBand(band.transform);
             advanceTarget=Fill(page,"Advance",0,0,1920,1080,Color.clear);
             Click(advanceTarget,Advance,false);
             Sign(page,"SpeakerGem",Mark.Quill,159,756,42,46,rubric);
